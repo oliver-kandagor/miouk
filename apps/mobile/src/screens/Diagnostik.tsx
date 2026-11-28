@@ -1,0 +1,108 @@
+// The hidden Diagnostik screen, in every build (seven taps on the version in
+// Tentang; debug builds show it at the top of the dev screen): how long the
+// sessions on this phone, from everyday use (owner's decision of 26 Nov 2026,
+// docs/ios/PENJAGA-SESI.md), and the SOMAS limit test. Times and numbers only;
+// nothing leaves the phone.
+import { useEffect, useState } from 'react';
+import { readSessionAge, type SessionAgeState } from '@miouk/core/net/session-age';
+import { sourcesFrom } from '@miouk/core/remote/sources';
+import { readRemoteConfig } from '@miouk/core/remote/remote-config';
+import type { MobileWords } from '@miouk/core/i18n/mobile';
+import type { Platform } from '@miouk/core/platform';
+import { Card } from '@miouk/ui/mobile/cards';
+import { PillButton } from '@miouk/ui/mobile/controls';
+import { readWatchStatus } from '../watch-native';
+import { finishLimitTest, LIMIT_TEST_KEY, LIMIT_TEST_WAIT_SEC, longestGapMin, pingCounted, startLimitTest, type LimitTestState } from '../diag/limit-test';
+
+const time = (at: number) => new Date(at * 1000).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' });
+const row = 'py-2 [&:not(:last-child)]:border-b [&:not(:last-child)]:border-m-line';
+
+function SikolaCard({ platform, w }: { platform: Platform; w: MobileWords['diag'] }) {
+  const [age, setAge] = useState<SessionAgeState | null>(null);
+  const [gap, setGap] = useState<number | null>(null);
+  const [test, setTest] = useState<LimitTestState | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    void readSessionAge(platform.store).then(setAge);
+    void readWatchStatus().then((s) => setGap(longestGapMin(s.timings, platform.clock.now())));
+    void platform.store.get<LimitTestState>(LIMIT_TEST_KEY).then((v) => setTest(v ?? null));
+  }, [platform]);
+  const entries = [...(age?.entries ?? [])].slice(0, 5);
+  const readyAt = test ? test.startedAt + LIMIT_TEST_WAIT_SEC : 0;
+  const run = async (step: () => Promise<LimitTestState | null>) => {
+    setBusy(true);
+    setNote(null);
+    try {
+      const next = await step();
+      if (next === null) setNote(w.limitFailed);
+      else setTest(next);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Card>
+      <h2 className="text-m15 font-semibold">SOMAS</h2>
+      <p className="mt-1">{w.ended(age?.entries.length ?? 0)}</p>
+      {entries.length > 0 && (
+        <ul className="mt-1">
+          {entries.map((e) => (
+            <li key={e.expiredDetectedAt} className={row}>
+              {w.endLine(time(e.expiredDetectedAt), e.sejakSuksesTerakhirMenit, e.sejakMulaiSesiMenit === null ? w.unknown : w.minutes(e.sejakMulaiSesiMenit))}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-2 text-muted-foreground">{gap === null ? w.noChecks : w.checkGap(gap)}</p>
+      <h3 className="mt-3 font-semibold">{w.limitTitle}</h3>
+      <p className="mt-1 text-muted-foreground">{w.limitHelp}</p>
+      {test?.result && (
+        <p className="mt-1">
+          {w.limitReadings(test.first, test.result.beforePing, test.result.afterPing)} {pingCounted(test.result.beforePing, test.result.afterPing) ? w.limitCounted : w.limitNotCounted}
+        </p>
+      )}
+      {test && !test.result && platform.clock.now() < readyAt && <p className="mt-1">{w.limitWait(time(readyAt))}</p>}
+      {note && (
+        <p role="status" className="mt-1">
+          {note}
+        </p>
+      )}
+      <div className="mt-2 flex flex-wrap gap-2">
+        <PillButton small disabled={busy} onPress={() => run(() => startLimitTest(platform))}>
+          {w.limitStart}
+        </PillButton>
+        {test && !test.result && (
+          <PillButton small kind="primary" disabled={busy || platform.clock.now() < readyAt} onPress={() => run(() => finishLimitTest(platform, test))}>
+            {w.limitFinish}
+          </PillButton>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+
+/** The cards alone: the dev screen shows them too. */
+export function DiagnostikCards({ platform, w }: { platform: Platform; w: MobileWords }) {
+  return (
+    <>
+      <p className="px-1 text-muted-foreground">{w.diag.intro}</p>
+      <SikolaCard platform={platform} w={w.diag} />
+    </>
+  );
+}
+
+export function Diagnostik({ platform, w, onBack }: { platform: Platform; w: MobileWords; onBack: () => void }) {
+  return (
+    <main className="mx-auto flex min-h-full max-w-md flex-col gap-3 bg-m-screen px-4 pt-6 pb-[calc(24px+env(safe-area-inset-bottom))] text-m13 tabular-nums">{/* lint-ui-allow: 24 over the gesture bar */}
+      <h1 className="px-1 text-m26">{w.diag.title}</h1>
+      <DiagnostikCards platform={platform} w={w} />
+      <div className="mt-auto pt-3">
+        <PillButton full onPress={onBack}>
+          {w.diag.back}
+        </PillButton>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,21 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": ["src/**/*.ts", "src/**/*.tsx", "../mobile/src/vite-env.d.ts"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "allowJs": false,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "@miouk/core/*": ["../../packages/core/src/*"],
+      "@miouk/ui/*": ["../../packages/ui/src/*"],
+      "@/*": ["../extension/*"],
+      "wxt/browser": ["../extension/node_modules/wxt/dist/browser.d.mts"]
+    }
+  }
+}

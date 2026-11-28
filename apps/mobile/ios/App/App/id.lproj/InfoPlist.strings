@@ -1,0 +1,3 @@
+/* Miouk: the permission texts iOS shows, in Indonesian. */
+"NSFaceIDUsageDescription" = "Miouk memakai Face ID untuk membuka kunci aplikasi, kalau kamu menyalakan Kunci aplikasi.";
+"NSCalendarsUsageDescription" = "Miouk menambahkan tugas ke Kalender iPhone saat kamu memintanya. Miouk tidak membaca kalendermu.";

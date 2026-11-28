@@ -1,0 +1,191 @@
+/* Miouk for Android: the one set of size tokens every screen uses (M8c.1).
+   Colors, fonts and the focus variants come from the extension's tokens.css;
+   this file only sets the phone's scale.
+
+   Type (px, line height):  26 (32) semibold  screen title, key numbers
+                            22 (28) semibold  hero greeting, big numbers
+                            18 (24) semibold  app bar title, detail title
+                            15 (20) medium    row titles, body, button labels
+                            13 (18) regular   supporting text, course, dates
+                            12 (16) medium    group titles, chips, captions
+                            11 (14) medium    tab bar labels, the calendar's kind chip
+   Long reading (Bantuan, Privasi): 15 (22).
+   Layers (M8c.1, cards): screen (darkest / very light gray), card one step
+   lighter (no border in dark; a hairline in light), inset one step more
+   (chips, date tiles, inputs), category tints at 16% behind tiles and chips.
+   No full-width divider anywhere.
+   Shape: card radius 20, hero 24, control 12, chips and buttons full pill.
+   Spacing 4/8/12/16/24: screen margin 16, card padding 16, 12 between
+   cards, 24 between sections.
+   Controls: primary pill 44 (accent), secondary pill 40 (inset), icon
+   button circle 40 (card), chip 30, segmented 36, check circle 28; every
+   touch target at least 44 whatever its visual size. Tab bar: floating
+   pill 52, 16 from the sides and 12 above the safe area.
+   Filters: a sideways row of chips only for a few short choices (about 6
+   at most: Tugas's status, Kalender's categories). Many or long choices
+   (courses, kinds, times) use filter pills (36 high, sharing one row) that
+   open a single-choice bottom sheet; an active pill is filled with the text
+   color and carries an X to clear it. Never two chip rows stacked on one
+   screen (check-card-layout.mjs).
+
+   --m-tz is 1 on the phone, where WebView's own textZoom (clamped to
+   85-130% in MainActivity) scales the text; the web preview sets it to
+   emulate Android's font size setting. Only apps/mobile uses the text-m*
+   classes (scripts/check-type-tokens.mjs). */
+
+:root {
+  --m-tz: 1;
+  /* The factor the layout's thresholds grow by with the phone's text size: the WebView's measured text zoom on the
+     phone (src/text-zoom.ts sets it), --m-tz in the web preview. Never used for a text size: the WebView already
+     enlarges text; this only widens what must hold it (columns, card widths). */
+  --m-zoom: var(--m-tz);
+  --m-bar: 52px;
+  --m-tabs: 60px;
+}
+
+/* Two columns while each column is at least --m-col wide (times the text size), else one: the cards stack instead
+   of squeezing their text. Never more than two. --m-col comes from measuring the narrowest card that still holds
+   its content without wrapping a word or pushing it out (check-mobile-layout.mjs), here 150 px at 100%. */
+.m-cols-2 {
+  --m-col: 150px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(min(100%, calc(var(--m-col) * var(--m-zoom))), calc((100% - var(--m-gap, 12px)) / 2)), 1fr));
+  gap: var(--m-gap, 12px);
+}
+
+/* A big number in a card that may be narrow (attendance, a countdown): 22 at most, 16 at least, and in between as
+   much as the card's width holds (5 characters at about 0.6 em each). Needs a container (.m-cq) around it. The
+   middle term is divided by --m-zoom and multiplied by --m-tz, so the WebView's zoom (phone) and --m-tz (preview)
+   land on the same size. */
+.m-cq { container-type: inline-size; }
+/* The same for an 8-character number (a 00:00:00 countdown): 14 at least, 22 at most. */
+.m-num-fit-8 {
+  font-size: clamp(calc(14px * var(--m-tz)), calc(19cqi / var(--m-zoom) * var(--m-tz)), calc(22px * var(--m-tz)));
+  line-height: 1.2;
+}
+/* FitLine's last step: the line wraps between words (whitespace and overflow back to normal). */
+.m-fit-wrap { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+.m-num-fit {
+  font-size: clamp(calc(16px * var(--m-tz)), calc(30cqi / var(--m-zoom) * var(--m-tz)), calc(22px * var(--m-tz)));
+  line-height: 1.2;
+}
+
+@theme {
+  --text-m26: calc(26px * var(--m-tz));
+  --text-m26--line-height: calc(32px * var(--m-tz));
+  --text-m26--font-weight: 600;
+  --text-m22: calc(22px * var(--m-tz));
+  --text-m22--line-height: calc(28px * var(--m-tz));
+  --text-m22--font-weight: 600;
+  --text-m18: calc(18px * var(--m-tz));
+  --text-m18--line-height: calc(24px * var(--m-tz));
+  --text-m18--font-weight: 600;
+  --text-m15: calc(15px * var(--m-tz));
+  --text-m15--line-height: calc(20px * var(--m-tz));
+  --text-m15--font-weight: 500;
+  --text-m15r: calc(15px * var(--m-tz));
+  --text-m15r--line-height: calc(22px * var(--m-tz));
+  --text-m13: calc(13px * var(--m-tz));
+  --text-m13--line-height: calc(18px * var(--m-tz));
+  --text-m12: calc(12px * var(--m-tz));
+  --text-m12--line-height: calc(16px * var(--m-tz));
+  --text-m12--font-weight: 500;
+  --text-m11: calc(11px * var(--m-tz));
+  --text-m11--line-height: calc(14px * var(--m-tz));
+  --text-m11--font-weight: 500;
+  --radius-card: 20px;
+  --radius-hero: 24px;
+  --radius-ctl: 12px;
+  --color-m-screen: var(--m-screen);
+  --color-m-card: var(--m-card);
+  --color-m-inset: var(--m-inset);
+  --color-m-line: var(--m-line);
+}
+
+/* The three layers and the course colors come from the shared palette
+   (packages/ui/src/tokens/palette.css); the phone's names are aliases. */
+:root {
+  --m-screen: var(--layer-screen);
+  --m-card: var(--layer-card);
+  --m-inset: var(--layer-inset);
+  --m-line: var(--layer-line);
+  --m-card-edge: var(--layer-card-edge);
+  --m-card-shadow: var(--layer-card-shadow);
+  --m-accent-tint: var(--accent-tint);
+}
+
+/* Shared parts from packages/ui are drawn at the dashboard's scale; on the
+   phone they take the same tokens: 24 -> 22, 20 -> 18, 16/17 -> 15, 14 ->
+   15 (their main text), 12/13 -> 13 (their supporting text). Unlayered, so
+   these win over the utilities without touching the extension. */
+.text-\[24px\] { font-size: calc(22px * var(--m-tz)); line-height: calc(28px * var(--m-tz)); }
+.text-\[20px\] { font-size: calc(18px * var(--m-tz)); line-height: calc(24px * var(--m-tz)); }
+.text-\[17px\], .text-\[16px\] { font-size: calc(15px * var(--m-tz)); line-height: calc(20px * var(--m-tz)); }
+.text-\[14px\] { font-size: calc(15px * var(--m-tz)); line-height: calc(20px * var(--m-tz)); }
+/* shadcn's controls (buttons, select triggers and items, inputs): labels are 15. */
+.text-sm { font-size: calc(15px * var(--m-tz)); line-height: calc(20px * var(--m-tz)); }
+.text-\[13px\], .text-\[12px\], .text-\[0\.8rem\] { font-size: calc(13px * var(--m-tz)); line-height: calc(18px * var(--m-tz)); }
+:root {
+  --fs-body: calc(15px * var(--m-tz));
+  --lh-body: calc(20px * var(--m-tz));
+  --fs-caption: calc(13px * var(--m-tz));
+  --lh-caption: calc(18px * var(--m-tz));
+  --panel-px: 16px;
+}
+/* Their 20 px paddings and bleeds are 16 on the phone (no 20 in its scale). */
+.p-5 { padding: 16px; }
+.px-5 { padding-inline: 16px; }
+.py-5 { padding-block: 16px; }
+.pt-5 { padding-top: 16px; }
+.pb-5 { padding-bottom: 16px; }
+.-mx-5 { margin-inline: -16px; }
+
+/* Shared controls at the phone's sizes. */
+/* 44: an input is its own touch target (no hit area can be added around it). */
+[data-slot="input"] { height: 44px; border-radius: var(--radius-ctl); background: var(--m-inset); border-color: transparent; }
+.m-search[data-slot="input"] { height: 44px; }
+/* iOS draws a date field at its own size: 22 pt past the sheet's edge, 54 pt tall, the date centered (owner's
+   iPhone, 27 Nov 2026; measured in the simulator's WebKit). Without the native look it takes the field's width
+   and height, as the title above it does; tapping it still opens iOS's date picker. */
+:root[data-os="ios"] input[type="datetime-local"][data-slot="input"] { -webkit-appearance: none; appearance: none; display: block; text-align: left; }
+:root[data-os="ios"] input[type="datetime-local"][data-slot="input"]::-webkit-date-and-time-value { margin: 0; text-align: left; }
+[data-slot="button"], [data-slot="select-trigger"], [data-slot="task-action"] { height: 40px; border-radius: 9999px; }
+[data-slot="checkbox"] { width: 20px; height: 20px; }
+[data-slot="select-item"] { min-height: 44px; }
+
+/* Touch targets of 44 around smaller visuals: an invisible hit area. */
+[data-slot="button"], [data-slot="select-trigger"], [data-slot="task-action"], [data-slot="checkbox"], [data-slot="switch"], .m-hit {
+  position: relative;
+}
+[data-slot="button"]::after, [data-slot="select-trigger"]::after, [data-slot="task-action"]::after, .m-hit::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: max(100%, 44px);
+  transform: translateY(-50%);
+}
+/* A round control narrower than 44 (the header's buttons at 40, the check circle at 28) gets
+   the width too: the bar or the card's padding around it leaves that room. */
+.m-hit-x::after { inset-inline: auto; left: 50%; width: max(100%, 44px); transform: translate(-50%, -50%); }
+/* The clear button at the end of a filter pill (28): 44 by growing to the right only, never over the pill's own label. */
+.m-hit-end::after { inset-inline: 0 -16px; }
+[data-slot="checkbox"]::after, [data-slot="switch"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+/* Ringkasan's one summary line is supporting text (13). */
+.m-summary .text-\[14px\] { font-size: calc(13px * var(--m-tz)); line-height: calc(18px * var(--m-tz)); }
+
+/* A task's actions on its own screen: one full-width row each, left aligned. */
+.m-task [data-slot="task-action"], .m-task [data-slot="select-trigger"] {
+  width: 100%;
+  justify-content: flex-start;
+}
+.m-task [data-slot="select-trigger"] > :last-child { margin-left: auto; }

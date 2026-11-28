@@ -1,0 +1,280 @@
+/* Miouk tokens, variants and base styles. Imported by every Tailwind entry
+   (assets/tailwind.css for full pages, assets/popup.css for the popup). */
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../../../packages/ui/src/tokens/palette.css";
+
+/*
+ * Miouk design tokens: type and radius for the extension. Colors come from
+ * packages/ui/src/tokens/palette.css, the one source shared with the phone.
+ * Components use these through Tailwind utilities and shadcn/ui variables;
+ * no color literals in components. Urgency tokens are kept off brand hues
+ * and all pass WCAG AA contrast in both themes.
+ *
+ * Dark is the default. Light follows the system preference, and
+ * data-theme="light" | "dark" on <html> overrides it (manual setting, M5).
+ */
+
+/* ---------- Fonts (bundled, Latin subset, OFL; see assets/fonts) ---------- */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/inter/inter-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/inter/inter-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/inter/inter-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/plus-jakarta-sans/plus-jakarta-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Type size of components shared by the popup and the dashboard (reminder
+   and update panels). The popup keeps its compact 13 px body; the dashboard
+   overrides these to its scale (components/dashboard/dashboard.css). */
+:root {
+  --panel-px: 16px; /* side padding of panels shared with the dashboard (20 px there) */
+  --fs-body: 13px;
+  --fs-caption: 12.5px;
+  --lh-body: 18px;
+  --lh-caption: 17px;
+}
+
+@custom-variant dark (&:is([data-theme="dark"] *, :root:not([data-theme="light"]) *));
+
+/* ---------- Colors: packages/ui/src/tokens/palette.css (shared with the Android app) ---------- */
+
+:root {
+  --radius: 0.625rem;
+}
+
+/* ---------- shadcn/ui variables, mapped onto Miouk tokens ---------- */
+
+:root,
+[data-theme] {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  /* Primary button: brand orange with ink text (6.3:1). */
+  --primary: var(--brand-orange);
+  --primary-foreground: var(--ink);
+  --secondary: var(--surface-raised);
+  --secondary-foreground: var(--text);
+  --muted-foreground: var(--muted);
+  --accent: var(--surface-raised);
+  --accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-foreground);
+  --input: var(--border);
+  --ring: var(--brand-amber);
+}
+
+/* ---------- Tailwind theme ---------- */
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Type scale sized for the 380 px popup. */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 16px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 22px;
+  --text-xl: 18px;
+  --text-xl--line-height: 24px;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-crimson: var(--brand-crimson);
+  --color-ink: var(--ink);
+  --color-urgency-overdue: var(--urgency-overdue);
+  --color-urgency-soon: var(--urgency-soon);
+  --color-urgency-week: var(--urgency-week);
+  --color-urgency-normal: var(--urgency-normal);
+  --color-status-stale: var(--status-stale);
+  --color-status-offline: var(--status-offline);
+  --color-status-broken: var(--status-broken);
+  --color-status-estimate: var(--status-estimate);
+  --color-status-disabled: var(--status-disabled);
+  --color-course-1: var(--course-1);
+  --color-course-2: var(--course-2);
+  --color-course-3: var(--course-3);
+  --color-course-4: var(--course-4);
+  --color-course-5: var(--course-5);
+  --color-course-6: var(--course-6);
+  --color-course-7: var(--course-7);
+  --color-course-8: var(--course-8);
+  --color-layer-screen: var(--layer-screen);
+  --color-layer-card: var(--layer-card);
+  --color-layer-inset: var(--layer-inset);
+  --color-layer-line: var(--layer-line);
+  --color-att-present: var(--att-present);
+  --color-att-late: var(--att-late);
+  --color-att-excused: var(--att-excused);
+  --color-att-absent: var(--att-absent);
+
+  /* shadcn/ui names */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--surface-raised);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-control-border: var(--control-border);
+  /* Sidebar hover: half the active fill (surface-raised) over the sidebar. */
+  --color-nav-hover: color-mix(in oklch, var(--surface-raised) 50%, var(--bg));
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-focus: var(--focus);
+}
+
+@utility bg-brand-flame {
+  background-image: var(--brand-flame);
+}
+
+/*
+ * Focus: rings are for keyboard users only. lib/ui/input-modality.ts sets
+ * <html data-input="mouse|keyboard"> from the last input. Without the
+ * attribute (script not run yet) rings show, so keyboard users never lose
+ * them. Use these variants for every focus style, never plain `focus:` (lint-ui-allow):
+ *   focus-ring:        this element has keyboard focus
+ *   has-focus-ring:    something inside has keyboard focus (cards, rows)
+ *   group-focus-ring:  something inside the nearest .group has keyboard focus
+ * Text fields keep plain `focus-visible:`; the ring helps while typing.
+ */
+@custom-variant focus-ring (&:focus-visible:where(:root:not([data-input="mouse"]) *));
+@custom-variant has-focus-ring (&:has(:focus-visible):where(:root:not([data-input="mouse"]) *));
+@custom-variant group-focus-ring (&:where(:root:not([data-input="mouse"]) .group:has(:focus-visible) *));
+
+@layer base {
+  * {
+    @apply border-border;
+    /* No blue flash when a control is tapped. */
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Elements without their own focus style (plain links, summary, collapsible
+     triggers) get the same clear ring, keyboard only. */
+  :where(a, button, summary, label, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  :root[data-input="mouse"] :focus-visible:not(input, textarea, select) {
+    outline: none;
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply bg-background text-foreground text-sm antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Checkbox: a short pop and the tick drawing itself when checked (M6).
+   The tick path has pathLength=1, so one dash covers it. Still with reduced motion. */
+[data-slot="checkbox"][data-state="checked"] {
+  animation: miouk-check-pop 150ms ease-out;
+}
+[data-slot="checkbox-indicator"] svg path {
+  stroke-dasharray: 1;
+  animation: miouk-check-draw 180ms ease-out;
+}
+@keyframes miouk-check-pop {
+  50% { transform: scale(1.15); }
+}
+@keyframes miouk-check-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="checkbox"][data-state="checked"],
+  [data-slot="checkbox-indicator"] svg path {
+    animation: none;
+  }
+}
+
+/* A done row leaving its list after the undo window (height to 0, 200 ms), dashboard and popup. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.db-collapse {
+  overflow: hidden;
+  animation: db-collapse 200ms ease-in forwards;
+}
+@keyframes db-collapse {
+  from { height: auto; opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-collapse { animation: none; }
+}
+
