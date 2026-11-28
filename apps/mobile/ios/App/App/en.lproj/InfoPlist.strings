@@ -1,0 +1,3 @@
+/* Miouk: the permission texts iOS shows, in English. */
+"NSFaceIDUsageDescription" = "Miouk uses Face ID to unlock the app, when you turn on the app lock.";
+"NSCalendarsUsageDescription" = "Miouk adds a task to the iPhone’s Calendar when you ask it to. Miouk never reads your calendar.";

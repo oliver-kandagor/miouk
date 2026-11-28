@@ -1,0 +1,65 @@
+{
+  "kind": "ok",
+  "value": [
+    {
+      "courseId": 94001,
+      "cmid": 950001,
+      "taken": 14,
+      "points": {
+        "got": 27,
+        "max": 28
+      },
+      "percent": 96.4
+    },
+    {
+      "courseId": 94002,
+      "cmid": 950002,
+      "taken": 12,
+      "points": {
+        "got": 24,
+        "max": 24
+      },
+      "percent": 100
+    },
+    {
+      "courseId": 94003,
+      "cmid": 950003,
+      "taken": 10,
+      "points": {
+        "got": 17,
+        "max": 20
+      },
+      "percent": 85
+    },
+    {
+      "courseId": 94004,
+      "cmid": 950004,
+      "taken": 13,
+      "points": {
+        "got": 22,
+        "max": 26
+      },
+      "percent": 84.6
+    },
+    {
+      "courseId": 94005,
+      "cmid": 950005,
+      "taken": 0,
+      "points": {
+        "got": 0,
+        "max": 0
+      },
+      "percent": null
+    },
+    {
+      "courseId": 94006,
+      "cmid": 950006,
+      "taken": 8,
+      "points": {
+        "got": 13,
+        "max": 16
+      },
+      "percent": 81.3
+    }
+  ]
+}

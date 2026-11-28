@@ -1,0 +1,88 @@
+---
+// The footer (brief 6.11): the logo with the page's own one-line description
+// under it, the links in three groups (using Miouk, the project, support), the
+// language, the full "unofficial" sentence, the sample-data note, and the
+// maker's name in one small line. The tip jar sits among the other links, the
+// same weight as them (TETAP).
+import flame from '../../../extension/assets/brand/flame-full.svg?url';
+import { LISENSI, MASUKAN, PEMBUAT, PROFIL, REPO, TRAKTEER, pathLain, pathPakai, pathPasang, pathRumah, pathYangBaru } from '../data/alamat';
+import { pakai } from '../teks/pakai-semua';
+import { rumah2 } from '../teks/rumah-2';
+import { teks, type Bahasa } from '../teks';
+import '../styles/bagian/kaki.css';
+
+interface Props {
+  bahasa: Bahasa;
+  /** This page's own path, for the language link. */
+  path: string;
+}
+const { bahasa, path } = Astro.props;
+const t = rumah2[bahasa].kaki;
+const rumah = pathRumah(bahasa);
+// Three groups, so the links never wrap at an arbitrary place: columns with a
+// small label on wide screens, one row per group on a phone.
+const kelompok = [
+  {
+    id: 'pakai',
+    judul: t.kelompok.pakai,
+    tautan: [
+      { href: pathPasang(bahasa), teks: t.tautan.pasang },
+      { href: pathPakai(bahasa), teks: pakai[bahasa].kaki },
+      { href: `${rumah}#privasi`, teks: t.tautan.privasi },
+    ],
+  },
+  {
+    id: 'proyek',
+    judul: t.kelompok.proyek,
+    tautan: [
+      { href: REPO, teks: t.tautan.kode },
+      { href: pathYangBaru(bahasa), teks: t.tautan.rilis },
+      { href: LISENSI, teks: t.tautan.lisensi },
+    ],
+  },
+  {
+    id: 'bantuan',
+    judul: t.kelompok.bantuan,
+    tautan: [
+      { href: MASUKAN, teks: t.tautan.lapor },
+      { href: TRAKTEER, teks: t.tautan.traktir },
+    ],
+  },
+];
+// The maker's line, with only the name as the link.
+const [sebelumNama, sesudahNama] = t.pembuat(PEMBUAT).split(PEMBUAT);
+const lain = bahasa === 'en' ? 'id' : 'en';
+---
+<footer class="kaki">
+  <div class="isi">
+    <div class="kaki-atas">
+      <div class="kaki-kenal">
+        <a class="kaki-merek" href={rumah}><img src={flame} alt="" width="28" height="28" />Miouk</a>
+        <p>{teks[bahasa].deskripsi}</p>
+      </div>
+      <nav class="kaki-nav" aria-label={t.label}>
+        {
+          kelompok.map((k) => (
+            <div class="kaki-kelompok">
+              <p class="kaki-judul" id={`kaki-${k.id}`}>{k.judul}</p>
+              <ul class="kaki-tautan" role="list" aria-labelledby={`kaki-${k.id}`}>
+                {k.tautan.map((l) => <li><a href={l.href}>{l.teks}</a></li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+    <div class="kaki-bawah">
+      <div class="kaki-teks">
+        <p>{t.tidakResmi}</p>
+        <p>{teks[bahasa].dataContoh}</p>
+        <p>{sebelumNama}<a class="kaki-nama" href={PROFIL}>{PEMBUAT}</a>{sesudahNama}</p>
+      </div>
+      <p class="kaki-bahasa">
+        <span>{t.bahasa}</span>
+        <a href={pathLain(path, bahasa)} hreflang={lain} lang={lain}>{teks[bahasa].nav.bahasaLain}</a>
+      </p>
+    </div>
+  </div>
+</footer>

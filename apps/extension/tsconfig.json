@@ -1,0 +1,29 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@miouk/core/*": [
+        "../../packages/core/src/*"
+      ],
+      "@miouk/ui/*": [
+        "../../packages/ui/src/*"
+      ]
+    }
+  },
+  "exclude": [
+    "contracts",
+    "fixtures/raw",
+    ".output",
+    "node_modules"
+  ]
+}

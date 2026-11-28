@@ -1,0 +1,199 @@
+/* Install: three equal cards of one build (extension, Android, iPhone), on the plain page (no gradient here,
+   brief 4.1). The visitor's own device comes first. One row on a laptop; one column below 64em, where three
+   side by side would squeeze the drawings and two would leave the third alone under them. */
+.pasang-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-inline: auto;
+}
+.pasang-kartu {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 28px;
+  border: 1px solid var(--garis);
+  background: var(--kartu);
+}
+/* The moment the card leads to, drawn as in the guides, cropped to its top, on the apps' own screen colour.
+   12 px in from the card's edge, so its corners are concentric with the card's: 28 - 12 = 16. */
+.pasang-gambar {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  height: 208px;
+  padding: 22px 20px 0;
+  border-radius: 16px;
+  background: var(--layer-screen);
+  overflow: hidden;
+}
+.pasang-gambar-hp {
+  flex: none;
+}
+/* Both phones drawn alike and a little narrower than in the guides: three cards share the row, and the Android
+   one makes room for its QR code. */
+.pasang-gambar .il-hp {
+  width: 188px;
+  padding: 6px;
+  border-radius: 28px;
+}
+.pasang-gambar .il-hp-layar {
+  border-radius: 22px;
+  font-size: 11.5px;
+}
+.pasang-isi {
+  display: grid;
+  gap: 12px;
+  padding: 20px 12px 0;
+}
+.pasang-kartu h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+/* Version, size, time and requirement as quiet chips, never joined by a separator character. */
+.pasang-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pasang-meta li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--abu);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.pasang-catatan {
+  margin: 0;
+  color: var(--abu);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+/* The button and its links sit at the card's foot, level across the three cards. */
+.pasang-aksi {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding: 20px 12px 4px;
+}
+.pasang-unduh {
+  margin: 0;
+  color: var(--tinta);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.pasang-tautan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+.pasang-tautan .tautan {
+  align-items: center;
+  min-height: 44px;
+}
+/* A guide link for one browser only (data-untuk) takes its display from the device rule in landing.css. */
+.pasang-tautan .tautan:not([data-untuk]) {
+  display: inline-flex;
+}
+/* The QR code stands beside the drawn phone: scan it with the phone to open the Android guide there. */
+.pasang-qr {
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 7rem;
+  padding-bottom: 20px;
+  text-align: center;
+}
+.pasang-qr svg {
+  width: 96px;
+  height: 96px;
+  border-radius: 10px;
+  background: #fff;
+  fill: #111114;
+}
+.pasang-qr p {
+  margin: 0;
+  color: var(--abu);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+/* Under the cards: what this version brought (the "Yang baru" page). */
+.pasang-baru {
+  margin: 24px 0 0;
+  text-align: center;
+}
+.pasang-baru .tautan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* The visitor's device first (one line of script sets data-perangkat; nothing is sent). */
+html[data-perangkat="android"] [data-pasang="android"],
+html[data-perangkat="ios"] [data-pasang="iphone"] {
+  order: -1;
+}
+/* The other devices' downloads stay, quietly: the loud button is the visitor's own. */
+html[data-perangkat="android"] :is([data-pasang="ekstensi"], [data-pasang="iphone"]) .tombol--utama,
+html:is([data-perangkat="chrome"], [data-perangkat="edge"], [data-perangkat="lain"]) :is([data-pasang="android"], [data-pasang="iphone"]) .tombol--utama,
+html[data-perangkat="ios"] :is([data-pasang="ekstensi"], [data-pasang="android"]) .tombol--utama {
+  background: var(--m-inset);
+  color: var(--tinta);
+}
+/* A QR code is for a wide screen: on a phone, the page is already on the phone. */
+html[data-perangkat="android"] .pasang-qr,
+html[data-perangkat="ios"] .pasang-qr {
+  display: none;
+}
+/* Beside the phone only where the card is wide enough for both (the grid at its full width). */
+@media (max-width: 79.9375em) {
+  .pasang-qr {
+    display: none;
+  }
+}
+@media (max-width: 63.9375em) {
+  .pasang-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 50rem;
+  }
+}
+/* A tablet or a narrow window: each card lies on its side, the drawing on the left and the words beside it,
+   the same for all three (one column of upright cards would make the section three screens long). */
+@media (min-width: 40em) and (max-width: 63.9375em) {
+  .pasang-kartu {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 8px;
+  }
+  /* The drawing fills the card's height without setting it (the words do): a phone is taller than the words. */
+  .pasang-gambar {
+    grid-row: 1 / span 2;
+    height: auto;
+    min-height: 220px;
+    padding: 20px 16px 0;
+    contain: size;
+  }
+  .pasang-isi {
+    padding: 12px 12px 0;
+  }
+  .pasang-aksi {
+    padding: 16px 12px 4px;
+  }
+}

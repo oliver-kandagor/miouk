@@ -1,0 +1,81 @@
+name: Bug report
+description: Something in Miouk does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not include personal data.** No passwords, cookies, session keys (sesskey), tokens, grades, student numbers (NIM), names or screenshots that show any of them. Describe what you saw with placeholders instead.
+
+        Security problems go through [SECURITY.md](https://github.com/Ikrar06/miouk/blob/main/SECURITY.md), not here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open SOMAS and log in
+        2. Open the Miouk popup
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Popup
+        - Dashboard
+        - Android app
+        - Notifications and reminders
+        - Calendar
+        - Attendance
+        - NEOSIA
+        - Session or connection
+        - Installation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Miouk version or commit
+      description: Shown on the extension card in chrome://extensions, or under Lainnya, Tentang (More, About) in the Android app.
+      placeholder: 1.0.0
+  - type: input
+    id: browser
+    attributes:
+      label: Browser or Android version
+      placeholder: Chrome 131 on macOS, or Android 14
+  - type: dropdown
+    id: ui-language
+    attributes:
+      label: SOMAS interface language
+      options:
+        - English
+        - Indonesian
+        - Not sure
+  - type: textarea
+    id: status
+    attributes:
+      label: Status shown by Miouk
+      description: The status line Miouk shows, word for word, for example "SOMAS memintamu masuk lagi" or "Miouk belum bisa membaca SOMAS dengan benar". In English if that is what you see.
+  - type: textarea
+    id: debug-bundle
+    attributes:
+      label: Info for a bug report (optional)
+      description: |
+        In Settings, "Salin info untuk laporan bug" ("Copy info for a bug report") shows exactly what it copies: the version and a technical note of the last checks, with no name, student number or task content. Read it before pasting it here. Do not paste raw responses from SOMAS or NEOSIA.
+  - type: checkboxes
+    id: no-personal-data
+    attributes:
+      label: Personal data
+      options:
+        - label: This report contains no passwords, cookies, session keys, tokens, grades, names, student numbers or screenshots of them.
+          required: true

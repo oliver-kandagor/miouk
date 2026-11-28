@@ -1,0 +1,38 @@
+node_modules/
+.output/
+.wxt/
+dist/
+dist-perf/
+*.log
+.env
+.env.*
+**/fixtures/raw/
+*.raw.json
+*.raw.html
+web-ext.config.ts
+.DS_Store
+
+# Private development notes, kept out of the public repository
+PROMPT-PEMBUKA.md
+docs/
+
+# Local browser automation output
+.playwright-mcp/
+
+# Design tooling installed locally (skills and their working files)
+.impeccable/
+.agents/
+skills/
+.skills/
+.github/hooks/impeccable.json
+
+# Release signing keys never enter the repository (docs/rilis/keystore.md).
+*.jks
+*.p12
+*.keystore
+!apps/mobile/android/app/miouk-debug.keystore
+
+# Sanitized copies of saved Sipakamase pages: a local shape reference only,
+# never committed (CONTRIBUTING.md, Data rules).
+fixtures/sipakamase/
+fixtures/sipakamase-kata-aman.txt

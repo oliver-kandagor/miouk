@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./skin.css";
+
+/* Full pages (dashboard, onboarding, privacy, dev pages): Tailwind scans the
+   whole project. The popup has its own entry (assets/popup.css) that scans
+   only what the popup renders, so dashboard classes never reach it. The
+   shared logic in packages/core (M8a) sits outside this package, so it is
+   named here to keep the scan as it was. The shared interface pieces moved
+   to packages/ui in M8c and are scanned the same way. */
+@source "../../../packages/core/src";
+@source "../../../packages/ui/src";
+/* The Android app's card patterns use only its own tokens: not the extension's.
+   Except the parts the extension shares (Tahap 2): the chip, the check circle and
+   the one-line time; their phone-only classes have desktop sizes in skin.css. */
+@source not "../../../packages/ui/src/mobile";
+@source "../../../packages/ui/src/mobile/cards.tsx";
+@source "../../../packages/ui/src/mobile/controls.tsx";
+@source "../../../packages/ui/src/mobile/fit-line.tsx";
