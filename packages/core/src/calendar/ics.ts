@@ -62,7 +62,7 @@ export function eventLines(e: FeedEvent, fallback: CalendarFile): string[] {
   const description = [
     ...e.keterangan,
     `Sumber: ${file.sumber.sk}, ${file.sumber.judul}. Revisi data ${file.revisi}, diperbarui ${file.diperbarui}.`,
-    'Tidak resmi dan tidak berafiliasi dengan The Open University of Kenya. Check the official document.',
+    'Unofficial and not affiliated with the Open University of Kenya. Check the official document.',
   ].join('\n');
   return [
     'BEGIN:VEVENT',

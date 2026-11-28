@@ -152,15 +152,15 @@ describe('load map', () => {
     expect([0, 1, 2, 3, 4, 6].map((n) => levelOf(n, false))).toEqual([0, 1, 2, 2, 3, 4]);
     expect(levelOf(0, true)).toBe(3);
   });
-  it('14 local days with tasks and calendar events (UAS from 30 Nov)', () => {
+  it('14 local days with tasks and calendar events (examinations from 5 Oct)', () => {
     const days = loadMap([task(1, 1, NOW + 3 * H), task(2, 1, NOW + 26 * H)], cal.kegiatan, NOW, TZ);
     expect(days).toHaveLength(14);
     expect(days[0]).toMatchObject({ dateKey: '2026-11-16', level: 1 });
     expect(days[1]?.tasks).toHaveLength(1);
     expect(days[13]?.dateKey).toBe('2026-11-29');
-    const uas = loadMap([], cal.kegiatan, NOW + 14 * 86_400, TZ)[0]!;
-    expect(uas.events.map((e) => e.kategori)).toContain('uas');
-    expect(uas.level).toBe(3);
+    const exams = loadMap([], cal.kegiatan, Date.parse('2026-10-05T00:00:00+03:00') / 1000, TZ)[0]!;
+    expect(exams.events.map((e) => e.kategori)).toContain('uts');
+    expect(exams.level).toBe(3);
   });
   it('leaves out estimates and admissions', () => {
     const days = loadMap([], cal.kegiatan, NOW, TZ);
@@ -183,9 +183,9 @@ describe('calendar on the dashboard', () => {
     expect(formatRange({ mulai: '2027-06-28', selesai: null }, 'en-GB', 'to', 'no end date')).toBe('28 Jun 2027 (no end date)');
   });
   it('the current week picks the running semester, or says it is not available', () => {
-    expect(currentWeek(cal, '2026-11-16')).toMatchObject({ semester: 'awal', info: { kind: 'week', nomor: 14 } });
-    expect(currentWeek(cal, '2026-08-10')).toMatchObject({ semester: 'awal', info: { kind: 'before' } });
-    expect(currentWeek(cal, '2027-03-01')).toEqual({ semester: 'akhir', info: { kind: 'unavailable' } });
+    expect(currentWeek(cal, '2026-11-16')).toMatchObject({ semester: 'akhir', info: { kind: 'week' } });
+    expect(currentWeek(cal, '2026-01-05')).toMatchObject({ semester: 'awal', info: { kind: 'before' } });
+    expect(currentWeek(cal, '2027-03-01')).toEqual({ semester: null, info: { kind: 'after' } });
     expect(currentWeek(cal, '2027-07-15')).toEqual({ semester: null, info: { kind: 'after' } });
   });
 });

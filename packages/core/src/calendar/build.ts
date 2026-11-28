@@ -133,7 +133,7 @@ export function buildCalendar(ics: readonly IcsEvent[], o: Overrides): BuildResu
     diverifikasi_pada: o.diverifikasi_pada,
     berlaku_mulai: o.berlaku_mulai,
     berlaku_sampai: o.berlaku_sampai,
-    zona_waktu: 'Asia/Makassar',
+    zona_waktu: 'Africa/Nairobi',
     sumber: o.sumber,
     kegiatan,
     libur_nasional: [...o.libur_nasional].sort((a, b) => a.mulai.localeCompare(b.mulai)),

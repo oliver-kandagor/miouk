@@ -22,7 +22,7 @@ const plan = buildWatchPlan({
   keepAlive: DEFAULT_KEEP_ALIVE,
   globalEnabled: true,
   sessionConnected: true,
-  remoteRead: { okAt: NOW - 2 * H, readAt: NOW - 2 * H, url: 'https://ikrar06.github.io/__MIOUKDATA__/config.json' },
+  remoteRead: { okAt: NOW - 2 * H, readAt: NOW - 2 * H, url: 'https://ikrar06.github.io/sulo-data/config.json' },
   tasks: [
     { eventId: 101, dueAt: NOW + 2 * 86_400, cmId: 501, missingSince: null },
     { eventId: 102, dueAt: NOW + 5 * 86_400, cmId: 502, missingSince: null },

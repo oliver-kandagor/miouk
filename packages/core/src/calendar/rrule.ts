@@ -1,6 +1,6 @@
 // Weekly class meetings as one recurring ICS event (for M7, the personal
 // schedule download; never hosted). Pure.
-// - DTSTART/DTEND with TZID=Asia/Makassar and a VTIMEZONE block
+// - DTSTART/DTEND with TZID=Africa/Nairobi and a VTIMEZONE block
 // - UNTIL in UTC with a trailing Z (RFC 5545: required when DTSTART has TZID)
 // - EXDATE (same TZID and time as DTSTART) for holidays and, by default, the
 //   UTS week
@@ -13,7 +13,7 @@ import { addDays, toBasic, weekday } from './dates.ts';
 import { escapeText, foldLine } from './ics.ts';
 import type { PekanSemester } from './schema.ts';
 
-export const SCHEDULE_TZID = 'Asia/Makassar';
+export const SCHEDULE_TZID = 'Africa/Nairobi';
 
 const BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'] as const;
 
@@ -95,17 +95,17 @@ export function buildRecurringEvent(cls: RecurringClass, o: RecurrenceOptions, d
 }
 
 /**
- * VTIMEZONE for Asia/Makassar. iCalendar requires the offset written out;
- * WITA has been UTC+08:00 without daylight saving since 1932.
+ * VTIMEZONE for Africa/Nairobi. iCalendar requires the offset written out;
+ * East Africa Time is UTC+03:00 all year, with no daylight saving.
  */
-export const VTIMEZONE_MAKASSAR = [
+export const VTIMEZONE_NAIROBI = [
   'BEGIN:VTIMEZONE',
   `TZID:${SCHEDULE_TZID}`,
   'BEGIN:STANDARD',
   'DTSTART:19700101T000000',
-  'TZOFFSETFROM:+0800',
-  'TZOFFSETTO:+0800',
-  'TZNAME:WITA',
+  'TZOFFSETFROM:+0300',
+  'TZOFFSETTO:+0300',
+  'TZNAME:EAT',
   'END:STANDARD',
   'END:VTIMEZONE',
 ];

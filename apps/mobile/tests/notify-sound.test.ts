@@ -168,7 +168,7 @@ describe('one choice for both paths', () => {
       keepAlive: DEFAULT_KEEP_ALIVE,
       globalEnabled: true,
       sessionConnected: true,
-      remoteRead: { okAt: 1, readAt: 1, url: 'https://ikrar06.github.io/__MIOUKDATA__/config.json' },
+      remoteRead: { okAt: 1, readAt: 1, url: 'https://ikrar06.github.io/sulo-data/config.json' },
       tasks: [],
       calendarBaseline: true,
       notificationLastId: null,
@@ -194,7 +194,7 @@ describe('one choice for both paths', () => {
   });
 
   it('a plan written before the channel plan existed still builds: the field is simply absent', () => {
-    const watch = buildWatchPlan({ now: 1, userId: 7, userEnabled: true, keepAlive: DEFAULT_KEEP_ALIVE, globalEnabled: true, sessionConnected: true, remoteRead: { okAt: 1, readAt: 1, url: 'https://ikrar06.github.io/__MIOUKDATA__/config.json' }, tasks: [], calendarBaseline: true, notificationLastId: null, radarCourseIds: [], snapshots: {}, announcedCms: [], updates: { materials: true, deadlines: true, grades: true, forum: false }, quiet: { enabled: false, startMin: 0, endMin: 0 }, courseNames: {}, templates: mobileWords('id').watch.templates });
+    const watch = buildWatchPlan({ now: 1, userId: 7, userEnabled: true, keepAlive: DEFAULT_KEEP_ALIVE, globalEnabled: true, sessionConnected: true, remoteRead: { okAt: 1, readAt: 1, url: 'https://ikrar06.github.io/sulo-data/config.json' }, tasks: [], calendarBaseline: true, notificationLastId: null, radarCourseIds: [], snapshots: {}, announcedCms: [], updates: { materials: true, deadlines: true, grades: true, forum: false }, quiet: { enabled: false, startMin: 0, endMin: 0 }, courseNames: {}, templates: mobileWords('id').watch.templates });
     expect('channels' in watch).toBe(false);
   });
 });

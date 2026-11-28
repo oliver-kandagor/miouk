@@ -23,10 +23,10 @@ export function renderPrivacyMarkdown(lang: Lang): string {
 
 export { LAST_UPDATED };
 
-/** Public copies of the extension's privacy page: https://ikrar06.github.io/__MIOUKDATA__/{privacy,privasi}.html. */
+/** Public copies of the extension's privacy page: https://ikrar06.github.io/sulo-data/{privacy,privasi}.html. */
 export const PUBLIC_PRIVACY_URL: Record<Lang, string> = {
-  id: 'https://ikrar06.github.io/__MIOUKDATA__/privasi.html',
-  en: 'https://ikrar06.github.io/__MIOUKDATA__/privacy.html',
+  id: 'https://ikrar06.github.io/sulo-data/privasi.html',
+  en: 'https://ikrar06.github.io/sulo-data/privacy.html',
 };
 
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -114,7 +114,7 @@ function sectionsHtml(sections: readonly Section[], lang: Lang, level: 'h2' | 'h
 }
 
 /**
- * The public page (https://ikrar06.github.io/__MIOUKDATA__/{privasi,privacy}.html)
+ * The public page (https://ikrar06.github.io/sulo-data/{privasi,privacy}.html)
  * for every app: a shared introduction, the extension's sections, the
  * Android app's and the iPhone app's (the same text as their in-app notices,
  * privacy/mobile.ts and privacy/iphone.ts), then the changes and contact sections. Static: no script, system fonts.

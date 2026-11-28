@@ -35,6 +35,7 @@
     "keystore:buat": "node scripts/keystore-create.mjs",
     "check:hosts": "node scripts/check-hosts.mjs",
     "check:version": "node scripts/check-version-code.mjs",
+    "calendar:ouk": "node scripts/calendar-ouk.ts",
     "ios:sync": "node scripts/ios.mjs sync",
     "ios:sim": "node scripts/ios.mjs sim",
     "ios:live": "node scripts/ios.mjs live",

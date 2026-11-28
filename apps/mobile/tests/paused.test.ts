@@ -65,7 +65,7 @@ describe('paused by the maintainer', () => {
     await applyWatchPlan(platform);
     const plan = JSON.parse(plans.at(-1)!);
     // The chain stays (enabled: the user's switch and a session), so watching can resume without the app; the worker holds while off.
-    expect(plan).toMatchObject({ enabled: true, remote: { config: { globalEnabled: false }, okAt: platform.clock.now(), url: 'https://ikrar06.github.io/__MIOUKDATA__/config.json' } });
+    expect(plan).toMatchObject({ enabled: true, remote: { config: { globalEnabled: false }, okAt: platform.clock.now(), url: 'https://ikrar06.github.io/sulo-data/config.json' } });
     const { decideRemote } = await import('@miouk/core/watch/remote');
     expect(decideRemote({ now: platform.clock.now(), lastAppAt: plan.writtenAt, configOkAt: plan.remote.okAt, config: plan.remote.config })).toMatchObject({ action: 'hold', reason: 'global_off' });
   });

@@ -1,0 +1,538 @@
+{
+  "tag": "2026-27",
+  "tahun_ajaran": "2026/2027",
+  "revisi": 1,
+  "diperbarui": "2026-11-28",
+  "diverifikasi_pada": "2026-11-28",
+  "berlaku_mulai": "2026-01-01",
+  "berlaku_sampai": "2027-04-30",
+  "sumber": {
+    "judul": "Open University of Kenya academic calendar and session schedules",
+    "sk": "Public Holidays Act (Cap. 110) and OUK session schedules",
+    "halaman_url": "https://ouk.ac.ke/admissions/calendar",
+    "api_url": "https://ouk.ac.ke/api/calendar?limit=200&locale=en",
+    "ics_diunduh_pada": "2026-11-28"
+  },
+  "kegiatan": [
+    {
+      "id": "2026-27-penerimaan-orientation-jan-2026",
+      "semester": "awal",
+      "kategori": "penerimaan",
+      "judul": "Orientation & Learning to e-learn",
+      "mulai": "2026-01-12",
+      "selesai": "2026-01-16",
+      "ujung_terbuka": false,
+      "perkiraan": false,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "cocok_pdf",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "Announced by OUK for the January–April 2026 session."
+    },
+    {
+      "id": "2026-27-krs-course-registration-jan-2026",
+      "semester": "awal",
+      "kategori": "krs",
+      "judul": "Course registration & SOMAS 101",
+      "mulai": "2026-01-19",
+      "selesai": "2026-01-23",
+      "ujung_terbuka": false,
+      "perkiraan": false,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "cocok_pdf",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "Unit selection and registration week."
+    },
+    {
+      "id": "2026-27-perkuliahan-learning-jan-apr-2026",
+      "semester": "awal",
+      "kategori": "perkuliahan",
+      "judul": "Learning activities, January–April 2026 session",
+      "mulai": "2026-01-26",
+      "selesai": "2026-04-17",
+      "ujung_terbuka": false,
+      "perkiraan": false,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "cocok_pdf",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "Twelve teaching weeks."
+    },
+    {
+      "id": "2026-27-uts-mid-session-mar-2026",
+      "semester": "awal",
+      "kategori": "uts",
+      "judul": "Mid-session examinations",
+      "mulai": "2026-03-09",
+      "selesai": "2026-03-20",
+      "ujung_terbuka": false,
+      "perkiraan": false,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "cocok_pdf",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "Week 7 of the session."
+    },
+    {
+      "id": "2026-27-uas-end-session-apr-may-2026",
+      "semester": "awal",
+      "kategori": "uas",
+      "judul": "End-of-session examinations",
+      "mulai": "2026-04-20",
+      "selesai": "2026-05-04",
+      "ujung_terbuka": false,
+      "perkiraan": false,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "cocok_pdf",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "Immediately after the twelfth teaching week."
+    },
+    {
+      "id": "2026-27-perkuliahan-may-aug-2026",
+      "semester": null,
+      "kategori": "perkuliahan",
+      "judul": "May–August 2026 session",
+      "mulai": "2026-05-11",
+      "selesai": "2026-08-28",
+      "ujung_terbuka": false,
+      "perkiraan": true,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "perlu_cek",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "OUK has not published this session's dates yet. The window mirrors the 2025 May–August session (12 May – 25 August)."
+    },
+    {
+      "id": "2026-27-uts-mid-session-oct-2026",
+      "semester": "akhir",
+      "kategori": "uts",
+      "judul": "Mid-session examinations",
+      "mulai": "2026-10-05",
+      "selesai": "2026-10-16",
+      "ujung_terbuka": false,
+      "perkiraan": false,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "cocok_pdf",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "Published examination window for the September–December 2026 session (planner.ouk.ac.ke)."
+    },
+    {
+      "id": "2026-27-uas-end-session-dec-2026",
+      "semester": "akhir",
+      "kategori": "uas",
+      "judul": "End-of-session examinations",
+      "mulai": "2026-12-07",
+      "selesai": "2026-12-18",
+      "ujung_terbuka": false,
+      "perkiraan": true,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "perlu_cek",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "OUK's examination timetable lists papers in December 2026; the exact window is not published yet."
+    },
+    {
+      "id": "2026-27-perkuliahan-learning-jan-apr-2027",
+      "semester": null,
+      "kategori": "perkuliahan",
+      "judul": "January–April 2027 session",
+      "mulai": "2027-01-11",
+      "selesai": "2027-04-16",
+      "ujung_terbuka": false,
+      "perkiraan": true,
+      "audiens": "mahasiswa",
+      "jenjang": [
+        "semua"
+      ],
+      "status_verifikasi": "perlu_cek",
+      "asal": "pdf",
+      "nilai_lain": [],
+      "rincian": [],
+      "catatan": "Not yet published; mirrors the January–April 2026 session (12 January – 4 May)."
+    }
+  ],
+  "libur_nasional": [
+    {
+      "id": "libur-2026-01-01-new-year",
+      "nama": "New Year's Day",
+      "mulai": "2026-01-01",
+      "selesai": "2026-01-01",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2026-03-20-idd-ul-fitr",
+      "nama": "Idd-ul-Fitr",
+      "mulai": "2026-03-20",
+      "selesai": "2026-03-20",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "perlu_cek",
+      "catatan": "Subject to the sighting of the moon; the gazetted date can move by a day."
+    },
+    {
+      "id": "libur-2026-04-03-good-friday",
+      "nama": "Good Friday",
+      "mulai": "2026-04-03",
+      "selesai": "2026-04-03",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2026-04-06-easter-monday",
+      "nama": "Easter Monday",
+      "mulai": "2026-04-06",
+      "selesai": "2026-04-06",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2026-05-01-labour-day",
+      "nama": "Labour Day",
+      "mulai": "2026-05-01",
+      "selesai": "2026-05-01",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2026-06-01-madaraka-day",
+      "nama": "Madaraka Day",
+      "mulai": "2026-06-01",
+      "selesai": "2026-06-01",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2026-10-10-huduma-day",
+      "nama": "Huduma Day",
+      "mulai": "2026-10-10",
+      "selesai": "2026-10-10",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "Falls on a Saturday."
+    },
+    {
+      "id": "libur-2026-10-20-mashujaa-day",
+      "nama": "Mashujaa Day",
+      "mulai": "2026-10-20",
+      "selesai": "2026-10-20",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2026-12-12-jamhuri-day",
+      "nama": "Jamhuri Day",
+      "mulai": "2026-12-12",
+      "selesai": "2026-12-12",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "Falls on a Saturday."
+    },
+    {
+      "id": "libur-2026-12-25-christmas-day",
+      "nama": "Christmas Day",
+      "mulai": "2026-12-25",
+      "selesai": "2026-12-25",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2026-12-26-utamaduni-day",
+      "nama": "Utamaduni Day",
+      "mulai": "2026-12-26",
+      "selesai": "2026-12-26",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "Formerly Boxing Day; falls on a Saturday."
+    },
+    {
+      "id": "libur-2027-01-01-new-year",
+      "nama": "New Year's Day",
+      "mulai": "2027-01-01",
+      "selesai": "2027-01-01",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2027-03-10-idd-ul-fitr",
+      "nama": "Idd-ul-Fitr",
+      "mulai": "2027-03-10",
+      "selesai": "2027-03-10",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "perlu_cek",
+      "catatan": "Subject to the sighting of the moon; the gazetted date can move by a day."
+    },
+    {
+      "id": "libur-2027-03-26-good-friday",
+      "nama": "Good Friday",
+      "mulai": "2027-03-26",
+      "selesai": "2027-03-26",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2027-03-29-easter-monday",
+      "nama": "Easter Monday",
+      "mulai": "2027-03-29",
+      "selesai": "2027-03-29",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2027-05-01-labour-day",
+      "nama": "Labour Day",
+      "mulai": "2027-05-01",
+      "selesai": "2027-05-01",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "Falls on a Saturday."
+    },
+    {
+      "id": "libur-2027-06-01-madaraka-day",
+      "nama": "Madaraka Day",
+      "mulai": "2027-06-01",
+      "selesai": "2027-06-01",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2027-10-10-huduma-day",
+      "nama": "Huduma Day",
+      "mulai": "2027-10-10",
+      "selesai": "2027-10-10",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "Falls on a Sunday; observed on Monday 11 October."
+    },
+    {
+      "id": "libur-2027-10-11-huduma-day-observed",
+      "nama": "Huduma Day (observed)",
+      "mulai": "2027-10-11",
+      "selesai": "2027-10-11",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "The Monday after a Sunday holiday."
+    },
+    {
+      "id": "libur-2027-10-20-mashujaa-day",
+      "nama": "Mashujaa Day",
+      "mulai": "2027-10-20",
+      "selesai": "2027-10-20",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2027-12-12-jamhuri-day",
+      "nama": "Jamhuri Day",
+      "mulai": "2027-12-12",
+      "selesai": "2027-12-12",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "Falls on a Sunday; observed on Monday 13 December."
+    },
+    {
+      "id": "libur-2027-12-13-jamhuri-day-observed",
+      "nama": "Jamhuri Day (observed)",
+      "mulai": "2027-12-13",
+      "selesai": "2027-12-13",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "The Monday after a Sunday holiday."
+    },
+    {
+      "id": "libur-2027-12-25-christmas-day",
+      "nama": "Christmas Day",
+      "mulai": "2027-12-25",
+      "selesai": "2027-12-25",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": ""
+    },
+    {
+      "id": "libur-2027-12-26-utamaduni-day",
+      "nama": "Utamaduni Day",
+      "mulai": "2027-12-26",
+      "selesai": "2027-12-26",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "Falls on a Sunday; observed on Monday 27 December."
+    },
+    {
+      "id": "libur-2027-12-27-utamaduni-day-observed",
+      "nama": "Utamaduni Day (observed)",
+      "mulai": "2027-12-27",
+      "selesai": "2027-12-27",
+      "jenis": "libur_nasional",
+      "status_verifikasi": "cocok_skb",
+      "catatan": "The Monday after a Sunday holiday."
+    }
+  ],
+  "pekan": {
+    "awal": {
+      "pekan": [
+        {
+          "nomor": 1,
+          "mulai": "2026-01-26"
+        },
+        {
+          "nomor": 2,
+          "mulai": "2026-02-02"
+        },
+        {
+          "nomor": 3,
+          "mulai": "2026-02-09"
+        },
+        {
+          "nomor": 4,
+          "mulai": "2026-02-16"
+        },
+        {
+          "nomor": 5,
+          "mulai": "2026-02-23"
+        },
+        {
+          "nomor": 6,
+          "mulai": "2026-03-02"
+        },
+        {
+          "nomor": 7,
+          "mulai": "2026-03-09"
+        },
+        {
+          "nomor": 8,
+          "mulai": "2026-03-16"
+        },
+        {
+          "nomor": 9,
+          "mulai": "2026-03-23"
+        },
+        {
+          "nomor": 10,
+          "mulai": "2026-03-30"
+        },
+        {
+          "nomor": 11,
+          "mulai": "2026-04-06"
+        },
+        {
+          "nomor": 12,
+          "mulai": "2026-04-13"
+        }
+      ],
+      "dikecualikan": [],
+      "uts_pekan": 7,
+      "uas_pekan": 12,
+      "catatan": "January–April 2026: week 1 starts 26 January; the examinations follow week 12 (20 April – 4 May)."
+    },
+    "akhir": {
+      "pekan": [
+        {
+          "nomor": 1,
+          "mulai": "2026-08-31"
+        },
+        {
+          "nomor": 2,
+          "mulai": "2026-09-07"
+        },
+        {
+          "nomor": 3,
+          "mulai": "2026-09-14"
+        },
+        {
+          "nomor": 4,
+          "mulai": "2026-09-21"
+        },
+        {
+          "nomor": 5,
+          "mulai": "2026-09-28"
+        },
+        {
+          "nomor": 6,
+          "mulai": "2026-10-05"
+        },
+        {
+          "nomor": 7,
+          "mulai": "2026-10-12"
+        },
+        {
+          "nomor": 8,
+          "mulai": "2026-10-19"
+        },
+        {
+          "nomor": 9,
+          "mulai": "2026-10-26"
+        },
+        {
+          "nomor": 10,
+          "mulai": "2026-11-02"
+        },
+        {
+          "nomor": 11,
+          "mulai": "2026-11-09"
+        },
+        {
+          "nomor": 12,
+          "mulai": "2026-11-16"
+        },
+        {
+          "nomor": 13,
+          "mulai": "2026-11-23"
+        },
+        {
+          "nomor": 14,
+          "mulai": "2026-11-30"
+        }
+      ],
+      "dikecualikan": [],
+      "uts_pekan": 6,
+      "uas_pekan": 14,
+      "catatan": "September–December 2026: the mid-session window (5–16 October) is published; the session start and the week count are estimated from it."
+    }
+  }
+}

@@ -18,8 +18,8 @@ export const TRAKTEER = TRAKTEER_URL;
 export const MASUKAN = FEEDBACK_FORM_URL;
 /** The apps' privacy page, kept where it has always been (miouk-data). */
 export const PRIVASI_APLIKASI: Record<Bahasa, string> = {
-  id: 'https://ikrar06.github.io/__MIOUKDATA__/privasi.html',
-  en: 'https://ikrar06.github.io/__MIOUKDATA__/privacy.html',
+  id: 'https://ikrar06.github.io/sulo-data/privasi.html',
+  en: 'https://ikrar06.github.io/sulo-data/privacy.html',
 };
 
 export type Perangkat = 'android' | 'chrome' | 'edge' | 'iphone';

@@ -19,11 +19,15 @@ const NATIVE = ['android/app/src/main/java', 'android/app/src/main/res', 'androi
 const ALLOWED = {
   // Requests Miouk makes (Miouk's hard rules for the phone).
   'somas.ouk.ac.ke': 'SOMAS: login page and read-only requests (core client.ts)',
-  'ikrar06.github.io': "Miouk's public data repository: remote config and academic calendar",
+  'ikrar06.github.io': "Miouk's public data repository: the remote config",
+  // Sources printed on the academic calendar; opened only as a link, never requested by Miouk.
+  'ouk.ac.ke': 'the academic calendar\u2019s source page',
+  'planner.ouk.ac.ke': 'the examination window\u2019s source page',
+  // Shared with the extension through core (links.ts, domains.ts): constants only, never requested by this app.
+  'neosia.unhas.ac.id': 'core constant, no request from the app',
+  'api.neosia.unhas.ac.id': 'core constant, no request from the app',
+  'sipakamase.unhas.ac.id': 'core constant, no request from the app',
   // Pages the user opens; Miouk sends nothing there itself.
-  'neosia.unhas.ac.id': "NEOSIA's own pages, opened from a tap (zero requests by Miouk)",
-  'api.neosia.unhas.ac.id': "NEOSIA's API, called by NEOSIA's own page; only its path allowlist is matched",
-  'sipakamase.unhas.ac.id': 'Sipakamase (1.1.0): its login page, and GETs to five read-only fragments (core sipakamase/allowlist.ts)',
   'github.com': 'links: the owner\'s GitHub and release downloads (opened in the browser)',
   'www.unhas.ac.id': 'link: the official academic calendar PDF (opened in the browser)',
   'forms.gle': 'link: feedback form (opened in the browser)',

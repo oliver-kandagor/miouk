@@ -3,7 +3,7 @@
 // (scripts/calendar/build.ts). Field names are Indonesian, like the docs.
 // Explicit .ts imports: Node runs the build script without a build step.
 //
-// Dates are local calendar dates (YYYY-MM-DD, Asia/Makassar), never instants.
+// Dates are local calendar dates (YYYY-MM-DD, Africa/Nairobi), never instants.
 // `selesai` is inclusive; null only with `ujung_terbuka` (no end date in the
 // source). ICS output turns it into an exclusive DTEND.
 
@@ -128,13 +128,17 @@ export const calendarFileSchema = z
     /** The calendar covers these days; after `berlaku_sampai` the data is out of date. */
     berlaku_mulai: dateKey,
     berlaku_sampai: dateKey,
-    zona_waktu: z.literal('Asia/Makassar'),
+    zona_waktu: z.literal('Africa/Nairobi'),
     sumber: z.object({
       judul: z.string().min(1),
+      /** The instrument or the pages the dates come from. */
       sk: z.string().min(1),
-      pdf_url: z.url(),
-      pdf_sha256: z.string().regex(/^[0-9a-f]{64}$/),
+      /** A source PDF, when one exists (Kenya publishes web pages, not a signed decree). */
+      pdf_url: z.url().optional(),
+      pdf_sha256: z.string().regex(/^[0-9a-f]{64}$/).optional(),
       halaman_url: z.url(),
+      /** The feed the OUK calendar page itself reads (scripts/calendar-ouk.ts). */
+      api_url: z.url().optional(),
       ics_diunduh_pada: dateKey,
     }),
     kegiatan: z.array(kegiatanSchema),

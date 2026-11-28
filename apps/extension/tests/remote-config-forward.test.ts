@@ -19,7 +19,7 @@ const NEW_CONFIG = {
   }
 };
 const NOW = 1_794_000_000;
-const URL_ = 'https://ikrar06.github.io/__MIOUKDATA__/config.json';
+const URL_ = 'https://ikrar06.github.io/sulo-data/config.json';
 
 describe('forward compatibility: the config with mobile.backgroundKeepAlive', () => {
   it('is accepted, stored, and keeps every field this build knows', async () => {

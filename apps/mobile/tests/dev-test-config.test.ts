@@ -21,7 +21,7 @@ const reply = (body: unknown, ok = true) => (async () => ({ ok, json: async () =
 describe('test config (debug screen)', () => {
   it('only Miouk data URLs are taken', () => {
     expect(testConfigUrlOk(GOOD)).toBe(true);
-    for (const bad of ['http://raw.githubusercontent.com/Ikrar06/miouk-data/main/config.json', 'https://raw.githubusercontent.com/someone/miouk-data/main/config.json', 'https://ikrar06.github.io/__MIOUKDATA__/config.json', 'https://raw.githubusercontent.com/Ikrar06/miouk-data.evil.com/x', 'https://raw.githubusercontent.com/Ikrar06/miouk-datax/main/config.json', ''])
+    for (const bad of ['http://raw.githubusercontent.com/Ikrar06/miouk-data/main/config.json', 'https://raw.githubusercontent.com/someone/miouk-data/main/config.json', 'https://ikrar06.github.io/sulo-data/config.json', 'https://raw.githubusercontent.com/Ikrar06/miouk-data.evil.com/x', 'https://raw.githubusercontent.com/Ikrar06/miouk-datax/main/config.json', ''])
       expect(testConfigUrlOk(bad)).toBe(false);
   });
   it('a URL outside the prefix is refused and nothing is fetched', async () => {

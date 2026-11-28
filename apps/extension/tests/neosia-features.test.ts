@@ -140,12 +140,13 @@ describe('schedule', () => {
     expect(mondayOf('2027-02-15')).toBe('2027-02-15');
   });
 
-  it('builds a local recurring ICS per meeting with the Makassar time zone, or null without teaching weeks', () => {
-    const range = semesterRange(BUNDLED_CALENDAR, '2026-08-20');
+  it('builds a local recurring ICS per meeting in Kenya time, or null without teaching weeks', () => {
+    const range = semesterRange(BUNDLED_CALENDAR, '2026-02-02');
     expect(range?.semester).toBe('awal');
-    const ics = scheduleIcs(classMeetings(all), BUNDLED_CALENDAR, range, { tahunAjaran: '2026/2027', jenis: 'awal' }, '20261118T000000Z')!;
+    const ics = scheduleIcs(classMeetings(all), BUNDLED_CALENDAR, range, { tahunAjaran: '2026/2027', jenis: 'awal' }, '20261128T000000Z')!;
     expect(ics).toContain('BEGIN:VTIMEZONE');
     expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(2);
+    expect(ics).toContain('DTSTART;TZID=Africa/Nairobi');
     expect(ics).toContain('RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=');
     expect(ics).toContain('UID:jadwal-23d12100001-a-2026-2027-awal-0@miouk');
     expect(ics).not.toMatch(/nilai|ipk|ips/i);

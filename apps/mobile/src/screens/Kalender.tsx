@@ -11,10 +11,8 @@ import { offscreenRow } from './LongList';
 import { useMemo, useState } from 'react';
 import { countdownOf, formatDateKey, formatRange } from '@miouk/core/calendar/countdown';
 import { calendarEvents, CALENDAR_GROUPS, eventsOnDay, holidayDays, type CalEvent, type CalendarGroup, type TaskForCalendar } from '@miouk/core/calendar/groups';
-import { FEED_IDS, feedUrl } from '@miouk/core/calendar/feeds';
 import { monthGrid, shiftMonth } from '@miouk/core/calendar/month';
 import { calendarStatus } from '@miouk/core/calendar/status';
-import { appleUrl, googleSubscribeUrl } from '@miouk/core/calendar/subscribe-links';
 import { nextImportant } from '@miouk/core/calendar/upcoming';
 import { buildTaskItems } from '@miouk/core/dashboard/tasks';
 import { formatClock } from '@miouk/core/format/time';
@@ -22,13 +20,12 @@ import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
 import { localParts } from '@miouk/core/reminders/zoned';
 import { SourceFooter, useRange, useWeekText, WeekBar } from '@miouk/ui/dashboard/CalendarParts';
 import { useI18n } from '@miouk/ui/i18n';
-import { CalendarPlusIcon, ChevronLeftIcon, ChevronRightIcon, ExternalIcon } from '@miouk/ui/icons';
+import { ChevronLeftIcon, ChevronRightIcon } from '@miouk/ui/icons';
 import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
 import { Card, Chip, EmptyCard, SectionHead, Tile } from '@miouk/ui/mobile/cards';
-import { IconButton, PillButton, Segmented } from '@miouk/ui/mobile/controls';
+import { IconButton, Segmented } from '@miouk/ui/mobile/controls';
 import { courseTint, tintBg, type TintColor } from '@miouk/ui/mobile/tint';
 import { timeZone, useMobileData } from '../shell/data';
-import { isIphone } from '../calendar-native';
 
 type View = 'list' | 'month';
 const catTint = (g: CalendarGroup): TintColor => `cat-${g}`;
@@ -101,35 +98,6 @@ export function KalenderScreen() {
         </div>
       )}
 
-      <section aria-labelledby="sub-title">
-        <SectionHead id="sub-title" title={k.subscribe.title} />
-        <ul className="m-carousel -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
-          {FEED_IDS.map((id) => {
-            const feed = k.subscribe.feeds[id];
-            return (
-              <li key={id} className="w-[240px] shrink-0">
-                <Card className="flex h-full flex-col">
-                  <p className="text-m15 font-semibold">{feed.name}</p>
-                  <p className="mt-1 line-clamp-3 text-m13 text-muted-foreground">{feed.desc}</p>
-                  {/* On an iPhone its own Calendar first (iOS asks before subscribing), then Google's in the browser:
-                      each as wide as the card, one under the other, its icon saying where it leads. */}
-                  <div className="mt-auto grid gap-2 pt-3">
-                    {isIphone() && (
-                      <PillButton small full icon={CalendarPlusIcon} onPress={() => actions.openExternal(appleUrl(feedUrl(id)))}>
-                        {k.subscribe.iphone}
-                      </PillButton>
-                    )}
-                    <PillButton small full icon={ExternalIcon} onPress={() => actions.openExternal(googleSubscribeUrl(feedUrl(id)))}>
-                      {k.subscribe.google}
-                    </PillButton>
-                  </div>
-                </Card>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-2 text-m12 font-normal text-muted-foreground">{isIphone() ? k.subscribe.noteIphone : k.subscribe.note}</p>
-      </section>
       <div className="[&_*]:!text-m12">
         <SourceFooter calendar={calendar} d={d} />
       </div>
