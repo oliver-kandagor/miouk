@@ -93,7 +93,7 @@ const id = {
     attendance: 'Presensi',
     academic: 'Akademik',
     /** Short calendar labels for a running sentence ("Hari ke UAS"). */
-    shortKategori: { uas: 'UAS', uts: 'UTS', krs: 'KRS', kkn: 'KKN', wisuda: 'wisuda', libur: 'libur' } as Record<string, string>,
+    shortKategori: { uas: 'ujian akhir', uts: 'ujian tengah', krs: 'registrasi', libur: 'libur' } as Record<string, string>,
     /** The one line under the greeting. */
     mood: {
       late: (n: number) => `${n} tugas terlambat`,
@@ -380,7 +380,7 @@ const en: MobileWords = {
     inDays: (label: string, n: number): [string, string, string] => [`${label} in `, String(n), n === 1 ? ' day' : ' days'],
     attendance: 'Attendance',
     academic: 'Academic',
-    shortKategori: { uas: 'finals', uts: 'midterms', krs: 'KRS', kkn: 'KKN', wisuda: 'graduation', libur: 'the break' },
+    shortKategori: { uas: 'finals', uts: 'mid-session exams', krs: 'registration', libur: 'the break' },
     mood: {
       late: (n: number) => (n === 1 ? '1 overdue task' : `${n} overdue tasks`),
       soon: (n: number) => (n === 1 ? '1 due within 24 hours' : `${n} due within 24 hours`),
