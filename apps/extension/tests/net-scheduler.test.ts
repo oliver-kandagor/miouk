@@ -9,7 +9,7 @@ import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 const NOW = 1_794_000_000;
 const H = 3600;
 const SOMAS = 'https://somas.ouk.ac.ke/lib/ajax/service.php?sesskey=SESSKEY999';
-const DATA = 'https://ikrar06.github.io/__MIOUKDATA__/config.json';
+const DATA = 'https://ikrar06.github.io/sulo-data/config.json';
 
 function setup(respond: () => Response = () => jsonResponse({}), random?: () => number) {
   const store = memoryStore();

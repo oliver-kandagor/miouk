@@ -27,5 +27,5 @@ writeFileSync(join(target, 'calendar', 'latest.json'), json);
 writeFileSync(join(target, 'calendar', `selisih-${YEAR}.md`), readFileSync(new URL(`../../data/calendar/selisih-${YEAR}.md`, import.meta.url), 'utf8'));
 for (const feed of Object.keys(FEEDS) as FeedId[]) writeFileSync(join(target, 'calendar', FEEDS[feed].file), buildFeed(feed, [file]));
 const schema = z.toJSONSchema(calendarFileSchema, { io: 'input', unrepresentable: 'any' });
-writeFileSync(join(target, 'schema', 'calendar.schema.json'), `${JSON.stringify({ ...schema, title: 'Miouk academic calendar', $id: 'https://ikrar06.github.io/__MIOUKDATA__/schema/calendar.schema.json' }, null, 2)}\n`);
+writeFileSync(join(target, 'schema', 'calendar.schema.json'), `${JSON.stringify({ ...schema, title: 'Miouk academic calendar', $id: 'https://ikrar06.github.io/sulo-data/schema/calendar.schema.json' }, null, 2)}\n`);
 console.log(`Ditulis ke ${target}: calendar/${YEAR}.json, calendar/latest.json, ${Object.values(FEEDS).map((f) => `calendar/${f.file}`).join(', ')}, schema/calendar.schema.json`);

@@ -1,13 +1,16 @@
-// The Android app's reads from Miouk's public data repository (ikrar06.github.io):
-// the remote config (its mobile.backgroundKeepAlive switch) and the academic
-// calendar. Through core's public fetcher: data only, validated, no cookie
-// and nothing of Miouk's own in the request. At most once a day each, plus
-// when the app is opened and the last read is over 6 hours old. A failed or
-// broken read keeps the last stored value (core).
+// The Android app's read from Miouk's public data repository (ikrar06.github.io):
+// the remote config, which carries the mobile.backgroundKeepAlive switch.
+// Through core's public fetcher: data only, validated, no cookie and nothing
+// of Miouk's own in the request. At most once a day, plus when the app is
+// opened and the last read is over 6 hours old. A failed or broken read keeps
+// the last stored value (core).
+//
+// The academic calendar is not fetched: it ships in the APK, built from the
+// University of Kenya's own sources (apps/mobile/scripts/calendar-ouk.ts), so
+// the dates on screen are never an old copy from someone else's year.
 
-import { refreshCalendar } from '@miouk/core/calendar/remote';
 import { isReadOnly } from './read-only';
-import { CALENDAR_URL, REMOTE_CONFIG_URL } from '@miouk/core/moodle/limits';
+import { REMOTE_CONFIG_URL } from '@miouk/core/moodle/limits';
 import { createScheduler } from '@miouk/core/net/scheduler';
 import type { Platform } from '@miouk/core/platform';
 import { fetchSlotHour } from '@miouk/core/remote/fetch-public';
@@ -26,7 +29,6 @@ export async function refreshPublicData(platform: Platform, opened: boolean): Pr
   const slot = await fetchSlotHour(store);
   const minGapHours = opened ? OPENED_MIN_GAP_H : undefined;
   await refreshRemoteConfig({ scheduler, store, clock, url: REMOTE_CONFIG_URL, fetchSlotHour: slot, minGapHours }).catch(() => undefined);
-  await refreshCalendar({ scheduler, store, clock, url: CALENDAR_URL, fetchSlotHour: slot, minGapHours }).catch(() => 'failed');
 }
 
 /** The background-watching settings in force (last good config, else the defaults). */

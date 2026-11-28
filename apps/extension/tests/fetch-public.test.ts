@@ -5,7 +5,7 @@ import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const NOW = 1_794_000_000;
 const H = 3600;
-const URL_ = 'https://ikrar06.github.io/__MIOUKDATA__/kalender.json';
+const URL_ = 'https://ikrar06.github.io/sulo-data/kalender.json';
 const KEY = 'global:remoteFile:test';
 
 function deps(respond: () => Response, store = memoryStore(), now = NOW, hour = 10) {

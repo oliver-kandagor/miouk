@@ -10,7 +10,7 @@ import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const NOW = 1_794_000_000;
 // Must be on the miouk-data domain: the scheduler refuses any other origin.
-const URL_ = 'https://ikrar06.github.io/__MIOUKDATA__/config.json';
+const URL_ = 'https://ikrar06.github.io/sulo-data/config.json';
 const clock = fixedClock('2026-11-13', 10, NOW);
 
 describe('remote config', () => {

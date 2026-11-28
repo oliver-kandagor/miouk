@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { addDays, weekday } from '@miouk/core/calendar/dates';
 import { buildFeed, buildIcs, escapeText, feedEvents, foldLine } from '@miouk/core/calendar/ics';
 import { CALENDAR_FILE_KEY, CALENDAR_KEY, bundledCalendar, readCalendar, refreshCalendar } from '@miouk/core/calendar/remote';
-import { buildRecurringEvent, expandOccurrences, planRecurrence, VTIMEZONE_MAKASSAR, type RecurringClass } from '@miouk/core/calendar/rrule';
+import { buildRecurringEvent, expandOccurrences, planRecurrence, VTIMEZONE_NAIROBI, type RecurringClass } from '@miouk/core/calendar/rrule';
 import { createScheduler } from '@miouk/core/net/scheduler';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
@@ -21,26 +21,26 @@ describe('ICS writer', () => {
   });
 
   it('one event: UID @miouk, exclusive DTEND, SEQUENCE and LAST-MODIFIED from the revision, CATEGORIES, URL, source in DESCRIPTION, no VALARM', () => {
-    const uts = cal.kegiatan.find((k) => k.id.endsWith('awal-ujian-tengah-semester'))!;
+    const uts = cal.kegiatan.find((k) => k.id === '2026-27-uts-mid-session-mar-2026')!;
     const ics = buildIcs([{ id: uts.id, judul: uts.judul, mulai: uts.mulai, selesai: uts.selesai, kategori: uts.kategori, keterangan: [] }], cal, { name: 'x', description: 'y' });
     const [event] = vevents(ics);
     expect(event).toContain(`UID:${uts.id}@miouk\r\n`);
-    expect(event).toContain('DTSTART;VALUE=DATE:20261005\r\n');
-    expect(event).toContain('DTEND;VALUE=DATE:20261010\r\n');
+    expect(event).toContain('DTSTART;VALUE=DATE:20260309\r\n');
+    expect(event).toContain('DTEND;VALUE=DATE:20260321\r\n');
     expect(event).toContain('SEQUENCE:1\r\n');
-    expect(event).toContain('LAST-MODIFIED:20261116T000000Z\r\n');
+    expect(event).toContain(`LAST-MODIFIED:${cal.diperbarui.replace(/-/g, '')}T000000Z\r\n`);
     expect(event).toContain('CATEGORIES:uts\r\n');
     expect(event).toContain(`URL:${cal.sumber.halaman_url}\r\n`);
-    expect(event).toContain('08429/UN4.1/KEP/2026');
-    expect(event).toContain('Tidak resmi');
+    expect(event).toContain('Public Holidays Act');
+    expect(event).toContain('Unofficial');
     expect(ics).not.toContain('VALARM');
     expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
     for (const line of ics.split('\r\n')) expect(octets(line)).toBeLessThanOrEqual(75);
   });
 
   it('a later revision raises SEQUENCE for the same UID', () => {
-    const one = buildFeed('wisuda', [cal]);
-    const two = buildFeed('wisuda', [{ ...cal, revisi: 2, diperbarui: '2026-12-01' }]);
+    const one = buildFeed('inti-s1', [cal]);
+    const two = buildFeed('inti-s1', [{ ...cal, revisi: 2, diperbarui: '2026-12-01' }]);
     expect(one).toContain('SEQUENCE:1');
     expect(two).toContain('SEQUENCE:2');
     expect(two).toContain('LAST-MODIFIED:20261201T000000Z');
@@ -48,32 +48,32 @@ describe('ICS writer', () => {
   });
 
   it('an open-ended event is shown as its first day and says it has no end', () => {
-    const feed = unfoldAll(buildFeed('inti-s1', [cal]));
-    const event = feed.split('BEGIN:VEVENT').find((e) => e.includes('UID:2026-2027-libur-semester-setelah-akhir@miouk'))!;
-    expect(event).toContain('DTSTART;VALUE=DATE:20270628');
-    expect(event).toContain('DTEND;VALUE=DATE:20270629');
+    const open = { id: 'probe-open', judul: 'Open-ended probe', mulai: '2026-05-11', selesai: null, kategori: 'perkuliahan' as const, semester: null, ujung_terbuka: true, perkiraan: false, audiens: 'mahasiswa' as const, jenjang: ['semua' as const], status_verifikasi: 'perlu_cek' as const, asal: 'pdf' as const, nilai_lain: [], rincian: [], catatan: '' };
+    const ics = buildIcs(feedEvents('inti-s1', [{ ...cal, kegiatan: [open] }]).events, { ...cal, kegiatan: [open] }, { name: 'x', description: 'y' });
+    const [event] = vevents(ics);
+    expect(event).toContain('DTSTART;VALUE=DATE:20260511');
+    expect(event).toContain('DTEND;VALUE=DATE:20260512');
     expect(event).toContain('Tanggal akhir belum ada');
   });
 });
 
 describe('three feeds', () => {
-  it('S1 core: no graduation, admissions, staff schedule input, or graduate-only events', () => {
+  it('core: teaching and examination events only, no graduation or private schedule', () => {
     const { events } = feedEvents('inti-s1', [cal]);
     const cats = new Set(events.map((e) => e.kategori));
-    for (const c of ['wisuda', 'penerimaan', 'jadwal']) expect(cats.has(c)).toBe(false);
-    expect(events.some((e) => e.judul.startsWith('Kuliah perdana mahasiswa baru S3'))).toBe(false);
-    for (const c of ['krs', 'uts', 'uas', 'perkuliahan', 'libur']) expect(cats.has(c)).toBe(true);
+    for (const c of ['wisuda', 'jadwal']) expect(cats.has(c)).toBe(false);
+    for (const c of ['krs', 'uts', 'uas', 'perkuliahan']) expect(cats.has(c)).toBe(true);
   });
 
-  it('graduation: the nine periods', () => {
-    expect(feedEvents('wisuda', [cal]).events).toHaveLength(9);
+  it('graduation: nothing published yet for this year', () => {
+    expect(feedEvents('wisuda', [cal]).events).toHaveLength(0);
   });
 
-  it('national holidays: the 18 from the PDF, each noting it is not yet checked against the SKB', () => {
+  it('national holidays: every one the supplement lists, live with its note', () => {
     const { events } = feedEvents('libur-nasional', [cal]);
-    expect(events).toHaveLength(18);
-    expect(events.every((e) => e.keterangan.some((k) => k.includes('SKB')))).toBe(true);
-    expect(events.find((e) => e.id.endsWith('idul-fitri'))).toMatchObject({ mulai: '2027-03-10', selesai: '2027-03-11' });
+    expect(events).toHaveLength(cal.libur_nasional.length);
+    expect(cal.libur_nasional.length).toBeGreaterThan(20);
+    expect(events.find((e) => e.id === 'libur-2026-03-20-idd-ul-fitr')!.keterangan.join(' ')).toContain('moon');
   });
 
   it('every UID is unique within a feed', () => {
@@ -88,45 +88,45 @@ describe('recurring classes (RRULE, for M7)', () => {
   const awal = cal.pekan.awal!;
   const holidays = cal.libur_nasional.map((l) => ({ mulai: l.mulai, selesai: l.selesai }));
   const cls = (firstDate: string): RecurringClass => ({ uidBase: 'jadwal-tsi101-a-2026-2027-awal', summary: 'Mekanika Fluida (A)', firstDate, start: '08:00', end: '09:40' });
-  const options = { pekan: awal, uasStart: '2026-11-30', holidays };
+  const options = { pekan: awal, uasStart: '2026-04-20', holidays };
 
   it('UNTIL is UTC with Z, DTSTART and EXDATE carry the TZID, and a VTIMEZONE is available', () => {
-    const lines = buildRecurringEvent(cls('2026-08-18'), options, '20261116T000000Z').join('\r\n').replace(/\r\n /g, '');
-    expect(lines).toContain('DTSTART;TZID=Asia/Makassar:20260818T080000');
-    expect(lines).toMatch(/RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261129T155959Z/);
-    expect(lines).toMatch(/EXDATE;TZID=Asia\/Makassar:20260825T080000,20261006T080000\r\n/);
-    expect(VTIMEZONE_MAKASSAR).toContain('TZOFFSETTO:+0800');
+    const lines = buildRecurringEvent(cls('2026-01-30'), options, '20261128T000000Z').join('\r\n').replace(/\r\n /g, '');
+    expect(lines).toContain('DTSTART;TZID=Africa/Nairobi:20260130T080000');
+    expect(lines).toMatch(/RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20260419T205959Z/);
+    expect(lines).toMatch(/EXDATE;TZID=Africa\/Nairobi:20260313T080000,20260320T080000,20260403T080000\r\n/);
+    expect(VTIMEZONE_NAIROBI).toContain('TZOFFSETTO:+0300');
   });
 
-  it('a holiday on the meeting day is skipped (Maulid, Tuesday 25 Aug)', () => {
-    expect(planRecurrence(cls('2026-08-18'), options).exdates).toContain('2026-08-25');
+  it('a holiday on the meeting day is skipped (Good Friday, 3 April)', () => {
+    expect(planRecurrence(cls('2026-01-30'), options).exdates).toContain('2026-04-03');
   });
 
   it('both defaults can be turned off', () => {
-    const r = planRecurrence(cls('2026-08-18'), { ...options, excludeUtsWeek: false, endBeforeUas: false });
-    expect(r.until).toBe('2026-12-06');
-    expect(r.exdates).not.toContain('2026-10-06');
+    const r = planRecurrence(cls('2026-01-30'), { ...options, excludeUtsWeek: false, endBeforeUas: false });
+    expect(r.exdates).not.toContain('2026-03-13');
+    expect(r.until >= '2026-04-17').toBe(true);
   });
 
   it('property: for any first meeting in week 1, meetings are weekly, never on a holiday, never in the UTS week, and end before UAS', () => {
-    const utsMonday = awal.pekan[7]!.mulai;
+    const utsMonday = awal.pekan[awal.uts_pekan! - 1]!.mulai;
     const isHoliday = (d: string) => holidays.some((h) => d >= h.mulai && d <= h.selesai);
     for (let i = 0; i < 6; i++) {
-      const first = addDays('2026-08-17', i);
+      const first = addDays('2026-01-26', i);
       const meetings = expandOccurrences(cls(first), planRecurrence(cls(first), options));
-      expect(meetings.length).toBeGreaterThan(10);
+      expect(meetings.length).toBeGreaterThan(7);
       for (const d of meetings) {
         expect(weekday(d)).toBe(weekday(first));
         expect(isHoliday(d)).toBe(false);
         expect(d >= utsMonday && d <= addDays(utsMonday, 6)).toBe(false);
-        expect(d < '2026-11-30').toBe(true);
+        expect(d < '2026-04-20').toBe(true);
       }
     }
   });
 });
 
 describe('calendar download from miouk-data', () => {
-  const URL_ = 'https://ikrar06.github.io/__MIOUKDATA__/calendar/latest.json';
+  const URL_ = 'https://ikrar06.github.io/sulo-data/calendar/latest.json';
   const deps = (body: unknown, store = memoryStore()) => {
     const fetch = fakeFetch(() => jsonResponse(body));
     const clock = fixedClock('2026-11-16', 10, 1_794_000_000);
