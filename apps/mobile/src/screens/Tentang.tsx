@@ -10,7 +10,7 @@ import { CoffeeIcon, EyeOffIcon, InfoCircleIcon, ShieldIcon } from '@miouk/ui/da
 import { useI18n } from '@miouk/ui/i18n';
 import { ChevronRightIcon } from '@miouk/ui/icons';
 import { Card, GroupCard, IconTile } from '@miouk/ui/mobile/cards';
-import mark from '../assets/miouk-mark.svg';
+import mark from '../assets/miouk-mark.png';
 import { DEV_EVENT } from '../events';
 
 const FACT_ICONS = [ShieldIcon, EyeOffIcon, InfoCircleIcon];
