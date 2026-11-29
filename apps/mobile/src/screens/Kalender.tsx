@@ -13,6 +13,7 @@ import { countdownOf, formatDateKey, formatRange } from '@miouk/core/calendar/co
 import { calendarEvents, CALENDAR_GROUPS, eventsOnDay, holidayDays, type CalEvent, type CalendarGroup, type TaskForCalendar } from '@miouk/core/calendar/groups';
 import { monthGrid, shiftMonth } from '@miouk/core/calendar/month';
 import { calendarStatus } from '@miouk/core/calendar/status';
+import { MAX_CLASSES, type ClassSlot } from '@miouk/core/calendar/timetable';
 import { nextImportant } from '@miouk/core/calendar/upcoming';
 import { buildTaskItems } from '@miouk/core/dashboard/tasks';
 import { formatClock } from '@miouk/core/format/time';
@@ -26,8 +27,10 @@ import { Card, Chip, EmptyCard, SectionHead, Tile } from '@miouk/ui/mobile/cards
 import { IconButton, Segmented } from '@miouk/ui/mobile/controls';
 import { courseTint, tintBg, type TintColor } from '@miouk/ui/mobile/tint';
 import { timeZone, useMobileData } from '../shell/data';
+import { ClassSheet, type ClassDraft } from './ClassSheet';
+import { WeekBoard } from './WeekBoard';
 
-type View = 'list' | 'month';
+type View = 'week' | 'list' | 'month';
 const catTint = (g: CalendarGroup): TintColor => `cat-${g}`;
 
 export function KalenderScreen() {
@@ -39,7 +42,8 @@ export function KalenderScreen() {
   const calendar = data!.calendar;
   const today = data!.today;
   const filter = data!.prefs.calendarFilter;
-  const [view, setView] = useState<View>('list');
+  const [view, setView] = useState<View>('week');
+  const [editing, setEditing] = useState<{ open: boolean; slot: ClassSlot | null }>({ open: false, slot: null });
   const [month, setMonth] = useState(today.slice(0, 7));
   const [selected, setSelected] = useState(today);
   const status = calendarStatus(calendar, today);
@@ -57,6 +61,20 @@ export function KalenderScreen() {
   const listEvents = useMemo(() => calendarEvents(calendar, [], filter, { estimates: true }), [calendar, filter]);
   const holidays = useMemo(() => holidayDays(calendar), [calendar]);
   const toggle = (g: CalendarGroup) => void actions.setPrefs({ calendarFilter: { ...filter, [g]: !filter[g] } });
+  const classes = data!.prefs.timetable;
+  // A save replaces the class being changed or appends; the tint follows the
+  // count so consecutive classes differ without asking the student for a color.
+  const saveClass = (draft: ClassDraft) => {
+    const slot: ClassSlot = editing.slot ? { ...editing.slot, ...draft } : { id: `c${Date.now().toString(36)}`, ...draft, color: (classes.length % 7) + 1 };
+    const next = editing.slot ? classes.map((c) => (c.id === slot.id ? slot : c)) : [...classes, slot].slice(0, MAX_CLASSES);
+    void actions.setPrefs({ timetable: next });
+    setEditing({ open: false, slot: null });
+  };
+  const removeClass = () => {
+    if (!editing.slot) return;
+    void actions.setPrefs({ timetable: classes.filter((c) => c.id !== editing.slot!.id) });
+    setEditing({ open: false, slot: null });
+  };
 
   return (
     <div className="space-y-6">
@@ -70,7 +88,16 @@ export function KalenderScreen() {
       )}
 
       <div className="space-y-3">
-        <Segmented value={view} onChange={setView} label={k.viewLabel} options={[{ value: 'list', label: k.list }, { value: 'month', label: k.month }]} />
+        <Segmented
+          value={view}
+          onChange={setView}
+          label={k.viewLabel}
+          options={[
+            { value: 'week', label: k.weekView },
+            { value: 'list', label: k.list },
+            { value: 'month', label: k.month },
+          ]}
+        />
         <div role="group" aria-label={k.filterLabel} className="m-carousel -mx-4 flex gap-2 overflow-x-auto px-4">
           {CALENDAR_GROUPS.filter((g) => g !== 'kuliah').map((g) => (
             <Chip key={g} dot color={catTint(g)} dashed={!filter[g]} onPress={() => toggle(g)} selected={false}>
@@ -80,7 +107,9 @@ export function KalenderScreen() {
         </div>
       </div>
 
-      {view === 'list' ? (
+      {view === 'week' ? (
+        <WeekBoard tasks={tasks} onAddClass={() => setEditing({ open: true, slot: null })} onEditClass={(slot) => setEditing({ open: true, slot })} />
+      ) : view === 'list' ? (
         <EventList events={listEvents} today={today} d={d} />
       ) : (
         <div className="space-y-3">
@@ -101,6 +130,15 @@ export function KalenderScreen() {
       <div className="[&_*]:!text-m12">
         <SourceFooter calendar={calendar} d={d} />
       </div>
+
+      <ClassSheet
+        open={editing.open}
+        onOpenChange={(open) => setEditing({ open, slot: open ? editing.slot : null })}
+        editing={editing.slot}
+        count={classes.length}
+        onSave={saveClass}
+        onRemove={removeClass}
+      />
     </div>
   );
 }
