@@ -1,8 +1,5 @@
-/* The way to the user guide: one quiet card after the features. Less room above it than a section of its own,
-   so it reads as the features' last word. */
-.arah {
-  padding-top: 0;
-}
+/* The way to the user guide: one quiet card after the features. It keeps the section's own spacing, because a
+   rule here that only lowered the top padding depended on which stylesheet the browser read last. */
 .arah-kartu {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

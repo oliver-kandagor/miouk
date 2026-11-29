@@ -83,7 +83,7 @@ export const pakaiEn: KataPakai = {
       judul: 'Each feature, explained',
       isi: 'The same features, in different layouts. Pick the one you use.',
       ekstensi: { nama: 'The extension on a laptop', isi: 'Popup, dashboard, tasks, attendance, calendar and reminders.' },
-      android: { nama: 'The Android and iPhone app', isi: 'Overview, tasks, calendar, attendance, the Week board, watching for new tasks and reminders.' },
+      android: { nama: 'The Android app', isi: 'Overview, tasks, calendar, attendance, the Week board, watching for new tasks and reminders.' },
     },
   },
   ekstensi: {
