@@ -12,7 +12,7 @@ export const LISENSI = `${REPO}/blob/main/LICENSE`;
 /** The maker, the tip jar and the feedback form: the apps' own (packages/core/src/links.ts), never a copy. */
 export const PEMBUAT = CREATOR_NAME;
 /** Where the maker's name leads: the portfolio. */
-export const PROFIL = CREATOR_LINKS.find((l) => l.id === 'web')?.url ?? 'https://ikrar.dev';
+export const PROFIL = CREATOR_LINKS.find((l) => l.id === 'github')?.url ?? REPO;
 /** The tip jar: one address, the maker's Ko-fi page. */
 export const KOFI = 'https://ko-fi.com/its_kanda';
 export const TRAKTEER = KOFI;

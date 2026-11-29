@@ -27,8 +27,9 @@ interface Props {
 const { bahasa, aplikasi, judul, kenapa, deskripsi, daftar } = Astro.props;
 const t = pakai[bahasa];
 const path = pathPakai(bahasa, aplikasi ?? undefined);
-const lain = ([null, 'ekstensi', 'android'] as const).filter((a) => a !== aplikasi);
-const nama = (a: Aplikasi | null) => (a === null ? t.indeks.judul.replace(/\.$/, '') : a === 'ekstensi' ? t.indeks.pilih.ekstensi.nama : t.indeks.pilih.android.nama);
+// Miouk is an Android app: the only other guide page is the index above this one.
+const lain = ([null] as const).filter((a) => a !== aplikasi);
+const nama = (a: Aplikasi | null) => (a === null ? t.indeks.judul.replace(/\.$/, '') : t.indeks.pilih.android.nama);
 ---
 <Dasar bahasa={bahasa} judul={`${judul.replace(/\.$/, '')}, Miouk`} deskripsi={deskripsi} path={path}>
   <Nav bahasa={bahasa} path={path} />

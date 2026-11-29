@@ -25,7 +25,7 @@ const apk = berkas(bahasa);
           <span class="pilih-nama">{t.android.nama}<span class="pilih-milikmu">{t.perangkatmu}</span></span>
           <span class="pilih-ringkas">{t.android.ringkas}</span>
         </span>
-        <span class="pilih-waktu">{apk.aktif ? `${t.android.waktu} · ${mb(apk.unduhan ? 5_300_000 : 5_300_000, bahasa)}` : t.android.waktu}</span>
+        <span class="pilih-waktu">{t.android.waktu}</span>
         <ChevronRightIcon className="pilih-panah" />
       </a>
     </li>

@@ -88,7 +88,7 @@ const tanpaIndeks = noindex || PRATINJAU;
         var ringan = (mem > 0 && mem * 1024 <= 3072) || (inti > 0 && inti <= 4);
         var diam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
         d.setAttribute('data-gerak', diam ? 'diam' : ringan ? 'ringan' : 'penuh');
-        if (/Instagram|FBAN|FBAV|FB_IAB|Line\/|musical_ly|BytedanceWebview/.test(u)) d.setAttribute('data-dalam-aplikasi', '');
+        if (/Instagram|FBAN|FBAV|FB_IAB|Line\/|musical_ly|BytedanceWebview/.test(navigator.userAgent)) d.setAttribute('data-dalam-aplikasi', '');
         try {
           var t = localStorage.getItem('miouk-landing:tema');
           if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);

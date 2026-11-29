@@ -645,9 +645,10 @@ html[data-perangkat="ios"] p[data-untuk~="ios"] {
 /* The devices: the MacBook with the iPhone over its lower right corner (the README hero's arrangement). */
 .panggung {
   position: relative;
-  max-width: 1040px;
-  margin: 56px auto 0;
-  padding-bottom: 96px;
+  /* Miouk is an Android app: one phone, centred, no laptop under it (29 Nov 2026). */
+  max-width: 320px;
+  margin: 40px auto 0;
+  padding-bottom: 24px;
 }
 .perangkat {
   position: relative;
@@ -717,10 +718,10 @@ html[data-perangkat="ios"] p[data-untuk~="ios"] {
   filter: drop-shadow(0 30px 40px rgb(16 16 24 / 0.16));
 }
 .panggung .perangkat--hp {
-  position: absolute;
-  right: -3%;
-  bottom: 56px;
-  width: 25%;
+  position: relative;
+  right: auto;
+  bottom: auto;
+  width: 100%;
   z-index: 3;
   /* A box-shadow round the phone's own corners (its frame is 20% by 9.8% round), drawn once; a drop-shadow filter
      is applied again on every scrolled frame. */

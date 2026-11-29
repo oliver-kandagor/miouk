@@ -27,8 +27,8 @@ const { bahasa } = Astro.props;
 const t = yangBaru[bahasa];
 const p = pakai[bahasa];
 const path = pathYangBaru(bahasa);
-const URUT: readonly PerangkatBaru[] = ['ekstensi', 'android', 'iphone'];
-const tautan = (ke: NonNullable<FiturBaru['tautan']>['ke']) => (ke === 'pasang-iphone' ? pathPasang(bahasa, 'iphone') : ke === 'panduan-hp' ? pathPakai(bahasa, 'android') : PRIVASI_APLIKASI[bahasa]);
+const URUT: readonly PerangkatBaru[] = ['android'];
+const tautan = (ke: NonNullable<FiturBaru['tautan']>['ke']) => (ke === 'panduan-hp' ? pathPakai(bahasa, 'android') : PRIVASI_APLIKASI[bahasa]);
 // One upright picture (a phone screen, the drawing) sits beside its words on a wide screen; a dashboard goes below.
 const samping = (f: FiturBaru) => f.ilustrasi !== undefined || f.gambar?.jenis === 'hp';
 const daftar = [...[...t.fitur.filter((f) => f.sorot), ...t.fitur.filter((f) => !f.sorot)].map((f) => ({ id: f.id, judul: f.judul })), { id: t.kecil.id, judul: t.kecil.judul }, { id: t.dibaca.id, judul: t.dibaca.judul }, { id: t.perbarui.id, judul: t.perbarui.judul }, { id: t.sebelumnya.id, judul: t.sebelumnya.judul }];
@@ -151,7 +151,7 @@ const fitur = [...t.fitur.filter((f) => f.sorot), ...t.fitur.filter((f) => !f.so
                 {URUT.map((x) => (
                   <div>
                     <dt>{t.perangkat[x]}</dt>
-                    <dd>{t.perbarui.cara[x]}{x === 'iphone' && <> <a class="tautan" href={pathPasang(bahasa, 'iphone')}>{t.perbarui.panduanIphone}</a></>}</dd>
+                    <dd>{t.perbarui.cara[x]}</dd>
                   </div>
                 ))}
               </dl>

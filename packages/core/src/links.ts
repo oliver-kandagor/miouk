@@ -38,12 +38,9 @@ export const MKPK_INFO_URL = 'https://www.unhas.ac.id/mkpk/?lang=id';
 export type CreatorLinkId = 'instagram' | 'linkedin' | 'github' | 'web';
 
 /** "Dibuat oleh": the maintainer's public profiles. Empty URLs are hidden. */
-export const CREATOR_NAME = 'Ikrar Gempur Tirani';
+export const CREATOR_NAME = 'Oliver Kandagor';
 export const CREATOR_LINKS: readonly { id: CreatorLinkId; label: string; url: string }[] = [
-  { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/krargmprr/' },
-  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/ikrargempurtirani/' },
-  { id: 'github', label: 'GitHub', url: 'https://github.com/Ikrar06' },
-  { id: 'web', label: 'Portofolio', url: 'https://ikrar.dev' },
+  { id: 'github', label: 'GitHub', url: 'https://github.com/oliver-kandagor' },
 ];
 
 /**

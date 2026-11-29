@@ -5,7 +5,7 @@
 import type { Bahasa } from '../teks';
 import type { GambarPakai } from './pakai';
 
-export type PerangkatBaru = 'ekstensi' | 'android' | 'iphone';
+export type PerangkatBaru = 'android';
 
 export interface FiturBaru {
   id: string;
@@ -18,7 +18,7 @@ export interface FiturBaru {
   /** A drawn picture in place of a screen (the iPhone's own add-event sheet: no app screen shows it). */
   ilustrasi?: 'kalender';
   /** A link under the section, to a page of this site (its path is made in the component). */
-  tautan?: { teks: string; ke: 'pasang-iphone' | 'privasi' | 'panduan-hp' };
+  tautan?: { teks: string; ke: 'privasi' | 'panduan-hp' };
   /** One of the version's most requested features: first, on a card. */
   sorot?: true;
 }
@@ -55,19 +55,19 @@ export const yangBaru: Record<Bahasa, Halaman> = {
     deskripsi: 'Rilis pertama Miouk 0.0.1: pendamping akademik untuk mahasiswa Open University of Kenya, dari SOMAS dan kalender OUK.',
     remah: 'Yang baru',
     isiHalaman: 'Isi halaman',
-    perangkat: { ekstensi: 'Ekstensi', android: 'Android', iphone: 'iPhone' },
+    perangkat: { android: 'Android' },
     untuk: 'Untuk',
     versi: (v) => `Versi ${v}`,
     tanggal: (t) => `Terbit ${t}`,
     terbit: '29 November 2026',
     ringkas: 'Rilis pertama: SOMAS dalam satu tempat, kalender akademik OUK dengan tanggal Kenya, papan Pekan untuk jadwal kuliahmu, dan pengingat yang datang tepat waktu.',
-    tersedia: { judul: 'Tersedia untuk', ket: { ekstensi: 'Chrome dan Edge, di laptop', android: 'Android 8 ke atas', iphone: 'iOS 16.4 ke atas, lewat Sideloadly' } },
+    tersedia: { judul: 'Tersedia untuk', ket: { android: 'Android 8 ke atas' } },
     fitur: [
       {
         id: 'somas',
         judul: 'SOMAS dalam satu tempat',
         sorot: true,
-        perangkat: ['ekstensi', 'android', 'iphone'],
+        perangkat: ['android'],
         isi: [
           'Semua tugas SOMAS-mu di satu daftar, urut dari yang paling dekat tenggatnya, lengkap dengan unit dan tautan ke tugasnya.',
           'Miouk membaca dari sesi SOMAS-mu sendiri, tanpa pernah meminta kata sandi, dan menyimpan semuanya di perangkatmu.',
@@ -82,7 +82,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       {
         id: 'kalender',
         judul: 'Kalender akademik OUK',
-        perangkat: ['ekstensi', 'android', 'iphone'],
+        perangkat: ['android'],
         isi: [
           'Tanggal dari kalender resmi Open University of Kenya: sesi kuliah, pendaftaran unit, ujian tengah dan akhir sesi, dan libur nasional Kenya.',
           'Tanggal yang belum diumumkan universitas ditandai sebagai perkiraan, bukan disajikan sebagai fakta.',
@@ -97,7 +97,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       {
         id: 'pekan',
         judul: 'Papan Pekan untuk jadwalmu',
-        perangkat: ['android', 'iphone'],
+        perangkat: ['android'],
         isi: [
           'SOMAS tidak menyimpan jadwal kuliah, jadi Miouk membiarkanmu menambahkan unit, hari, dan jamnya sekali. Papan Pekan menggambarnya tiap pekan, bersama tenggat dari SOMAS.',
           'Jadwal ini hanya tersimpan di perangkatmu, dan bisa kamu ubah atau hapus kapan saja.',
@@ -111,20 +111,13 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       {
         id: 'tugas-sendiri',
         judul: 'Tambah tugas sendiri',
-        perangkat: ['ekstensi', 'android', 'iphone'],
+        perangkat: ['android'],
         isi: [
           'Tugas dari dosen yang tidak ada di SOMAS, misalnya presentasi kelompok atau proyek, bisa kamu catat di Miouk dengan judul, unit, dan tenggatnya.',
           'Miouk mengingatkannya seperti tugas dari SOMAS. Tugas ini hanya tersimpan di perangkatmu.',
         ],
         poin: ['Di dashboard, tekan Tambah tugas di kanan atas halaman Tugas.', 'Di HP, ketuk tombol + di atas tab Tugas.', 'Langkah, catatan, dan pengingatnya bekerja seperti tugas lain.'],
         gambar: { jenis: 'dasbor', nama: 'baru-sendiri', ket: 'Tugas sendiri, Presentasi kelompok, di antara tugas dari SOMAS, dengan tombol Tambah tugas di atas.' },
-      },
-      {
-        id: 'pantau',
-        judul: 'Kabar SOMAS lebih cepat di laptop',
-        perangkat: ['ekstensi'],
-        isi: ['Nyalakan Pantau tugas baru di ekstensi (pilihan), dan Miouk mengecek SOMAS tiap 15 menit selama laptopmu dipakai, juga tiap kali kamu membuka Miouk. Tugas baru dan kabar lain datang sebagai notifikasi tanpa perlu menekan Perbarui.'],
-        poin: ['Selama menyala, sesi SOMAS-mu tetap aktif di browser ini.', 'Kalau Miouk tidak dibuka 7 hari, pemantauan berhenti dengan satu notifikasi.'],
       },
     ],
     kecil: {
@@ -136,7 +129,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
         'Perbarui manual paling sering tiap 5 menit.',
         'Tugas yang sudah selesai tidak lagi menawarkan tambah ke kalender.',
         'Di HP tidak ada scrollbar, dan teks aplikasi tidak terblok saat ditekan lama.',
-        'Popup ekstensi selalu menampilkan Buka dashboard, dan tiap tombol di ekstensi berbentuk pil seperti di HP.',
+        'Tiap tombol di HP berbentuk pil, dan teksnya tidak pernah dua kali lebih besar dari judulnya.',
       ],
     },
     dibaca: {
@@ -156,9 +149,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       judul: 'Cara memasang 0.0.1',
       isi: 'Datamu tetap ada di semua perangkat.',
       cara: {
-        ekstensi: 'Ekstensi dari Chrome Web Store memperbarui dirinya sendiri. Kalau kamu memasangnya manual dari berkas zip, pasang ulang zip yang baru.',
         android: 'Miouk memberi tahu saat ada versi baru. Ketuk Unduh, lalu pasang APK-nya di atas versi lama.',
-        iphone: 'Ikuti panduan pasang di iPhone. Kalau sudah ada versi lama, pasang berkas .ipa yang baru lewat Sideloadly dengan Apple ID yang sama.',
       },
       panduanIphone: 'Buka panduan iPhone',
     },
@@ -171,7 +162,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
     },
     teknis: 'Rincian teknis tiap versi di GitHub',
     dataContoh: 'Gambar layar memakai data contoh, bukan data siapa pun.',
-    kalender: { judul: 'Acara Baru', batal: 'Batal', tambah: 'Tambah', mulai: 'Mulai', selesai: 'Selesai', tugas: 'Tugas Statistika (Pengantar Statistika)', waktuMulai: 'Rab, 25 Nov 10.00', waktuSelesai: '10.30', catatan: 'Tugas Pengantar Statistika di SOMAS.' },
+    kalender: { judul: 'New Event', batal: 'Batal', tambah: 'Tambah', mulai: 'Mulai', selesai: 'Selesai', tugas: 'Tugas Statistika (Pengantar Statistika)', waktuMulai: 'Rab, 25 Nov 10.00', waktuSelesai: '10.30', catatan: 'Tugas Pengantar Statistika di SOMAS.' },
   },
   en: {
     judul: 'What’s new in Miouk.',
@@ -179,19 +170,19 @@ export const yangBaru: Record<Bahasa, Halaman> = {
     deskripsi: 'Miouk 0.0.1, the first release: a study companion for Open University of Kenya students, built on SOMAS and OUK’s own calendar.',
     remah: 'What’s new',
     isiHalaman: 'On this page',
-    perangkat: { ekstensi: 'Extension', android: 'Android', iphone: 'iPhone' },
+    perangkat: { android: 'Android' },
     untuk: 'For',
     versi: (v) => `Version ${v}`,
     tanggal: (t) => `Released ${t}`,
     terbit: '29 November 2026',
     ringkas: 'The first release: SOMAS in one place, OUK’s academic calendar with Kenyan dates, a Week board for your class times, and reminders that arrive on time.',
-    tersedia: { judul: 'Available for', ket: { ekstensi: 'Chrome and Edge, on a laptop', android: 'Android 8 or later', iphone: 'iOS 16.4 or later, with Sideloadly' } },
+    tersedia: { judul: 'Available for', ket: { android: 'Android 8 or later' } },
     fitur: [
       {
         id: 'somas',
         judul: 'SOMAS in one place',
         sorot: true,
-        perangkat: ['ekstensi', 'android', 'iphone'],
+        perangkat: ['android'],
         isi: [
           'Every SOMAS task in one list, closest deadline first, with its unit and a link to the task.',
           'Miouk reads from your own SOMAS session, never asks for a password, and keeps everything on your device.',
@@ -202,7 +193,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       {
         id: 'kalender',
         judul: 'The OUK academic calendar',
-        perangkat: ['ekstensi', 'android', 'iphone'],
+        perangkat: ['android'],
         isi: [
           'Dates from the Open University of Kenya’s own calendar: teaching sessions, unit registration, mid-session and end-of-session examinations, and Kenyan public holidays.',
           'Dates the university has not announced are marked as estimates instead of being presented as fact.',
@@ -213,7 +204,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       {
         id: 'pekan',
         judul: 'A Week board for your classes',
-        perangkat: ['android', 'iphone'],
+        perangkat: ['android'],
         isi: [
           'SOMAS does not keep a timetable, so Miouk lets you add each unit, day and time once. The Week board draws them every week, next to the deadlines SOMAS knows.',
           'The timetable stays on your device, and you can change or delete it whenever you like.',
@@ -223,20 +214,13 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       {
         id: 'tugas-sendiri',
         judul: 'Add your own tasks',
-        perangkat: ['ekstensi', 'android', 'iphone'],
+        perangkat: ['android'],
         isi: [
           'A lecturer’s task that is not in SOMAS, such as a group presentation or a project, can be written into Miouk with a title, a unit and a deadline.',
           'Miouk reminds you about it like a SOMAS task. It stays on your device.',
         ],
         poin: ['On the dashboard, press Add task at the top right of the Tasks page.', 'On a phone, tap the + button above the Tasks tab.', 'Steps, notes and reminders work like any other task.'],
         gambar: { jenis: 'dasbor', nama: 'baru-sendiri', ket: 'Your own task, Group presentation, among the SOMAS tasks, with Add task above.' },
-      },
-      {
-        id: 'pantau',
-        judul: 'Faster SOMAS news on a laptop',
-        perangkat: ['ekstensi'],
-        isi: ['Turn on Watch for new tasks in the extension (optional) and Miouk checks SOMAS every 15 minutes while your laptop is in use, and each time you open Miouk. New tasks and other news arrive as notifications without pressing Update.'],
-        poin: ['While it is on, your SOMAS session stays active in this browser.', 'If Miouk is not opened for 7 days, watching stops with one notification.'],
       },
     ],
     kecil: {
@@ -268,9 +252,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       judul: 'How to install 0.0.1',
       isi: 'Your data stays on every device.',
       cara: {
-        ekstensi: 'An extension from the Chrome Web Store updates itself. If you installed it by hand from a zip file, install the new zip the same way.',
         android: 'Miouk tells you when a new version is out. Tap Download, then install the APK over the old one.',
-        iphone: 'Follow the iPhone install guide. If an older version is already there, install the new .ipa with Sideloadly and the same Apple ID.',
       },
       panduanIphone: 'Open the iPhone guide',
     },
