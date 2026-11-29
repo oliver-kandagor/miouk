@@ -81,12 +81,9 @@ const tanpaIndeks = noindex || PRATINJAU;
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>
       (function () {
-        var d = document.documentElement, u = navigator.userAgent, p = 'lain';
-        if (/Android/i.test(u)) p = 'android';
-        else if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) p = 'ios';
-        else if (/Edg\//.test(u)) p = 'edge';
-        else if (/Chrome\//.test(u) && !/OPR\//.test(u)) p = 'chrome';
-        d.setAttribute('data-perangkat', p);
+        var d = document.documentElement;
+        // Miouk is an Android app: one button, so the visitor's device no longer picks between downloads.
+        d.setAttribute('data-perangkat', /Android/i.test(navigator.userAgent) ? 'android' : 'lain');
         var mem = navigator.deviceMemory, inti = navigator.hardwareConcurrency;
         var ringan = (mem > 0 && mem * 1024 <= 3072) || (inti > 0 && inti <= 4);
         var diam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

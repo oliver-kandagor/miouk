@@ -4,13 +4,13 @@
 // policy, and one 12 px note on outside links.
 
 import { useRef } from 'react';
-import { isShownLink, REPO_URL } from '@miouk/core/links';
+import { isShownLink, KOFI_URL, REPO_URL } from '@miouk/core/links';
 import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { EyeOffIcon, InfoCircleIcon, ShieldIcon } from '@miouk/ui/dashboard-icons';
+import { CoffeeIcon, EyeOffIcon, InfoCircleIcon, ShieldIcon } from '@miouk/ui/dashboard-icons';
 import { useI18n } from '@miouk/ui/i18n';
 import { ChevronRightIcon } from '@miouk/ui/icons';
 import { Card, GroupCard, IconTile } from '@miouk/ui/mobile/cards';
-import mark from '../assets/miouk-mark.png';
+import mark from '../assets/miouk-mark.svg';
 import { DEV_EVENT } from '../events';
 
 const FACT_ICONS = [ShieldIcon, EyeOffIcon, InfoCircleIcon];
@@ -71,6 +71,11 @@ export function TentangScreen() {
             <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           </a>
         )}
+        <a href={KOFI_URL} target="_blank" rel="noopener noreferrer" className={row}>
+          <CoffeeIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <span className="min-w-0 flex-1">{t.support}</span>
+          <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+        </a>
       </GroupCard>
 
       <p className="px-1 text-m12 text-muted-foreground">{t.externalNote}</p>

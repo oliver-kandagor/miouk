@@ -25,10 +25,12 @@ export function neosiaUrl(): string {
 }
 
 /** The public source repository. Empty: the MIT line and its link stay hidden on About. */
-export const REPO_URL = '';
+export const REPO_URL = 'https://github.com/oliver-kandagor/miouk';
 
-/** "Traktir kopi" (Trakteer). */
-export const TRAKTEER_URL = 'https://teer.id/krar';
+/** The tip jar: the maker's Ko-fi page, shown wherever a support link appears. */
+export const KOFI_URL = 'https://ko-fi.com/its_kanda';
+/** The old name for the same link, kept so no caller breaks. */
+export const TRAKTEER_URL = KOFI_URL;
 
 /** Unhas's own page on MKPK (load per cluster, rules, rubric): a plain link that opens a new tab. */
 export const MKPK_INFO_URL = 'https://www.unhas.ac.id/mkpk/?lang=id';

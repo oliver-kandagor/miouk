@@ -1,8 +1,8 @@
 // The live visuals inside the bento tiles: the apps' own parts, filled from
 // the same sample data as every screen on the page, by the same core
-// functions the apps use. Kabar terbaru (UpdatesPanel), the phone's "7 hari ke
-// depan" (WeekCard, weekBars), the academic calendar card (AcademicCard).
-// Decorative: each tile says what it shows in words too.
+// functions the apps use. The next deadlines (a short list of pending tasks),
+// the phone's "7 hari ke depan" (WeekCard, weekBars) and the academic calendar
+// card (AcademicCard). Decorative: each tile says what it shows in words too.
 import { weekBars } from '@miouk/core/dashboard/week-bars';
 import { buildTaskItems } from '@miouk/core/dashboard/tasks';
 import { messagesFor } from '@miouk/core/i18n';
@@ -11,7 +11,7 @@ import { mobileWords } from '@miouk/core/i18n/mobile';
 import type { DashboardData } from '@miouk/core/view/dashboard-data';
 import { AcademicCard } from '@miouk/ui/dashboard/OverviewParts';
 import { I18nProvider } from '@miouk/ui/i18n';
-import { UpdatesPanel } from '@miouk/ui/updates/UpdatesPanel';
+import { courseTint, tintVar } from '@miouk/ui/mobile/tint';
 import { WeekCard } from '../../../mobile/src/screens/WeekCard';
 import { ZONA } from '../layar/contoh';
 import type { Bahasa } from '../teks';
@@ -22,22 +22,20 @@ const noop = () => undefined;
 
 function Isi({ data, bahasa, jenis }: { data: DashboardData; bahasa: Bahasa; jenis: JenisUbin }) {
   if (jenis === 'kabar') {
+    // The next few deadlines, as the phone lists them: the task, its unit, none of it invented here.
+    const next = buildTaskItems(data.user!)
+      .filter((i) => i.status === 'pending' && i.task.dueAt !== null)
+      .slice(0, 3);
     return (
-      <div className="flex flex-col rounded-xl border border-border bg-surface">
-        <UpdatesPanel
-          entries={data.view.updates.slice(0, 4)}
-          courseNames={data.view.courseNames}
-          courseColors={data.view.courseColors}
-          now={data.now}
-          timeZone={ZONA}
-          settings={data.prefs.updates}
-          onOpen={noop}
-          onMarkAllSeen={noop}
-          onChangeSettings={noop}
-          embedded
-          showSettings={false}
-        />
-      </div>
+      <ul className="m-0 flex list-none flex-col gap-2 rounded-xl border border-border bg-surface p-2.5">
+        {next.map((i) => (
+          <li key={i.task.eventId} className="flex items-center gap-2">
+            <span className="size-1.5 shrink-0 rounded-full" style={{ background: tintVar(courseTint(i.courseColor)) }} />
+            <span className="min-w-0 flex-1 truncate text-m12">{i.task.name}</span>
+            <span className="shrink-0 text-m11 text-muted-foreground">{i.courseName}</span>
+          </li>
+        ))}
+      </ul>
     );
   }
   if (jenis === 'beban') {

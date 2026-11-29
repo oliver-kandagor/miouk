@@ -1,43 +1,33 @@
 ---
-// /pasang/ (brief 6.12, after Edunex's device rows): one row per device with
-// its steps in short and the time it takes, each leading to its guide. The
-// visitor's own device is marked and comes first (from the browser alone).
-import { pathPasang, type Perangkat } from '../data/alamat';
-import { alamatToko, NAMA_TOKO, type Browser } from '../data/unduhan';
+// /pasang/: the install guide's first page. Miouk is an Android app, so there is
+// one row, the phone, leading to its guide (29 Nov 2026).
+import { pathPasang } from '../data/alamat';
 import { panduan } from '../teks/panduan';
+import { mb, berkas } from '../data/unduhan';
 import type { Bahasa } from '../teks';
 import TataPanduan from '../komponen/TataPanduan.astro';
 import { ChevronRightIcon } from '@miouk/ui/icons';
-import { LaptopIkon, PerangkatIkon } from '../komponen/ikon';
+import { PerangkatIkon } from '../komponen/ikon';
 
 interface Props {
   bahasa: Bahasa;
 }
 const { bahasa } = Astro.props;
 const t = panduan[bahasa].daftar;
-// A browser whose store has Miouk gets the store's short steps, not the manual ones.
-const browser = (nama: Browser) => (alamatToko(nama) ? { nama: t[nama].nama, ringkas: t.toko.ringkas(NAMA_TOKO[nama]), waktu: t.toko.waktu } : t[nama]);
-const baris: { id: Perangkat; teks: { nama: string; ringkas: string; waktu: string } }[] = [
-  { id: 'android', teks: t.android },
-  { id: 'chrome', teks: browser('chrome') },
-  { id: 'edge', teks: browser('edge') },
-  { id: 'iphone', teks: t.iphone },
-];
+const apk = berkas(bahasa);
 ---
 <TataPanduan bahasa={bahasa} perangkat={null} judul={t.judul} kenapa={t.intro} deskripsi={t.intro}>
   <ul class="pilih-perangkat" role="list">
-    {baris.map((b) => (
-      <li data-pilih={b.id}>
-        <a href={pathPasang(bahasa, b.id)}>
-          <span class="pilih-ikon" aria-hidden="true">{b.id === 'android' || b.id === 'iphone' ? <PerangkatIkon /> : <LaptopIkon />}</span>
-          <span class="pilih-teks">
-            <span class="pilih-nama">{b.teks.nama}<span class="pilih-milikmu">{t.perangkatmu}</span></span>
-            <span class="pilih-ringkas">{b.teks.ringkas}</span>
-          </span>
-          <span class="pilih-waktu">{b.teks.waktu}</span>
-          <ChevronRightIcon className="pilih-panah" />
-        </a>
-      </li>
-    ))}
+    <li data-pilih="android">
+      <a href={pathPasang(bahasa, 'android')}>
+        <span class="pilih-ikon" aria-hidden="true"><PerangkatIkon /></span>
+        <span class="pilih-teks">
+          <span class="pilih-nama">{t.android.nama}<span class="pilih-milikmu">{t.perangkatmu}</span></span>
+          <span class="pilih-ringkas">{t.android.ringkas}</span>
+        </span>
+        <span class="pilih-waktu">{apk.aktif ? `${t.android.waktu} · ${mb(apk.unduhan ? 5_300_000 : 5_300_000, bahasa)}` : t.android.waktu}</span>
+        <ChevronRightIcon className="pilih-panah" />
+      </a>
+    </li>
   </ul>
 </TataPanduan>

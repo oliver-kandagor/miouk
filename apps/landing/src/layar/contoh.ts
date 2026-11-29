@@ -5,8 +5,6 @@
 // Built once at build time; the browser never computes it again.
 import { loadDashboardData, type DashboardData } from '@miouk/core/view/dashboard-data';
 import { seedDemo } from '../../../mobile/src/fake/demo';
-import { demoNeosia } from '../../../extension/scripts/lib/demo-neosia.mjs';
-import { demoSipakamase } from '../../../extension/scripts/lib/demo-sipakamase.mjs';
 import { setDone, type TaskStateMap } from '@miouk/core/tasks/local-state';
 import type { TaskGrades } from '@miouk/core/tasks/grade-service';
 import type { OwnTask } from '@miouk/core/tasks/own';
@@ -22,21 +20,14 @@ const jam = { now: () => SEKARANG, localDate: () => '2026-11-25', localHour: () 
 
 const siap = new Map<string, Promise<DashboardData>>();
 
-/** The synthetic NEOSIA snapshots (made-up lecturers, the demo courses' codes), as the module keeps them once connected. */
-export const neosiaContoh = () =>
-  // The demo's classes belong to an even semester; the sample day is in the odd one, so they are moved to it
-  // (otherwise the schedule says, truthfully, that it is last semester's).
-  JSON.parse(JSON.stringify(demoNeosia(SEKARANG)).replaceAll('"kode":"20262","jenis":"Genap"', '"kode":"20261","jenis":"Ganjil"')) as Record<string, unknown>;
-
-async function bangun(bahasa: Bahasa, neosia: boolean, baru: boolean): Promise<DashboardData> {
+async function bangun(bahasa: Bahasa, baru: boolean): Promise<DashboardData> {
   const store = memoryStore();
   await seedDemo(store, SEKARANG);
-  if (neosia) for (const [kunci, nilai] of Object.entries(neosiaContoh())) await store.set(kunci, nilai);
   type Tugas = Parameters<typeof livelyTasks>[0][number];
   await store.set('u:1:tasks', livelyTasks((await store.get<Tugas[]>('u:1:tasks')) ?? [], SEKARANG));
   const prefs = (await store.get<Record<string, unknown>>('global:prefs')) ?? {};
   await store.set('global:prefs', { ...prefs, locale: bahasa, nickname: '', theme: 'system' });
-  if (baru) await tambahBaru(store, bahasa, neosia);
+  if (baru) await tambahBaru(store, bahasa);
   return loadDashboardData(store, jam as never, ZONA, true);
 }
 
@@ -44,11 +35,10 @@ async function bangun(bahasa: Bahasa, neosia: boolean, baru: boolean): Promise<D
 const NILAI = ['88,00 (A)', '91,00 (A)', '84,00 (A-)'];
 
 /**
- * 1.1.0's "Yang baru" page only (layar/dasbor.ts `baru`): three earlier assignments read from their courses'
- * grades pages, graded and so marked done (as Miouk does), one task the student added, and, with NEOSIA,
- * Sipakamase connected with its synthetic demo data. The home page's screens never get any of it.
+ * The graded sample tasks a few guide pages show: three earlier assignments read from their courses'
+ * grades pages, graded and so marked done (as Miouk does), and one task the student added.
  */
-async function tambahBaru(store: ReturnType<typeof memoryStore>, bahasa: Bahasa, neosia: boolean): Promise<void> {
+async function tambahBaru(store: ReturnType<typeof memoryStore>, bahasa: Bahasa): Promise<void> {
   const courses = (await store.get<CourseRecord[]>('u:1:courses')) ?? [];
   const tasks = (await store.get<Task[]>('u:1:tasks')) ?? [];
   const nama = bahasa === 'id' ? ['Tugas pekan 2', 'Laporan praktikum 1', 'Kuis esai pekan 3'] : ['Week 2 assignment', 'Lab report 1', 'Week 3 essay quiz'];
@@ -65,17 +55,14 @@ async function tambahBaru(store: ReturnType<typeof memoryStore>, bahasa: Bahasa,
   await store.set('u:1:taskState', state);
   const sendiri: OwnTask = { id: -1, title: bahasa === 'id' ? 'Presentasi kelompok' : 'Group presentation', courseId: courses[1]?.id ?? courses[0]?.id ?? null, dueAt: SEKARANG + 5 * 3600, createdAt: SEKARANG - 86_400 };
   await store.set('u:1:ownTasks', [sendiri]);
-  if (neosia) for (const [kunci, nilai] of Object.entries(demoSipakamase(SEKARANG))) await store.set(kunci, nilai);
 }
 
 /**
- * The sample data in one language (the dates and words follow it). With
- * `neosia`, the optional NEOSIA module is connected too (the user guide's
- * Jadwal and Nilai); grades stay hidden, as in the apps until the student
- * chooses to show them.
+ * The sample data in one language (the dates and words follow it). With `baru`,
+ * the graded sample tasks that a few guide pages show.
  */
-export function dataContoh(bahasa: Bahasa, neosia = false, baru = false): Promise<DashboardData> {
-  const kunci = `${bahasa}:${neosia}:${baru}`;
-  if (!siap.has(kunci)) siap.set(kunci, bangun(bahasa, neosia, baru));
+export function dataContoh(bahasa: Bahasa, baru = false): Promise<DashboardData> {
+  const kunci = `${bahasa}:${baru}`;
+  if (!siap.has(kunci)) siap.set(kunci, bangun(bahasa, baru));
   return siap.get(kunci)!;
 }

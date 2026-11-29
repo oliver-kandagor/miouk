@@ -9,11 +9,11 @@ export const rumah2 = {
   id: {
     bento: {
       judul: 'Apa saja yang bisa Miouk bantu?',
-      kabar: { judul: 'Tenggat diundur dosen?', isi: 'Kabar terbaru mencatat tugas baru dan tenggat yang berubah.' },
+      kabar: { judul: 'Tenggat diundur dosen?', isi: 'Tenggat yang berubah muncul sendiri di daftar tugas, dan di papan Pekan.' },
       beban: { judul: 'Minggu mana yang paling padat?', isi: 'Lihat padatnya tugas 14 hari ke depan di laptop, atau 7 hari di HP.' },
-      kalender: { judul: 'Kapan ujian mulai?', isi: 'Tanggal UTS, UAS, dan libur, langsung dari kalender resmi Unhas.' },
-      perangkat: { judul: 'Di laptop dan di HP', isi: 'Ekstensi untuk Chrome dan Edge, aplikasi untuk Android dan iPhone.' },
-      nama: { judul: 'Kenapa namanya Miouk?', isi: 'Miouk berarti obor dalam bahasa Bugis dan Makassar.' },
+      kalender: { judul: 'Kapan ujian mulai?', isi: 'Tanggal ujian tengah dan akhir sesi, dan libur nasional Kenya, dari kalender resmi OUK.' },
+      perangkat: { judul: 'Di HP Android-mu', isi: 'Satu aplikasi untuk Android. Tanpa ekstensi browser, tanpa versi iPhone.' },
+      nama: { judul: 'Kenapa namanya Miouk?', isi: 'Gabungan mi, milikku, dan OUK, universitasmu.' },
       tema: { judul: 'Terang atau gelap', isi: 'Ikut perangkatmu, atau pilih sendiri.', tombol: 'Coba ganti tema' },
       kalimat: 'Tidak perlu lagi bolak-balik membuka SOMAS hanya untuk mengecek tenggat.',
     },
@@ -36,10 +36,8 @@ export const rumah2 = {
         judul: 'Alamat yang dihubungi Miouk',
         isi: [
           { host: 'somas.ouk.ac.ke', ket: 'Data akunmu sendiri, hanya dibaca.' },
-          { host: 'ikrar06.github.io', ket: 'Kalender akademik, pengaturan jarak jauh, dan info versi baru. Tanpa data apa pun tentangmu.' },
-          { host: 'sipakamase.unhas.ac.id', ket: 'Pilihan, baru aktif kalau kamu nyalakan. Lima halaman MKPK-mu, hanya dibaca.' },
+          { host: 'ikrar06.github.io', ket: 'Pengaturan jarak jauh dan info versi baru. Tanpa data apa pun tentangmu.' },
         ],
-        neosia: 'Miouk tidak pernah mengirim permintaan ke NEOSIA. Kalau kamu menghubungkan NEOSIA, Miouk hanya membaca halaman NEOSIA yang kamu buka sendiri.',
       },
       izin: {
         judul: 'Izin yang diminta, dan alasannya',
@@ -51,8 +49,6 @@ export const rumah2 = {
           { nama: 'Notifikasi', ket: 'Pengingat tenggat dan kabar terbaru. Bisa dimatikan per jenis.' },
           { nama: 'Status pemakaian', ket: 'Tidak mengecek SOMAS saat laptop tidak dipakai.' },
           { nama: 'somas.ouk.ac.ke', ket: 'Membaca data akunmu sendiri, tanpa kata sandi.' },
-          { nama: 'NEOSIA, pilihan', ket: 'Hanya diminta saat kamu menghubungkan NEOSIA, dicabut saat kamu memutuskannya.' },
-          { nama: 'Sipakamase, pilihan', ket: 'Hanya diminta saat kamu menghubungkan Sipakamase, dicabut saat kamu memutuskannya.' },
         ],
         daftarAndroid: [
           { nama: 'Internet', ket: 'Membaca SOMAS dan repo data publik Miouk.' },
@@ -71,7 +67,7 @@ export const rumah2 = {
       },
       hapus: {
         judul: 'Menghapus semua data',
-        isi: 'Di ekstensi, buka Pengaturan lalu tekan Hapus semua data. Di aplikasi HP, buka Pengaturan lalu tekan Keluar dan hapus data. Data di SOMAS tidak tersentuh.',
+        isi: 'Di aplikasi, buka Pengaturan lalu tekan Keluar dan hapus data. Data di SOMAS tidak tersentuh.',
       },
       tautan: { privasi: 'Baca kebijakan privasi lengkap', kode: 'Lihat kodenya' },
       halaman: 'Halaman ini juga tidak memakai cookie dan tidak memuat apa pun dari alamat lain.',
@@ -80,7 +76,7 @@ export const rumah2 = {
     },
     pasang: {
       judul: 'Pasang di perangkatmu',
-      intro: 'Miouk gratis. Pilih perangkat yang sedang kamu pakai.',
+      intro: 'Miouk gratis, dan hanya untuk Android. Unduh APK-nya, lalu pasang.',
       ekstensi: { judul: 'Ekstensi untuk Chrome dan Edge', waktu: 'Sekitar 3 menit', manual: 'Sementara dipasang manual sambil menunggu Chrome Web Store. Nanti cukup pasang ulang dari toko.', manualDi: (b: string) => `Di ${b} masih dipasang manual, sekitar 3 menit.` },
       android: { judul: 'Aplikasi Android', waktu: 'Sekitar 2 menit', syarat: 'Android 8 ke atas', qr: 'Pindai dengan HP Android-mu.' },
       iphone: { judul: 'Aplikasi iPhone', waktu: 'Sekitar 10 menit', syarat: 'iOS 16.4 ke atas', isi: 'Dipasang dari laptop lewat Sideloadly, lalu disegarkan tiap 7 hari.', tautan: 'Lihat panduan iPhone', unduh: 'Unduh .ipa', tanya: 'Kenapa belum ada di App Store?' },
@@ -95,18 +91,15 @@ export const rumah2 = {
     tanya: {
       judul: 'Tanya jawab',
       daftar: [
-        { id: 'pembuat', t: 'Siapa yang membuat Miouk?', j: 'Ikrar Gempur Tirani, mahasiswa Teknik Informatika Unhas. Kodenya terbuka di GitHub.' },
-        { id: 'resmi', t: 'Apakah Miouk aplikasi resmi Unhas?', j: 'Bukan. Miouk dibuat oleh seorang mahasiswa dan tidak berafiliasi dengan Universitas Hasanuddin. Miouk hanya membaca data dari akunmu sendiri.' },
+        { id: 'pembuat', t: 'Siapa yang membuat Miouk?', j: 'Dibuat oleh seorang mahasiswa, untuk dipakai sendiri dan teman-teman satu angkatan. Kodenya terbuka di GitHub.' },
+        { id: 'resmi', t: 'Apakah Miouk aplikasi resmi OUK?', j: 'Bukan. Miouk dibuat oleh seorang mahasiswa dan tidak berafiliasi dengan Open University of Kenya. Miouk hanya membaca data dari akunmu sendiri.' },
         { id: 'aman', t: 'Apakah Miouk aman untuk akun SOMAS-ku?', j: 'Miouk tidak pernah meminta kata sandi. Ia memakai login yang sudah ada saat kamu masuk SOMAS, hanya membaca, dan membatasi sendiri seberapa sering ia mengecek. Semua yang dibaca tersimpan di perangkatmu.' },
         { id: 'peringatan', t: 'Kenapa HP atau laptopku memberi peringatan saat memasang?', j: 'Peringatan muncul saat aplikasi dipasang dari luar toko: APK Android, dan ekstensi yang dipasang manual. Itu wajar, bukan tanda aplikasinya berbahaya. Kodenya terbuka, dan tiap berkas punya SHA-256 yang bisa kamu cek di halaman panduan.' },
         { id: 'play-store', t: 'Kenapa Miouk belum ada di Play Store?', j: 'Untuk sekarang, APK-nya diunduh langsung dari halaman ini, dan aplikasinya memberi tahu kalau ada versi baru.' },
-        { id: 'manual', t: 'Aku sudah memasang ekstensinya manual. Perlu pindah ke toko?', j: 'Sebaiknya, supaya pembaruan masuk sendiri. Pasang dari Chrome Web Store, lalu hapus versi manual supaya tidak ada dua Miouk yang berjalan. Tanda selesai dan pengaturan tidak ikut pindah, tetapi tugas dan jadwal diambil ulang dari SOMAS. Di Edge masih manual sambil menunggu Edge Add-ons.' },
-        { id: 'iphone', t: 'Apakah Miouk ada untuk iPhone?', j: 'Ada, tetapi belum di App Store. Miouk dipasang dari laptop lewat Sideloadly dengan Apple ID-mu. Dengan Apple ID gratis pemasangannya berlaku 7 hari, tetapi Sideloadly memperpanjangnya sendiri selama laptopmu menyala dan iPhone di WiFi yang sama, jadi kamu tidak perlu memasang ulang. Di iPhone, tugas baru terlihat saat Miouk dibuka.' },
         { id: 'bayar', t: 'Apakah Miouk berbayar?', j: 'Tidak, Miouk gratis sepenuhnya. Tidak ada iklan, dan tidak ada langganan.' },
-        { id: 'lapor', t: 'Bagaimana cara melapor masalah?', j: 'Lewat formulir masukan, tanpa perlu akun. Kalau punya akun GitHub, boleh juga lewat halaman Issues. Jangan kirim NIM, kata sandi, atau nilai.' },
-        { id: 'hapus', t: 'Bagaimana cara menghapus semua data?', j: 'Di ekstensi, buka Pengaturan lalu tekan Hapus semua data. Di aplikasi HP, buka Pengaturan lalu tekan Keluar dan hapus data. Menghapus ekstensi atau aplikasinya juga menghapus semua data Miouk di perangkat itu.' },
+        { id: 'lapor', t: 'Bagaimana cara melapor masalah?', j: 'Lewat halaman Issues di GitHub, tanpa perlu akun khusus. Jangan kirim nomor pendaftaran, kata sandi, atau nilai.' },
+        { id: 'hapus', t: 'Bagaimana cara menghapus semua data?', j: 'Buka Pengaturan di aplikasi lalu tekan Keluar dan hapus data. Menghapus aplikasinya juga menghapus semua data Miouk di HP itu.' },
       ],
-      formulir: 'Buka formulir masukan',
       isu: 'Buka GitHub Issues',
       gambar: {
         label: 'Gambar layar HP Android dengan peringatan saat memasang aplikasi dari luar Play Store, dengan tombol Batal dan Setelan.',
@@ -116,12 +109,13 @@ export const rumah2 = {
     },
     penutup: {
       judul: 'Biar Miouk yang mengingat tenggatnya.',
+      kofi: 'Dukung lewat Ko-fi',
       isi: 'Seperti obor, Miouk menyala tenang dan memberi tahu saat ada yang perlu kamu kerjakan.',
     },
     kaki: {
       tautan: { pasang: 'Cara pasang', privasi: 'Privasi', kode: 'Kode sumber', lapor: 'Lapor masalah', rilis: 'Yang baru', lisensi: 'Lisensi', traktir: 'Traktir kopi' },
-      tidakResmi: 'Miouk adalah aplikasi tidak resmi dan tidak berafiliasi dengan Universitas Hasanuddin.',
-      pembuat: (nama: string) => `${nama}, Teknik Informatika Unhas`,
+      tidakResmi: 'Miouk adalah aplikasi tidak resmi dan tidak berafiliasi dengan Open University of Kenya.',
+      pembuat: (nama: string) => nama,
       bahasa: 'Bahasa',
       label: 'Tautan kaki halaman',
       kelompok: { pakai: 'Pakai', proyek: 'Proyek', bantuan: 'Bantuan' },
@@ -130,11 +124,11 @@ export const rumah2 = {
   en: {
     bento: {
       judul: 'What does it help with?',
-      kabar: { judul: 'A deadline moved?', isi: 'Kabar terbaru keeps track of new tasks and changed deadlines.' },
+      kabar: { judul: 'A deadline moved?', isi: 'A changed deadline shows up in the task list and on the Week board.' },
       beban: { judul: 'Which week is the busiest?', isi: 'A 14-day workload map on a laptop, 7 days on a phone.' },
-      kalender: { judul: 'When do exams start?', isi: 'Midterms, finals and holidays from the official Unhas calendar.' },
-      perangkat: { judul: 'On a laptop and a phone', isi: 'An extension for Chrome and Edge, an app for Android and iPhone.' },
-      nama: { judul: 'Why the name Miouk?', isi: 'Miouk means torch in Bugis and Makassarese.' },
+      kalender: { judul: 'When do exams start?', isi: 'Mid-session and end-of-session examination dates, and Kenyan public holidays, from OUK’s official calendar.' },
+      perangkat: { judul: 'On your Android phone', isi: 'One app for Android. No browser extension, no iPhone build.' },
+      nama: { judul: 'Why the name Miouk?', isi: 'It joins mi, mine, and OUK, your university.' },
       tema: { judul: 'Light or dark', isi: 'Follows your device, or pick one yourself.', tombol: 'Try switching the theme' },
       kalimat: 'No more opening SOMAS again and again just to check a deadline.',
     },
@@ -157,10 +151,8 @@ export const rumah2 = {
         judul: 'The addresses Miouk contacts',
         isi: [
           { host: 'somas.ouk.ac.ke', ket: 'Your own account, read only.' },
-          { host: 'ikrar06.github.io', ket: 'The academic calendar, remote settings and news of a new version. Nothing about you.' },
-          { host: 'sipakamase.unhas.ac.id', ket: 'Optional, off until you turn it on. Five pages of your MKPK data, read only.' },
+          { host: 'ikrar06.github.io', ket: 'Remote settings and news of a new version. Nothing about you.' },
         ],
-        neosia: 'Miouk never sends a request to NEOSIA. If you connect NEOSIA, Miouk only reads the NEOSIA pages you open yourself.',
       },
       izin: {
         judul: 'The permissions it asks for, and why',
@@ -172,8 +164,6 @@ export const rumah2 = {
           { nama: 'Notifications', ket: 'Deadline reminders and Kabar terbaru. Each kind can be turned off.' },
           { nama: 'Idle state', ket: 'Skips checking SOMAS while the laptop is not in use.' },
           { nama: 'somas.ouk.ac.ke', ket: 'Reads your own account, with no password.' },
-          { nama: 'NEOSIA, optional', ket: 'Asked for only when you connect NEOSIA, removed when you disconnect it.' },
-          { nama: 'Sipakamase, optional', ket: 'Asked for only when you connect Sipakamase, removed when you disconnect it.' },
         ],
         daftarAndroid: [
           { nama: 'Internet', ket: "Reads SOMAS and Miouk's public data repository." },
@@ -192,7 +182,7 @@ export const rumah2 = {
       },
       hapus: {
         judul: 'Deleting all your data',
-        isi: 'In the extension, open Settings and press Delete all data. In the phone app, open Settings and press Sign out and delete data. Nothing on SOMAS is touched.',
+        isi: 'In the app, open Settings and press Sign out and delete data. Nothing on SOMAS is touched.',
       },
       tautan: { privasi: 'Read the full privacy policy', kode: 'See the code' },
       halaman: 'This page itself sets no cookies and loads nothing from another address.',
@@ -201,7 +191,7 @@ export const rumah2 = {
     },
     pasang: {
       judul: 'Install it',
-      intro: 'Free. Pick the device you are holding.',
+      intro: 'Miouk is free and Android only. Download the APK and install it.',
       ekstensi: { judul: 'Extension for Chrome and Edge', waktu: 'About 3 minutes', manual: 'Installed by hand for now, while it waits for the Chrome Web Store. Later you just install it again from the store.', manualDi: (b: string) => `In ${b} it is still installed by hand, about 3 minutes.` },
       android: { judul: 'Android app', waktu: 'About 2 minutes', syarat: 'Android 8 or later', qr: 'Scan it with your Android phone.' },
       iphone: { judul: 'iPhone app', waktu: 'About 10 minutes', syarat: 'iOS 16.4 or later', isi: 'Installed from a laptop with Sideloadly, then refreshed every 7 days.', tautan: 'See the iPhone guide', unduh: 'Download the .ipa', tanya: 'Why is it not on the App Store?' },
@@ -216,16 +206,14 @@ export const rumah2 = {
     tanya: {
       judul: 'Questions',
       daftar: [
-        { id: 'pembuat', t: 'Who made Miouk?', j: 'Ikrar Gempur Tirani, an Informatics student at Unhas. The code is open on GitHub.' },
-        { id: 'resmi', t: 'Is this an official Unhas app?', j: 'No. A student made Miouk, and it is not affiliated with Universitas Hasanuddin. It only reads data from your own account.' },
+        { id: 'pembuat', t: 'Who made Miouk?', j: 'A student, for their own use and for classmates. The code is open on GitHub.' },
+        { id: 'resmi', t: 'Is this an official OUK app?', j: 'No. A student made Miouk, and it is not affiliated with the Open University of Kenya. It only reads data from your own account.' },
         { id: 'aman', t: 'Is it safe for my SOMAS account?', j: 'Miouk never asks for your password. It uses the login you already have when you sign in to SOMAS, only reads, and limits how often it checks. Everything it reads stays on your device.' },
-        { id: 'peringatan', t: 'Why does my phone or laptop warn me when I install it?', j: 'A warning shows when an app is installed from outside a store: the Android APK, and an extension installed by hand. That is normal; it does not mean the app is harmful. The code is open, and every file has a SHA-256 you can check on the guide page.' },
+        { id: 'peringatan', t: 'Why does my phone warn me when I install it?', j: 'A warning shows when an app is installed from outside a store, which an Android APK always is. That is normal; it does not mean the app is harmful. The code is open, and every file has a SHA-256 you can check on the guide page.' },
         { id: 'play-store', t: 'Why is it not on the Play Store?', j: 'Not yet. For now you download the APK straight from this page, and the app tells you when there is a new version.' },
-        { id: 'manual', t: 'I installed the extension by hand. Should I move to the store?', j: 'It is worth it, so updates arrive on their own. Install it from the Chrome Web Store, then remove the manual one so two Miouks are not running. Your ticks and settings do not move over, but tasks and schedules are fetched again from SOMAS. Edge is still by hand while it waits for Edge Add-ons.' },
-        { id: 'iphone', t: 'Is there an iPhone version?', j: 'Yes, though not on the App Store. Miouk is installed from a laptop with Sideloadly and your Apple ID. With a free Apple ID the install lasts 7 days, but Sideloadly renews it by itself while your laptop is on and the iPhone shares its Wi-Fi, so you do not install it again. On iPhone, new tasks show when you open Miouk.' },
         { id: 'bayar', t: 'Does it cost anything?', j: 'No. Miouk is free, with no ads and no subscription.' },
-        { id: 'lapor', t: 'How do I report a problem?', j: 'Through the feedback form, no account needed. If you have a GitHub account, the Issues page works too. Please do not send your student number, password or grades.' },
-        { id: 'hapus', t: 'How do I delete all my data?', j: 'In the extension, open Settings and press Delete all data. In the phone app, open Settings and press Sign out and delete data. Removing the extension or the app also deletes all of Miouk’s data on that device.' },
+        { id: 'lapor', t: 'How do I report a problem?', j: 'Open an issue on GitHub, no special account needed beyond a free one. Please do not send your registration number, password or grades.' },
+        { id: 'hapus', t: 'How do I delete all my data?', j: 'Open Settings in the app and press Sign out and delete data. Uninstalling Miouk also deletes everything it kept on that phone.' },
       ],
       formulir: 'Open the feedback form',
       isu: 'Open GitHub Issues',
@@ -237,12 +225,13 @@ export const rumah2 = {
     },
     penutup: {
       judul: 'Let Miouk remember the deadlines.',
+      kofi: 'Support on Ko-fi',
       isi: 'Like a torch, Miouk glows quietly and tells you when there is something you need to do.',
     },
     kaki: {
       tautan: { pasang: 'How to install', privasi: 'Privacy', kode: 'Source code', lapor: 'Report a problem', rilis: 'What’s new', lisensi: 'License', traktir: 'Buy me a coffee' },
       tidakResmi: 'Miouk is an unofficial app and is not affiliated with Universitas Hasanuddin.',
-      pembuat: (nama: string) => `${nama}, Informatics, Unhas`,
+      pembuat: (nama: string) => nama,
       bahasa: 'Language',
       label: 'Footer links',
       kelompok: { pakai: 'Using Miouk', proyek: 'Project', bantuan: 'Support' },

@@ -16,22 +16,22 @@ export const pakaiEn: KataPakai = {
   caraPasang: 'See how to install',
   arah: {
     judul: 'Want to see how it works?',
-    isi: 'Every page is explained one by one, with its screen: tasks, attendance, the calendar, and how to connect SOMAS and NEOSIA.',
-    mulai: { nama: 'What Miouk is for', isi: 'What it does, where the data comes from, and how to connect SOMAS and NEOSIA.' },
+    isi: 'Every page is explained one by one, with its screen: tasks, attendance, the calendar, and how to connect SOMAS.',
+    mulai: { nama: 'What Miouk is for', isi: 'What it does, where the data comes from, and how to connect SOMAS.' },
   },
   bantuanTitle: 'Still stuck?',
   bantuanIsi: 'Write your question in the feedback form. Do not send your student number, password or grades.',
   kirimMasukan: 'Send feedback',
   indeks: {
     judul: 'The Miouk guide.',
-    kenapa: 'What Miouk is for, how it connects to SOMAS and NEOSIA, and what you can do on each of its pages.',
-    deskripsi: 'The full guide to Miouk: what it is for, how to connect SOMAS and NEOSIA, and every feature of the browser extension and the Android app.',
+    kenapa: 'What Miouk is for, how it connects to SOMAS, and what you can do on each of its pages.',
+    deskripsi: 'The full guide to Miouk: what it is for, how to connect SOMAS, and every feature of the browser extension and the Android app.',
     fungsi: {
       judul: 'What Miouk is for',
       isi: [
-        'At Unhas, coursework lives in several places: tasks and attendance in SOMAS, your schedule, KRS and grades in NEOSIA, exam dates in a PDF of the academic calendar.',
+        'At OUK, coursework lives in several places: tasks and attendance in SOMAS, session and exam dates in the academic calendar, and your weekly class times in your own notes.',
         'Miouk reads them from your own account and shows them in one place: every task by due date, updates when a material is added or a deadline moves, attendance, and the academic calendar. Before a deadline passes, Miouk reminds you.',
-        'Miouk only shows and reminds. Tasks are still handed in on SOMAS, and KRS is still filled in on NEOSIA.',
+        'Miouk only shows and reminds. Tasks are still handed in on SOMAS.',
       ],
       gambar: [
         { jenis: 'dasbor', nama: 'ringkasan', ket: "The extension on a laptop: Miouk's dashboard, the Overview page." },
@@ -43,19 +43,17 @@ export const pakaiEn: KataPakai = {
       isi: 'Four sources. Everything is read from your account and kept on your device only.',
       daftar: [
         { nama: 'SOMAS', label: 'Required', isi: 'The core of Miouk. It connects through your SOMAS session, with no password.', dapat: ['Tasks and their due dates', 'New materials, tasks and announcements', 'Changed deadlines', 'Attendance, summed up and by session'] },
-        { nama: 'The Unhas academic calendar', label: 'Automatic', isi: "From the official calendar (the Rector's decree). No sign-in anywhere.", dapat: ['KRS and tuition (UKT) dates', 'Lectures, midterms (UTS) and finals (UAS)', 'National holidays and semester breaks', 'Graduation and KKN'] },
-        { nama: 'NEOSIA', label: 'Optional', isi: 'Off until you turn it on. Miouk only reads NEOSIA pages you open yourself.', dapat: ['Your weekly class schedule', 'KRS readiness', 'Grades, semester GPA and GPA', 'Credits passed and study time left'] },
-        { nama: 'Sipakamase', label: 'Optional', isi: 'Off until you connect it. You sign in on Sipakamase itself; Miouk only reads five pages of your MKPK data.', dapat: ['MKPK activity credits not converted yet', 'Passed MKPK courses not yet in NEOSIA', 'Reminders before the grade-entry deadline', 'News when an activity changes status'] },
+        { nama: 'OUK academic calendar', label: 'Automatic', isi: 'From the Open University of Kenya’s own calendar. Nowhere to sign in.', dapat: ['Teaching sessions and unit registration', 'Mid-session and end-of-session examinations', 'Kenyan public holidays', 'Graduation'] },
       ],
     },
     tidak: {
       judul: 'What Miouk does not do',
       daftar: [
-        'It never asks for, reads or keeps your SOMAS, NEOSIA or Sipakamase password.',
-        'It changes nothing on SOMAS, NEOSIA or Sipakamase. Miouk only reads.',
+        'It never asks for, reads or keeps your SOMAS password.',
+        'It changes nothing on SOMAS. Miouk only reads.',
         'It does not hand in tasks, and does not fill in KRS, surveys or attendance.',
         'It sends your data to no server. No ads and no tracking.',
-        'It is not an official Unhas app. For anything that matters, check SOMAS, NEOSIA and the official campus documents.',
+        'It is not an official Open University of Kenya app. For anything that matters, check SOMAS and the university’s own documents.',
       ],
     },
     sikola: {
@@ -81,44 +79,18 @@ export const pakaiEn: KataPakai = {
       },
       catatan: 'A SOMAS session has a time limit. When Miouk says "Sign in to SOMAS again", sign in the same way. Your latest data stays on screen.',
     },
-    neosia: {
-      judul: 'Connecting NEOSIA',
-      isi: [
-        'An extra, off until you turn it on. It adds your class schedule, KRS readiness and grades.',
-        'Miouk never contacts NEOSIA. It only copies from the NEOSIA page you have open, and drops personal data such as your student number, address, contacts and payment amounts.',
-      ],
-      ekstensi: {
-        nama: 'In the extension (Chrome or Edge)',
-        langkah: [
-          'Open the dashboard, then Settings, the NEOSIA section. Turn on Connect NEOSIA.',
-          'Read what is kept and what is dropped, then choose Connect. The browser asks for permission for the NEOSIA page.',
-          'Miouk opens the NEOSIA home page. Sign in there if asked.',
-          'Open Beranda and Kartu Hasil Studi once. Their data comes in while the page is open.',
-        ],
-      },
-      android: {
-        nama: 'In the phone app',
-        langkah: [
-          'On Overview, tap Connect on the NEOSIA invitation. Or go to More, Settings, NEOSIA.',
-          "Tap Sign in to NEOSIA and sign in on NEOSIA's own page. Once is usually enough.",
-          'Open the pages listed under "Complete your data from NEOSIA", such as Beranda and Kartu Hasil Studi.',
-          'For fresh data, tap Update from NEOSIA. Miouk only opens that NEOSIA page.',
-        ],
-      },
-      catatan: 'Grades and GPA stay hidden until you choose Show grades. Disconnect NEOSIA anytime, and all of its data in Miouk is deleted.',
-    },
     pilih: {
       judul: 'Each feature, explained',
       isi: 'The same features, in different layouts. Pick the one you use.',
-      ekstensi: { nama: 'The extension on a laptop', isi: 'Popup, dashboard, tasks, attendance, updates, calendar, reminders and NEOSIA.' },
-      android: { nama: 'The Android and iPhone app', isi: 'Overview, tasks, calendar, attendance, watching for new tasks, reminders and NEOSIA.' },
+      ekstensi: { nama: 'The extension on a laptop', isi: 'Popup, dashboard, tasks, attendance, calendar and reminders.' },
+      android: { nama: 'The Android and iPhone app', isi: 'Overview, tasks, calendar, attendance, the Week board, watching for new tasks and reminders.' },
     },
   },
   ekstensi: {
     nama: 'Extension',
     judul: 'The extension guide.',
-    kenapa: 'Everything you can do in the Chrome and Edge extension, from the popup to NEOSIA.',
-    deskripsi: "The full guide to Miouk's extension for Chrome and Edge: popup, dashboard, tasks, attendance, latest updates, academic calendar, reminders and NEOSIA.",
+    kenapa: 'Everything you can do in the Chrome and Edge extension, from the popup to the calendar.',
+    deskripsi: "The full guide to Miouk's extension for Chrome and Edge: popup, dashboard, tasks, attendance, academic calendar and reminders.",
     bagian: [
       {
         id: 'popup',
@@ -206,24 +178,9 @@ export const pakaiEn: KataPakai = {
         catatan: 'Miouk only reads attendance. Recording your attendance still happens on SOMAS.',
       },
       {
-        id: 'kabar',
-        judul: 'Latest updates',
-        isi: [
-          'Miouk notes what changed in your courses: new materials, new tasks, moved deadlines, new grades or feedback, and forums and announcements.',
-          'Course contents are checked at most every 6 hours, so an update can show a few hours after the lecturer posted it.',
-        ],
-        bisa: [
-          'Filter updates by course and by kind.',
-          'Click an update to open it on SOMAS.',
-          'Click Notification settings to choose which kinds notify you.',
-          'Mark all updates as seen.',
-        ],
-        gambar: [{ jenis: 'dasbor', nama: 'kabar', ket: 'The Latest updates page: a new task, a moved deadline and a new material.' }],
-      },
-      {
         id: 'kalender',
         judul: 'The academic calendar',
-        isi: ['The Unhas academic calendar and your deadlines in one calendar. Each event names its source and links to the official PDF.'],
+        isi: ['The OUK academic calendar and your deadlines in one calendar. Each event names its source, and an estimated date is marked as one.'],
         bisa: [
           'Switch between the Month and List views.',
           'Click a category (Academic, Exams, Administration, Holidays, Graduation, Tasks) to hide or show it.',
@@ -250,33 +207,6 @@ export const pakaiEn: KataPakai = {
         ],
         gambar: [{ jenis: 'dasbor', nama: 'pengaturan-pengingat', ket: 'Reminder settings: when to remind, quiet hours and the morning summary.' }],
         catatan: "If the test notification does not show, turn on notifications for Chrome or Edge in your computer's system settings. On macOS, Snooze and Mark as done sit behind the Options button on a notification.",
-      },
-      {
-        id: 'neosia',
-        judul: 'NEOSIA: schedule, KRS, grades',
-        isi: [
-          'An extra, off until you turn it on in Settings, the NEOSIA section. Once connected, the menu on the left gains Schedule and Grades.',
-          'Data comes in while you open NEOSIA pages yourself: Beranda, Kartu Hasil Studi and KRS. To update, open that page again.',
-        ],
-        bisa: [
-          "Overview: see today's classes with their times and rooms, first in the Tasks card.",
-          'Overview: read KRS readiness: when KRS opens, your payment status, the survey, credits left, your KRS status and your academic advisor.',
-          'Overview: see the Studies card with credits passed and your GPA. The GPA is hidden until you choose Show.',
-          'Schedule: see your classes week by week, and click a class to see its lecturers and room.',
-          'Schedule: download a calendar file to import into Google Calendar. Holidays and midterm weeks are already left out.',
-          'Courses: link a NEOSIA class to the same SOMAS course, so its name and colour carry over.',
-          'Grades: see your official GPA from NEOSIA, credits passed, study time left, the semester GPA chart and your transcript by semester.',
-          'Grades: see the courses that could be improved, and try the GPA simulation.',
-          'Settings: turn on privacy mode to mask names, grades, GPA and attendance percentages, before taking a screenshot for example.',
-          'Settings: Disconnect and delete data removes all NEOSIA data and gives the permission back.',
-        ],
-        gambar: [
-          { jenis: 'dasbor', nama: 'neosia-pengaturan', ket: 'NEOSIA in Settings: the Connect NEOSIA switch and the pages to open.' },
-          { jenis: 'dasbor', nama: 'neosia-ringkasan', ket: "Overview with NEOSIA connected: KRS readiness and today's classes." },
-          { jenis: 'dasbor', nama: 'neosia-jadwal', ket: 'The Schedule page: the classes of each day in a week.' },
-          { jenis: 'dasbor', nama: 'neosia-nilai', ket: 'The Grades page with grades still hidden: the semester GPA chart and the transcript.' },
-        ],
-        catatan: 'KRS readiness and the GPA simulation are aids, not decisions. Miouk does not fill in your KRS and does not watch class quotas. Always confirm with your academic advisor or head of programme.',
       },
       {
         id: 'pengaturan',
@@ -336,8 +266,8 @@ export const pakaiEn: KataPakai = {
   android: {
     nama: 'Android and iPhone',
     judul: 'The phone app guide.',
-    kenapa: "Everything you can do in Miouk's app for Android and iPhone, from Overview to NEOSIA. What differs on iPhone is marked in its section.",
-    deskripsi: "The full guide to Miouk's app for Android and iPhone: overview, tasks, academic calendar, attendance, latest updates, watching for new tasks, reminders and NEOSIA.",
+    kenapa: "Everything you can do in Miouk's app for Android and iPhone, from Overview to the Week board. What differs on iPhone is marked in its section.",
+    deskripsi: "The full guide to Miouk's app for Android and iPhone: overview, tasks, academic calendar, attendance, the Week board, watching for new tasks and reminders.",
     bagian: [
       {
         id: 'ringkasan',
@@ -378,7 +308,7 @@ export const pakaiEn: KataPakai = {
       {
         id: 'kalender',
         judul: 'The academic calendar',
-        isi: ['The Unhas academic calendar and your deadlines. The dates come from the official calendar, and each event names its source.'],
+        isi: ['The OUK academic calendar and your deadlines. The dates come from the official calendar, and each event names its source.'],
         bisa: [
           'See the next event, its countdown, and which lecture week it is.',
           'Switch between the List and Month views.',
@@ -410,19 +340,12 @@ export const pakaiEn: KataPakai = {
         bisa: [
           'Latest updates: what changed in your courses.',
           'Courses: choose which to follow, change their names and colours.',
-          'Settings: reminders, watching, appearance, NEOSIA and your data.',
+          'Settings: reminders, watching, appearance and your data.',
           'Help: frequent questions, with search.',
           'About and Privacy: the app version and what is kept.',
-          'Schedule and Grades appear here once NEOSIA is connected.',
+          'The Week board lives in the Calendar tab, with the units you add yourself.',
         ],
         gambar: [{ jenis: 'hp', nama: 'lainnya', ket: 'The More tab: Latest updates, Courses, Settings, Help, About and Privacy.' }],
-      },
-      {
-        id: 'kabar',
-        judul: 'Latest updates',
-        isi: ['Open it from More. Miouk notes new materials, new tasks, moved deadlines, new grades or feedback, and forums and announcements.'],
-        bisa: ['Filter updates by kind and by course.', 'Tap an update to open it on SOMAS.', 'Mark all updates as seen.'],
-        gambar: [{ jenis: 'hp', nama: 'kabar', ket: 'Latest updates: a new task, a moved deadline and a new grade.' }],
       },
       {
         id: 'mata-kuliah',
@@ -461,28 +384,6 @@ export const pakaiEn: KataPakai = {
           'Choose which academic calendar dates remind you.',
         ],
         catatan: "If reminders do not show, make sure Miouk's notifications are allowed in the phone's Settings. They can be a few minutes late because Android saves battery.",
-      },
-      {
-        id: 'neosia',
-        judul: 'NEOSIA: schedule, KRS, grades',
-        isi: [
-          'An extra, off until you turn it on. Once connected, Overview gains KRS readiness, and More gains Schedule and Grades.',
-          'Data comes in while you open NEOSIA pages through Miouk, and is stored encrypted on this phone.',
-        ],
-        bisa: [
-          'Overview: read KRS readiness: when KRS opens, your payment status, the survey, credits left, your KRS status and your academic advisor.',
-          'Schedule: see the classes of each day with their times and rooms.',
-          'Grades: see your GPA, the semester GPA chart, your transcript and the GPA simulation, once you turn on Show grades in Settings.',
-          'Tap Update from NEOSIA for fresh data.',
-          'Turn on privacy mode to mask names, grades and attendance percentages on screen.',
-          'Disconnect NEOSIA in Settings deletes all NEOSIA data and the NEOSIA sign-in on this phone.',
-        ],
-        gambar: [
-          { jenis: 'hp', nama: 'neosia-ringkasan', ket: 'Overview with NEOSIA connected: KRS readiness.' },
-          { jenis: 'hp', nama: 'neosia-jadwal', ket: 'Schedule: the classes of each day with their times and rooms.' },
-          { jenis: 'hp', nama: 'neosia-nilai', ket: 'Grades stay hidden until you turn them on in Settings.' },
-        ],
-        catatan: 'KRS readiness and the GPA simulation are aids, not decisions. Miouk does not fill in your KRS. Always confirm with your academic advisor or head of programme.',
       },
       {
         id: 'keamanan',

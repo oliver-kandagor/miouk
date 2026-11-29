@@ -4,9 +4,11 @@
 // is where the name lands). One sentence, one button that follows the device
 // (the hero's logic). The eyes follow the pointer; touched, it reacts.
 import { tombolUnduh } from '../data/unduhan';
+import { KOFI } from '../data/alamat';
 import { rumah2 } from '../teks/rumah-2';
 import { teks, type Bahasa } from '../teks';
 import Maskot from '../komponen/Maskot.astro';
+import { KofiIkon } from '../komponen/ikon';
 import TombolUnduh from '../komponen/TombolUnduh.astro';
 import '../styles/bagian/penutup.css';
 
@@ -25,6 +27,7 @@ const t = rumah2[bahasa].penutup;
     <p>{t.isi}</p>
     <div class="penutup-tombol">
       <TombolUnduh bahasa={bahasa} unduh={tombolUnduh(bahasa)} />
+      <a class="tombol tombol--kedua" href={KOFI}><KofiIkon className="ikon-tombol" />{t.kofi}</a>
     </div>
     <p class="penutup-unduh" data-unduh-baris aria-live="polite" data-teks-2={teks[bahasa].unduhMulai(2)} data-teks-3={teks[bahasa].unduhMulai(3)}></p>
   </div>

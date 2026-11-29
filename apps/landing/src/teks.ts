@@ -3,21 +3,21 @@
 // terms. No separator dots, bars or slashes between phrases: sentences with
 // commas, or separate elements (owner's rule, 24 Nov 2026; checked at build).
 export type Bahasa = 'id' | 'en';
-export const BAHASA: readonly Bahasa[] = ['id', 'en'];
+export const BAHASA: readonly Bahasa[] = ['en'];
 
 export const teks = {
   id: {
     lewati: 'Lewati ke isi',
-    judulHalaman: 'Miouk: tugas, jadwal, presensi Unhas di satu tempat',
-    deskripsi: 'Pendamping akademik tidak resmi untuk mahasiswa Unhas. Tugas SOMAS, jadwal, presensi, dan kalender akademik di satu tempat, tanpa kata sandi.',
+    judulHalaman: 'Miouk: tugas, jadwal, dan presensi OUK di satu tempat',
+    deskripsi: 'Pendamping akademik tidak resmi untuk mahasiswa Open University of Kenya. Tugas SOMAS, jadwal mingguan, presensi, dan kalender akademik di satu tempat, tanpa kata sandi.',
     nav: { fitur: 'Fitur', privasi: 'Privasi', pasang: 'Cara pasang', panduan: 'Panduan', tanya: 'Tanya jawab', tombolPasang: 'Pasang', tema: 'Ganti tema', temaGelap: 'Pakai tema gelap', temaTerang: 'Pakai tema terang', bahasaLain: 'English', menu: 'Menu', tutup: 'Tutup menu' },
     // The third chip shows on a wide screen only: three never fit one line on a phone of 360 or 390.
-    cip: ['Bukan aplikasi resmi Unhas', 'Gratis', 'Kode terbuka'],
-    judul: 'Tugas, jadwal, presensi Unhas di satu tempat.',
+    cip: ['Bukan aplikasi resmi OUK', 'Gratis', 'Kode terbuka'],
+    judul: 'Tugas, jadwal, dan presensi OUK di satu tempat.',
     // The title's two tones (owner, 24 Nov 2026): ink, then grey.
-    judulBagian: ['Tugas, jadwal, presensi Unhas', 'di satu tempat.'],
+    judulBagian: ['Tugas, jadwal, dan presensi OUK', 'di satu tempat.'],
     // USULAN replaced (impeccable critique, 24 Nov 2026): the first screen now answers "is it safe?" too.
-    pendukung: 'Miouk merangkumnya dari akun Unhas-mu sendiri, tanpa pernah meminta kata sandimu.',
+    pendukung: 'Miouk merangkumnya dari akun SOMAS-mu sendiri, tanpa pernah meminta kata sandimu.',
     /** The sentence's promise of safety, set in ink so it reads in the first five seconds (phase 6 test). */
     aman: 'tanpa pernah meminta kata sandimu.',
     unduhAndroid: 'Unduh untuk Android',
@@ -48,13 +48,13 @@ export const teks = {
   },
   en: {
     lewati: 'Skip to content',
-    judulHalaman: 'Miouk: your Unhas tasks, classes and attendance in one place',
-    deskripsi: 'An unofficial study companion for Unhas students. SOMAS tasks, classes, attendance and the academic calendar in one place, with no password.',
+    judulHalaman: 'Miouk: your OUK tasks, classes and attendance in one place',
+    deskripsi: 'An unofficial study companion for Open University of Kenya students. SOMAS tasks, your weekly classes, attendance and the academic calendar in one place, with no password.',
     nav: { fitur: 'Features', privasi: 'Privacy', pasang: 'How to install', panduan: 'Guide', tanya: 'FAQ', tombolPasang: 'Install', tema: 'Change theme', temaGelap: 'Use the dark theme', temaTerang: 'Use the light theme', bahasaLain: 'Bahasa Indonesia', menu: 'Menu', tutup: 'Close the menu' },
-    cip: ['Not an official Unhas app', 'Free', 'Open source'],
-    judul: 'Your Unhas tasks, classes and attendance, in one place.',
-    judulBagian: ['Your Unhas tasks, classes and attendance,', 'in one place.'],
-    pendukung: 'Miouk gathers them from your own Unhas account, and never asks for your password.',
+    cip: ['Not an official OUK app', 'Free', 'Open source'],
+    judul: 'Your OUK tasks, classes and attendance, in one place.',
+    judulBagian: ['Your OUK tasks, classes and attendance,', 'in one place.'],
+    pendukung: 'Miouk gathers them from your own SOMAS account, and never asks for your password.',
     aman: 'never asks for your password.',
     unduhAndroid: 'Download for Android',
     unduhEkstensi: 'Download the extension',
