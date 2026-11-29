@@ -18,7 +18,6 @@ export default defineConfig({
   // Lossless, HTML-aware whitespace removal (Astro 7's default 'jsx' would join words across inline elements).
   compressHTML: true,
   build: { format: 'directory', inlineStylesheets: 'never' },
-  i18n: { defaultLocale: 'en', locales: ['en'], routing: { prefixDefaultLocale: false } },
   devToolbar: { enabled: false },
   integrations: [react()],
   vite: {
