@@ -98,3 +98,7 @@
   color: var(--tinta);
   font-size: 0.9375rem;
 }
+
+/* The closing block's support button: the Ko-fi badge, sized like the buttons beside it. */
+.tombol-kofi { display: inline-block; line-height: 0; }
+.tombol-kofi img { height: 48px; width: auto; }

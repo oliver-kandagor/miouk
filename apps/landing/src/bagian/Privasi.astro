@@ -18,11 +18,11 @@ interface Props {
 const { bahasa } = Astro.props;
 const t = rumah2[bahasa].privasi;
 ---
-<section class="bagian privasi" id="privasi" aria-labelledby="judul-privasi">
+<section class="bagian privasi" id="privacy" aria-labelledby="judul-privacy">
   <div class="isi privasi-panel">
     <div class="privasi-kiri">
     <header class="bagian-kepala">
-      <h2 id="judul-privasi">{t.judul}</h2>
+      <h2 id="judul-privacy">{t.judul}</h2>
       <p>{t.intro}</p>
       <p class="privasi-tautan">
         <a class="tautan" href={PRIVASI_APLIKASI[bahasa]}>{t.tautan.privasi}</a>

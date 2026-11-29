@@ -36,7 +36,7 @@ export const rumah2 = {
         judul: 'Alamat yang dihubungi Miouk',
         isi: [
           { host: 'somas.ouk.ac.ke', ket: 'Data akunmu sendiri, hanya dibaca.' },
-          { host: 'ikrar06.github.io', ket: 'Pengaturan jarak jauh dan info versi baru. Tanpa data apa pun tentangmu.' },
+          { host: 'ouk.ac.ke', ket: 'Kalender akademik resmi. Tanpa data apa pun tentangmu.' },
         ],
       },
       izin: {
@@ -151,7 +151,7 @@ export const rumah2 = {
         judul: 'The addresses Miouk contacts',
         isi: [
           { host: 'somas.ouk.ac.ke', ket: 'Your own account, read only.' },
-          { host: 'ikrar06.github.io', ket: 'Remote settings and news of a new version. Nothing about you.' },
+          { host: 'ouk.ac.ke', ket: 'The university’s own academic calendar. Nothing about you.' },
         ],
       },
       izin: {

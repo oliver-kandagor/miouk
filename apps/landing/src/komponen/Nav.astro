@@ -19,11 +19,11 @@ const { bahasa } = Astro.props;
 const t = teks[bahasa].nav;
 const rumah = pathRumah(bahasa);
 const tautan = [
-  { href: `${rumah}#fitur`, teks: t.fitur },
-  { href: `${rumah}#privasi`, teks: t.privasi },
-  { href: `${rumah}#pasang`, teks: t.pasang },
+  { href: `${rumah}#features`, teks: t.fitur },
+  { href: `${rumah}#privacy`, teks: t.privasi },
+  { href: `${rumah}#install`, teks: t.pasang },
   { href: pathPakai(bahasa), teks: t.panduan },
-  { href: `${rumah}#tanya`, teks: t.tanya },
+  { href: `${rumah}#faq`, teks: t.tanya },
 ];
 ---
 <header class="nav">
@@ -37,7 +37,7 @@ const tautan = [
         <MatahariIkon className="ikon-tema ikon-tema--terang" />
         <BulanIkon className="ikon-tema ikon-tema--gelap" />
       </button>
-      <a class="tombol tombol--kedua tombol--kecil nav-pasang" href={`${rumah}#pasang`}>{t.tombolPasang}</a>
+      <a class="tombol tombol--kedua tombol--kecil nav-pasang" href={`${rumah}#install`}>{t.tombolPasang}</a>
       <button class="nav-kecil nav-menu" type="button" popovertarget="menu-hp" aria-label={t.menu}><MenuIkon /></button>
     </div>
   </nav>

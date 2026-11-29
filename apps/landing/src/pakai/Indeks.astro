@@ -16,18 +16,18 @@ const { bahasa } = Astro.props;
 const t = pakai[bahasa];
 const i = t.indeks;
 const daftar = [
-  { id: 'fungsi', judul: i.fungsi.judul },
-  { id: 'sumber', judul: i.sumber.judul },
-  { id: 'tidak', judul: i.tidak.judul },
-  { id: 'sikola', judul: i.sikola.judul },
-  { id: 'fitur', judul: i.pilih.judul },
+  { id: 'purpose', judul: i.fungsi.judul },
+  { id: 'sources', judul: i.sumber.judul },
+  { id: 'never', judul: i.tidak.judul },
+  { id: 'somas', judul: i.sikola.judul },
+  { id: 'features', judul: i.pilih.judul },
 ];
 ---
 <TataPakai bahasa={bahasa} aplikasi={null} judul={i.judul} kenapa={i.kenapa} deskripsi={i.deskripsi} daftar={daftar}>
-  <section class="pakai-bagian" id="fungsi" aria-labelledby="judul-fungsi">
+  <section class="pakai-bagian" id="purpose" aria-labelledby="judul-purpose">
     <div class="pakai-teks">
       <div class="pakai-kepala">
-        <h2 id="judul-fungsi">{i.fungsi.judul}</h2>
+        <h2 id="judul-purpose">{i.fungsi.judul}</h2>
       </div>
       <div class="pakai-uraian">
         {i.fungsi.isi.map((p) => <p>{p}</p>)}
@@ -38,9 +38,9 @@ const daftar = [
     </div>
   </section>
 
-  <section class="pakai-bagian" id="sumber" aria-labelledby="judul-sumber">
+  <section class="pakai-bagian" id="sources" aria-labelledby="judul-sources">
     <div class="pakai-teks">
-      <h2 id="judul-sumber">{i.sumber.judul}</h2>
+      <h2 id="judul-sources">{i.sumber.judul}</h2>
       <p>{i.sumber.isi}</p>
     </div>
     <ul class="pakai-sumber" role="list">
@@ -61,10 +61,10 @@ const daftar = [
     </ul>
   </section>
 
-  <section class="pakai-bagian" id="tidak" aria-labelledby="judul-tidak">
+  <section class="pakai-bagian" id="never" aria-labelledby="judul-never">
     <div class="pakai-teks">
       <div class="pakai-kepala">
-        <h2 id="judul-tidak">{i.tidak.judul}</h2>
+        <h2 id="judul-never">{i.tidak.judul}</h2>
       </div>
       <ul class="pakai-bisa">
         {i.tidak.daftar.map((x) => <li>{x}</li>)}
@@ -72,7 +72,7 @@ const daftar = [
     </div>
   </section>
 
-  {([['sikola', i.sikola, [i.sikola.isi]]] as const).map(([id, b, isi]) => (
+  {([['somas', i.sikola, [i.sikola.isi]]] as const).map(([id, b, isi]) => (
     <section class="pakai-bagian" id={id} aria-labelledby={`judul-${id}`}>
       <div class="pakai-teks">
         <h2 id={`judul-${id}`}>{b.judul}</h2>
@@ -92,9 +92,9 @@ const daftar = [
     </section>
   ))}
 
-  <section class="pakai-bagian" id="fitur" aria-labelledby="judul-fitur">
+  <section class="pakai-bagian" id="features" aria-labelledby="judul-features">
     <div class="pakai-teks">
-      <h2 id="judul-fitur">{i.pilih.judul}</h2>
+      <h2 id="judul-features">{i.pilih.judul}</h2>
       <p>{i.pilih.isi}</p>
     </div>
     <ul class="pakai-pilih" role="list">

@@ -38,8 +38,8 @@ interface Props {
   tanpaStatus?: boolean;
 }
 const { jenis, bahasa, tema = 'auto', class: kelas = '', sizes = '100vw', muat = 'eager', tanpaStatus = false } = Astro.props;
-const files = import.meta.glob<string>('../assets/bingkai/*.{webp,png}', { eager: true, query: '?url', import: 'default' });
-const url = (name: string) => files[`../assets/bingkai/${name}`]!;
+// The frames sit in public/bingkai, so the same address works under `astro dev` and in the build.
+const url = (name: string) => `/bingkai/${name}`;
 type Berkas = { width: number; height: number; webp: string; png: string };
 const b = bingkai.bingkai;
 const geo = jenis === 'laptop' ? b.macbook : b['iphone-terang'];
@@ -69,7 +69,7 @@ const terbesar = lapis[0]!.berkas[0]!;
   <div class="perangkat-layar" data-theme={theme} style={`left: ${L.left}%; top: ${L.top}%; width: ${L.width}%; height: ${L.height}%`}>
     <div class="perangkat-isi" data-skala={`${geo.pt.width}x${geo.pt.height}`} style={`--pt-w: ${geo.pt.width}px; --pt-h: ${geo.pt.height}px`}>
       <slot>
-        <iframe src={`/layar/${bahasa}/${jenis}/${tema}/`} title={judul} loading={muat} tabindex="-1" inert style={`top: ${atas}px; height: ${geo.pt.height - atas - bawah}px`}></iframe>
+        <iframe src={`/screens/${bahasa}/${jenis}/${tema}/`} title={judul} loading={muat} tabindex="-1" inert style={`top: ${atas}px; height: ${geo.pt.height - atas - bawah}px`}></iframe>
       </slot>
     </div>
   </div>

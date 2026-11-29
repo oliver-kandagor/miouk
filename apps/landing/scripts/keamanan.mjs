@@ -14,7 +14,7 @@
 // the apps' components set sizes and positions in them); images from here or
 // data:; connect-src 'self' (the visit counter's one request, to this site). Every
 // address is this site's own, so there is nothing to upgrade. The device
-// screens (/layar/) may be framed by this site only; every other page by no
+// screens (/screens/) may be framed by this site only; every other page by no
 // one. No referrer, no sniffing, every unused browser feature off.
 //
 //   node apps/landing/scripts/keamanan.mjs [--dist=<folder>] [--headers]

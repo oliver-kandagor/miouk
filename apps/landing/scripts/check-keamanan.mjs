@@ -52,14 +52,14 @@ if (adaHeaders) {
   });
   const blok = (pola) => h.split(/\n(?=\/)/).find((b) => b.startsWith(pola)) ?? '';
   const semuaBlok = blok('/*\n');
-  const layar = blok('/layar/*\n');
+  const layar = blok('/screens/*\n');
   for (const [syarat, ada] of [
     ["frame-ancestors 'none' untuk semua halaman", semuaBlok.includes("frame-ancestors 'none'")],
     ['X-Frame-Options: DENY', semuaBlok.includes('X-Frame-Options: DENY')],
     ['Referrer-Policy: no-referrer', semuaBlok.includes('Referrer-Policy: no-referrer')],
     ['X-Content-Type-Options: nosniff', semuaBlok.includes('X-Content-Type-Options: nosniff')],
     ['Permissions-Policy', semuaBlok.includes('Permissions-Policy: ')],
-    ["frame-ancestors 'self' untuk /layar/*", layar.includes("frame-ancestors 'self'") && layar.includes('! Content-Security-Policy')],
+    ["frame-ancestors 'self' untuk /screens/*", layar.includes("frame-ancestors 'self'") && layar.includes('! Content-Security-Policy')],
   ]) if (!ada) masalah.push(`_headers: ${syarat} tidak ada`);
 }
 if (masalah.length) {

@@ -29,7 +29,7 @@ const kelompok = [
     tautan: [
       { href: pathPasang(bahasa), teks: t.tautan.pasang },
       { href: pathPakai(bahasa), teks: pakai[bahasa].kaki },
-      { href: `${rumah}#privasi`, teks: t.tautan.privasi },
+      { href: `${rumah}#privacy`, teks: t.tautan.privasi },
     ],
   },
   {
@@ -80,7 +80,7 @@ const [sebelumNama, sesudahNama] = t.pembuat(PEMBUAT).split(PEMBUAT);
         <p>{sebelumNama}<a class="kaki-nama" href={PROFIL}>{PEMBUAT}</a>{sesudahNama}</p>
       </div>
       <p class="kaki-bahasa">
-        <a class="kaki-kofi" href={KOFI}><KofiIkon className="kaki-kofi-ikon" />{t.tautan.traktir}</a>
+        <a class="kaki-kofi" href={KOFI}><img src="/kofi.png" alt={t.tautan.traktir} width="112" height="59" /></a>
       </p>
     </div>
   </div>

@@ -1,4 +1,4 @@
-// A link to one answer (#tanya-..., from the questions' own side, a guide or a
+// A link to one answer (#faq-..., from the questions' own side, a guide or a
 // shared link) opens it, so the answer shows rather than only its question.
 function bukaJawaban(): void {
   const id = decodeURIComponent(location.hash.slice(1));

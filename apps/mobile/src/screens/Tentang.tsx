@@ -6,11 +6,12 @@
 import { useRef } from 'react';
 import { isShownLink, KOFI_URL, REPO_URL } from '@miouk/core/links';
 import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { CoffeeIcon, EyeOffIcon, InfoCircleIcon, ShieldIcon } from '@miouk/ui/dashboard-icons';
+import { EyeOffIcon, InfoCircleIcon, ShieldIcon } from '@miouk/ui/dashboard-icons';
 import { useI18n } from '@miouk/ui/i18n';
 import { ChevronRightIcon } from '@miouk/ui/icons';
 import { Card, GroupCard, IconTile } from '@miouk/ui/mobile/cards';
 import mark from '../assets/miouk-mark.png';
+import kofi from '../assets/kofi.png';
 import { DEV_EVENT } from '../events';
 
 const FACT_ICONS = [ShieldIcon, EyeOffIcon, InfoCircleIcon];
@@ -72,7 +73,7 @@ export function TentangScreen() {
           </a>
         )}
         <a href={KOFI_URL} target="_blank" rel="noopener noreferrer" className={row}>
-          <CoffeeIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <img src={kofi} alt="" width={48} height={25} className="h-6 w-auto shrink-0" />
           <span className="min-w-0 flex-1">{t.support}</span>
           <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
         </a>

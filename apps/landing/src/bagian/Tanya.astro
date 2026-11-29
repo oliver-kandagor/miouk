@@ -22,10 +22,10 @@ const { bahasa } = Astro.props;
 const t = rumah2[bahasa].tanya;
 const os = layarOs[bahasa].android;
 ---
-<section class="bagian tanya" id="tanya" aria-labelledby="judul-tanya">
+<section class="bagian tanya" id="faq" aria-labelledby="judul-faq">
   <div class="isi tanya-isi">
     <div class="tanya-samping">
-      <h2 class="judul-bagian" id="judul-tanya">{t.judul}</h2>
+      <h2 class="judul-bagian" id="judul-faq">{t.judul}</h2>
       <figure class="tanya-gambar">
         <div class="tanya-gambar-hp" role="img" aria-label={t.gambar.label}>
           <Hp layar="redup" kecil>
@@ -35,12 +35,12 @@ const os = layarOs[bahasa].android;
             </div>
           </Hp>
         </div>
-        <figcaption>{t.gambar.teks} <a class="tautan" href="#tanya-peringatan">{t.gambar.tautan}</a></figcaption>
+        <figcaption>{t.gambar.teks} <a class="tautan" href="#faq-peringatan">{t.gambar.tautan}</a></figcaption>
       </figure>
     </div>
     <div class="tanya-daftar">
       {t.daftar.map((q) => (
-        <details class="tanya-item" id={`tanya-${q.id}`}>
+        <details class="tanya-item" id={`faq-${q.id}`}>
           <summary>
             <span>{q.t}</span>
             <ChevronDownIcon className="tanya-panah" aria-hidden="true" />
