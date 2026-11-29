@@ -60,6 +60,21 @@ export async function seedDemo(store: KeyValueStore, now: UnixSeconds): Promise<
   const prefs = (data['global:prefs'] ?? {}) as Record<string, unknown>;
   // ?grades=1: "Tampilkan nilai" on (NEOSIA screenshots).
   data['global:prefs'] = { ...prefs, locale: params.get('lang') ?? prefs.locale ?? 'auto', nickname: params.get('nick') ?? '', ...(params.get('grades') === '1' ? { gradesShown: true } : {}) };
+  // A normal OUK week for the week board (calendar/timetable.ts), so a screenshot shows the grid
+  // with classes in it rather than seven empty days. ?classes=0 keeps it empty.
+  if (params.get('classes') !== '0')
+    data['global:prefs'] = {
+      ...(data['global:prefs'] as object),
+      timetable: [
+        { id: 'd1', name: 'Introduction to Statistics', day: 0, start: '08:00', end: '09:40', room: 'Lab 2', color: 1 },
+        { id: 'd2', name: 'Academic Writing', day: 0, start: '14:00', end: '15:40', room: 'Online', color: 5 },
+        { id: 'd3', name: 'Microeconomics', day: 1, start: '10:00', end: '11:40', room: 'Hall B', color: 4 },
+        { id: 'd4', name: 'Introduction to Statistics', day: 2, start: '08:00', end: '09:40', room: 'Lab 2', color: 1 },
+        { id: 'd5', name: 'Programming Fundamentals', day: 2, start: '16:00', end: '17:40', room: 'Lab 4', color: 2 },
+        { id: 'd6', name: 'Microeconomics', day: 3, start: '13:00', end: '14:40', room: 'Hall B', color: 4 },
+        { id: 'd7', name: 'Programming Fundamentals', day: 4, start: '10:00', end: '11:40', room: 'Lab 4', color: 2 },
+      ],
+    };
   // ?release=available|required: a newer version in the config (M8e E3), synthetic and far above any real build (9.1.0).
   const release = params.get('release');
   if (release === 'available' || release === 'required') {

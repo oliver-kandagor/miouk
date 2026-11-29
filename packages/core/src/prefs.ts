@@ -5,6 +5,7 @@
 
 import type { AnimationPref } from './perf/tier';
 import { DEFAULT_GROUP_FILTER, groupFilterSchema, type GroupFilter } from './calendar/groups';
+import { timetableSchema, type ClassSlot } from './calendar/timetable';
 import { z } from 'zod';
 import type { Locale } from './i18n';
 import { calendarNotifySchema, DEFAULT_CALENDAR_NOTIFY, type CalendarNotifySettings } from './calendar/notify-settings';
@@ -74,6 +75,8 @@ export interface Prefs {
   gradesShown: boolean;
   /** Mobile: how much motion (perf/tier.ts); "auto" follows the detected tier. */
   animation: AnimationPref;
+  /** The student's own weekly classes (calendar/timetable.ts): the board on Kalender reads them. */
+  timetable: ClassSlot[];
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -94,6 +97,7 @@ export const DEFAULT_PREFS: Prefs = {
   refreshReminder: true,
   gradesShown: false,
   animation: 'auto',
+  timetable: [],
 };
 
 const prefsSchema = z.object({
@@ -115,6 +119,7 @@ const prefsSchema = z.object({
   refreshReminder: z.boolean().catch(true),
   gradesShown: z.boolean().catch(false),
   animation: z.enum(['auto', 'full', 'lite']).catch('auto'),
+  timetable: timetableSchema,
 });
 
 export async function readPrefs(store: KeyValueStore): Promise<Prefs> {
