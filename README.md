@@ -9,7 +9,8 @@ a weekly timetable you keep yourself, and reminders that arrive before the deadl
 It never asks for a password, never writes anything to SOMAS, and has no server of its own: what it reads
 stays on the device it was read on.
 
-- Website: <https://github.com/oliver-kandagor/miouk>
+- Website: <https://miouk.vercel.app>
+- Code: <https://github.com/oliver-kandagor/miouk>
 - Support the project: <https://ko-fi.com/its_kanda>
 - Report a problem: <https://github.com/oliver-kandagor/miouk/issues>
 - License: MIT
