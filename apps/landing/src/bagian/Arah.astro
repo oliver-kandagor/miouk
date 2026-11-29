@@ -16,7 +16,6 @@ const { bahasa } = Astro.props;
 const t = pakai[bahasa];
 const tujuan = [
   { href: pathPakai(bahasa), ...t.arah.mulai },
-  { href: pathPakai(bahasa, 'ekstensi'), ...t.indeks.pilih.ekstensi },
   { href: pathPakai(bahasa, 'android'), ...t.indeks.pilih.android },
 ];
 ---

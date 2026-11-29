@@ -26,8 +26,9 @@ interface Props {
 const { bahasa, perangkat, judul, kenapa, deskripsi, ringkas } = Astro.props;
 const t = panduan[bahasa];
 const path = pathPasang(bahasa, perangkat ?? undefined);
-const lain = (['android', 'chrome', 'edge', 'iphone'] as const).filter((p) => p !== perangkat);
-const nama: Record<Perangkat, string> = { android: t.daftar.android.nama, chrome: t.daftar.chrome.nama, edge: t.daftar.edge.nama, iphone: t.daftar.iphone.nama };
+// Miouk is an Android app: there is no other device's guide to point at.
+const lain: readonly Perangkat[] = [];
+const nama: Record<Perangkat, string> = { android: t.daftar.android.nama };
 ---
 <Dasar bahasa={bahasa} judul={`${judul.replace(/\.$/, '')}, Miouk`} deskripsi={deskripsi} path={path}>
   <Nav bahasa={bahasa} path={path} />

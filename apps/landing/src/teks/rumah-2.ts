@@ -229,8 +229,8 @@ export const rumah2 = {
       isi: 'Like a torch, Miouk glows quietly and tells you when there is something you need to do.',
     },
     kaki: {
-      tautan: { pasang: 'How to install', privasi: 'Privacy', kode: 'Source code', lapor: 'Report a problem', rilis: 'What’s new', lisensi: 'License', traktir: 'Buy me a coffee' },
-      tidakResmi: 'Miouk is an unofficial app and is not affiliated with Universitas Hasanuddin.',
+      tautan: { pasang: 'How to install', privasi: 'Privacy', kode: 'Source code', lapor: 'Report a problem', rilis: 'What’s new', lisensi: 'License', traktir: 'Support on Ko-fi' },
+      tidakResmi: 'Miouk is an unofficial app and is not affiliated with the Open University of Kenya.',
       pembuat: (nama: string) => nama,
       bahasa: 'Language',
       label: 'Footer links',

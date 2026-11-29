@@ -59,10 +59,45 @@ async function tambahBaru(store: ReturnType<typeof memoryStore>, bahasa: Bahasa)
 
 /**
  * The sample data in one language (the dates and words follow it). With `baru`,
- * the graded sample tasks that a few guide pages show.
+ * the graded sample tasks that a few guide pages show. The site is English only,
+ * so the demo account's own words are put into English here: the apps' fixtures
+ * still carry the earlier university's Indonesian unit and task names.
  */
 export function dataContoh(bahasa: Bahasa, baru = false): Promise<DashboardData> {
   const kunci = `${bahasa}:${baru}`;
-  if (!siap.has(kunci)) siap.set(kunci, bangun(bahasa, baru));
+  if (!siap.has(kunci)) siap.set(kunci, bangun(bahasa, baru).then(english));
   return siap.get(kunci)!;
+}
+
+/** Unit and task names as an English-speaking OUK student would see them. */
+const NAMA: readonly [RegExp, string][] = [
+  [/^MEKANIKA FLUIDA$/i, 'Fluid Mechanics'],
+  [/^STATISTIKA I$/i, 'Introduction to Statistics'],
+  [/^ETIKA PROFESI DAN KOMUNIKASI BMI$/i, 'Professional Ethics and Communication'],
+  [/^PERENCANAAN WILAYAH$/i, 'Regional Planning'],
+  [/^Praktikum Lapangan Terpadu$/i, 'Field Practical'],
+  [/^Laporan praktikum aliran dalam pipa$/i, 'Lab report: flow in pipes'],
+  [/^Laporan praktikum aliran saluran terbuka$/i, 'Lab report: open-channel flow'],
+  [/^Kuis pekan (\d+)$/i, 'Week $1 quiz'],
+  [/^Logbook pekan (\d+)$/i, 'Week $1 logbook'],
+  [/^Tugas (\d+)$/i, 'Assignment $1'],
+  [/^Modul (\d+): (.*)$/i, 'Module $1: $2'],
+  [/^Latihan soal (.*)$/i, 'Practice: $1'],
+  [/^Analisis kestabilan lereng dengan metode irisan dan perbandingan hasil terhadap perangkat lunak geoteknik bagian (\d+)$/i, 'Slope stability by the method of slices, part $1'],
+];
+
+const englishName = (value: string): string => {
+  for (const [pattern, replacement] of NAMA) if (pattern.test(value)) return value.replace(pattern, replacement);
+  return value;
+};
+
+/** Every string in the sample data that names a unit or a task, translated once at build time. */
+function english(data: DashboardData): DashboardData {
+  const walk = (value: unknown): unknown => {
+    if (typeof value === 'string') return englishName(value);
+    if (Array.isArray(value)) return value.map(walk);
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, walk(v)]));
+    return value;
+  };
+  return walk(data) as DashboardData;
 }

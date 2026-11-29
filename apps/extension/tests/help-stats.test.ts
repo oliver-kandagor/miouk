@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FAQ, HOW_IT_WORKS } from '@miouk/core/help/content';
-import { CREATOR_LINKS, FEEDBACK_FORM_URL, isShownLink, TRAKTEER_URL } from '@miouk/core/links';
+import { CREATOR_LINKS, CREATOR_NAME, FEEDBACK_FORM_URL, isShownLink, KOFI_URL, TRAKTEER_URL } from '@miouk/core/links';
 import { bump, bumpUsage, exportUsage, readUsage, USAGE_COUNTERS, USAGE_KEY } from '@miouk/core/stats/usage';
 import { memoryStore } from './helpers';
 
@@ -44,19 +44,16 @@ describe('help content', () => {
 });
 
 describe('outside links', () => {
-  it('Trakteer, the feedback form and the creator links are set', () => {
-    expect(TRAKTEER_URL).toBe('https://teer.id/krar');
+  it('the tip jar, the feedback form and the creator links are set', () => {
+    expect(TRAKTEER_URL).toBe('https://ko-fi.com/its_kanda');
+    expect(KOFI_URL).toBe('https://ko-fi.com/its_kanda');
     expect(isShownLink(TRAKTEER_URL)).toBe(true);
     // The public short link, never an editor link (leak-rules blocks /edit).
     expect(FEEDBACK_FORM_URL).toBe('https://forms.gle/XsBuWXGHNR4pPTs17');
     expect(isShownLink(FEEDBACK_FORM_URL)).toBe(true);
     expect(isShownLink('')).toBe(false);
-    expect(CREATOR_LINKS.map((l) => [l.id, l.url])).toEqual([
-      ['instagram', 'https://www.instagram.com/krargmprr/'],
-      ['linkedin', 'https://www.linkedin.com/in/ikrargempurtirani/'],
-      ['github', 'https://github.com/Ikrar06'],
-      ['web', 'https://ikrar.dev'],
-    ]);
+    expect(CREATOR_NAME).toBe('Oliver Kandagor');
+    expect(CREATOR_LINKS.map((l) => [l.id, l.url])).toEqual([['github', 'https://github.com/oliver-kandagor']]);
     expect(CREATOR_LINKS.every((l) => isShownLink(l.url))).toBe(true);
     expect(isShownLink('http://contoh.test')).toBe(false);
     expect(isShownLink('')).toBe(false);
