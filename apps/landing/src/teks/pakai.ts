@@ -1,5 +1,5 @@
 // The user guide's words (/panduan/): what Miouk is for, how it connects to
-// SOMAS and NEOSIA, and every feature of the extension and of the Android
+// SOMAS, and every feature of the extension and of the Android
 // app, each beside the app's own screen. Indonesian here; English in
 // pakai-en.ts, the same shape. The facts follow the apps' own help
 // (packages/core/src/help) and their words (packages/core/src/i18n): a
@@ -60,7 +60,6 @@ export interface KataPakai {
     sumber: { judul: string; isi: string; daftar: readonly { nama: string; label: string; isi: string; dapat: readonly string[] }[] };
     tidak: { judul: string; daftar: readonly string[] };
     sikola: { judul: string; isi: string; ekstensi: { nama: string; langkah: readonly string[] }; android: { nama: string; langkah: readonly string[] }; catatan: string };
-    neosia: { judul: string; isi: readonly string[]; ekstensi: { nama: string; langkah: readonly string[] }; android: { nama: string; langkah: readonly string[] }; catatan: string };
     pilih: { judul: string; isi: string; ekstensi: { nama: string; isi: string }; android: { nama: string; isi: string } };
   };
   ekstensi: HalamanPakai;
@@ -80,22 +79,22 @@ export const pakaiId: KataPakai = {
   caraPasang: 'Lihat cara pasang',
   arah: {
     judul: 'Mau tahu cara pakainya?',
-    isi: 'Tiap halaman dijelaskan satu per satu, lengkap dengan layarnya: tugas, presensi, kalender, sampai cara menghubungkan SOMAS dan NEOSIA.',
-    mulai: { nama: 'Miouk itu untuk apa', isi: 'Fungsinya, dari mana datanya, dan cara menghubungkan SOMAS dan NEOSIA.' },
+    isi: 'Tiap halaman dijelaskan satu per satu, lengkap dengan layarnya: tugas, presensi, kalender, sampai cara menghubungkan SOMAS.',
+    mulai: { nama: 'Miouk itu untuk apa', isi: 'Fungsinya, dari mana datanya, dan cara menghubungkan SOMAS.' },
   },
   bantuanTitle: 'Masih bingung?',
   bantuanIsi: 'Tulis pertanyaanmu lewat formulir masukan. Jangan kirim NIM, password, atau nilai.',
   kirimMasukan: 'Kirim masukan',
   indeks: {
     judul: 'Panduan Miouk.',
-    kenapa: 'Miouk itu untuk apa, bagaimana ia terhubung ke SOMAS dan NEOSIA, dan apa saja yang bisa kamu lakukan di tiap halamannya.',
-    deskripsi: 'Panduan lengkap Miouk: fungsinya, cara menghubungkan SOMAS dan NEOSIA, dan tiap fitur di ekstensi browser dan aplikasi Android.',
+    kenapa: 'Miouk itu untuk apa, bagaimana ia terhubung ke SOMAS, dan apa saja yang bisa kamu lakukan di tiap halamannya.',
+    deskripsi: 'Panduan lengkap Miouk: fungsinya, cara menghubungkan SOMAS, dan tiap fitur di ekstensi browser dan aplikasi Android.',
     fungsi: {
       judul: 'Miouk itu untuk apa',
       isi: [
-        'Urusan kuliah di Unhas tersebar: tugas dan presensi di SOMAS, jadwal, KRS, dan nilai di NEOSIA, tanggal ujian di PDF kalender akademik.',
+        'Urusan kuliah di OUK tersebar: tugas dan presensi di SOMAS, tanggal sesi dan ujian di kalender akademik, jadwal kuliah mingguan di catatanmu sendiri.',
         'Miouk membacanya dari akunmu sendiri dan menampilkannya di satu tempat: semua tugas urut tenggat, kabar saat ada materi baru atau tenggat berubah, presensi, dan kalender akademik. Sebelum tenggat lewat, Miouk mengingatkanmu.',
-        'Miouk hanya menampilkan dan mengingatkan. Tugas tetap dikumpulkan di SOMAS, KRS tetap diisi di NEOSIA.',
+        'Miouk hanya menampilkan dan mengingatkan. Tugas tetap dikumpulkan di SOMAS.',
       ],
       gambar: [
         { jenis: 'dasbor', nama: 'ringkasan', ket: 'Ekstensi di laptop: dashboard Miouk, halaman Ringkasan.' },
@@ -107,19 +106,17 @@ export const pakaiId: KataPakai = {
       isi: 'Empat sumber. Semuanya dibaca dari akunmu dan disimpan di perangkatmu saja.',
       daftar: [
         { nama: 'SOMAS', label: 'Wajib', isi: 'Inti Miouk. Terhubung lewat sesi SOMAS-mu, tanpa password.', dapat: ['Tugas dan tenggatnya', 'Materi, tugas, dan pengumuman baru', 'Perubahan tenggat', 'Rekap dan rincian presensi'] },
-        { nama: 'Kalender akademik Unhas', label: 'Otomatis', isi: 'Dari kalender resmi (SK Rektor). Tidak perlu masuk ke mana pun.', dapat: ['Jadwal KRS dan pembayaran UKT', 'Masa kuliah, UTS, dan UAS', 'Libur nasional dan libur semester', 'Wisuda dan KKN'] },
-        { nama: 'NEOSIA', label: 'Opsional', isi: 'Baru aktif kalau kamu nyalakan. Miouk hanya membaca halaman NEOSIA yang kamu buka sendiri.', dapat: ['Jadwal kuliah mingguan', 'Kesiapan KRS', 'Nilai, IPS, dan IPK', 'SKS lulus dan sisa masa studi'] },
-        { nama: 'Sipakamase', label: 'Opsional', isi: 'Baru aktif kalau kamu hubungkan. Kamu masuk di Sipakamase sendiri; Miouk hanya membaca lima halaman MKPK-mu.', dapat: ['SKS kegiatan MKPK yang belum dikonversi', 'MKPK lulus yang belum masuk NEOSIA', 'Pengingat sebelum batas penginputan nilai', 'Kabar saat status kegiatan berubah'] },
+        { nama: 'Kalender akademik OUK', label: 'Otomatis', isi: 'Dari kalender resmi Open University of Kenya. Tidak perlu masuk ke mana pun.', dapat: ['Sesi kuliah dan pendaftaran unit', 'Ujian tengah sesi dan ujian akhir sesi', 'Libur nasional Kenya', 'Wisuda'] },
       ],
     },
     tidak: {
       judul: 'Yang tidak Miouk lakukan',
       daftar: [
-        'Tidak meminta, membaca, atau menyimpan password SOMAS, NEOSIA, maupun Sipakamase.',
-        'Tidak mengubah apa pun di SOMAS, NEOSIA, atau Sipakamase. Miouk hanya membaca.',
-        'Tidak mengumpulkan tugas, tidak mengisi KRS, survei, atau presensi.',
+        'Tidak meminta, membaca, atau menyimpan password SOMAS.',
+        'Tidak mengubah apa pun di SOMAS. Miouk hanya membaca.',
+        'Tidak mengumpulkan tugas, tidak mengisi survei, tidak mengisi presensi.',
         'Tidak mengirim datamu ke server mana pun. Tidak ada iklan dan pelacakan.',
-        'Bukan aplikasi resmi Unhas. Untuk hal penting, tetap cek SOMAS, NEOSIA, dan dokumen resmi kampus.',
+        'Bukan aplikasi resmi Open University of Kenya. Untuk hal penting, tetap cek SOMAS dan dokumen resmi universitas.',
       ],
     },
     sikola: {
@@ -145,44 +142,18 @@ export const pakaiId: KataPakai = {
       },
       catatan: 'Sesi SOMAS punya batas waktu. Kalau Miouk menulis "Masuk lagi ke SOMAS", masuk lagi dengan cara yang sama. Data terakhir tetap tampil.',
     },
-    neosia: {
-      judul: 'Menghubungkan NEOSIA',
-      isi: [
-        'Tambahan, baru aktif kalau kamu nyalakan. Isinya jadwal kuliah, kesiapan KRS, dan nilai.',
-        'Miouk tidak pernah menghubungi NEOSIA. Ia hanya menyalin dari halaman NEOSIA yang sedang kamu buka, dan membuang data pribadi seperti NIM, alamat, kontak, dan nominal pembayaran.',
-      ],
-      ekstensi: {
-        nama: 'Di ekstensi (Chrome atau Edge)',
-        langkah: [
-          'Buka dashboard, lalu Pengaturan, bagian NEOSIA. Nyalakan Hubungkan NEOSIA.',
-          'Baca apa yang disimpan dan apa yang dibuang, lalu pilih Hubungkan. Browser menanyakan izin untuk halaman NEOSIA.',
-          'Miouk membuka beranda NEOSIA. Masuk di sana kalau diminta.',
-          'Buka Beranda dan Kartu Hasil Studi sekali. Datanya masuk saat halaman itu terbuka.',
-        ],
-      },
-      android: {
-        nama: 'Di aplikasi HP',
-        langkah: [
-          'Di Ringkasan, ketuk Hubungkan pada ajakan NEOSIA. Bisa juga dari Lainnya, Pengaturan, NEOSIA.',
-          'Ketuk Masuk NEOSIA, lalu masuk di halaman NEOSIA sendiri. Biasanya cukup sekali.',
-          'Buka halaman yang diminta daftar "Lengkapi data dari NEOSIA", misalnya Beranda dan Kartu Hasil Studi.',
-          'Untuk data terbaru, ketuk Perbarui dari NEOSIA. Miouk hanya membuka halaman NEOSIA itu.',
-        ],
-      },
-      catatan: 'Nilai dan IPK tersembunyi sampai kamu memilih Tampilkan nilai. Putuskan NEOSIA kapan saja, dan semua datanya di Miouk ikut terhapus.',
-    },
     pilih: {
       judul: 'Panduan tiap fitur',
       isi: 'Fiturnya sama, tata letaknya berbeda. Pilih yang kamu pakai.',
-      ekstensi: { nama: 'Ekstensi di laptop', isi: 'Popup, dashboard, tugas, presensi, kabar, kalender, pengingat, dan NEOSIA.' },
-      android: { nama: 'Aplikasi Android dan iPhone', isi: 'Ringkasan, tugas, kalender, presensi, pantau tugas baru, pengingat, dan NEOSIA.' },
+      ekstensi: { nama: 'Ekstensi di laptop', isi: 'Popup, dashboard, tugas, presensi, kalender, dan pengingat.' },
+      android: { nama: 'Aplikasi Android dan iPhone', isi: 'Ringkasan, tugas, kalender, presensi, papan Pekan, pantau tugas baru, dan pengingat.' },
     },
   },
   ekstensi: {
     nama: 'Ekstensi',
     judul: 'Panduan ekstensi Miouk.',
-    kenapa: 'Semua yang bisa kamu lakukan di ekstensi Chrome dan Edge, dari popup sampai NEOSIA.',
-    deskripsi: 'Panduan lengkap ekstensi Miouk untuk Chrome dan Edge: popup, dashboard, tugas, presensi, kabar terbaru, kalender akademik, pengingat, dan NEOSIA.',
+    kenapa: 'Semua yang bisa kamu lakukan di ekstensi Chrome dan Edge, dari popup sampai kalender.',
+    deskripsi: 'Panduan lengkap ekstensi Miouk untuk Chrome dan Edge: popup, dashboard, tugas, presensi, kalender akademik, dan pengingat.',
     bagian: [
       {
         id: 'popup',
@@ -270,25 +241,10 @@ export const pakaiId: KataPakai = {
         catatan: 'Miouk hanya membaca presensi. Mengisi presensi tetap dilakukan di SOMAS.',
       },
       {
-        id: 'kabar',
-        judul: 'Kabar terbaru',
-        isi: [
-          'Miouk mencatat apa yang berubah di mata kuliahmu: materi baru, tugas baru, tenggat yang digeser, nilai atau feedback baru, dan forum serta pengumuman.',
-          'Isi mata kuliah dicek paling sering 6 jam sekali, jadi sebuah kabar bisa muncul beberapa jam setelah dosen mengunggahnya.',
-        ],
-        bisa: [
-          'Menyaring kabar menurut mata kuliah dan jenisnya.',
-          'Klik sebuah kabar untuk membukanya di SOMAS.',
-          'Klik Atur notifikasi untuk memilih jenis kabar yang dikirim sebagai notifikasi.',
-          'Menandai semua kabar sudah dilihat.',
-        ],
-        gambar: [{ jenis: 'dasbor', nama: 'kabar', ket: 'Halaman Kabar terbaru: tugas baru, tenggat berubah, dan materi baru.' }],
-      },
-      {
         id: 'kalender',
         judul: 'Kalender akademik',
         isi: [
-          'Kalender akademik Unhas dan tenggat tugasmu di satu kalender. Tiap kegiatan menyebut sumbernya dan menautkan PDF resminya.',
+          'Kalender akademik OUK dan tenggat tugasmu di satu kalender. Tiap kegiatan menyebut sumbernya, dan tanggal perkiraan ditandai sebagai perkiraan.',
         ],
         bisa: [
           'Berpindah antara tampilan Bulan dan Daftar.',
@@ -296,7 +252,7 @@ export const pakaiId: KataPakai = {
           'Klik sebuah tanggal untuk melihat kegiatan dan tenggat di hari itu.',
           'Melihat sekarang minggu kuliah ke berapa dan berapa hari lagi ke UAS.',
           'Menambahkan kalender umum (Inti S1, Wisuda, Libur nasional) ke Google Kalender, Outlook, atau Apple, supaya muncul juga di HP.',
-          'Klik ikon lonceng untuk mengatur notifikasi KRS, UKT, UTS, UAS, dan batas lainnya.',
+          'Klik ikon lonceng untuk mengatur notifikasi pendaftaran unit, ujian tengah sesi, ujian akhir sesi, dan tanggal penting lainnya.',
         ],
         gambar: [{ jenis: 'dasbor', nama: 'kalender', ket: 'Halaman Kalender: tampilan bulan, kategori, dan kegiatan yang akan datang.' }],
         catatan: 'Kalender langganan hanya berisi tanggal akademik umum, tanpa data pribadimu. Google Kalender memperbaruinya dengan jadwalnya sendiri, bisa sampai sehari.',
@@ -313,38 +269,11 @@ export const pakaiId: KataPakai = {
           'Menyalakan ringkasan pagi: satu notifikasi berisi tugas hari itu, pada jam yang kamu pilih.',
           'Dari notifikasinya langsung: Tunda atau Tandai selesai.',
           'Memilih jenis kabar yang diberitahukan: materi dan tugas baru, perubahan tenggat, nilai dan feedback, forum dan pengumuman.',
-          'Memilih tanggal kalender akademik yang diingatkan: KRS, UKT, UTS, UAS, dan batas lainnya.',
+          'Memilih tanggal kalender akademik yang diingatkan: pendaftaran unit, ujian, dan tanggal penting lainnya.',
           'Klik Kirim notifikasi uji untuk memastikan notifikasinya muncul.',
         ],
         gambar: [{ jenis: 'dasbor', nama: 'pengaturan-pengingat', ket: 'Pengaturan pengingat: kapan diingatkan, jam tenang, dan ringkasan pagi.' }],
         catatan: 'Kalau notifikasi uji tidak muncul, nyalakan notifikasi untuk Chrome atau Edge di pengaturan sistem komputermu. Di macOS, tombol Tunda dan Tandai selesai ada di balik tombol Opsi pada notifikasi.',
-      },
-      {
-        id: 'neosia',
-        judul: 'NEOSIA: jadwal, KRS, nilai',
-        isi: [
-          'Tambahan, baru aktif kalau kamu nyalakan di Pengaturan, bagian NEOSIA. Setelah terhubung, menu di kiri bertambah Jadwal dan Nilai.',
-          'Datanya masuk saat kamu membuka halaman NEOSIA sendiri: Beranda, Kartu Hasil Studi, dan KRS. Untuk memperbarui, buka lagi halaman itu.',
-        ],
-        bisa: [
-          'Ringkasan: melihat kuliah hari ini lengkap dengan jam dan ruangnya, paling atas di kartu Tugas.',
-          'Ringkasan: membaca Kesiapan KRS, yaitu kapan pengisian dibuka, status pembayaran, survei, sisa kuota SKS, status KRS, dan dosen PA.',
-          'Ringkasan: melihat kartu Studi berisi SKS lulus dan IPK. IPK tersembunyi sampai kamu memilih Tampilkan.',
-          'Jadwal: melihat jadwal kuliah per pekan, lalu klik sebuah kelas untuk melihat dosen dan ruangnya.',
-          'Jadwal: mengunduh berkas kalender untuk dimasukkan ke Google Kalender. Hari libur dan minggu UTS sudah dilewati.',
-          'Mata kuliah: menghubungkan kelas NEOSIA ke mata kuliah SOMAS yang sama, supaya nama dan warnanya ikut.',
-          'Nilai: melihat IPK resmi dari NEOSIA, SKS lulus, sisa masa studi, grafik IPS tiap semester, dan transkrip per semester.',
-          'Nilai: melihat daftar mata kuliah yang bisa diperbaiki, dan mencoba Simulasi IPK.',
-          'Pengaturan: menyalakan mode privasi untuk menyamarkan nama, nilai, IPK, dan persentase presensi, misalnya sebelum membuat tangkapan layar.',
-          'Pengaturan: Putuskan dan hapus data untuk menghapus semua data NEOSIA dan mencabut izinnya.',
-        ],
-        gambar: [
-          { jenis: 'dasbor', nama: 'neosia-pengaturan', ket: 'Pengaturan NEOSIA: tombol Hubungkan NEOSIA dan daftar halaman yang perlu dibuka.' },
-          { jenis: 'dasbor', nama: 'neosia-ringkasan', ket: 'Ringkasan dengan NEOSIA terhubung: Kesiapan KRS dan kuliah hari ini.' },
-          { jenis: 'dasbor', nama: 'neosia-jadwal', ket: 'Halaman Jadwal: kuliah tiap hari dalam satu pekan.' },
-          { jenis: 'dasbor', nama: 'neosia-nilai', ket: 'Halaman Nilai, dengan nilai masih tersembunyi: grafik IPS dan transkrip.' },
-        ],
-        catatan: 'Kesiapan KRS dan Simulasi IPK adalah alat bantu, bukan keputusan. Miouk tidak mengisi KRS dan tidak memantau kuota kelas. Selalu konfirmasi ke dosen PA atau KPS.',
       },
       {
         id: 'pengaturan',
@@ -406,8 +335,8 @@ export const pakaiId: KataPakai = {
   android: {
     nama: 'Android dan iPhone',
     judul: 'Panduan aplikasi HP.',
-    kenapa: 'Semua yang bisa kamu lakukan di aplikasi Miouk untuk Android dan iPhone, dari Ringkasan sampai NEOSIA. Yang berbeda di iPhone ditandai di bagiannya.',
-    deskripsi: 'Panduan lengkap aplikasi Miouk untuk Android dan iPhone: ringkasan, tugas, kalender akademik, presensi, kabar terbaru, pantau tugas baru, pengingat, dan NEOSIA.',
+    kenapa: 'Semua yang bisa kamu lakukan di aplikasi Miouk untuk Android dan iPhone, dari Ringkasan sampai papan Pekan. Yang berbeda di iPhone ditandai di bagiannya.',
+    deskripsi: 'Panduan lengkap aplikasi Miouk untuk Android dan iPhone: ringkasan, tugas, kalender akademik, presensi, papan Pekan, pantau tugas baru, dan pengingat.',
     bagian: [
       {
         id: 'ringkasan',
@@ -448,12 +377,12 @@ export const pakaiId: KataPakai = {
       {
         id: 'kalender',
         judul: 'Kalender akademik',
-        isi: ['Kalender akademik Unhas dan tenggat tugasmu. Tanggalnya dari kalender resmi, dan tiap kegiatan menyebut sumbernya.'],
+        isi: ['Kalender akademik OUK dan tenggat tugasmu. Tanggalnya dari kalender resmi, dan tiap kegiatan menyebut sumbernya.'],
         bisa: [
           'Melihat kegiatan berikutnya, hitung mundurnya, dan sekarang minggu kuliah ke berapa.',
           'Berpindah antara tampilan Daftar dan Bulan.',
           'Mengetuk kategori untuk menyaring: Akademik, Ujian, Administrasi, Libur, dan lainnya.',
-          'Mengetuk ikon lonceng untuk memilih tanggal yang diingatkan: KRS, UKT, UTS, UAS, dan batas lainnya.',
+          'Mengetuk ikon lonceng untuk memilih tanggal yang diingatkan: pendaftaran unit, ujian, dan tanggal penting lainnya.',
           'Menambahkan kalender umum ke Google Kalender, atau di iPhone juga ke Kalender iPhone, dari bagian "Tambahkan ke kalendermu".',
         ],
         gambar: [{ jenis: 'hp', nama: 'kalender', ket: 'Tab Kalender: hitung mundur ke UAS dan daftar kegiatan.' }],
@@ -480,23 +409,12 @@ export const pakaiId: KataPakai = {
         bisa: [
           'Kabar terbaru: apa yang berubah di mata kuliahmu.',
           'Mata kuliah: memilih yang dipantau, mengganti nama dan warnanya.',
-          'Pengaturan: pengingat, pemantauan, tampilan, NEOSIA, dan data.',
+          'Pengaturan: pengingat, pemantauan, tampilan, dan data.',
           'Bantuan: pertanyaan yang sering muncul, bisa dicari.',
           'Tentang dan Privasi: versi aplikasi dan apa yang disimpan.',
-          'Jadwal dan Nilai muncul di sini setelah NEOSIA terhubung.',
+          'Papan Pekan ada di tab Kalender, berisi unit yang kamu tambahkan sendiri.',
         ],
         gambar: [{ jenis: 'hp', nama: 'lainnya', ket: 'Tab Lainnya: Kabar terbaru, Mata kuliah, Pengaturan, Bantuan, Tentang, dan Privasi.' }],
-      },
-      {
-        id: 'kabar',
-        judul: 'Kabar terbaru',
-        isi: ['Buka dari Lainnya. Miouk mencatat materi baru, tugas baru, tenggat yang digeser, nilai atau feedback baru, dan forum serta pengumuman.'],
-        bisa: [
-          'Menyaring kabar menurut jenis dan mata kuliah.',
-          'Mengetuk sebuah kabar untuk membukanya di SOMAS.',
-          'Menandai semua kabar sudah dilihat.',
-        ],
-        gambar: [{ jenis: 'hp', nama: 'kabar', ket: 'Kabar terbaru: tugas baru, tenggat berubah, dan nilai baru.' }],
       },
       {
         id: 'mata-kuliah',
@@ -538,28 +456,6 @@ export const pakaiId: KataPakai = {
           'Memilih tanggal kalender akademik yang diingatkan.',
         ],
         catatan: 'Kalau pengingat tidak muncul, pastikan notifikasi Miouk diizinkan di Pengaturan HP. Waktunya bisa bergeser beberapa menit karena Android menghemat baterai.',
-      },
-      {
-        id: 'neosia',
-        judul: 'NEOSIA: jadwal, KRS, nilai',
-        isi: [
-          'Tambahan, baru aktif kalau kamu nyalakan. Setelah terhubung, Ringkasan bertambah Kesiapan KRS, dan Lainnya bertambah Jadwal dan Nilai.',
-          'Datanya masuk saat kamu membuka halaman NEOSIA lewat Miouk, dan disimpan terenkripsi di HP ini.',
-        ],
-        bisa: [
-          'Ringkasan: membaca Kesiapan KRS, yaitu kapan pengisian dibuka, status pembayaran, survei, sisa kuota SKS, status KRS, dan dosen PA.',
-          'Jadwal: melihat kuliah tiap hari lengkap dengan jam dan ruangnya.',
-          'Nilai: melihat IPK, grafik IPS tiap semester, transkrip, dan Simulasi IPK, setelah kamu menyalakan Tampilkan nilai di Pengaturan.',
-          'Mengetuk Perbarui dari NEOSIA untuk mengambil data terbaru.',
-          'Menyalakan mode privasi untuk menyamarkan nama, nilai, dan persentase presensi di layar.',
-          'Putuskan NEOSIA di Pengaturan untuk menghapus semua data dan sesi NEOSIA di HP ini.',
-        ],
-        gambar: [
-          { jenis: 'hp', nama: 'neosia-ringkasan', ket: 'Ringkasan dengan NEOSIA terhubung: Kesiapan KRS.' },
-          { jenis: 'hp', nama: 'neosia-jadwal', ket: 'Jadwal: kuliah tiap hari dengan jam dan ruangnya.' },
-          { jenis: 'hp', nama: 'neosia-nilai', ket: 'Nilai tersembunyi sampai kamu menyalakannya di Pengaturan.' },
-        ],
-        catatan: 'Kesiapan KRS dan Simulasi IPK adalah alat bantu, bukan keputusan. Miouk tidak mengisi KRS. Selalu konfirmasi ke dosen PA atau KPS.',
       },
       {
         id: 'keamanan',

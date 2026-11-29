@@ -368,6 +368,7 @@ export const dashEn: DashMessages = {
     license: "Miouk's code is MIT licensed.",
     links: { instagram: 'Instagram', linkedin: 'LinkedIn', github: 'GitHub', web: 'Portfolio' },
     privacy: 'Privacy policy',
+    support: 'Support Miouk on Ko-fi',
     behindTitle: 'Behind Miouk',
     behindBody: 'Miouk was built between classes by a student at the Open University of Kenya who got tired of opening SOMAS just to check deadlines.',
     signature: (name) => `${name} · Open University of Kenya`,

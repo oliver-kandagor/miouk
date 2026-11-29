@@ -4,11 +4,12 @@
 // language, the full "unofficial" sentence, the sample-data note, and the
 // maker's name in one small line. The tip jar sits among the other links, the
 // same weight as them (TETAP).
-import flame from '../../../extension/assets/brand/flame-full.svg?url';
-import { LISENSI, MASUKAN, PEMBUAT, PROFIL, REPO, TRAKTEER, pathLain, pathPakai, pathPasang, pathRumah, pathYangBaru } from '../data/alamat';
+import flame from '../assets/brand/miouk-logo.svg?url';
+import { KOFI, LISENSI, MASUKAN, PEMBUAT, PROFIL, REPO, pathPakai, pathPasang, pathRumah, pathYangBaru } from '../data/alamat';
 import { pakai } from '../teks/pakai-semua';
 import { rumah2 } from '../teks/rumah-2';
 import { teks, type Bahasa } from '../teks';
+import { KofiIkon } from '../komponen/ikon';
 import '../styles/bagian/kaki.css';
 
 interface Props {
@@ -45,13 +46,12 @@ const kelompok = [
     judul: t.kelompok.bantuan,
     tautan: [
       { href: MASUKAN, teks: t.tautan.lapor },
-      { href: TRAKTEER, teks: t.tautan.traktir },
+      { href: KOFI, teks: t.tautan.traktir },
     ],
   },
 ];
 // The maker's line, with only the name as the link.
 const [sebelumNama, sesudahNama] = t.pembuat(PEMBUAT).split(PEMBUAT);
-const lain = bahasa === 'en' ? 'id' : 'en';
 ---
 <footer class="kaki">
   <div class="isi">
@@ -80,8 +80,7 @@ const lain = bahasa === 'en' ? 'id' : 'en';
         <p>{sebelumNama}<a class="kaki-nama" href={PROFIL}>{PEMBUAT}</a>{sesudahNama}</p>
       </div>
       <p class="kaki-bahasa">
-        <span>{t.bahasa}</span>
-        <a href={pathLain(path, bahasa)} hreflang={lain} lang={lain}>{teks[bahasa].nav.bahasaLain}</a>
+        <a class="kaki-kofi" href={KOFI}><KofiIkon className="kaki-kofi-ikon" />{t.tautan.traktir}</a>
       </p>
     </div>
   </div>

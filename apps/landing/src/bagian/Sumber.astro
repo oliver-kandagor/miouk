@@ -1,8 +1,8 @@
 ---
-// "Where does it come from?" (brief 6.4): four sources into one (Sipakamase since 1.1.0). Each says
-// what is read; NEOSIA as it is (read only while the student has it open,
-// off until turned on). Thin whole lines, names as words, no logos.
-import flame from '../../../extension/assets/brand/flame-full.svg?url';
+// "Where does it come from?" (brief 6.4): two sources into one, SOMAS and OUK's
+// own academic calendar. Each says what is read. Thin whole lines, names as
+// words, no logos.
+import flame from '../assets/brand/miouk-logo.svg?url';
 import { rumah } from '../teks/rumah';
 import type { Bahasa } from '../teks';
 import '../styles/bagian/sumber.css';
@@ -12,7 +12,7 @@ interface Props {
 }
 const { bahasa } = Astro.props;
 const t = rumah[bahasa].sumber;
-const sumber = [t.sikola, t.neosia, t.sipakamase, t.kalender];
+const sumber = [t.sikola, t.kalender];
 // One line from each row's middle to the Miouk card's (y 150 of 300), as many as there are sources.
 const garis = sumber.map((_, i) => {
   const y = Math.round(((i + 0.5) * 300) / sumber.length);

@@ -1,8 +1,7 @@
 // The screens the user guide shows, by name.
 //
 // Dashboard (/layar/<bahasa>/dasbor/<name>/auto/): which page of the extension's
-// dashboard, a detail to open on it (a task, a course, a settings section),
-// whether the sample data has the optional NEOSIA module connected, and
+// dashboard, a detail to open on it (a task, a course, a settings section), and
 // whether the page comes alive in the browser ("hidup"). A page is drawn at
 // build time and stays a picture; only the ones with drop-downs or an opened
 // detail are hydrated, because those show nothing until the page's own code
@@ -19,13 +18,12 @@ type Rincian = 'tugas' | 'nilai' | 'presensi' | string;
 interface Dasbor {
   halaman: HalamanDasbor;
   rincian?: Rincian;
-  neosia?: boolean;
   hidup?: boolean;
   /** The element (by id) the page is scrolled to, for a part further down. */
   ke?: string;
   /** The window's height in points, for a page shorter than a laptop screen (800): no empty band under it. */
   tinggi?: number;
-  /** The "Yang baru" page's sample data (contoh.ts tambahBaru): graded tasks, an own task, Sipakamase. */
+  /** The "baru" sample data (contoh.ts tambahBaru): graded tasks and an own task. */
   baru?: boolean;
 }
 
@@ -40,19 +38,13 @@ export const LAYAR_DASBOR = {
   'mata-kuliah': { halaman: 'mata-kuliah', tinggi: 600 },
   presensi: { halaman: 'presensi', tinggi: 600 },
   'presensi-rincian': { halaman: 'presensi', rincian: 'presensi', tinggi: 710 },
-  kabar: { halaman: 'kabar', hidup: true, tinggi: 620 },
   kalender: { halaman: 'kalender' },
   pengaturan: { halaman: 'pengaturan', hidup: true },
   'pengaturan-pengingat': { halaman: 'pengaturan', hidup: true, ke: 'set-pengingat' },
   // Short, so the page can scroll far enough to put Data at the top (it is near the page's end).
   'pengaturan-data': { halaman: 'pengaturan', hidup: true, ke: 'set-data', tinggi: 520 },
-  'neosia-ringkasan': { halaman: 'ringkasan', neosia: true },
-  'neosia-jadwal': { halaman: 'jadwal', neosia: true },
-  'neosia-nilai': { halaman: 'nilai', neosia: true },
-  'neosia-pengaturan': { halaman: 'pengaturan', neosia: true, hidup: true, ke: 'set-neosia' },
-  // "Yang baru di Miouk" (1.1.0).
+  // Graded sample tasks.
   'baru-nilai': { halaman: 'tugas', rincian: 'nilai', hidup: true, baru: true },
-  'baru-sipakamase': { halaman: 'ringkasan', neosia: true, baru: true, ke: 'mkpk' },
   'baru-sendiri': { halaman: 'tugas', hidup: true, baru: true, tinggi: 560 },
 } as const satisfies Record<string, Dasbor>;
 export type LayarDasbor = keyof typeof LAYAR_DASBOR;
@@ -61,7 +53,6 @@ export const dasbor = (nama: LayarDasbor): Dasbor => LAYAR_DASBOR[nama];
 interface Hp {
   layar: ScreenName;
   rincian?: Rincian;
-  neosia?: boolean;
   baru?: boolean;
 }
 
@@ -69,17 +60,12 @@ export const LAYAR_HP = {
   ringkasan: { layar: 'ringkasan' },
   presensi: { layar: 'presensi' },
   'presensi-rincian': { layar: 'presensi', rincian: 'presensi' },
-  kabar: { layar: 'kabar' },
   tugas: { layar: 'tugas' },
   'tugas-rincian': { layar: 'tugas', rincian: 'tugas' },
   kalender: { layar: 'kalender' },
   lainnya: { layar: 'lainnya' },
   'mata-kuliah': { layar: 'mata-kuliah' },
   pengaturan: { layar: 'pengaturan' },
-  'neosia-ringkasan': { layar: 'ringkasan', neosia: true },
-  'neosia-lainnya': { layar: 'lainnya', neosia: true },
-  'neosia-jadwal': { layar: 'jadwal', neosia: true },
-  'neosia-nilai': { layar: 'nilai', neosia: true },
   'baru-tugas': { layar: 'tugas', baru: true },
 } as const satisfies Record<string, Hp>;
 export type LayarHpNama = keyof typeof LAYAR_HP;

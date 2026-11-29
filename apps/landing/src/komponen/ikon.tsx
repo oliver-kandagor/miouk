@@ -170,3 +170,11 @@ export const UnduhPanahIkon = (p: IconProps) => (
     <path d="M208.49,152.49l-72,72a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L116,187V40a12,12,0,0,1,24,0V187l51.51-51.52a12,12,0,0,1,17,17Z" />
   </IconBase>
 );
+
+/** A coffee cup with steam: the tip jar (Ko-fi), drawn here in Phosphor's bold weight. */
+export const KofiIkon = (p: IconProps) => (
+  <IconBase {...p}>
+    <path d="M96 96h112v64a56 56 0 0 1-112 0zm112 0h16a40 40 0 0 1 0 80h-16M88 248h136" fill="none" stroke="currentColor" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M152 60c-12-8-12-18 0-26 12 8 12 18 0 26" fill="currentColor" />
+  </IconBase>
+);

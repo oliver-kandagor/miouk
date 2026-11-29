@@ -375,6 +375,7 @@ export const dashId = {
     license: 'Kode Miouk berlisensi MIT.',
     links: { instagram: 'Instagram', linkedin: 'LinkedIn', github: 'GitHub', web: 'Portofolio' },
     privacy: 'Kebijakan privasi',
+    support: 'Dukung Miouk lewat Ko-fi',
     behindTitle: 'Di balik Miouk',
     behindBody: 'Miouk dibuat di sela kuliah oleh seorang mahasiswa OUK yang capek bolak-balik membuka SOMAS hanya untuk mengecek tenggat.',
     /** The maker's name appears only here, at 13 and muted, never as a title. */
