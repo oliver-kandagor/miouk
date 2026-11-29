@@ -6,6 +6,8 @@ import { dataContoh } from '../../../../layar/contoh';
 import { BAHASA, teks, type Bahasa } from '../../../../teks';
 import '../../../../styles/layar-laptop.css';
 
+export const prerender = true;
+
 export function getStaticPaths() {
   return BAHASA.flatMap((bahasa) => ['auto', 'terang', 'gelap'].map((tema) => ({ params: { bahasa, tema } })));
 }

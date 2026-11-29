@@ -9,6 +9,8 @@ import bingkai from '../../../../data/bingkai.json';
 import { BAHASA, teks, type Bahasa } from '../../../../teks';
 import '../../../../styles/layar-penuh.css';
 
+export const prerender = true;
+
 export function getStaticPaths() {
   return BAHASA.flatMap((bahasa) => ['terang', 'gelap'].map((tema) => ({ params: { bahasa, tema } })));
 }
