@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/:path((?!layar/).*)",
+      "source": "/:path((?!screens/).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "source": "/layar/(.*)",
+      "source": "/screens/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
