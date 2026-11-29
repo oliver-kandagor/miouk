@@ -163,7 +163,7 @@ export function WeekBoard({ tasks, onAddClass, onEditClass }: { tasks: readonly 
                     {b.dayLong[sel.weekday]} · <span className="tabular-nums">{sel.time}</span>
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full bg-m-card px-2 py-0.5 text-m11 font-semibold">{sel.kind === 'class' ? b.classTag : b.taskTag}</span>
+                <span className="shrink-0 rounded-full bg-m-card px-2 py-1 text-m11 font-semibold">{sel.kind === 'class' ? b.classTag : b.taskTag}</span>
               </div>
               <div className="flex items-center gap-2 text-m12 text-muted-foreground">
                 {sel.kind === 'class' ? (
@@ -224,12 +224,12 @@ function BoardTile({ block, selected, onPress }: { block: BoardBlock; selected: 
       type="button"
       onClick={onPress}
       aria-label={`${block.title}, ${block.time}`}
-      className="m-press flex min-h-[42px] flex-col justify-between rounded-[6px] p-1.5 text-left outline-none focus-ring:ring-2 focus-ring:ring-focus"
+      className="m-press flex min-h-[42px] flex-col justify-between rounded-[6px] p-2 text-left outline-none focus-ring:ring-2 focus-ring:ring-focus"
       style={{ background: tintBg(tint, 20), color: edge, boxShadow: selected ? `inset 0 0 0 1.5px ${edge}` : undefined }}
     >
       <span className="flex items-start justify-between gap-1">
         <span className="truncate text-m11 font-semibold leading-none">{shortName(block.title)}</span>
-        <span className={`mt-0.5 size-1.5 shrink-0 rounded-full ${block.kind === 'task' ? 'bg-current' : 'opacity-0'}`} aria-hidden="true" />
+        <span className={`mt-1 size-1.5 shrink-0 rounded-full ${block.kind === 'task' ? 'bg-current' : 'opacity-0'}`} aria-hidden="true" />
       </span>
       <span className="truncate text-m11 leading-none tabular-nums">{block.time.split('–')[0]}</span>
     </button>
