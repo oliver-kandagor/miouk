@@ -1,4 +1,4 @@
-// Splits a sentence so that words with a hyphen ("Unhas-mu") can be kept whole
+// Splits a sentence so that words with a hyphen ("SOMAS-mu") can be kept whole
 // (class "utuh"): a browser may otherwise break the line right after the hyphen.
 export interface Potong {
   teks: string;
