@@ -13,7 +13,7 @@ import { forwardRef, useImperativeHandle, type CSSProperties } from 'react';
 import type { Mood } from './moods';
 import type { ReactionName } from './motion';
 import type { MotionMode, SizeTier } from './rig';
-import mark from '../assets/miouk-mark.svg';
+import mark from '../assets/miouk-mark.png';
 
 export interface MioukMascotProps {
   mood: Mood;
