@@ -67,7 +67,7 @@ const berkasUntuk = (path) => {
   return existsSync(dir) ? dir : null;
 };
 for (const file of halaman) {
-  if (relative(DIST, file).startsWith('layar/')) continue;
+  if (relative(DIST, file).startsWith('screens/')) continue;
   const html = readFileSync(file, 'utf8');
   for (const m of html.matchAll(/<a[^>]*\shref="([^"]+)"/gi)) {
     const href = m[1];

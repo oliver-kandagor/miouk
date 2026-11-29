@@ -60,7 +60,7 @@ function halaman(dir) {
   for (const nama of readdirSync(dir)) {
     const p = join(dir, nama);
     if (statSync(p).isDirectory()) {
-      if (relative(DIST, p).split('/')[0] !== 'layar') hasil.push(...halaman(p));
+      if (relative(DIST, p).split('/')[0] !== 'screens') hasil.push(...halaman(p));
     } else if (nama.endsWith('.html')) hasil.push(`/${relative(DIST, p)}`.replace(/index\.html$/, ''));
   }
   return hasil.sort();

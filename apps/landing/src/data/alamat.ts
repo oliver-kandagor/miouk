@@ -29,12 +29,12 @@ export type Perangkat = 'android';
 /** The site is English only: every page sits at its plain address, with no locale prefix. */
 const awal = (_bahasa: Bahasa) => '';
 export const pathRumah = (bahasa: Bahasa) => `${awal(bahasa)}/`;
-export const pathPasang = (bahasa: Bahasa, perangkat?: Perangkat) => `${awal(bahasa)}/pasang/${perangkat ? `${perangkat}/` : ''}`;
+export const pathPasang = (bahasa: Bahasa, perangkat?: Perangkat) => `${awal(bahasa)}/install/${perangkat ? `${perangkat}/` : ''}`;
 /** The user guide: its first page, or the app's own guide. */
 export type Aplikasi = 'android';
-export const pathPakai = (bahasa: Bahasa, aplikasi?: Aplikasi) => `${awal(bahasa)}/panduan/${aplikasi ? `${aplikasi}/` : ''}`;
-/** "Yang baru di Miouk": what each version changed (1.1.0). */
-export const pathYangBaru = (bahasa: Bahasa) => `${awal(bahasa)}/yang-baru/`;
+export const pathPakai = (bahasa: Bahasa, aplikasi?: Aplikasi) => `${awal(bahasa)}/guide/${aplikasi ? `${aplikasi}/` : ''}`;
+/** "What’s new": what each version changed. */
+export const pathYangBaru = (bahasa: Bahasa) => `${awal(bahasa)}/whats-new/`;
 /** The technical list of a version, on GitHub (the release's page). */
 export const rilisGithub = (versi: string) => `${REPO}/releases/tag/v${versi}`;
 /** The same page in the other language. */

@@ -27,10 +27,10 @@ const qr = situs ? buatQr(`${situs}${pathPasang(bahasa, 'android')}`) : null;
 const meta = (waktu: string) => [apk.versi ? t.versi(apk.versi) : '', apk.aktif ? apk.ukuran : '', waktu].filter(Boolean);
 const mulai = teks[bahasa].unduhMulai;
 ---
-<section class="bagian pasang" id="pasang" aria-labelledby="judul-pasang">
+<section class="bagian pasang" id="install" aria-labelledby="judul-install">
   <div class="isi">
     <header class="bagian-kepala bagian-kepala--tengah">
-      <h2 id="judul-pasang">{t.judul}</h2>
+      <h2 id="judul-install">{t.judul}</h2>
       <p>{t.intro}</p>
     </header>
     <div class="pasang-grid pasang-grid--satu">
@@ -66,7 +66,7 @@ const mulai = teks[bahasa].unduhMulai;
           <p class="pasang-unduh" data-unduh-baris aria-live="polite" data-teks-2={mulai(2)}></p>
           <p class="pasang-tautan">
             <a class="tautan" href={pathPasang(bahasa, 'android')}>{t.panduanAndroid}</a>
-            <a class="tautan" href="#tanya-peringatan">{t.peringatan}</a>
+            <a class="tautan" href="#faq-peringatan">{t.peringatan}</a>
           </p>
         </div>
       </article>

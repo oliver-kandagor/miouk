@@ -22,17 +22,18 @@ const noop = () => undefined;
 
 function Isi({ data, bahasa, jenis }: { data: DashboardData; bahasa: Bahasa; jenis: JenisUbin }) {
   if (jenis === 'kabar') {
-    // The next few deadlines, as the phone lists them: the task, its unit, none of it invented here.
+    // The next deadlines, as the phone lists them: the task, its unit, none of it invented here.
+    // The tile is two rows tall, so the list spreads to fill it rather than leaving a blank panel.
     const next = buildTaskItems(data.user!)
       .filter((i) => i.status === 'pending' && i.task.dueAt !== null)
-      .slice(0, 3);
+      .slice(0, 8);
     return (
-      <ul className="m-0 flex list-none flex-col gap-2 rounded-xl border border-border bg-surface p-2.5">
+      <ul className="m-0 flex h-full list-none flex-col justify-between gap-2 rounded-xl border border-border bg-surface p-3">
         {next.map((i) => (
-          <li key={i.task.eventId} className="flex items-center gap-2">
+          <li key={i.task.eventId} className="flex items-center gap-2 border-b border-border pb-2 last:border-0 last:pb-0">
             <span className="size-1.5 shrink-0 rounded-full" style={{ background: tintVar(courseTint(i.courseColor)) }} />
             <span className="min-w-0 flex-1 truncate text-m12">{i.task.name}</span>
-            <span className="shrink-0 text-m11 text-muted-foreground">{i.courseName}</span>
+            <span className="shrink-0 truncate text-m11 text-muted-foreground">{i.courseName}</span>
           </li>
         ))}
       </ul>

@@ -48,8 +48,7 @@ describe('outside links', () => {
     expect(TRAKTEER_URL).toBe('https://ko-fi.com/its_kanda');
     expect(KOFI_URL).toBe('https://ko-fi.com/its_kanda');
     expect(isShownLink(TRAKTEER_URL)).toBe(true);
-    // The public short link, never an editor link (leak-rules blocks /edit).
-    expect(FEEDBACK_FORM_URL).toBe('https://forms.gle/XsBuWXGHNR4pPTs17');
+    expect(FEEDBACK_FORM_URL).toBe('https://github.com/oliver-kandagor/miouk/issues/new/choose');
     expect(isShownLink(FEEDBACK_FORM_URL)).toBe(true);
     expect(isShownLink('')).toBe(false);
     expect(CREATOR_NAME).toBe('Oliver Kandagor');

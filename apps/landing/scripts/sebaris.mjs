@@ -17,7 +17,7 @@ const DIST = resolve(arg('dist', new URL('../dist', import.meta.url).pathname));
 function halaman(dir) {
   return readdirSync(dir).flatMap((nama) => {
     const p = join(dir, nama);
-    if (statSync(p).isDirectory()) return relative(DIST, p).split('/')[0] === 'layar' ? [] : halaman(p);
+    if (statSync(p).isDirectory()) return relative(DIST, p).split('/')[0] === 'screens' ? [] : halaman(p);
     return nama.endsWith('.html') ? [p] : [];
   });
 }

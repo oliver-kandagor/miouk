@@ -22,7 +22,7 @@ const { gambar, bahasa } = Astro.props;
 const [lebar, tinggi] =
   gambar.jenis === 'hp' ? [402, 780] : gambar.jenis === 'popup' ? [380, 560] : [LEBAR_DASBOR, dasbor(gambar.nama).tinggi ?? TINGGI_DASBOR];
 const src =
-  gambar.jenis === 'popup' ? `/layar/${bahasa}/popup/auto/` : `/layar/${bahasa}/${gambar.jenis}/${gambar.nama}/auto/`;
+  gambar.jenis === 'popup' ? `/screens/${bahasa}/popup/auto/` : `/screens/${bahasa}/${gambar.jenis}/${gambar.nama}/auto/`;
 ---
 <figure class:list={['pakai-layar', `pakai-layar--${gambar.jenis}`]}>
   <div class="pakai-layar-kotak" style={`aspect-ratio: ${lebar} / ${tinggi}`} data-ui-aplikasi aria-hidden="true">

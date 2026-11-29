@@ -79,6 +79,23 @@ const NAMA: readonly [RegExp, string][] = [
   [/^Laporan praktikum aliran dalam pipa$/i, 'Lab report: flow in pipes'],
   [/^Laporan praktikum aliran saluran terbuka$/i, 'Lab report: open-channel flow'],
   [/^Kuis pekan (\d+)$/i, 'Week $1 quiz'],
+  [/^Kuis pekan (\d+): (.*)$/i, 'Week $1 quiz: $2'],
+  [/^Tugas besar: (.*)$/i, 'Major assignment: $1'],
+  [/^Ringkasan bab (.*)$/i, 'Chapter summary: $1'],
+  [/^Ringkasan bacaan: (.*)$/i, 'Reading summary: $1'],
+  [/^Presentasi kelompok: (.*)$/i, 'Group presentation: $1'],
+  [/^Sketsa (.*)$/i, 'Sketch: $1'],
+  [/^Tinjauan dokumen (.*)$/i, 'Document review: $1'],
+  [/^Esai singkat (.*)$/i, 'Short essay: $1'],
+  [/^Peta tata guna lahan (.*)$/i, 'Land-use map: $1'],
+  [/^Analisis kepadatan penduduk$/i, 'Population density analysis'],
+  [/^Laporan survei lapangan (.*)$/i, 'Field survey report: $1'],
+  [/^Esai kode etik insinyur$/i, 'Essay: the engineer’s code of ethics'],
+  [/^Lembar kerja (.*)$/i, 'Worksheet: $1'],
+  [/^Refleksi kunju(?:ngan|ngan) laboratorium$/i, 'Lab visit reflection'],
+  [/^Laporan praktikum ambang tajam$/i, 'Lab report: sharp-crested weir'],
+  [/^Latihan soal bilangan Reynolds$/i, 'Practice: Reynolds number'],
+  [/^Latihan soal aliran saluran terbuka$/i, 'Practice: open-channel flow'],
   [/^Logbook pekan (\d+)$/i, 'Week $1 logbook'],
   [/^Tugas (\d+)$/i, 'Assignment $1'],
   [/^Modul (\d+): (.*)$/i, 'Module $1: $2'],
@@ -86,7 +103,24 @@ const NAMA: readonly [RegExp, string][] = [
   [/^Analisis kestabilan lereng dengan metode irisan dan perbandingan hasil terhadap perangkat lunak geoteknik bagian (\d+)$/i, 'Slope stability by the method of slices, part $1'],
 ];
 
+/** Names whose whole phrase needs a different English, not a translated tail. */
+const UTUH: Record<string, string> = {
+  'peta tata guna lahan kecamatan': 'Land-use map of the sub-county',
+  'ringkasan bacaan: struktur ruang kota': 'Reading summary: urban spatial structure',
+  'studi kasus: kegagalan konstruksi': 'Case study: structural failure',
+  'laporan survei topografi': 'Topographic survey report',
+  'esai singkat transportasi publik': 'Short essay: public transport',
+  'analisis kepadatan penduduk': 'Population density analysis',
+  'presentasi kelompok: kawasan pesisir': 'Group presentation: coastal areas',
+  'sketsa rencana blok permukiman': 'Sketch: a housing block plan',
+  'tinjauan dokumen rencana tata ruang': 'Document review: the spatial plan',
+  'laporan survei lapangan pasar': 'Field survey report: the market',
+  'modul 6: analisis lalu lintas': 'Module 6: traffic analysis',
+};
+
 const englishName = (value: string): string => {
+  const exact = UTUH[value.trim().toLowerCase()];
+  if (exact) return exact;
   for (const [pattern, replacement] of NAMA) if (pattern.test(value)) return value.replace(pattern, replacement);
   return value;
 };

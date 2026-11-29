@@ -58,7 +58,7 @@ import { resize } from './lib/resize.mjs';
 const ROOT = resolve(new URL('../../..', import.meta.url).pathname);
 const arg = (name, fallback) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
 const SRC = resolve(arg('src', join(ROOT, 'docs/landing/bingkai')));
-const OUT = resolve(arg('out', join(ROOT, 'apps/landing/src/assets/bingkai')));
+const OUT = resolve(arg('out', join(ROOT, 'apps/landing/public/bingkai')));
 const DATA = resolve(arg('data', join(ROOT, 'apps/landing/src/data/bingkai.json')));
 const CHECK = arg('periksa', null);
 

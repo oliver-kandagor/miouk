@@ -12,7 +12,7 @@ import { greenPixels } from './lib/periksa-hijau.mjs';
 
 const ROOT = resolve(new URL('../../..', import.meta.url).pathname);
 const dirs = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const folders = dirs.length ? dirs.map((d) => resolve(d)) : [join(ROOT, 'apps/landing/src/assets/bingkai'), join(ROOT, 'apps/landing/src/assets/layar-miring')];
+const folders = dirs.length ? dirs.map((d) => resolve(d)) : [join(ROOT, 'apps/landing/public/bingkai'), join(ROOT, 'apps/landing/public/miring')];
 let dwebp = false;
 try {
   execFileSync('dwebp', ['-version'], { stdio: 'ignore' });

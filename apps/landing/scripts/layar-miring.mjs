@@ -7,8 +7,8 @@
 // corners (src/data/bingkai.json), cut to the screen's exact shape (the
 // frame's mask), and laid under the frame. One picture per tilt, theme and
 // language, light UI in the light frame and dark in the dark one. Sharp, light,
-// no script on the page. Runs after `astro build` (it reads dist/) and writes
-// next to the pages: dist/miring/.
+// no script on the page. It writes into public/miring/, so `astro dev` serves the
+// tilted screens too; the build copies public/ into dist/.
 //
 //   node apps/landing/scripts/layar-miring.mjs [--dist=<folder>] [--salin=<folder for a copy>]
 import { execFileSync } from 'node:child_process';
@@ -23,8 +23,9 @@ const ROOT = resolve(new URL('../../..', import.meta.url).pathname);
 const arg = (name, fallback) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
 const DIST = resolve(arg('dist', join(ROOT, 'apps/landing/dist')));
 const COPY = arg('salin', null);
-const ASSETS = join(ROOT, 'apps/landing/src/assets/bingkai');
-const OUT = join(DIST, 'miring');
+const ASSETS = join(ROOT, 'apps/landing/public/bingkai');
+// public/, so `astro dev` serves the tilted screens too (they used to exist only after a build).
+const OUT = join(ROOT, 'apps/landing/public/miring');
 const data = JSON.parse(readFileSync(join(ROOT, 'apps/landing/src/data/bingkai.json'), 'utf8')).bingkai;
 
 /** Pixels per point the screen is rendered at before it is bent. */
@@ -114,7 +115,7 @@ function compose(ui, frame, mask, corners) {
 /** The phone's whole screen at K px a point (pages/layar/<bahasa>/hp-penuh/<tema>): the drawn status bar, the app. */
 async function screen(browser, base, bahasa, tema) {
   const page = await browser.newPage({ viewport: { width: 402, height: 874 }, deviceScaleFactor: K, reducedMotion: 'reduce' });
-  await page.goto(`${base}/layar/${bahasa}/hp-penuh/${tema}/`, { waitUntil: 'networkidle' });
+  await page.goto(`${base}/screens/${bahasa}/hp-penuh/${tema}/`, { waitUntil: 'networkidle' });
   for (const frame of page.frames()) await frame.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
   const shot = readPng(await page.screenshot());

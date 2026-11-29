@@ -27,7 +27,7 @@ const t = rumah2[bahasa].penutup;
     <p>{t.isi}</p>
     <div class="penutup-tombol">
       <TombolUnduh bahasa={bahasa} unduh={tombolUnduh(bahasa)} />
-      <a class="tombol tombol--kedua" href={KOFI}><KofiIkon className="ikon-tombol" />{t.kofi}</a>
+      <a class="tombol-kofi" href={KOFI}><img src="/kofi.png" alt={t.kofi} width="140" height="74" /></a>
     </div>
     <p class="penutup-unduh" data-unduh-baris aria-live="polite" data-teks-2={teks[bahasa].unduhMulai(2)} data-teks-3={teks[bahasa].unduhMulai(3)}></p>
   </div>
