@@ -1,6 +1,6 @@
-// The landing page's words, Indonesian (/) and English (/en/). Its own
-// dictionary, apart from the apps' (packages/core/src/i18n), with the same
-// terms. No separator dots, bars or slashes between phrases: sentences with
+// The landing page's words. The site ships English only (29 Nov 2026): BAHASA
+// lists 'en', and the Indonesian dictionary is kept unreferenced for now. Its own
+// dictionary, apart from the apps' (packages/core/src/i18n), with the same terms. No separator dots, bars or slashes between phrases: sentences with
 // commas, or separate elements (owner's rule, 24 Nov 2026; checked at build).
 export type Bahasa = 'id' | 'en';
 export const BAHASA: readonly Bahasa[] = ['en'];
