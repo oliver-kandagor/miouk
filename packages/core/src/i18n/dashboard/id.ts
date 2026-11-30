@@ -169,6 +169,7 @@ export const dashId = {
     progressCourses: (withProgress: number, total: number) => `${withProgress} dari ${total} mata kuliah punya progres`,
     progressComplete: 'selesai',
     progressOf: (pct: string) => `${pct}% selesai`,
+    progressNotReported: 'Belum ada progres',
     progressNone: 'SOMAS belum melaporkan penyelesaian untuk mata kuliah ini.',
     progressNoneAny: 'SOMAS belum melaporkan progres mata kuliah. Selesaikan aktivitas di sana, lalu ketuk Perbarui.',
     progressDetailLead: 'Angka penyelesaian resmi, plus penilaian yang bisa dilihat Memotic.',

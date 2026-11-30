@@ -61,6 +61,7 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
     return new Map(followed.map((c) => [c.id, assessmentItems({ courseId: c.id, tasks: user.tasks, taskState: user.taskState, graded })] as const));
   }, [followed, user.tasks, user.taskState, user.changes, user.taskGrades]);
 
+  const allItems = useMemo(() => [...itemsByCourse.values()].flat(), [itemsByCourse]);
   const scored = followed.filter((c) => progressOf(c) !== null);
   const average = scored.length === 0 ? null : Math.round(scored.reduce((sum, c) => sum + (progressOf(c) ?? 0), 0) / scored.length);
   const updatedAt = user.sync.lastCourseListAt;
@@ -88,9 +89,9 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
   }
 
   return (
-    <div className="space-y-3">
+    <div className="grid grid-cols-2 gap-2">
       {average === null ? (
-        <div role="status" className="space-y-2">
+        <div role="status" className="col-span-2 space-y-2">
           <EmptyCard mascot={<MemoticMascot mood="neutral" size={48} />} text={note || pw.progressNoneAny} />
           <div className="flex justify-center">
             <PillButton onPress={() => void ask()} disabled={busy}>
@@ -99,7 +100,7 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
           </div>
         </div>
       ) : (
-        <Card hero>
+        <Card hero className="col-span-2">
           <div className="flex items-baseline justify-between gap-3">
             <p className="text-m15 font-semibold">{pw.progressAverage}</p>
             <p className="shrink-0 text-m12 text-muted-foreground tabular-nums">{pw.progressCourses(scored.length, followed.length)}</p>
@@ -146,32 +147,73 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
         </Card>
       )}
 
-      <section aria-label={pw.progressLead}>
+      {allItems.length > 0 && (
+        <div className="col-span-2">
+          <AssessmentTotals items={allItems} d={d} />
+        </div>
+      )}
+
+      <section aria-label={pw.progressLead} className="col-span-2">
         <p className="mb-2 text-m13 text-muted-foreground">{pw.progressLead}</p>
         {followed.length === 0 ? (
           <EmptyCard text={pw.noneMonitored} />
         ) : (
-          <ul className="space-y-2">
+          <div className="grid grid-cols-2 gap-2">
             {followed.map((c) => (
-              <li key={c.id}>
-                <CourseCard
-                  course={c}
-                  color={colors.get(c.id) ?? null}
-                  items={itemsByCourse.get(c.id) ?? []}
-                  d={d}
-                  locale={locale}
-                  onOpen={() => go({ name: 'presensi', detail: String(c.id) })}
-                />
-              </li>
+              <CourseCard
+                key={c.id}
+                course={c}
+                color={colors.get(c.id) ?? null}
+                items={itemsByCourse.get(c.id) ?? []}
+                d={d}
+                locale={locale}
+                onOpen={() => go({ name: 'presensi', detail: String(c.id) })}
+              />
             ))}
-          </ul>
+          </div>
         )}
       </section>
     </div>
   );
 }
 
-/** One followed course: completion, assessment counts and the progress bar. */
+/** All followed courses' assessments, as three rings and their counts. */
+function AssessmentTotals({ items, d }: { items: AssessmentItem[]; d: ReturnType<typeof mobileDash> }) {
+  const pw = d.presensi;
+  const group = (kind: AssessmentItem['kind'], label: string, color: string) => {
+    const rows = items.filter((i) => i.kind === kind);
+    return { kind, label, color, done: rows.filter((i) => i.done).length, total: rows.length };
+  };
+  const groups = [
+    group('assignment', pw.assignments, 'var(--text)'),
+    group('cat', pw.cats, 'var(--brand-orange)'),
+    group('exam', pw.exams, 'var(--muted)'),
+  ];
+  return (
+    <Card>
+      <p className="text-m15 font-semibold">{pw.assessmentRings}</p>
+      <div className="mt-2 flex items-center gap-4">
+        <ActivityRings
+          label={pw.assessmentRings}
+          size={72}
+          stroke={5.5}
+          rings={groups.map((g) => ({ value: g.total === 0 ? 0 : g.done / g.total, color: g.color }))}
+        />
+        <div className="min-w-0 flex-1 space-y-1.5">
+          {groups.map((g) => (
+            <div key={g.kind} className="flex items-center gap-2 text-m12">
+              <span className="size-2 shrink-0 rounded-full" style={{ background: g.color }} aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate text-muted-foreground">{g.label}</span>
+              <span className="tabular-nums">{g.total === 0 ? '–' : `${g.done}/${g.total}`}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/** One followed course as a grid tile: its ring, percent, name and three small counts. */
 export function CourseCard({
   course,
   color,
@@ -191,46 +233,54 @@ export function CourseCard({
   const name = courseAlias(course);
   const masked = usePrivacy();
   const value = progressOf(course);
-  const counts = [
-    `${pw.assignments} ${items.filter((i) => i.kind === 'assignment').length === 0 ? '–' : `${items.filter((i) => i.kind === 'assignment' && i.done).length}/${items.filter((i) => i.kind === 'assignment').length}`}`,
-    `${pw.cats} ${items.filter((i) => i.kind === 'cat').length === 0 ? '–' : `${items.filter((i) => i.kind === 'cat' && i.done).length}/${items.filter((i) => i.kind === 'cat').length}`}`,
-    `${pw.exams} ${items.filter((i) => i.kind === 'exam').length === 0 ? '–' : `${items.filter((i) => i.kind === 'exam' && i.done).length}/${items.filter((i) => i.kind === 'exam').length}`}`,
-  ].join(' · ');
+  const groups = (['assignment', 'cat', 'exam'] as const).map((kind) => {
+    const rows = items.filter((i) => i.kind === kind);
+    return {
+      kind,
+      initial: { assignment: 'A', cat: 'C', exam: 'E' }[kind],
+      label: { assignment: pw.assignments, cat: pw.cats, exam: pw.exams }[kind],
+      color: { assignment: 'var(--text)', cat: 'var(--brand-orange)', exam: 'var(--muted)' }[kind],
+      done: rows.filter((i) => i.done).length,
+      total: rows.length,
+    };
+  });
   return (
-    <Card onPress={onOpen} label={pw.progressOpen(name)}>
-      <div className="flex items-center gap-3">
-        <div className="min-w-0 flex-1">
-          <span className="flex min-w-0 text-foreground">
-            <Chip small color={courseTint(color)}>
-              {name}
-            </Chip>
-          </span>
-          <p className="mt-1 text-m13 text-muted-foreground tabular-nums">
-            {value === null ? (
-              pw.progressNone
-            ) : masked ? (
-              pw.progressTitle
-            ) : (
-              <>
-                <Private>
-                  <AnimatedNumber value={value} format={(n) => pct(n, locale)} />%
-                </Private>{' '}
-                {pw.progressComplete}
-              </>
-            )}
-          </p>
-          <p className="text-m12 text-muted-foreground tabular-nums">{counts}</p>
-        </div>
-        {value !== null && (
-          <ProgressRing
-            value={value}
-            size={44}
-            stroke={4.5}
-            color={tintVar(courseTint(color))}
-            label={masked ? name : `${name} ${pct(value, locale)}%`}
-            masked={masked}
-          />
+    <Card onPress={onOpen} label={pw.progressOpen(name)} className="h-full min-w-0" inner="flex h-full flex-col">
+      <div className="flex items-start justify-between gap-2">
+        <span className="flex min-w-0 text-foreground">
+          <Chip small color={courseTint(color)}>
+            {course.shortname}
+          </Chip>
+        </span>
+        <ProgressRing
+          value={value ?? 0}
+          size={34}
+          stroke={3.5}
+          color={value === null ? 'var(--muted)' : tintVar(courseTint(color))}
+          label={masked ? name : `${name} ${pct(value ?? 0, locale)}%`}
+          masked={masked}
+        />
+      </div>
+      <p className="mt-2 text-m22 tabular-nums">
+        {value === null ? (
+          <span className="text-m18 text-muted-foreground">–</span>
+        ) : (
+          <Private>
+            <AnimatedNumber value={value} format={(n) => pct(n, locale)} />%
+          </Private>
         )}
+      </p>
+      <p className="text-m11 text-muted-foreground">{value === null ? pw.progressNotReported : pw.progressComplete}</p>
+      <p className="mt-1 line-clamp-2 text-m12 text-muted-foreground">{name}</p>
+      <div className="mt-auto flex items-center justify-between gap-1 pt-2 text-m11 text-muted-foreground">
+        {groups.map((g) => (
+          <span key={g.kind} className="inline-flex items-center gap-1" aria-label={`${g.label}: ${g.done} of ${g.total}`}>
+            <span className="size-1.5 shrink-0 rounded-full" style={{ background: g.color }} aria-hidden="true" />
+            <span className="tabular-nums">
+              {g.initial} {g.total === 0 ? '–' : `${g.done}/${g.total}`}
+            </span>
+          </span>
+        ))}
       </div>
     </Card>
   );
@@ -285,10 +335,8 @@ function CourseProgress({ items, d }: { items: AssessmentItem[]; d: ReturnType<t
   const initial = { assignment: 'A', cat: 'C', exam: 'E' } as const;
   return (
     <Card>
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-m15 font-semibold">{pw.progressTitle}</p>
-        <p className="text-m12 text-muted-foreground">{pw.assessmentRings}</p>
-      </div>
+      <p className="text-m15 font-semibold">{pw.progressTitle}</p>
+      <p className="mt-0.5 text-m12 text-muted-foreground">{pw.assessmentRings}</p>
       <div className="mt-3 flex items-center gap-4">
         <ActivityRings
           label={pw.assessmentRings}

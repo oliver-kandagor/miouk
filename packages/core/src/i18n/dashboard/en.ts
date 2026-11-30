@@ -166,6 +166,7 @@ export const dashEn: DashMessages = {
     progressCourses: (withProgress: number, total: number) => `${withProgress} of ${total} courses with progress`,
     progressComplete: 'complete',
     progressOf: (pct: string) => `${pct}% complete`,
+    progressNotReported: 'No progress yet',
     progressNone: 'SOMAS reports no completion for this course yet.',
     progressNoneAny: 'SOMAS reports no course progress yet. Finish an activity there, then tap Update.',
     progressDetailLead: 'The official completion figure, plus the assessments Memotic can see.',
