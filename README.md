@@ -10,6 +10,7 @@ It never asks for a password, never writes anything to SOMAS, and has no server 
 stays on the device it was read on.
 
 - Website: <https://miouk.vercel.app>
+- Download (Android): <https://github.com/oliver-kandagor/miouk/releases/latest>
 - Code: <https://github.com/oliver-kandagor/miouk>
 - Support the project: <https://ko-fi.com/its_kanda>
 - Report a problem: <https://github.com/oliver-kandagor/miouk/issues>
@@ -87,6 +88,9 @@ pnpm --filter @miouk/mobile dev
 
 # a debug APK -> .output/miouk-<version>-android-debug.apk
 pnpm mobile:apk:debug
+
+# a signed release APK -> .output/miouk-<version>-android-release.apk
+pnpm mobile:apk:release
 
 # the website -> apps/landing/dist
 pnpm --filter @miouk/landing build

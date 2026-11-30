@@ -29,6 +29,8 @@ const ALLOWED = {
   'sipakamase.unhas.ac.id': 'core constant, no request from the app',
   // Pages the user opens; Miouk sends nothing there itself.
   'github.com': 'links: the owner\'s GitHub and release downloads (opened in the browser)',
+  'ko-fi.com': 'link: the support page (opened in the browser)',
+  'miouk.vercel.app': 'link: Miouk\'s own site, the install and guide pages (opened in the browser)',
   'www.unhas.ac.id': 'link: the official academic calendar PDF (opened in the browser)',
   'forms.gle': 'link: feedback form (opened in the browser)',
   'teer.id': 'link: Trakteer support page (opened in the browser)',
