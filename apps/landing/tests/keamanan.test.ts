@@ -19,7 +19,7 @@ describe('header untuk Cloudflare Pages (_headers, ditulis hanya saat diminta)',
     expect(semua).toContain('Permissions-Policy: ');
   });
   it('layar perangkat melepas aturan umum dulu, lalu hanya boleh dibingkai situs ini', () => {
-    const layar = blok('/layar/*\n');
+    const layar = blok('/screens/*\n');
     expect(layar).toContain('! Content-Security-Policy');
     expect(layar).toContain('! X-Frame-Options');
     expect(layar).toContain(`Content-Security-Policy: ${cspHeader("'self'")}`);
@@ -50,19 +50,19 @@ describe('header di Vercel (vercel.json)', () => {
     for (const perintah of [vercel.installCommand, vercel.buildCommand]) expect(perintah.length).toBeLessThanOrEqual(256);
   });
   it('halaman biasa tidak boleh dibingkai siapa pun', () => {
-    for (const path of ['/', '/en/', '/pasang/android/', '/404.html', '/layarku/']) {
+    for (const path of ['/', '/install/android/', '/guide/', '/404.html', '/screensluar/']) {
       expect(nilai(path, 'X-Frame-Options')).toEqual(['DENY']);
       expect(nilai(path, 'Content-Security-Policy')).toEqual([cspHeader("'none'")]);
     }
   });
   it('layar perangkat hanya boleh dibingkai situs ini', () => {
-    for (const path of ['/layar/id/hp/auto/', '/layar/en/laptop/gelap/']) {
+    for (const path of ['/screens/en/hp/auto/', '/screens/en/hp/kalender/auto/']) {
       expect(nilai(path, 'X-Frame-Options')).toEqual(['SAMEORIGIN']);
       expect(nilai(path, 'Content-Security-Policy')).toEqual([cspHeader("'self'")]);
     }
   });
   it('setiap jawaban tanpa referrer dan tanpa sniffing; berkas ber-hash disimpan lama', () => {
-    for (const path of ['/', '/layar/id/hp/auto/', '/_astro/a.css']) {
+    for (const path of ['/', '/screens/en/hp/auto/', '/_astro/a.css']) {
       expect(nilai(path, 'Referrer-Policy')).toEqual(['no-referrer']);
       expect(nilai(path, 'X-Content-Type-Options')).toEqual(['nosniff']);
     }

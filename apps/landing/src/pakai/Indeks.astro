@@ -79,14 +79,12 @@ const daftar = [
         {isi.map((p) => <p>{p}</p>)}
       </div>
       <div class="pakai-cara">
-        {[b.ekstensi, b.android].map((c) => (
-          <div>
-            <h3>{c.nama}</h3>
-            <ol>
-              {c.langkah.map((l) => <li>{l}</li>)}
-            </ol>
-          </div>
-        ))}
+        <div>
+          <h3>{b.android.nama}</h3>
+          <ol>
+            {b.android.langkah.map((l) => <li>{l}</li>)}
+          </ol>
+        </div>
       </div>
       <p class="panduan-penting">{b.catatan}</p>
     </section>

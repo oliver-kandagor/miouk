@@ -77,7 +77,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
           'Presensi per unit, hanya dibaca dan tidak pernah diisi.',
           'Nilai tugas dari SOMAS menandai tugas yang sudah dinilai sebagai selesai.',
         ],
-        gambar: { jenis: 'dasbor', nama: 'ringkasan', ket: 'Ringkasan di dashboard: tugas terdekat dan tiga angka minggu ini.' },
+        gambar: { jenis: 'hp', nama: 'ringkasan', ket: 'Ringkasan di dashboard: tugas terdekat dan tiga angka minggu ini.' },
       },
       {
         id: 'kalender',
@@ -117,7 +117,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
           'Miouk mengingatkannya seperti tugas dari SOMAS. Tugas ini hanya tersimpan di perangkatmu.',
         ],
         poin: ['Di dashboard, tekan Tambah tugas di kanan atas halaman Tugas.', 'Di HP, ketuk tombol + di atas tab Tugas.', 'Langkah, catatan, dan pengingatnya bekerja seperti tugas lain.'],
-        gambar: { jenis: 'dasbor', nama: 'baru-sendiri', ket: 'Tugas sendiri, Presentasi kelompok, di antara tugas dari SOMAS, dengan tombol Tambah tugas di atas.' },
+        gambar: { jenis: 'hp', nama: 'baru-tugas', ket: 'Tugas sendiri, Presentasi kelompok, di antara tugas dari SOMAS, dengan tombol Tambah tugas di atas.' },
       },
     ],
     kecil: {
@@ -188,7 +188,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
           'Miouk reads from your own SOMAS session, never asks for a password, and keeps everything on your device.',
         ],
         poin: ['A morning summary: one silent notification with what is due today and tomorrow.', 'Attendance per unit, read only and never filled in.', 'Task grades from SOMAS mark graded tasks as done.'],
-        gambar: { jenis: 'dasbor', nama: 'ringkasan', ket: 'Overview on the dashboard: the task due soonest and this week’s three numbers.' },
+        gambar: { jenis: 'hp', nama: 'ringkasan', ket: 'Overview on the dashboard: the task due soonest and this week’s three numbers.' },
       },
       {
         id: 'kalender',
@@ -220,7 +220,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
           'Miouk reminds you about it like a SOMAS task. It stays on your device.',
         ],
         poin: ['On the dashboard, press Add task at the top right of the Tasks page.', 'On a phone, tap the + button above the Tasks tab.', 'Steps, notes and reminders work like any other task.'],
-        gambar: { jenis: 'dasbor', nama: 'baru-sendiri', ket: 'Your own task, Group presentation, among the SOMAS tasks, with Add task above.' },
+        gambar: { jenis: 'hp', nama: 'baru-tugas', ket: 'Your own task, Group presentation, among the SOMAS tasks, with Add task above.' },
       },
     ],
     kecil: {
