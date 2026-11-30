@@ -460,6 +460,86 @@
   }
 }
 
+/* ---------- Notifications pile up, then the app takes the screen (the owner's ask, 30 Nov 2026) ---------- */
+
+/* The pile (bagian/Tumpuk.astro): each notification arrives as the phone crosses the screen, the whole pile
+   lifts away as Miouk's own task list takes the screen, and then one line. Everything hangs off the phone's
+   own view timeline (bagian/tumpuk.css sets it), so nothing is hijacked, no frame is written by script, and
+   the pace is the phone's travel through the viewport. Transform and opacity only. */
+@keyframes tumpuk-masuk {
+  from {
+    opacity: 0;
+    translate: 0 -26px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes tumpuk-pergi {
+  to {
+    opacity: 0;
+    translate: 0 -48px;
+    scale: 0.96;
+  }
+}
+@keyframes tumpuk-kunci-pergi {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes tumpuk-kalimat-masuk {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  /* Longhands only, never the shorthand: a minifier would fold the timeline into it (see the note above). */
+  /* One card at a time while the phone comes up the screen: all five are in by the time it is centred. */
+  :root[data-gerak="penuh"] .tumpuk-kartu {
+    animation-name: tumpuk-masuk;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --tumpuk;
+    animation-range: cover calc(6% + var(--i) * 7%) cover calc(20% + var(--i) * 7%);
+  }
+  /* The pile and the lock screen leave in one move, the phone being read: what is behind them is the app. */
+  :root[data-gerak="penuh"] .tumpuk-kartu-isi {
+    animation-name: tumpuk-pergi;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --tumpuk;
+    animation-range: cover calc(56% + var(--i) * 2%) cover calc(68% + var(--i) * 2%);
+  }
+  :root[data-gerak="penuh"] .tumpuk-kunci {
+    /* In the picture only on this path: the app is what stands there when nothing moves. */
+    display: flex;
+    animation-name: tumpuk-kunci-pergi;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --tumpuk;
+    animation-range: cover 58% cover 72%;
+  }
+  /* The line about the app, once the screen is the app's. */
+  :root[data-gerak="penuh"] .tumpuk-kalimat {
+    animation-name: tumpuk-kalimat-masuk;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --tumpuk-kalimat;
+    animation-range: cover 40% cover 62%;
+  }
+}
+
 /* ---------- Theme and language: the browser's own View Transitions (brief 7.2) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {

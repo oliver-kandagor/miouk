@@ -1,0 +1,81 @@
+---
+// "Notifikasi menumpuk" (the owner's ask, 30 Nov 2026): on a phone's lock screen
+// the day's notifications gather one by one as the page scrolls; then Miouk takes
+// the screen and the pile goes; then one line about the app.
+//
+// The motion is CSS only, tied to the phone's own travel up the screen (styles/gerak.css,
+// under @supports animation-timeline: view()), so the app and the line are simply
+// in place without it, on a weak device, or under reduced motion. A sticky stage is not
+// an option: the page's body clips its overflow. Nothing is hijacked and no frame is
+// written by script.
+//
+// The phone is the app's own: the tasks screen is an iframe of /screens/..., and
+// the lock screen over it is drawn in points (402 x 874), like the one in
+// "Sehari bareng Miouk". The notifications are the app's own words from the
+// sample data (layar/tumpuk.ts), and the pile is decoration for a picture of the
+// app, so it is out of the accessibility tree.
+import { dataContoh } from '../layar/contoh';
+import { jamHp, tanggalKunci } from '../layar/sehari';
+import { tumpukanNotifikasi } from '../layar/tumpuk';
+import { rumah } from '../teks/rumah';
+import { teks, type Bahasa } from '../teks';
+import Perangkat from '../komponen/Perangkat.astro';
+import StatusBar from '../komponen/StatusBar.astro';
+import flame from '../assets/brand/miouk-logo.png?url';
+import bingkai from '../data/bingkai.json';
+import '../styles/bagian/tumpuk.css';
+
+interface Props {
+  bahasa: Bahasa;
+}
+const { bahasa } = Astro.props;
+const t = rumah[bahasa].tumpuk;
+const baru = rumah[bahasa].sehari.baru;
+const data = await dataContoh(bahasa);
+const notifikasi = tumpukanNotifikasi(data, bahasa);
+const jam = jamHp('06.30', bahasa);
+const tanggal = tanggalKunci(data, bahasa);
+const g = bingkai.bingkai['iphone-terang'];
+const atas = g.safeArea.top;
+const bawah = g.safeArea.bottom;
+
+---
+<section class="bagian tumpuk" aria-labelledby="judul-tumpuk">
+  <div class="isi tumpuk-isi">
+    <header class="bagian-kepala bagian-kepala--tengah tumpuk-kepala">
+      <h2 id="judul-tumpuk">{t.judul}</h2>
+      <p>{t.intro}</p>
+    </header>
+
+    <div class="tumpuk-latar">
+      <Perangkat jenis="hp" bahasa={bahasa} tema="auto" sizes="300px" class="tumpuk-hp">
+        {/* Under the lock screen: the app's own task list, what the pile becomes. */}
+        <StatusBar jam={jam} class="tumpuk-status" />
+        <iframe src={`/screens/${bahasa}/hp/tugas/auto/`} title={teks[bahasa].layarHp} loading="lazy" tabindex="-1" inert style={`top: ${atas}px; height: ${874 - atas - bawah}px`}></iframe>
+        {/* Over it: the lock screen and the pile. */}
+        <div class="tumpuk-kunci" aria-hidden="true">
+          <StatusBar jam={jam} class="tumpuk-kunci-status" />
+          <p class="tumpuk-tanggal">{tanggal}</p>
+          <p class="tumpuk-jam">{jam}</p>
+          <ul class="tumpuk-notif" role="list">
+            {notifikasi.map((n, i) => (
+              <li class="tumpuk-kartu" style={`--i:${i}`}>
+                <div class="tumpuk-kartu-isi">
+                  <p class="tumpuk-aplikasi">
+                    <img src={flame} alt="" width="18" height="18" />
+                    <span>Miouk</span>
+                    <span class="tumpuk-baru">{baru}</span>
+                  </p>
+                  <p class="tumpuk-judul">{n.judul}</p>
+                  {n.isi && <p class="tumpuk-teks">{n.isi}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Perangkat>
+    </div>
+
+    <p class="tumpuk-kalimat">{t.kalimat}</p>
+  </div>
+</section>

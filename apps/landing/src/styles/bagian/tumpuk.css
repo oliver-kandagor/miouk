@@ -1,0 +1,209 @@
+/* "Notifikasi menumpuk": a phone whose lock screen fills with the day's notifications as it crosses the screen,
+   then the app's own task list takes the screen, then one line about the app. No sticky stage: the page's body
+   clips its overflow, so a sticky element has no scrollport to stick in (the same reason every other tied
+   animation here hangs off a view timeline). Each piece carries its own timeline in styles/gerak.css.
+
+   The final state is what stands without motion: the app on the screen and the line in place. */
+
+.tumpuk {
+  padding-block: clamp(32px, 5vw, 64px) clamp(40px, 6vw, 80px);
+}
+
+.tumpuk-isi {
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 3vw, 34px);
+}
+
+.tumpuk-kepala {
+  max-width: 40rem;
+}
+
+.tumpuk-latar {
+  display: grid;
+  place-items: center;
+  gap: clamp(18px, 3vw, 28px);
+  /* The story's clock: the picture crosses the screen, and the pile, the lock screen and the line all read
+     their moment from it (styles/gerak.css). */
+  view-timeline: --tumpuk block;
+}
+
+/* The phone: the app's own screen in the frame, the pile over it, and the timeline the story hangs on. */
+.tumpuk-hp {
+  width: min(300px, 58vw);
+  filter: drop-shadow(0 22px 34px rgb(16 16 24 / 0.16));
+}
+
+.tumpuk-status {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 402px;
+  height: 63.2px;
+  color: #000;
+}
+.perangkat-layar[data-theme="dark"] .tumpuk-status,
+:root[data-theme="dark"] .perangkat-layar:not([data-theme]) .tumpuk-status {
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .perangkat-layar:not([data-theme]) .tumpuk-status {
+    color: #fff;
+  }
+}
+
+/* The lock screen sits on the app: the pile is drawn in points (402 wide), like the screen under it.
+   Without motion it is not in the picture at all: what stands there is the app itself (styles/gerak.css turns
+   it on for the animated path only), so the section never hides the app behind a still lock screen. */
+.tumpuk-kunci {
+  /* The drawn wallpaper, the clock and the cards; the dark set below, by the theme of the device it sits in. */
+  --kunci-latar: #efe6dc;
+  --kunci-teks: #1a1a1f;
+  --kunci-kartu: rgb(255 255 255 / 0.72);
+  --kunci-kartu-teks: #16161a;
+  --kunci-status: #000;
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--kunci-latar);
+  color: var(--kunci-teks);
+  z-index: 3;
+  will-change: opacity;
+}
+.perangkat-layar[data-theme="dark"] .tumpuk-kunci,
+:root[data-theme="dark"] .perangkat-layar:not([data-theme]) .tumpuk-kunci {
+  --kunci-latar: #10121c;
+  --kunci-teks: #f4f4f7;
+  --kunci-kartu: rgb(255 255 255 / 0.12);
+  --kunci-kartu-teks: #f4f4f7;
+  --kunci-status: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .perangkat-layar:not([data-theme]) .tumpuk-kunci {
+    --kunci-latar: #10121c;
+    --kunci-teks: #f4f4f7;
+    --kunci-kartu: rgb(255 255 255 / 0.12);
+    --kunci-kartu-teks: #f4f4f7;
+    --kunci-status: #fff;
+  }
+}
+
+.tumpuk-kunci-status {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 402px;
+  height: 63.2px;
+  color: var(--kunci-status);
+}
+
+.tumpuk-tanggal {
+  margin: 104px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.tumpuk-jam {
+  margin: 2px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 88px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pile: one compact card per notification, hung under the clock. */
+.tumpuk-notif {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 262px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.tumpuk-kartu {
+  /* Held hidden here: without a scroll timeline (or under reduced motion) the pile is simply not part of the
+     picture, and the app and the line are what is shown. */
+  opacity: 0;
+}
+
+.tumpuk-kartu-isi {
+  padding: 12px 16px 13px;
+  border-radius: 24px;
+  background: var(--kunci-kartu);
+  color: var(--kunci-kartu-teks);
+  box-shadow: 0 6px 18px rgb(16 16 24 / 0.06);
+}
+
+.tumpuk-aplikasi {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tumpuk-aplikasi img {
+  border-radius: 5px;
+}
+
+.tumpuk-baru {
+  margin-left: auto;
+  font-weight: 400;
+  opacity: 0.65;
+  font-size: 14px;
+}
+
+.tumpuk-judul {
+  margin: 7px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.tumpuk-teks {
+  margin: 3px 0 0;
+  font-size: 14px;
+  line-height: 1.32;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The line about the app: the end of the story. It is in place by default (no motion, a weak device, a browser
+   without scroll timelines); the animation starts it out of sight and brings it in last. */
+.tumpuk-kalimat {
+  margin: 0;
+  max-width: 34rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  /* Its own clock: it sits below the phone, so it arrives after the pile is gone (styles/gerak.css). */
+  view-timeline: --tumpuk-kalimat block;
+}
+
+/* A phone has less room around the picture. */
+@media (max-width: 47.9375em) {
+  .tumpuk-hp {
+    width: min(268px, 66vw);
+  }
+}

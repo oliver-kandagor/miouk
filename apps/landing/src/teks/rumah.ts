@@ -20,14 +20,18 @@ export const rumah = {
     sehari: {
       judul: 'Sehari bareng Miouk',
       intro: 'Dari bangun sampai tidur, ini yang Miouk kerjakan untukmu.',
-      baru: 'sekarang',
-      momen: [
+      baru: 'sekarang',      momen: [
         { jam: '06.30', judul: 'Ringkasan pagi', isi: 'Satu notifikasi tanpa suara berisi tenggat hari ini dan besok.' },
         { jam: '09.40', judul: 'Kuliah dan presensi', isi: 'Rekap presensimu per unit. Miouk hanya membacanya, tidak pernah mengisinya.' },
         { jam: '13.15', judul: 'Jadwal pekan ini', isi: 'Unit yang kamu tambahkan sendiri muncul di papan Pekan, bersama tenggat dari SOMAS.' },
         { jam: '19.00', judul: 'Mengerjakan', isi: 'Semua tugas di satu daftar, urut dari yang paling dekat, termasuk yang kamu catat sendiri. Tambahkan ke kalendermu kalau perlu.' },
         { jam: '21.00', judul: 'Pengingat', isi: 'Miouk mengingatkan tenggat besok. Pengingat yang jatuh di jam tenang, 22.00 sampai 06.00, ditunda sampai pagi.' },
       ],
+    },
+    tumpuk: {
+      judul: 'Notifikasi menumpuk. Miouk merapikannya.',
+      intro: 'Tenggat SOMAS datang satu per satu, di layar kunci dan di grup kelas. Miouk menyusunnya jadi satu daftar, urut dari yang paling dekat.',
+      kalimat: 'Satu aplikasi untuk semua tenggat SOMAS-mu.',
     },
   },
   en: {
@@ -53,6 +57,11 @@ export const rumah = {
         { jam: '19.00', judul: 'Getting it done', isi: 'Every task in one list, the closest first, including the ones you wrote down yourself. Add one to your calendar if you like.' },
         { jam: '21.00', judul: 'A reminder', isi: "Tomorrow's deadline, flagged. A reminder that falls in quiet hours, 22.00 to 06.00, waits until morning." },
       ],
+    },
+    tumpuk: {
+      judul: 'Notifications pile up. Miouk tidies them.',
+      intro: 'SOMAS deadlines arrive one at a time: on the lock screen, in the class group. Miouk puts them in one list, the closest first.',
+      kalimat: 'One app for every SOMAS deadline you have.',
     },
   },
 } as const satisfies Record<Bahasa, unknown>;
