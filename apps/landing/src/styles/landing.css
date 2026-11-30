@@ -117,7 +117,6 @@ html[data-gulir] .nav {
   translate: 0 -4px;
 }
 html[data-gulir] .nav-pil {
-  background: color-mix(in srgb, var(--kartu) 90%, transparent);
   box-shadow: 0 10px 30px -18px rgb(16 16 24 / 0.35);
 }
 .nav-pil {
@@ -133,9 +132,9 @@ html[data-gulir] .nav-pil {
      rather than a stretched pill if very large text makes it wrap. */
   border-radius: 31px;
   border: 1px solid var(--garis);
-  background: color-mix(in srgb, var(--kartu) 78%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* A solid pill. A translucent one mixed with color-mix left the bar see-through wherever the browser could not
+     read that colour, and the page showed through it as it scrolled. */
+  background: var(--kartu);
   transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
 }
 .nav-merek {
