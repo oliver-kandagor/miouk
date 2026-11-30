@@ -25,7 +25,7 @@ export function unitsFromState(state: State, statuses: readonly Status[]): Cours
     .map((section) => ({
       id: section.id,
       section: section.number,
-      name: (section.title ?? section.rawtitle ?? '').trim(),
+      name: (section.title || section.rawtitle || '').trim(),
       visible: section.visible,
       modules: section.cmlist
         .map((cmId) => modules.get(cmId))
@@ -76,17 +76,21 @@ export async function refreshCourseContents(deps: CourseContentsDeps): Promise<C
   const cached = await readCourseContents(deps.store, deps.userId, deps.courseId);
   if (!deps.force && cached && deps.clock.now() - cached.fetchedAt < COURSE_CONTENTS_TTL_SEC) return { status: 'fresh', contents: cached };
 
-  const outcome = await deps.client.callBatch(
-    [calls.courseformatState(deps.courseId), calls.completionStatus(deps.courseId, deps.userId)],
-    { source: 'manual' },
-  );
+  const outcome = await deps.client.callBatch([calls.courseformatState(deps.courseId)], { source: 'manual' });
   if (outcome.kind !== 'ok') return { status: 'failed', reason: outcome.kind };
   const state = parseCall('core_courseformat_get_state', outcome.results[0]!);
   if (!state.ok) return { status: 'failed', reason: state.status === 'CALL_ERROR' ? state.errorcode : state.status };
-  const status = parseCall('core_completion_get_activities_completion_status', outcome.results[1]!);
-  if (!status.ok) return { status: 'failed', reason: status.status === 'CALL_ERROR' ? status.errorcode : status.status };
 
-  const contents: CourseContents = { fetchedAt: deps.clock.now(), units: unitsFromState(state.data, status.data.statuses) };
+  // Completion tracking is optional on a Moodle site. If SOMAS does not expose it,
+  // still show the units and modules; they just carry no progress.
+  let statuses: Status[] = [];
+  const statusOutcome = await deps.client.callBatch([calls.completionStatus(deps.courseId, deps.userId)], { source: 'manual' });
+  if (statusOutcome.kind === 'ok') {
+    const status = parseCall('core_completion_get_activities_completion_status', statusOutcome.results[0]!);
+    if (status.ok) statuses = status.data.statuses;
+  }
+
+  const contents: CourseContents = { fetchedAt: deps.clock.now(), units: unitsFromState(state.data, statuses) };
   const all = await readUser(deps.store, deps.userId, 'courseContents');
   await writeUserIfCurrent(deps.store, deps.userId, 'courseContents', { ...all, [String(deps.courseId)]: contents });
   return { status: 'ok', contents };

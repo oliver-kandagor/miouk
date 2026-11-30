@@ -507,6 +507,7 @@ function CourseUnits({
     if (modname === 'quiz') return 'Quiz';
     return modname.charAt(0).toUpperCase() + modname.slice(1);
   };
+  const anyTracked = units.some((unit) => unitProgress(unit).total > 0);
   const sectionUrl = (section: number) => `${SIKOLA_ORIGIN}/course/view.php?id=${course.id}&section=${section}`;
   const absolute = (url: string) => (url.startsWith('http') ? url : `${SIKOLA_ORIGIN}${url.startsWith('/') ? '' : '/'}${url}`);
   return (
@@ -519,6 +520,7 @@ function CourseUnits({
         <ExternalIcon className="size-3 shrink-0" aria-hidden="true" />
         {pw.unitsHint}
       </p>
+      {!anyTracked && <p className="mt-1 text-m11 text-muted-foreground">{pw.progressNotReported}</p>}
       <div className="mt-2 space-y-3">
         {units.map((unit) => {
           const progress = unitProgress(unit);

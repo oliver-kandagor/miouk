@@ -30,10 +30,16 @@ describe("a course's units and modules", () => {
     expect(units[0]!.modules.map((m) => m.cmId)).toEqual([101, 102]);
     expect(units[0]!.modules[0]).toMatchObject({ done: true, completion: 2, url: 'https://somas.ouk.ac.ke/mod/assign/view.php?id=101' });
     expect(units[0]!.modules[1]).toMatchObject({ done: false, completion: 0 });
-    expect(units[1]).toMatchObject({ section: 2, name: '' });
+    expect(units[1]).toMatchObject({ section: 2, name: 'Unit 2' });
   });
 
   it("counts only tracked, visible activities in a unit's progress", () => {
     expect(unitProgress(unitsFromState(state, statuses)[0]!)).toEqual({ done: 1, total: 1, percent: 100 });
+  });
+
+  it('still lists modules when the site reports no completion data', () => {
+    const units = unitsFromState(state, []);
+    expect(units[0]!.modules).toHaveLength(2);
+    expect(unitProgress(units[0]!)).toEqual({ done: 0, total: 0, percent: null });
   });
 });
