@@ -226,6 +226,8 @@ html body[data-scroll-locked] {
 /* The same for a level bar (attendance, the MKPK card): its fill grows from the left once, as the screen opens. */
 .m-fill-grow { transform-origin: left; animation: m-fill-grow 240ms ease-out both; }
 @keyframes m-fill-grow { from { transform: scaleX(0); } }
+/* The attending gauge (ui/mobile/gauge.tsx): its arc sweeps to the value once, as the card opens. */
+.m-arc-grow { transition: stroke-dashoffset 620ms cubic-bezier(0.22, 1, 0.36, 1); }
 /* A check circle the finger just ticked lands with the onboarding's small spring (controls.tsx); never on
    a list that merely shows done tasks. */
 .m-check-pop { animation: m-check-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -234,6 +236,7 @@ html body[data-scroll-locked] {
 .m-seg-thumb { transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
 @media (prefers-reduced-motion: reduce) {
   .m-bar-grow, .m-fill-grow, .m-check-pop { animation: none; }
+  .m-arc-grow { transition: none; }
   .m-seg-thumb { transition: none; }
 }
 

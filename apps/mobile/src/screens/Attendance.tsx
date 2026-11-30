@@ -1,8 +1,10 @@
-// Presensi (M8c.1, cards). The focal point: a hero card with the average (26), a
-// solid progress ring and the lowest course. Each followed course is a card
-// (the course as the shared tinted chip, "7 sesi · 11/14 poin", the percentage
-// and a 6 px bar at its foot). A course's sessions: a header card with the
-// ring, then one group card per month (date tile, session, status pill).
+// Attendance (M8c.1, cards; rebuilt as stat cards 30 Nov 2026). The focal
+// point: a hero card with a half gauge of the average, a tick at the goal and
+// a split bar of the followed courses (on track, behind, no data), then one
+// small card each for the units attended, the assignments, the CATs and the
+// exams, then one card per followed course with its own four numbers. A
+// course's sessions: a header card with the ring, then one group card per
+// month (date tile, session, status pill).
 // The same rules as the extension: the recap updates in syncs at most once
 // a day and on Perbarui (2-minute cooldown, the header's button or a pull);
 // opening a view fetches only a missing or day-old copy; sessions only when
@@ -13,17 +15,20 @@ import { activeCourseIds } from '@miouk/core/courses/active-score';
 import { assignCourseColors } from '@miouk/core/courses/colors';
 import { courseAlias } from '@miouk/core/courses/display-name';
 import { formatDateKey } from '@miouk/core/calendar/countdown';
+import { ATTENDANCE_GOAL, buildAttendanceCards, countPercent, type Count, type GaugeBucket } from '@miouk/core/attendance/cards';
 import { formatAgo } from '@miouk/core/format/time';
 import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
 import { remarkText, sessionTimeText } from '@miouk/core/presensi/display';
-import { attendanceSpread, attendanceSummary, courseStatus } from '@miouk/core/presensi/service';
+import { courseStatus } from '@miouk/core/presensi/service';
 import { EMPTY_PRESENSI, type AttendanceStatus, type RecapRow, type SessionRow } from '@miouk/core/presensi/types';
+import { gradedCmIds } from '@miouk/core/tasks/grade-view';
 import { localParts } from '@miouk/core/reminders/zoned';
 import type { CourseRecord } from '@miouk/core/types';
 import { presensiNote } from '@miouk/ui/dashboard/PresensiParts';
 import { useI18n } from '@miouk/ui/i18n';
 import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
 import { Card, Chip, EmptyCard, Tile } from '@miouk/ui/mobile/cards';
+import { HalfGauge } from '@miouk/ui/mobile/gauge';
 import { ProgressRing } from '@miouk/ui/mobile/ring';
 import { courseTint, initials, type TintColor } from '@miouk/ui/mobile/tint';
 import { Private, usePrivacy } from '@miouk/ui/private';
@@ -33,12 +38,11 @@ import { useScreenRefresh } from '../shell/screen-refresh';
 import { refreshPresensi } from '../sync';
 
 const pct = (v: number, locale: string) => v.toLocaleString(locale === 'en' ? 'en-US' : 'id-ID', { maximumFractionDigits: 1 });
-/** "Mekanika Fluida" -> "MF". */
 
 /** Alpa is the one status in the warning color. */
 const STATUS_TINT: Record<AttendanceStatus, TintColor | null> = { present: null, late: null, excused: null, unknown: null, absent: 'soon' };
 
-export function PresensiScreen({ courseId, go }: { courseId: number | null; go: (s: Screen) => void }) {
+export function AttendanceScreen({ courseId, go }: { courseId: number | null; go: (s: Screen) => void }) {
   const { m, locale } = useI18n();
   const d = mobileDash(locale);
   const pw = d.presensi;
@@ -54,7 +58,19 @@ export function PresensiScreen({ courseId, go }: { courseId: number | null; go: 
   const colors = useMemo(() => assignCourseColors(followed), [followed]);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
-  const summary = useMemo(() => attendanceSummary(presensi.recap?.rows, user.courses), [presensi.recap, user.courses]);
+  const cards = useMemo(
+    () =>
+      buildAttendanceCards({
+        followed: followed.map((c) => c.id),
+        tasks: user.tasks,
+        taskState: user.taskState,
+        rows: presensi.recap?.rows,
+        goal: ATTENDANCE_GOAL,
+        now: data!.now,
+        graded: gradedCmIds(user.changes, user.taskGrades),
+      }),
+    [followed, user.tasks, user.taskState, user.changes, user.taskGrades, presensi.recap, data],
+  );
 
   const rows = new Map((presensi.recap?.rows ?? []).map((r) => [r.courseId, r]));
   const course = courseId === null ? null : (followed.find((c) => c.id === courseId) ?? null);
@@ -94,57 +110,139 @@ export function PresensiScreen({ courseId, go }: { courseId: number | null; go: 
       </div>
     );
 
+  const progress = new Map(cards.courses.map((c) => [c.courseId, c]));
+
   return (
     <div className="space-y-3">
-      {summary ? (
-        <Card hero>
-          {/* The ring and the numbers side by side while the numbers have room, the numbers under the ring when not. */}
-          <div className="flex flex-wrap items-center gap-4">
-            <ProgressRing value={summary.average} masked={masked} label={masked ? w.app.attendance : `${w.app.attendance} ${pct(summary.average, locale)}%`} />
-            <div className="min-w-[min(100%,calc(140px*var(--m-zoom)))] flex-1">
-              <p className="text-m12 text-muted-foreground">
-                {w.app.attendance} {w.app.average}
-              </p>
-              <p className="text-m26 tabular-nums">
-                <Private>{pct(summary.average, locale)}%</Private>
-              </p>
-              {/* The lowest course: its percent beside the label, its name on its own line (never "name 78,6%" in one run). */}
-              {summary.lowest && attendanceSpread(presensi.recap?.rows) && (
-                <div className="mt-1">
-                  <p className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-m12 text-muted-foreground">{w.app.lowest}</span>
-                    <span className="text-m13 font-medium tabular-nums">
-                      <Private>{pct(summary.lowest.percent, locale)}%</Private>
-                    </span>
-                  </p>
-                  <p className="line-clamp-2 text-m13 text-muted-foreground">
-                    <Private>{summary.lowest.name}</Private>
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-          <p className="mt-3 text-m12 font-normal text-muted-foreground" role="status">
-            {note || when}
-          </p>
-        </Card>
-      ) : (
+      {cards.percent === null ? (
         <div role="status">
           <EmptyCard mascot={<MioukMascot mood="neutral" size={48} />} text={note || when} />
         </div>
+      ) : (
+        <GaugeCard percent={cards.percent} buckets={cards.buckets} d={d} locale={locale} masked={masked} note={note || when} />
       )}
+
+      <section aria-label={pw.cardsLead}>
+        <p className="mb-2 text-m13 text-muted-foreground">{pw.cardsLead}</p>
+        <div className="grid grid-cols-2 gap-2">
+          <StatCard label={pw.unitsLabel} value={cards.units} caption={pw.courseCount(cards.withSessions, followed.length)} />
+          <AssessmentCard label={pw.assignments} count={cards.totals.assignments} d={d} />
+          <AssessmentCard label={pw.cats} count={cards.totals.cats} d={d} />
+          <AssessmentCard label={pw.exams} count={cards.totals.exams} d={d} />
+        </div>
+      </section>
+
       {followed.length === 0 ? (
         <EmptyCard text={pw.noneMonitored} />
       ) : (
         <ul className="space-y-2">
           {followed.map((c) => (
             <li key={c.id}>
-              <CourseCard course={c} color={colors.get(c.id) ?? null} row={rows.get(c.id)} fetched={presensi.recap !== null} d={d} w={w} locale={locale} onOpen={() => go({ name: 'presensi', detail: String(c.id) })} />
+              <CourseCard
+                course={c}
+                color={colors.get(c.id) ?? null}
+                row={rows.get(c.id)}
+                progress={progress.get(c.id) ?? null}
+                fetched={presensi.recap !== null}
+                d={d}
+                w={w}
+                locale={locale}
+                onOpen={() => go({ name: 'presensi', detail: String(c.id) })}
+              />
             </li>
           ))}
         </ul>
       )}
     </div>
+  );
+}
+
+/** The hero: the half gauge, the number under it and the split bar of the followed courses. */
+function GaugeCard({ percent, buckets, d, locale, masked, note }: { percent: number; buckets: GaugeBucket[]; d: ReturnType<typeof mobileDash>; locale: 'id' | 'en'; masked: boolean; note: string }) {
+  const pw = d.presensi;
+  // Panora's trick, made for a phone: a slice of the bar is tapped instead of hovered, so it reads its own share.
+  const [shown, setShown] = useState<GaugeBucket['key'] | null>(null);
+  const bucket = shown === null ? null : (buckets.find((b) => b.key === shown) ?? null);
+  const total = buckets.reduce((sum, b) => sum + b.courses, 0);
+  const share = bucket === null || total === 0 ? null : Math.round((bucket.courses / total) * 100);
+  const label = masked ? pw.average('') : pw.average(pct(percent, locale));
+  return (
+    <Card hero>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-m15 font-semibold">{pw.averageTitle}</p>
+        <p className="shrink-0 text-m12 text-muted-foreground tabular-nums">{pw.courseCount(buckets[0]!.courses + buckets[1]!.courses, total)}</p>
+      </div>
+
+      <div className="relative mt-3">
+        <HalfGauge value={percent} goal={ATTENDANCE_GOAL} label={label} masked={masked} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center leading-none">
+          {bucket ? (
+            <>
+              <p className="text-m22 tabular-nums">
+                <Private>{share === null ? '–' : `${share}%`}</Private>
+              </p>
+              <p className="mt-1 text-m11 text-muted-foreground">{`${pw[bucket.key]} · ${bucket.courses}`}</p>
+            </>
+          ) : (
+            <>
+              <p className="text-m26 tabular-nums">
+                <Private>{pct(percent, locale)}%</Private>
+              </p>
+              <p className="mt-1 text-m11 text-muted-foreground">{pw.goal(ATTENDANCE_GOAL)}</p>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 flex gap-1" role="group" aria-label={label}>
+        {buckets.map((b, i) => (
+          <button key={b.key} type="button" onClick={() => setShown(shown === b.key ? null : b.key)} aria-pressed={shown === b.key} className="min-w-0 text-left" style={{ flex: `${Math.max(b.courses, 1)} 1 0` }}>
+            <span
+              className={`block h-1.5 rounded-full ${b.key === 'noData' ? 'bg-m-inset' : 'bg-foreground'}`}
+              style={{ opacity: b.courses === 0 ? 0.25 : shown === null || shown === b.key ? 1 : 0.35 }}
+            />
+            <span className={`mt-1 block text-m11 tabular-nums ${shown === b.key ? 'text-foreground' : 'text-muted-foreground'} ${i === buckets.length - 1 ? 'text-right' : ''}`}>
+              {total === 0 ? '–' : `${Math.round((b.courses / total) * 100)}%`}
+            </span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-m12 font-normal text-muted-foreground" role="status">
+        {note}
+      </p>
+    </Card>
+  );
+}
+
+/** Units attended: a plain number with what it is out of underneath. */
+function StatCard({ label, value, caption }: { label: string; value: number; caption: string }) {
+  return (
+    <Card dense>
+      <p className="text-m12 text-muted-foreground">{label}</p>
+      <p className="mt-1 text-m22 tabular-nums">
+        <Private>{value}</Private>
+      </p>
+      <p className="text-m11 text-muted-foreground tabular-nums">{caption}</p>
+    </Card>
+  );
+}
+
+/** Assignments, CATs or exams: finished of known, with the bar under it. */
+function AssessmentCard({ label, count, d }: { label: string; count: Count; d: ReturnType<typeof mobileDash> }) {
+  const pw = d.presensi;
+  const masked = usePrivacy();
+  const percent = countPercent(count);
+  return (
+    <Card dense>
+      <p className="text-m12 text-muted-foreground">{label}</p>
+      <p className="mt-1 text-m22 tabular-nums">
+        <Private>{count.done}</Private>
+      </p>
+      <p className="text-m11 text-muted-foreground tabular-nums">{count.total === 0 ? pw.noneYet : pw.doneOf(count.done, count.total)}</p>
+      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-m-inset" aria-hidden="true">
+        {percent !== null && !masked && <span className="m-fill-grow block h-full rounded-full bg-foreground" style={{ width: `${percent}%` }} />}
+      </span>
+    </Card>
   );
 }
 
@@ -173,23 +271,49 @@ function Masked({ count, points }: { count: string; points: boolean }) {
   );
 }
 
-export function CourseCard({ course, color, row, fetched, d, w, locale, onOpen }: { course: CourseRecord; color: number | null; row: RecapRow | undefined; fetched: boolean; d: ReturnType<typeof mobileDash>; w: ReturnType<typeof mobileWords>; locale: 'id' | 'en'; onOpen: () => void }) {
+/** One followed course: its chip, its four numbers, its attendance percent and the bar at the foot. */
+export function CourseCard({
+  course,
+  color,
+  row,
+  progress,
+  fetched,
+  d,
+  w,
+  locale,
+  onOpen,
+}: {
+  course: CourseRecord;
+  color: number | null;
+  row: RecapRow | undefined;
+  progress: { units: number; assignments: Count; cats: Count; exams: Count } | null;
+  fetched: boolean;
+  d: ReturnType<typeof mobileDash>;
+  w: ReturnType<typeof mobileWords>;
+  locale: 'id' | 'en';
+  onOpen: () => void;
+}) {
   const pw = d.presensi;
   const name = courseAlias(course);
-  const status = courseStatus(row, fetched);
   const masked = usePrivacy();
+  const status = courseStatus(row, fetched);
   const line =
-    status === 'not_fetched' ? (
-      pw.notFetched
-    ) : status === 'no_module' ? (
-      pw.noModule
-    ) : status === 'no_sessions' ? (
-      pw.noSessions
-    ) : masked ? (
-      <Masked count={w.app.sessions(row!.taken, null, null)} points={Boolean(row!.points)} />
-    ) : (
-      w.app.sessions(row!.taken, row!.points?.got ?? null, row!.points?.max ?? null)
-    );
+    status === 'not_fetched'
+      ? pw.notFetched
+      : status === 'no_module'
+        ? pw.noModule
+        : status === 'no_sessions'
+          ? pw.noSessions
+          : masked
+            ? <Masked count={w.app.sessions(row!.taken, null, null)} points={Boolean(row!.points)} />
+            : w.app.sessions(row!.taken, row!.points?.got ?? null, row!.points?.max ?? null);
+  const counts = progress
+    ? [
+        pw.units(progress.units),
+        `${pw.cats} ${progress.cats.total === 0 ? '–' : `${progress.cats.done}/${progress.cats.total}`}`,
+        `${pw.exams} ${progress.exams.total === 0 ? '–' : `${progress.exams.done}/${progress.exams.total}`}`,
+      ].join(' · ')
+    : null;
   const body = (
     <>
       <div className="flex items-center gap-3">
@@ -201,6 +325,7 @@ export function CourseCard({ course, color, row, fetched, d, w, locale, onOpen }
             </Chip>
           </span>
           <p className="mt-1 text-m13 text-muted-foreground tabular-nums">{line}</p>
+          {counts && <p className="text-m12 text-muted-foreground tabular-nums">{counts}</p>}
         </div>
         {row && row.percent !== null && (
           <span className="shrink-0 text-m18 tabular-nums">

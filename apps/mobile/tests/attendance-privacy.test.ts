@@ -11,7 +11,7 @@ import type { CourseRecord } from '@miouk/core/types';
 import { I18nProvider } from '@miouk/ui/i18n';
 import { ProgressRing } from '@miouk/ui/mobile/ring';
 import { PrivacyProvider } from '@miouk/ui/private';
-import { CourseCard, CourseHeader, Sessions } from '../src/screens/Presensi';
+import { CourseCard, CourseHeader, Sessions } from '../src/screens/Attendance';
 
 const course = { id: 401, fullname: 'MEKANIKA FLUIDA B', shortname: 'CE201-Mekanika Fluida B', alias: 'Mekanika Fluida' } as unknown as CourseRecord;
 const row: RecapRow = { courseId: 401, cmid: 9001, taken: 7, points: { got: 11, max: 14 }, percent: 78.6 };
