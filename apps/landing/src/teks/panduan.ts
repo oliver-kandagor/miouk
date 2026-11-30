@@ -258,7 +258,7 @@ export const panduan = {
         { judul: 'Download the APK', isi: 'Press the button below. If your browser asks whether to keep the file, choose to keep it.' },
         { judul: 'Open the file', isi: 'Tap the download notification, or open your phone’s files app and the Download folder.' },
         { judul: 'Allow installs from this source', isi: 'Android will say your phone is not allowed to install apps from this source. Tap Settings, then turn on Allow from this source. That screen names the app that opened the file, such as Chrome. You only do this once.' },
-        { judul: 'Install', isi: 'Go back and tap Install. If Play Protect warns you, it is because it does not know Miouk yet, not because Miouk is harmful. Choose to install anyway.' },
+        { judul: 'Install', isi: 'Go back and tap Install. If Play Protect warns you, it is because Miouk did not come from the Play Store and Google has not scanned this build yet, not because it is harmful. Tap More details, then Install anyway. Do not turn Play Protect off: installing Miouk from Play once it is listed is the version that needs no warning at all.' },
         { judul: 'Open Miouk', isi: 'When it says App installed, tap Open and follow the introduction.' },
       ],
       masalah: [

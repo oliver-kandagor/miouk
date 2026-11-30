@@ -172,7 +172,8 @@ hammers the university's server.
 
 ## Privacy, in short
 
-The app asks you to agree to its privacy notice before it reads anything, and asks again if the notice changes.
+The app shows its privacy notice when you tap Sign in to SOMAS, before the login page opens, and asks again if the
+notice changes.
 The full policy is at <https://miouk.vercel.app/privacy/>, and inside the app under More, Privacy, and in
 Settings, Privacy consent.
 

@@ -65,6 +65,11 @@ android {
                 keyAlias System.getenv("MIOUK_KEY_ALIAS") ?: "miouk"
                 keyPassword System.getenv("MIOUK_KEY_PASSWORD") ?: System.getenv("MIOUK_KEYSTORE_PASSWORD")
             }
+            // v2 signs the APK and v3 carries the key's lineage, which is what Play Protect and
+            // Play App Signing read. v1 (JAR signing) is for Android 6 and older, and this app's
+            // minimum is Android 8, so it is left off.
+            enableV2Signing = true
+            enableV3Signing = true
         }
     }
     buildTypes {

@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { App as CapApp } from '@capacitor/app';
+import { askConsent } from '../consent-gate';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { messagesFor, type Locale } from '@miouk/core/i18n';
 import { mobileWords } from '@miouk/core/i18n/mobile';
@@ -127,6 +128,8 @@ export function OnboardingFlow({ platform, locale, initial, paused, onSynced, on
 
   const signIn = async () => {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return dispatch({ type: 'SIGNIN_OFFLINE' });
+    // The privacy notice before the login page opens (consent-gate.ts). No: nothing is read, and the screen stays as it was.
+    if (!(await askConsent(platform))) return;
     // Already signed in (a replay from the debug screen): straight on to the sync.
     if ((await MioukSession.status().catch(() => ({ status: 'none' as const }))).status === 'connected') return dispatch({ type: 'SIGNIN_OK' });
     setBusy(true);

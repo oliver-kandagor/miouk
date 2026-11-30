@@ -54,8 +54,8 @@ The app it describes: **Miouk**, package `com.kanda.miouk`, `versionName` from
 
 ## 4. App content (the declarations behind "App content")
 
-- [ ] **Privacy policy**: the URL above, the same one the app opens from its
-      consent screen and from Settings.
+- [ ] **Privacy policy**: the URL above, the same one the app opens from the
+      notice that appears on the Sign in to SOMAS tap, and from Settings.
 - [ ] **App access**: the app needs a SOMAS account, so reviewers cannot see it
       empty. Choose "All or some functionality is restricted" and give:
       - instructions: *Sign in on the SOMAS page that opens inside the app, then
@@ -136,6 +136,42 @@ back to SOMAS. Nothing reaches the developer, so:
 - [ ] **Pre-launch report**: read the crashes and the accessibility findings it
       writes, and fix what is real.
 - [ ] **Production**: staged rollout, 20 % first.
+
+## 7b. Play Protect and installing outside Play
+
+Play Protect is Google's scanner on the phone. Two different things get blamed on
+it, and only one of them is in our hands.
+
+**In our hands (done, keep it this way):**
+
+- [ ] `targetSdkVersion` stays current (36 now). An app built for an old Android is
+      exactly what Play Protect flags first.
+- [ ] Signed with v2 and v3 schemes (`build.gradle`, signingConfigs.release), not a
+      bare debug key.
+- [ ] **Every release signed with the same key.** A different key makes the phone
+      treat the update as a new, unknown app: Play Protect blocks it, and the user
+      has to uninstall Miouk first. The key lives in `~/.miouk/release.properties`.
+- [ ] Only the six ordinary permissions: INTERNET, ACCESS_NETWORK_STATE,
+      POST_NOTIFICATIONS, USE_BIOMETRIC, RECEIVE_BOOT_COMPLETED, WAKE_LOCK. No
+      SMS, call log, accessibility, overlay or install-packages permission.
+- [ ] No dynamic code loading (no DexClassLoader, no downloaded APK or DEX), no
+      ad SDK, no self-updater. Those are the behaviours that get an app classified
+      as harmful rather than merely unknown.
+- [ ] The APK is zipaligned and R8-shrunk by the release build, and its mapping
+      file is kept.
+
+**Not in our hands:** a warning on a **sideloaded** install. Play Protect warns
+about any app that did not come from Play, and no manifest flag, permission or
+signature opts an app out of that. The honest answers are:
+
+1. Publish on Play. Installs from the listing are verified by Play Protect and
+   show no warning.
+2. For the APK on GitHub, say in the install guide what the warning looks like and
+   what to tap: *More details*, then *Install anyway* (some phones: *Install
+   unknown app* for the browser, then the same). The policy page already explains
+   what the app reads, which is what the warning is really about.
+3. Never tell users to turn Play Protect off in Settings. That is the one piece of
+   advice that makes a phone less safe, and Play's own policy discourages it.
 
 ## 8. After the first release
 

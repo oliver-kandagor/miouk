@@ -12,9 +12,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { resolveLocale, type Locale } from '@miouk/core/i18n';
 import { mobileWords, type MobileWords } from '@miouk/core/i18n/mobile';
 import { onboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import { PRIVACY_URL } from '@miouk/core/links';
-import { readPrefs, writePrefs } from '@miouk/core/prefs';
-import { accepted, hasConsent } from '@miouk/core/privacy/consent';
+import { readPrefs } from '@miouk/core/prefs';
 import type { Platform } from '@miouk/core/platform';
 import { readBudget, restKind } from '@miouk/core/moodle/budget';
 import type { SyncOutcome, UnixSeconds } from '@miouk/core/types';
@@ -30,7 +28,8 @@ import { readRemoteConfig } from '@miouk/core/remote/remote-config';
 import { applyWatchPlan, processWatchQueue } from './watch-native';
 import { markChangesHandled } from '@miouk/core/watch/queue';
 import { scheduleIfNoneScheduled, scheduleReminders } from './reminders';
-import { ConsentScreen } from './screens/Consent';
+import { ConsentSheet } from './screens/ConsentSheet';
+import { askConsent } from './consent-gate';
 import { LockScreen } from './screens/Gate';
 import { OnboardingFlow } from './onboarding/OnboardingFlow';
 import { SwitchAccount } from './onboarding/SwitchAccount';
@@ -111,8 +110,6 @@ export function App({ platform }: { platform: Platform }) {
   const [locale, setLocale] = useState<Locale>(() => resolveLocale(null, navigator.language));
   const [status, setStatus] = useState<SessionStatus | null>(null);
   const [locked, setLocked] = useState(false);
-  /** null: not read yet. False: the privacy notice was not accepted, so nothing is read from SOMAS. */
-  const [consented, setConsented] = useState<boolean | null>(null);
   /** iPhone, "Lihat data terakhir": the kept data, read-only (read-only.ts). */
   const [readOnlyView, setReadOnlyView] = useState(false);
   const checkRequired = useCallback(async () => undefined, []);
@@ -254,7 +251,6 @@ export function App({ platform }: { platform: Platform }) {
       const prefs = await readPrefs(platform.store);
       const loc = resolveLocale(prefs.locale, navigator.language);
       setLocale(loc);
-      setConsented(hasConsent(prefs));
       if ((await platform.store.get<boolean>(LOCK_KEY)) === true) setLocked(true);
       await refreshState();
       const now = (await MioukSession.status()).status;
@@ -329,6 +325,8 @@ export function App({ platform }: { platform: Platform }) {
   }, [platform, refresh]);
 
   const signIn = async () => {
+    // The notice comes first, at the tap that would read the account (consent-gate.ts).
+    if (!(await askConsent(platform))) return;
     const bar = onboardingWords(locale).signin;
     const r = await MioukSession.login({ close: bar.close, offline: bar.offline, retry: bar.retry });
     if (r.status !== 'connected') {
@@ -369,7 +367,7 @@ export function App({ platform }: { platform: Platform }) {
     };
   }, [status === null || flow === null]);
 
-  if (status === null || flow === null || consented === null) return null;
+  if (status === null || flow === null) return null;
   const onboarding = flow.step !== 'finished' || landing;
   const shell = (
     <MobileDataProvider platform={platform}>
@@ -397,19 +395,7 @@ export function App({ platform }: { platform: Platform }) {
   return (
     <I18nProvider locale={locale}>
       <MascotScopeContext.Provider value={{ lite }}>
-      {consented === false ? (
-        <ConsentScreen
-          w={w}
-          onAccept={() => {
-            void (async () => {
-              await writePrefs(platform.store, { consent: accepted(Date.now() / 1000) });
-              setConsented(true);
-            })();
-          }}
-          onOpenPolicy={() => window.open(PRIVACY_URL, '_blank', 'noopener,noreferrer')}
-          onDecline={() => void CapApp.exitApp().catch(() => undefined)}
-        />
-      ) : locked ? (
+      {locked ? (
         <LockScreen
           w={w}
           onUnlocked={() => setLocked(false)}
@@ -499,6 +485,8 @@ export function App({ platform }: { platform: Platform }) {
           )}
         </>
       )}
+      {/* The privacy notice, on the sign-in tap: it sits above whatever screen asked for it. */}
+      <ConsentSheet platform={platform} w={w} />
       </MascotScopeContext.Provider>
     </I18nProvider>
   );
