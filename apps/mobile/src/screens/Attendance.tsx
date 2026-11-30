@@ -39,7 +39,7 @@ const progressOf = (course: CourseRecord): number | null =>
   typeof course.progress === 'number' ? Math.max(0, Math.min(100, course.progress)) : null;
 
 /** "BEB 105" -> "BEB", for the row of course rings. */
-const shortCode = (course: CourseRecord) => course.shortname.split(/\s+/)[0] || initials(courseAlias(course));
+const shortCode = (course: CourseRecord) => course.shortname.replace(/\s+/g, '') || initials(courseAlias(course));
 
 export function ProgressScreen({ courseId, go }: { courseId: number | null; go: (s: Screen) => void }) {
   const { m, locale } = useI18n();
@@ -255,7 +255,6 @@ export function CourseHeader({ course, color, d, locale, when }: { course: Cours
                   <AnimatedNumber value={value} format={(n) => pct(n, locale)} />%
                 </Private>
               </p>
-              <p className="text-m13 text-muted-foreground">{masked ? pw.progressTitle : pw.progressOf(pct(value, locale))}</p>
             </>
           ) : (
             <p className="text-m13 text-muted-foreground">{pw.progressNone}</p>
@@ -305,8 +304,6 @@ function CourseProgress({ items, d }: { items: AssessmentItem[]; d: ReturnType<t
           ))}
         </div>
       </div>
-      <p className="mt-3 text-m12 text-muted-foreground">{pw.progressDetailLead}</p>
-
       {items.length === 0 ? (
         <p className="mt-2 text-m13 text-muted-foreground">{pw.noAssessments}</p>
       ) : (
