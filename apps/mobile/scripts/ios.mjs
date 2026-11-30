@@ -27,7 +27,7 @@ const VERSION = JSON.parse(readFileSync(join(MOBILE, 'package.json'), 'utf8')).v
 const PROJECT = join(IOS_APP, 'App.xcodeproj');
 const DERIVED = join(MOBILE, 'ios', 'DerivedData');
 const LOCAL = join(IOS_APP, 'Local.xcconfig');
-const BUNDLE_ID = 'ke.ac.ouk.miouk';
+const BUNDLE_ID = 'com.kanda.miouk';
 const LIVE_PORT = 5174;
 
 const [command, ...rest] = process.argv.slice(2);

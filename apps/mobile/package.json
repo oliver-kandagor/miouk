@@ -46,7 +46,8 @@
     "ios:test": "node scripts/ios.mjs test",
     "ios:log": "node scripts/ios.mjs log",
     "ios:doctor": "node scripts/ios.mjs doctor",
-    "apk:release": "node scripts/apk-release.mjs"
+    "apk:release": "node scripts/apk-release.mjs",
+    "aab:release": "node scripts/aab-release.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",

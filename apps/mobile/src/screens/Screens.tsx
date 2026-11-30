@@ -15,7 +15,7 @@ import { RingkasanScreen } from './Ringkasan';
 import { TugasScreen } from './Tugas';
 import { TaskScreen } from './TaskDetail';
 import { KalenderScreen } from './Kalender';
-import { PresensiScreen } from './Presensi';
+import { AttendanceScreen } from './Attendance';
 import { LainnyaScreen } from './Lainnya';
 import { Card } from '@miouk/ui/mobile/cards';
 import { PillButton } from '@miouk/ui/mobile/controls';
@@ -58,7 +58,7 @@ export function Screens({ screen, go, onSignedOut }: { screen: Screen; go: (s: S
     case 'kalender':
       return <KalenderScreen />;
     case 'presensi':
-      return <PresensiScreen courseId={screen.detail !== null ? Number(screen.detail) : null} go={go} />;
+      return <AttendanceScreen courseId={screen.detail !== null ? Number(screen.detail) : null} go={go} />;
     case 'mata-kuliah':
       return (
         <Suspense fallback={null}>

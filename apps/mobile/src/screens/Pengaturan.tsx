@@ -5,6 +5,7 @@
 // every value is the same prefs field the extension uses.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { PRIVACY_URL } from '@miouk/core/links';
 import { CALENDAR_NOTIFY_KINDS } from '@miouk/core/calendar/notify-settings';
 import { formatClock } from '@miouk/core/format/time';
 import { LANGUAGE_NAMES } from '@miouk/core/i18n';
@@ -25,7 +26,7 @@ import { changeNotifySound, previewFile, readNotifySound } from '../notify-sound
 import { notificationsAllowed, scheduleOnChannels } from '../platform/notifications';
 import { scheduleReminders } from '../reminders';
 import { applyWatchPlan } from '../watch-native';
-import { LOCK_KEY } from '../account';
+import { LOCK_KEY, signOutEverything } from '../account';
 import { setAnimationPref } from '../perf';
 import { MioukSession } from '../session';
 import { timeZone, useMobileData } from '../shell/data';
@@ -53,6 +54,12 @@ export function PengaturanScreen({ onSignedOut, section = null }: { onSignedOut:
   const [confirm, setConfirm] = useState(false);
   const [bug, setBug] = useState<string | null>(null);
   const [note, setNote] = useState('');
+  /** Withdrawing consent: the data goes first, then the record, so a half-done withdrawal reads as signed out. */
+  const withdrawConsent = useCallback(async () => {
+    await signOutEverything(platform).catch(() => undefined);
+    await actions.setPrefs({ consent: null });
+    location.reload();
+  }, [platform, actions]);
   // The notification sound: the saved choice, its preview, and whether it changed while the sheet was open.
   const [sound, setSound] = useState<NotifySound | null>(null);
   const preview = useRef<HTMLAudioElement | null>(null);
@@ -216,6 +223,17 @@ export function PengaturanScreen({ onSignedOut, section = null }: { onSignedOut:
       <Group title={t.sections.data}>
         <button type="button" onClick={() => setConfirm(true)} className="m-hit flex min-h-12 w-full items-center text-left text-m15 text-urgency-overdue outline-none focus-ring:ring-2 focus-ring:ring-focus">
           {w.settings.signOutDelete}
+        </button>
+      </Group>
+
+      <Group title={w.consent.settings} help={prefs.consent ? w.consent.accepted(new Date(prefs.consent.at * 1000).toLocaleDateString(locale)) : undefined}>
+        <ValueRow label={w.consent.readPolicy} value="" onPress={() => window.open(PRIVACY_URL, '_blank', 'noopener,noreferrer')} />
+        <button
+          type="button"
+          onClick={() => void withdrawConsent()}
+          className="m-hit flex min-h-12 w-full items-center text-left text-m15 text-urgency-overdue outline-none focus-ring:ring-2 focus-ring:ring-focus"
+        >
+          {w.consent.withdraw}
         </button>
       </Group>
 

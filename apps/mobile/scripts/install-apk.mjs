@@ -38,7 +38,7 @@ try {
   if (/INSTALL_FAILED_UPDATE_INCOMPATIBLE/.test(text)) {
     console.error('\nMiouk di HP ditandatangani dengan kunci debug lain (build lama atau dari laptop lain).');
     console.error('Hapus dulu, lalu pasang lagi. Data Miouk di HP ikut terhapus (sesi SOMAS, pengaturan):');
-    console.error(`  ${adbPath()} -s ${device.serial} uninstall ke.ac.ouk.miouk && pnpm mobile:install --device=${device.kind}`);
+    console.error(`  ${adbPath()} -s ${device.serial} uninstall com.kanda.miouk && pnpm mobile:install --device=${device.kind}`);
   }
   process.exit(1);
 }

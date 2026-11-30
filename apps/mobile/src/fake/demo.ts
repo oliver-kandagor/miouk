@@ -59,7 +59,10 @@ export async function seedDemo(store: KeyValueStore, now: UnixSeconds): Promise<
   // ?lang=en and ?nick=Ikrar: the language and the nickname for a screenshot.
   const prefs = (data['global:prefs'] ?? {}) as Record<string, unknown>;
   // ?grades=1: "Tampilkan nilai" on (NEOSIA screenshots).
-  data['global:prefs'] = { ...prefs, locale: params.get('lang') ?? prefs.locale ?? 'auto', nickname: params.get('nick') ?? '', ...(params.get('grades') === '1' ? { gradesShown: true } : {}) };
+  // The privacy notice is accepted in the demo, as it would be on a phone that has been used (privacy/consent.ts).
+  data['global:prefs'] = { ...prefs, locale: params.get('lang') ?? prefs.locale ?? 'auto', nickname: params.get('nick') ?? '', consent: { version: 1, at: now - 30 * 86_400 }, ...(params.get('grades') === '1' ? { gradesShown: true } : {}) };
+  // ?consent=1 shows the notice itself, for its picture.
+  if (params.get('consent') === '1') data['global:prefs'] = { ...(data['global:prefs'] as object), consent: null };
   // A normal OUK week for the week board (calendar/timetable.ts), so a screenshot shows the grid
   // with classes in it rather than seven empty days. ?classes=0 keeps it empty.
   if (params.get('classes') !== '0')

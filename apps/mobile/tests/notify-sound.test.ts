@@ -240,7 +240,7 @@ describe('the notification permission is not touched', () => {
 
   it('the code of this path never names the permission, and only one place in the app schedules a notification', () => {
     const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
-    for (const file of ['../src/notify-sound.ts', '../android/app/src/main/java/ke/ac/ouk/miouk/notify/NotifyChannels.kt', '../android/app/src/main/java/ke/ac/ouk/miouk/notify/MioukNotifyPlugin.kt', '../../../packages/core/src/notify/channels.ts']) {
+    for (const file of ['../src/notify-sound.ts', '../android/app/src/main/java/com/kanda/miouk/notify/NotifyChannels.kt', '../android/app/src/main/java/com/kanda/miouk/notify/MioukNotifyPlugin.kt', '../../../packages/core/src/notify/channels.ts']) {
       expect(read(file), file).not.toMatch(/requestPermission|POST_NOTIFICATIONS|checkPermission/);
     }
     // Every notification of the app goes through scheduleOnChannels (platform/notifications.ts): no other file calls the plugin's schedule().

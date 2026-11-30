@@ -6,12 +6,15 @@
 // ended session keeps the data on screen with one calm line.
 
 import { MascotScopeContext } from '@miouk/ui/mascot/context';
+import { App as CapApp } from '@capacitor/app';
 import { usePerfTier } from './perf';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { resolveLocale, type Locale } from '@miouk/core/i18n';
 import { mobileWords, type MobileWords } from '@miouk/core/i18n/mobile';
 import { onboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import { readPrefs } from '@miouk/core/prefs';
+import { PRIVACY_URL } from '@miouk/core/links';
+import { readPrefs, writePrefs } from '@miouk/core/prefs';
+import { accepted, hasConsent } from '@miouk/core/privacy/consent';
 import type { Platform } from '@miouk/core/platform';
 import { readBudget, restKind } from '@miouk/core/moodle/budget';
 import type { SyncOutcome, UnixSeconds } from '@miouk/core/types';
@@ -27,6 +30,7 @@ import { readRemoteConfig } from '@miouk/core/remote/remote-config';
 import { applyWatchPlan, processWatchQueue } from './watch-native';
 import { markChangesHandled } from '@miouk/core/watch/queue';
 import { scheduleIfNoneScheduled, scheduleReminders } from './reminders';
+import { ConsentScreen } from './screens/Consent';
 import { LockScreen } from './screens/Gate';
 import { OnboardingFlow } from './onboarding/OnboardingFlow';
 import { SwitchAccount } from './onboarding/SwitchAccount';
@@ -107,6 +111,8 @@ export function App({ platform }: { platform: Platform }) {
   const [locale, setLocale] = useState<Locale>(() => resolveLocale(null, navigator.language));
   const [status, setStatus] = useState<SessionStatus | null>(null);
   const [locked, setLocked] = useState(false);
+  /** null: not read yet. False: the privacy notice was not accepted, so nothing is read from SOMAS. */
+  const [consented, setConsented] = useState<boolean | null>(null);
   /** iPhone, "Lihat data terakhir": the kept data, read-only (read-only.ts). */
   const [readOnlyView, setReadOnlyView] = useState(false);
   const checkRequired = useCallback(async () => undefined, []);
@@ -245,8 +251,10 @@ export function App({ platform }: { platform: Platform }) {
   // Start: language, lock, state, and reminders from the data already here.
   useEffect(() => {
     void (async () => {
-      const loc = resolveLocale((await readPrefs(platform.store)).locale, navigator.language);
+      const prefs = await readPrefs(platform.store);
+      const loc = resolveLocale(prefs.locale, navigator.language);
       setLocale(loc);
+      setConsented(hasConsent(prefs));
       if ((await platform.store.get<boolean>(LOCK_KEY)) === true) setLocked(true);
       await refreshState();
       const now = (await MioukSession.status()).status;
@@ -361,7 +369,7 @@ export function App({ platform }: { platform: Platform }) {
     };
   }, [status === null || flow === null]);
 
-  if (status === null || flow === null) return null;
+  if (status === null || flow === null || consented === null) return null;
   const onboarding = flow.step !== 'finished' || landing;
   const shell = (
     <MobileDataProvider platform={platform}>
@@ -389,7 +397,19 @@ export function App({ platform }: { platform: Platform }) {
   return (
     <I18nProvider locale={locale}>
       <MascotScopeContext.Provider value={{ lite }}>
-      {locked ? (
+      {consented === false ? (
+        <ConsentScreen
+          w={w}
+          onAccept={() => {
+            void (async () => {
+              await writePrefs(platform.store, { consent: accepted(Date.now() / 1000) });
+              setConsented(true);
+            })();
+          }}
+          onOpenPolicy={() => window.open(PRIVACY_URL, '_blank', 'noopener,noreferrer')}
+          onDecline={() => void CapApp.exitApp().catch(() => undefined)}
+        />
+      ) : locked ? (
         <LockScreen
           w={w}
           onUnlocked={() => setLocked(false)}

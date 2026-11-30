@@ -172,10 +172,19 @@ hammers the university's server.
 
 ## Privacy, in short
 
-Everything Miouk reads is stored on the device, in the app's own storage. Deleting the app, or *Sign out and
-delete data* in Settings, removes all of it. Nothing is uploaded, and the only outside addresses the app
-contacts are SOMAS (your account) and the public settings file that carries the request ceiling and release
-information.
+The app asks you to agree to its privacy notice before it reads anything, and asks again if the notice changes.
+The full policy is at <https://miouk.vercel.app/privacy/>, and inside the app under More, Privacy, and in
+Settings, Privacy consent.
+
+Everything Miouk reads is stored on the device, in the app's own storage. Deleting the app, *Sign out and
+delete data*, or *Withdraw consent and delete data* in Settings removes all of it. Nothing is uploaded, and the
+only outside addresses the app contacts are SOMAS (your account) and the public settings file that carries the
+request ceiling and release information.
+
+## Publishing to Play
+
+`docs/play-console.md` is the checklist: the store listing, the declarations the console asks for, the data
+safety answers that match this app, and the commands that build the bundle (`pnpm mobile:aab:release`).
 
 ## Credits
 

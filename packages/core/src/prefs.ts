@@ -6,6 +6,7 @@
 import type { AnimationPref } from './perf/tier';
 import { DEFAULT_GROUP_FILTER, groupFilterSchema, type GroupFilter } from './calendar/groups';
 import { timetableSchema, type ClassSlot } from './calendar/timetable';
+import type { Consent } from './privacy/consent';
 import { z } from 'zod';
 import type { Locale } from './i18n';
 import { calendarNotifySchema, DEFAULT_CALENDAR_NOTIFY, type CalendarNotifySettings } from './calendar/notify-settings';
@@ -77,6 +78,8 @@ export interface Prefs {
   animation: AnimationPref;
   /** The student's own weekly classes (calendar/timetable.ts): the board on Kalender reads them. */
   timetable: ClassSlot[];
+  /** The privacy notice was accepted, with the version it was accepted at (privacy/consent.ts). Null: not yet. */
+  consent: Consent | null;
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -98,6 +101,7 @@ export const DEFAULT_PREFS: Prefs = {
   gradesShown: false,
   animation: 'auto',
   timetable: [],
+  consent: null,
 };
 
 const prefsSchema = z.object({
@@ -120,6 +124,7 @@ const prefsSchema = z.object({
   gradesShown: z.boolean().catch(false),
   animation: z.enum(['auto', 'full', 'lite']).catch('auto'),
   timetable: timetableSchema,
+  consent: z.object({ version: z.number().int().min(1), at: z.number().int() }).nullable().catch(null),
 });
 
 export async function readPrefs(store: KeyValueStore): Promise<Prefs> {

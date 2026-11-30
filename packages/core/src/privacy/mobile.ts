@@ -5,7 +5,7 @@
 
 import { SIPAKAMASE_CONSENT, type Block, type Section, type Text } from './content.ts';
 
-export const MOBILE_PRIVACY_UPDATED: Text = { id: '27 November 2026', en: '27 November 2026' };
+export const MOBILE_PRIVACY_UPDATED: Text = { id: '30 November 2026', en: '30 November 2026' };
 
 /** The three points shown first, each restating a section below (no new claim). */
 export const MOBILE_PRIVACY_SUMMARY: readonly { icon: 'key' | 'shield' | 'eye'; title: Text; body: Text }[] = [
@@ -191,6 +191,45 @@ export const MOBILE_PRIVACY_SECTIONS: Section[] = [
           { id: 'Lainnya, Pengaturan, Keluar dan hapus data: menghapus sesi, kuncinya di Keystore, semua data Miouk, dan semua pengingat terjadwal di HP ini.', en: 'More, Settings, Sign out and delete data: deletes the session, its Keystore key, all of Miouk’s data and every scheduled reminder on this phone.' },
           { id: 'Menghapus aplikasi juga menghapus semuanya.', en: 'Uninstalling the app deletes everything too.' },
           { id: 'Data di SOMAS tidak tersentuh.', en: 'Nothing on SOMAS changes.' },
+          { id: 'Persetujuan privasi bisa ditarik kapan saja di Pengaturan: persetujuan dicabut dan semua data Miouk di HP ini dihapus.', en: 'You can withdraw your consent at any time in Settings: consent is withdrawn and all of Miouk’s data on this phone is deleted.' },
+        ],
+      },
+    ],
+  },
+  {
+    heading: { id: 'Yang tidak pernah dikumpulkan', en: 'What Miouk never collects' },
+    blocks: [
+      {
+        kind: 'ul',
+        items: [
+          { id: 'Tanpa analitik, tanpa iklan, tanpa pelacak, dan tanpa ID perangkat untuk iklan.', en: 'No analytics, no ads, no trackers, and no advertising identifier.' },
+          { id: 'Tanpa lokasi, kontak, foto, mikrofon, atau kamera. Miouk tidak meminta izin untuk semuanya itu.', en: 'No location, contacts, photos, microphone or camera. Miouk asks for none of those permissions.' },
+          { id: 'Tidak ada data yang dijual atau dibagikan ke pihak ketiga, karena tidak ada yang dikumpulkan untuk itu.', en: 'No data is sold or shared with third parties, because none is collected for that.' },
+          { id: 'Tidak ada akun Miouk: tidak ada nama, email, atau nomor HP yang kamu berikan ke Miouk.', en: 'No Miouk account: you give Miouk no name, email address or phone number.' },
+        ],
+      },
+    ],
+  },
+  {
+    heading: { id: 'Anak-anak', en: 'Children' },
+    blocks: [
+      {
+        kind: 'p',
+        text: {
+          id: 'Miouk dibuat untuk mahasiswa di perguruan tinggi dan tidak diarahkan ke anak-anak. Miouk tidak dengan sengaja mengumpulkan data dari anak di bawah 13 tahun.',
+          en: 'Miouk is made for university students and is not directed at children. It does not knowingly collect data from children under 13.',
+        },
+      },
+    ],
+  },
+  {
+    heading: { id: 'Perubahan dan kontak', en: 'Changes and contact' },
+    blocks: [
+      {
+        kind: 'ul',
+        items: [
+          { id: 'Kalau kebijakan ini berubah, tanggal di atas ikut berubah dan aplikasi meminta persetujuan lagi sebelum membaca apa pun.', en: 'If this policy changes, the date above changes with it and the app asks for your agreement again before reading anything.' },
+          { id: 'Pertanyaan soal privasi: buka github.com/oliver-kandagor/miouk/issues, atau kirim lewat Laporan bug di Pengaturan.', en: 'Privacy questions: open github.com/oliver-kandagor/miouk/issues, or send them through Report a bug in Settings.' },
         ],
       },
     ],

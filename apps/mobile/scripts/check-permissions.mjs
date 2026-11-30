@@ -13,7 +13,7 @@ export const PERMISSIONS = {
   'android.permission.POST_NOTIFICATIONS': 'reminders and new updates',
   'android.permission.RECEIVE_BOOT_COMPLETED': 'reminders and checks rescheduled after a restart (WorkManager, local-notifications)',
   'android.permission.WAKE_LOCK': "WorkManager's own, while one job runs",
-  'ke.ac.ouk.miouk.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION': "AndroidX's internal permission for unexported receivers",
+  'com.kanda.miouk.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION': "AndroidX's internal permission for unexported receivers",
 };
 
 const apk = process.argv[2];

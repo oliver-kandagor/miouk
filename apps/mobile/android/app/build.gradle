@@ -15,10 +15,10 @@ def mioukVersionCode = { String v ->
 }
 
 android {
-    namespace = "ke.ac.ouk.miouk"
+    namespace = "com.kanda.miouk"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "ke.ac.ouk.miouk"
+        applicationId "com.kanda.miouk"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode mioukVersionCode(mioukVersion)

@@ -48,7 +48,7 @@ try {
   const app = join(work, 'Payload', 'App.app');
   check(existsSync(app), 'Payload/App.app tidak ada');
   const info = JSON.parse(execFileSync('plutil', ['-convert', 'json', '-o', '-', join(app, 'Info.plist')], { encoding: 'utf8' }));
-  check(info.CFBundleIdentifier === 'ke.ac.ouk.miouk', `CFBundleIdentifier ${info.CFBundleIdentifier}`);
+  check(info.CFBundleIdentifier === 'com.kanda.miouk', `CFBundleIdentifier ${info.CFBundleIdentifier}`);
   check(info.CFBundleShortVersionString === VERSION, `CFBundleShortVersionString ${info.CFBundleShortVersionString}, harus ${VERSION}`);
   check(info.CFBundleVersion === String(versionCode(VERSION)), `CFBundleVersion ${info.CFBundleVersion}, harus ${versionCode(VERSION)}`);
   check(info.MinimumOSVersion === MIN_IOS, `MinimumOSVersion ${info.MinimumOSVersion}, harus ${MIN_IOS}`);
@@ -77,7 +77,7 @@ try {
   // binary holds none of its marks. Test builds (-sintetis, -debug) keep it for the owner's 7-day test.
   if (/-ios\.ipa$/.test(file)) {
     const binary = readFileSync(join(app, 'App'));
-    for (const mark of ['ke.ac.ouk.miouk.probe', 'miouk.probe.', 'MioukProbePlugin']) check(!binary.includes(Buffer.from(mark)), `uji Fase 1 (${mark}) masih ada di build rilis`);
+    for (const mark of ['com.kanda.miouk.probe', 'miouk.probe.', 'MioukProbePlugin']) check(!binary.includes(Buffer.from(mark)), `uji Fase 1 (${mark}) masih ada di build rilis`);
   }
 } finally {
   rmSync(work, { recursive: true, force: true });

@@ -24,7 +24,7 @@
 import { createInterface } from 'node:readline/promises';
 import { adbFor, pickDevice } from './device.mjs';
 
-const PKG = 'ke.ac.ouk.miouk';
+const PKG = 'com.kanda.miouk';
 const adb = adbFor(pickDevice().serial);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);

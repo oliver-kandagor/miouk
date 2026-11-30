@@ -67,6 +67,7 @@
     "ios:test": "pnpm --filter @miouk/mobile run ios:test",
     "ios:log": "pnpm --filter @miouk/mobile run ios:log",
     "ios:doctor": "pnpm --filter @miouk/mobile run ios:doctor",
-    "mobile:apk:release": "pnpm --filter @miouk/mobile run apk:release"
+    "mobile:apk:release": "pnpm --filter @miouk/mobile run apk:release",
+    "mobile:aab:release": "pnpm --filter @miouk/mobile run aab:release"
   }
 }

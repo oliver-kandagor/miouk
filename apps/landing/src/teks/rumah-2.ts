@@ -113,7 +113,7 @@ export const rumah2 = {
       isi: 'Seperti obor, Miouk menyala tenang dan memberi tahu saat ada yang perlu kamu kerjakan.',
     },
     kaki: {
-      tautan: { pasang: 'Cara pasang', privasi: 'Privasi', kode: 'Kode sumber', lapor: 'Lapor masalah', rilis: 'Yang baru', lisensi: 'Lisensi', traktir: 'Traktir kopi' },
+      tautan: { pasang: 'Cara pasang', privasi: 'Privasi', kebijakan: 'Kebijakan privasi', kode: 'Kode sumber', lapor: 'Lapor masalah', rilis: 'Yang baru', lisensi: 'Lisensi', traktir: 'Traktir kopi' },
       tidakResmi: 'Miouk adalah aplikasi tidak resmi dan tidak berafiliasi dengan Open University of Kenya.',
       pembuat: (nama: string) => nama,
       bahasa: 'Bahasa',
@@ -229,7 +229,7 @@ export const rumah2 = {
       isi: 'Like a torch, Miouk glows quietly and tells you when there is something you need to do.',
     },
     kaki: {
-      tautan: { pasang: 'How to install', privasi: 'Privacy', kode: 'Source code', lapor: 'Report a problem', rilis: 'What’s new', lisensi: 'License', traktir: 'Support on Ko-fi' },
+      tautan: { pasang: 'How to install', privasi: 'Privacy', kebijakan: 'Privacy policy', kode: 'Source code', lapor: 'Report a problem', rilis: 'What’s new', lisensi: 'License', traktir: 'Support on Ko-fi' },
       tidakResmi: 'Miouk is an unofficial app and is not affiliated with the Open University of Kenya.',
       pembuat: (nama: string) => nama,
       bahasa: 'Language',

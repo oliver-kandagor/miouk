@@ -5,7 +5,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // WebView or its JavaScript (Miouk's hard rules for the phone).
 const config: CapacitorConfig = {
   // Final (M8b): it can never change after the first release.
-  appId: 'ke.ac.ouk.miouk',
+  appId: 'com.kanda.miouk',
   appName: 'Miouk',
   webDir: 'dist',
   // Capacitor logs every plugin call and its result to logcat in debug builds, which

@@ -1,0 +1,150 @@
+# Play Console checklist
+
+Everything between this repository and a Miouk release on Google Play, in the
+order the console asks for it. Tick a box when the console shows it as done, not
+when it is written here.
+
+The app it describes: **Miouk**, package `com.kanda.miouk`, `versionName` from
+`apps/mobile/package.json`, versionCode = major·10000 + minor·100 + patch
+(`build.gradle`), target SDK 36, min SDK 26, signed with the release key in
+`~/.miouk/release.properties`.
+
+---
+
+## 1. Before the console
+
+- [ ] A Google Play developer account, identity verified (a person, not a company, is fine).
+- [ ] The 25 USD one-time registration paid.
+- [ ] A contact email the console can reach: **kandagoroliver2@gmail.com**, or a
+      dedicated address if you would rather not publish that one.
+- [ ] Two-step verification on the Google account that owns the developer account.
+- [ ] The privacy policy live at <https://miouk.vercel.app/privacy/> and reachable
+      without signing in (it is `apps/landing/src/pages/privacy.astro`).
+
+## 2. Create the app
+
+- [ ] **App name**: `Miouk`.
+- [ ] **Default language**: English (United States).
+- [ ] **App or game**: App.
+- [ ] **Free or paid**: Free.
+- [ ] **Package name**: `com.kanda.miouk`. A package name can never be changed or
+      reused after the first upload, so upload only after `applicationId` in
+      `apps/mobile/android/app/build.gradle` says exactly this.
+- [ ] Declarations: the app is not a game, has no ads, is not a news app, is not
+      a government app, is not for children.
+
+## 3. Store listing
+
+- [ ] **App name** `Miouk`, 30 characters or fewer.
+- [ ] **Short description**, 80 characters or fewer. Suggested: *Tasks, classes
+      and attendance from your own SOMAS account. Unofficial.*
+- [ ] **Full description**, 4000 characters or fewer. It must say the app is
+      unofficial and not affiliated with the Open University of Kenya, and it must
+      match what the app does (Play removes listings that promise more).
+- [ ] **App icon**: 512 × 512 PNG, 32-bit, no transparency. Source:
+      `packages/ui/src/assets/miouk-mark.png`.
+- [ ] **Feature graphic**: 1024 × 500 PNG or JPEG, no transparency, no device art
+      cropped oddly.
+- [ ] **Phone screenshots**: 2 to 8, 16:9 or 9:16, at least 1080 px on the short
+      side. Take them from the app itself (`pnpm mobile:shots` writes to
+      `.output/mobile-shots/`), not from the website preview.
+- [ ] **Category**: Education. **Tags**: study, university, timetable.
+- [ ] **Contact details**: email, and the website `https://miouk.vercel.app`.
+- [ ] **Privacy policy URL**: `https://miouk.vercel.app/privacy/`.
+
+## 4. App content (the declarations behind "App content")
+
+- [ ] **Privacy policy**: the URL above, the same one the app opens from its
+      consent screen and from Settings.
+- [ ] **App access**: the app needs a SOMAS account, so reviewers cannot see it
+      empty. Choose "All or some functionality is restricted" and give:
+      - instructions: *Sign in on the SOMAS page that opens inside the app, then
+        wait for the first sync;*
+      - a test SOMAS account: username and password, in the "Instructions" box,
+        valid for the whole review;
+      - a note that the test account is a real student account of a test user,
+        and that Miouk itself has no login.
+- [ ] **Ads**: no ads.
+- [ ] **Content rating** (IARC questionnaire): Education, no user-generated
+      content, no location sharing, no purchases, no personal information shared
+      with third parties, no violence or profanity, no gambling. The result should
+      be Everyone / 3+.
+- [ ] **Target audience**: 18 and over. The app is for university students; it is
+      not designed for children, and it must not be listed in the Families
+      programme.
+- [ ] **News app**: no.
+- [ ] **Data safety**: see section 5 below. This is the form Play reads most
+      strictly against the policy.
+- [ ] **Government apps**: no.
+- [ ] **Financial features**: none.
+- [ ] **Health**: none.
+- [ ] **Permissions declaration**: Play asks separately only about SMS, call log,
+      all-files access and accessibility. Miouk declares none of them: its
+      permissions are INTERNET, ACCESS_NETWORK_STATE, POST_NOTIFICATIONS,
+      USE_BIOMETRIC, RECEIVE_BOOT_COMPLETED and WAKE_LOCK.
+- [ ] **Advertising ID**: the app does not use one (`com.google.android.gms.permission.AD_ID`
+      is not declared).
+- [ ] **Data deletion**: the app has no Miouk account, so the form's "account
+      deletion" question is answered "no account is created"; deletion of the
+      data Miouk keeps is described inside the app (Settings, Sign out and delete
+      data; Settings, Withdraw consent) and in the policy.
+
+## 5. Data safety answers
+
+Miouk reads a student's own SOMAS data on the phone and sends it nowhere but
+back to SOMAS. Nothing reaches the developer, so:
+
+- [ ] **Does your app collect or share any of the required user data types?**
+      Answer **No**. If Play's reviewer disagrees, the fallback is "Yes" for
+      *Personal info → Name* and *App activity → Other actions*, with the purpose
+      "App functionality", processed ephemerally, not shared, and every optional
+      box left unticked. The policy has to support whichever answer is given, so
+      change it first if the answer changes.
+- [ ] **Is all of the user data encrypted in transit?** Yes (HTTPS to SOMAS, TLS
+      only, no cleartext permitted).
+- [ ] **Do you provide a way for users to request that their data is deleted?**
+      Yes: in-app, Settings → Sign out and delete data, and Settings → Withdraw
+      consent and delete data.
+- [ ] **Data used for tracking or advertising**: none.
+- [ ] **Independent security review**: not applicable.
+
+## 6. Build and upload
+
+- [ ] Version bumped in `apps/mobile/package.json` (Play rejects a versionCode it
+      has already seen).
+- [ ] `pnpm typecheck && pnpm lint` clean.
+- [ ] `pnpm --filter @miouk/mobile test` clean.
+- [ ] `pnpm mobile:aab:release` writes `.output/miouk-<version>-android.aab`.
+- [ ] The bundle carries the release signature:
+      `$ANDROID_HOME/build-tools/36.0.0/apksigner verify --print-certs <aab>` if
+      the tooling supports bundles, else confirm in the console after upload.
+- [ ] **Play App Signing** enrolled (the upload key is the one in
+      `~/.miouk/release.properties`; Play keeps the app signing key).
+- [ ] The AAB's package is `com.kanda.miouk` and the versionCode rose:
+      `$ANDROID_HOME/build-tools/36.0.0/aapt2 dump badging <apk>` on the APK Play
+      generates, or the console's bundle explorer.
+- [ ] R8's mapping file kept for this version (`apps/mobile/android/app/build/outputs/mapping/release/mapping.txt`)
+      in case a crash report needs deobfuscation.
+
+## 7. Testing tracks
+
+- [ ] **Internal testing**: upload the first bundle, add your own account as a
+      tester, install from the opt-in link, and use it for a day: sign in on
+      SOMAS, first sync, a reminder, the lock, withdrawal of consent.
+- [ ] **Closed testing**: 12 testers for 14 days is the requirement for new
+      personal developer accounts before production; plan for it.
+- [ ] **Pre-launch report**: read the crashes and the accessibility findings it
+      writes, and fix what is real.
+- [ ] **Production**: staged rollout, 20 % first.
+
+## 8. After the first release
+
+- [ ] The policy page and the in-app notice say the same thing (a change to one is
+      a change to both; `CONSENT_VERSION` in `packages/core/src/privacy/consent.ts`
+      goes up when the notice changes).
+- [ ] Each release updates: the store listing "What's new", `docs/releases/`, the
+      download links in `apps/landing/src/data/rilis.json`, and the GitHub release.
+- [ ] Reviews answered within a week, especially anything about SOMAS access.
+- [ ] Once a year, re-read the Data safety form against the app: permissions in
+      `apps/mobile/android/app/src/main/AndroidManifest.xml` and the servers in
+      `packages/core/src/privacy/mobile.ts`.

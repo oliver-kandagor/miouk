@@ -32,6 +32,12 @@ export const KOFI_URL = 'https://ko-fi.com/its_kanda';
 /** The old name for the same link, kept so no caller breaks. */
 export const TRAKTEER_URL = KOFI_URL;
 
+/**
+ * The privacy policy the app and the store listing point at: one public page, always the current text.
+ * Play asks for a reachable policy on the listing and from inside the app, and this is both.
+ */
+export const PRIVACY_URL = 'https://miouk.vercel.app/privacy/';
+
 /** Unhas's own page on MKPK (load per cluster, rules, rubric): a plain link that opens a new tab. */
 export const MKPK_INFO_URL = 'https://www.unhas.ac.id/mkpk/?lang=id';
 
