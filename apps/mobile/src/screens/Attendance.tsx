@@ -7,12 +7,12 @@
 // nothing. The app bar's Perbarui refreshes the course list alone, so the
 // completion figures are fresh without a full sync.
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { activeCourseIds } from '@memotic/core/courses/active-score';
 import { assignCourseColors } from '@memotic/core/courses/colors';
 import { courseAlias } from '@memotic/core/courses/display-name';
 import { formatDateKey } from '@memotic/core/calendar/countdown';
-import { assessmentItems, countPercent, type AssessmentItem, type Count } from '@memotic/core/attendance/cards';
+import { assessmentItems, type AssessmentItem } from '@memotic/core/attendance/cards';
 import { formatAgo } from '@memotic/core/format/time';
 import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
 import { localParts } from '@memotic/core/reminders/zoned';
@@ -20,11 +20,12 @@ import { gradedCmIds } from '@memotic/core/tasks/grade-view';
 import type { CourseRecord } from '@memotic/core/types';
 import { useI18n } from '@memotic/ui/i18n';
 import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { AnimatedNumber } from '@memotic/ui/mobile/animated-number';
 import { Card, Chip, EmptyCard, Tile } from '@memotic/ui/mobile/cards';
 import { PillButton } from '@memotic/ui/mobile/controls';
 import { HalfGauge } from '@memotic/ui/mobile/gauge';
 import { ProgressRing } from '@memotic/ui/mobile/ring';
-import { courseTint, initials } from '@memotic/ui/mobile/tint';
+import { courseTint, initials, tintVar } from '@memotic/ui/mobile/tint';
 import { Private, usePrivacy } from '@memotic/ui/private';
 import { timeZone, useMobileData } from '../shell/data';
 import type { Screen } from '../shell/nav';
@@ -36,6 +37,9 @@ const pct = (v: number, locale: string) => v.toLocaleString(locale === 'en' ? 'e
 /** A course's completion, when SOMAS reports one. */
 const progressOf = (course: CourseRecord): number | null =>
   typeof course.progress === 'number' ? Math.max(0, Math.min(100, course.progress)) : null;
+
+/** "BEB 105" -> "BEB", for the row of course rings. */
+const shortCode = (course: CourseRecord) => course.shortname.split(/\s+/)[0] || initials(courseAlias(course));
 
 export function ProgressScreen({ courseId, go }: { courseId: number | null; go: (s: Screen) => void }) {
   const { m, locale } = useI18n();
@@ -61,6 +65,7 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
   const average = scored.length === 0 ? null : Math.round(scored.reduce((sum, c) => sum + (progressOf(c) ?? 0), 0) / scored.length);
   const updatedAt = user.sync.lastCourseListAt;
   const when = updatedAt !== null ? pw.updated(formatAgo(updatedAt, data!.now, m)) : pw.never;
+  const fresh = updatedAt !== null && data!.now - updatedAt < 300;
 
   const ask = async (): Promise<string> => {
     setBusy(true);
@@ -77,7 +82,7 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
     return (
       <div className="space-y-3">
         <CourseHeader course={course} color={colors.get(course.id) ?? null} d={d} locale={locale} when={note || when} />
-        <CourseProgress course={course} items={itemsByCourse.get(course.id) ?? []} d={d} locale={locale} />
+        <CourseProgress items={itemsByCourse.get(course.id) ?? []} d={d} />
       </div>
     );
   }
@@ -103,12 +108,39 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
             <HalfGauge value={average} label={masked ? pw.progressAverage : pw.progressOf(pct(average, locale))} masked={masked} />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center leading-none">
               <p className="text-m26 tabular-nums">
-                <Private>{pct(average, locale)}%</Private>
+                <Private>
+                  <AnimatedNumber value={average} format={(n) => pct(n, locale)} />%
+                </Private>
               </p>
             </div>
           </div>
-          <Bar percent={average} />
-          <p className="mt-2 text-m12 font-normal text-muted-foreground" role="status">
+          <div className="mt-2 flex gap-1">
+            {followed.map((c, i) => {
+              const value = progressOf(c);
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => go({ name: 'presensi', detail: String(c.id) })}
+                  aria-label={pw.progressOpen(courseAlias(c))}
+                  className="flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1 transition-colors active:bg-m-inset"
+                >
+                  <ProgressRing
+                    value={value ?? 0}
+                    size={26}
+                    stroke={3.5}
+                    delay={i * 70}
+                    color={value === null ? 'var(--muted)' : tintVar(courseTint(colors.get(c.id) ?? null))}
+                    label={masked ? courseAlias(c) : `${courseAlias(c)} ${pct(value ?? 0, locale)}%`}
+                    masked={masked}
+                  />
+                  <span className="w-full truncate text-center text-m11 text-muted-foreground">{shortCode(c)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-1 text-m12 font-normal text-muted-foreground" role="status">
+            {fresh && !note && <span className="m-live-dot mr-1.5 align-middle" aria-hidden="true" />}
             {note || when}
           </p>
         </Card>
@@ -174,17 +206,32 @@ export function CourseCard({
             </Chip>
           </span>
           <p className="mt-1 text-m13 text-muted-foreground tabular-nums">
-            {value === null ? pw.progressNone : masked ? pw.progressTitle : pw.progressOf(pct(value, locale))}
+            {value === null ? (
+              pw.progressNone
+            ) : masked ? (
+              pw.progressTitle
+            ) : (
+              <>
+                <Private>
+                  <AnimatedNumber value={value} format={(n) => pct(n, locale)} />%
+                </Private>{' '}
+                {pw.progressComplete}
+              </>
+            )}
           </p>
           <p className="text-m12 text-muted-foreground tabular-nums">{counts}</p>
         </div>
         {value !== null && (
-          <span className="shrink-0 text-m18 tabular-nums">
-            <Private>{pct(value, locale)}%</Private>
-          </span>
+          <ProgressRing
+            value={value}
+            size={44}
+            stroke={4.5}
+            color={tintVar(courseTint(color))}
+            label={masked ? name : `${name} ${pct(value, locale)}%`}
+            masked={masked}
+          />
         )}
       </div>
-      <Bar percent={value ?? 0} />
     </Card>
   );
 }
@@ -198,13 +245,15 @@ export function CourseHeader({ course, color, d, locale, when }: { course: Cours
   return (
     <Card hero>
       <div className="flex items-center gap-4">
-        {value !== null ? <ProgressRing value={value} masked={masked} label={masked ? name : `${name} ${pct(value, locale)}%`} /> : <Tile color={courseTint(color)} size={44}>{initials(name)}</Tile>}
+        {value !== null ? <ProgressRing value={value} color={tintVar(courseTint(color))} masked={masked} label={masked ? name : `${name} ${pct(value, locale)}%`} /> : <Tile color={courseTint(color)} size={44}>{initials(name)}</Tile>}
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 text-m18">{name}</p>
           {value !== null ? (
             <>
               <p className="text-m22 tabular-nums">
-                <Private>{pct(value, locale)}%</Private>
+                <Private>
+                  <AnimatedNumber value={value} format={(n) => pct(n, locale)} />%
+                </Private>
               </p>
               <p className="text-m13 text-muted-foreground">{masked ? pw.progressTitle : pw.progressOf(pct(value, locale))}</p>
             </>
@@ -220,42 +269,48 @@ export function CourseHeader({ course, color, d, locale, when }: { course: Cours
   );
 }
 
-/** The official completion figure, then the assignments, CATs and exams Memotic can see. */
-function CourseProgress({ course, items, d, locale }: { course: CourseRecord; items: AssessmentItem[]; d: ReturnType<typeof mobileDash>; locale: 'id' | 'en' }) {
+/** The course detail's assessments: three rings, the counts beside them, then the items. */
+function CourseProgress({ items, d }: { items: AssessmentItem[]; d: ReturnType<typeof mobileDash> }) {
   const pw = d.presensi;
   const { m } = useI18n();
-  const value = progressOf(course);
-  const count = (kind: AssessmentItem['kind']): Count => ({
-    done: items.filter((i) => i.kind === kind && i.done).length,
-    total: items.filter((i) => i.kind === kind).length,
-  });
+  const ring = (kind: AssessmentItem['kind'], label: string, color: string) => {
+    const rows = items.filter((i) => i.kind === kind);
+    return { kind, label, color, done: rows.filter((i) => i.done).length, total: rows.length };
+  };
+  const rings = [
+    ring('assignment', pw.assignments, 'var(--text)'),
+    ring('cat', pw.cats, 'var(--brand-orange)'),
+    ring('exam', pw.exams, 'var(--muted)'),
+  ];
   const label = { assignment: pw.assignment, cat: pw.cat, exam: pw.exam } as const;
   const initial = { assignment: 'A', cat: 'C', exam: 'E' } as const;
   return (
     <Card>
-      <p className="text-m15 font-semibold">{pw.progressTitle}</p>
-      <p className="mt-1 text-m13 text-muted-foreground">{pw.progressDetailLead}</p>
-      {value === null ? (
-        <p className="mt-3 text-m13 text-muted-foreground">{pw.progressNone}</p>
-      ) : (
-        <div className="mt-3">
-          <p className="text-m26 tabular-nums">
-            <Private>{pct(value, locale)}%</Private>
-          </p>
-          <Bar percent={value} />
-        </div>
-      )}
-
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        <AssessmentCard label={pw.assignments} count={count('assignment')} d={d} />
-        <AssessmentCard label={pw.cats} count={count('cat')} d={d} />
-        <AssessmentCard label={pw.exams} count={count('exam')} d={d} />
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-m15 font-semibold">{pw.progressTitle}</p>
+        <p className="text-m12 text-muted-foreground">{pw.assessmentRings}</p>
       </div>
+      <div className="mt-3 flex items-center gap-4">
+        <ActivityRings
+          label={pw.assessmentRings}
+          rings={rings.map((r) => ({ value: r.total === 0 ? 0 : r.done / r.total, color: r.color }))}
+        />
+        <div className="min-w-0 flex-1 space-y-2">
+          {rings.map((r) => (
+            <div key={r.kind} className="flex items-center gap-2 text-m12">
+              <span className="size-2 shrink-0 rounded-full" style={{ background: r.color }} aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate text-muted-foreground">{r.label}</span>
+              <span className="tabular-nums">{r.total === 0 ? '–' : `${r.done}/${r.total}`}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className="mt-3 text-m12 text-muted-foreground">{pw.progressDetailLead}</p>
 
       {items.length === 0 ? (
-        <p className="mt-3 text-m13 text-muted-foreground">{pw.noAssessments}</p>
+        <p className="mt-2 text-m13 text-muted-foreground">{pw.noAssessments}</p>
       ) : (
-        <ul className="mt-2">
+        <ul className="mt-1">
           {items.map((item) => (
             <li key={item.eventId} className="flex items-start gap-3 py-2 [&:not(:last-child)]:border-b [&:not(:last-child)]:border-m-line">
               <Tile color={item.done ? 'neutral' : 'accent'} size={32}>
@@ -280,31 +335,41 @@ function CourseProgress({ course, items, d, locale }: { course: CourseRecord; it
   );
 }
 
-/** Assignments, CATs or exams: finished of known, with the bar under it. */
-function AssessmentCard({ label, count, d }: { label: string; count: Count; d: ReturnType<typeof mobileDash> }) {
-  const pw = d.presensi;
-  const masked = usePrivacy();
-  const percent = countPercent(count);
+/** Three concentric rings, swept in one after another (Panora's activity rings). */
+function ActivityRings({ rings, label, size = 88, stroke = 6.5 }: { rings: { value: number; color: string }[]; label: string; size?: number; stroke?: number }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setOn(true);
+      return;
+    }
+    const id = requestAnimationFrame(() => setOn(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
   return (
-    <Card dense>
-      <p className="text-m12 text-muted-foreground">{label}</p>
-      <p className="mt-1 text-m22 tabular-nums">
-        <Private>{count.done}</Private>
-      </p>
-      <p className="text-m11 text-muted-foreground tabular-nums">{count.total === 0 ? pw.noneYet : pw.doneOf(count.done, count.total)}</p>
-      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-m-inset" aria-hidden="true">
-        {percent !== null && !masked && <span className="m-fill-grow block h-full rounded-full bg-foreground" style={{ width: `${percent}%` }} />}
-      </span>
-    </Card>
-  );
-}
-
-/** In privacy mode only the track is drawn: a filled bar gives the percent away as surely as the number. */
-function Bar({ percent }: { percent: number }) {
-  const masked = usePrivacy();
-  return (
-    <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-m-inset" aria-hidden="true">
-      {!masked && <span className="m-fill-grow block h-full rounded-full bg-foreground" style={{ width: `${Math.max(0, Math.min(100, percent))}%` }} />}
-    </span>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label} className="shrink-0 -rotate-90">
+      {rings.map((ring, i) => {
+        const r = (size - stroke) / 2 - i * (stroke + 2.5);
+        const c = 2 * Math.PI * r;
+        const value = Math.max(0, Math.min(1, ring.value));
+        return (
+          <g key={i}>
+            <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--m-inset)" strokeWidth={stroke} />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              stroke={ring.color}
+              strokeWidth={stroke}
+              strokeLinecap="round"
+              strokeDasharray={`${c} ${c}`}
+              strokeDashoffset={on ? c * (1 - value) : c}
+              style={{ transition: 'stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: `${i * 90}ms` }}
+            />
+          </g>
+        );
+      })}
+    </svg>
   );
 }
