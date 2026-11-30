@@ -145,9 +145,10 @@
   grid-template-columns: repeat(auto-fit, minmax(0, 260px));
   justify-content: center;
 }
-/* The first page's pair: the dashboard and the phone, the same height on a wide screen. */
+/* The first page's screen: one phone's, centred, never wider than a phone reads well. */
 .pakai-gambar--pasangan {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
 }
 .pakai-gambar--pasangan .pakai-layar--hp {
   width: min(100%, 260px);
@@ -366,14 +367,9 @@
   }
 }
 @media (min-width: 48em) {
-  /* 1280:800 beside 402:780 at one height: their widths stand as 1.6 to 0.515. */
   .pakai-gambar--pasangan {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.515fr);
-    align-items: start;
-  }
-  .pakai-gambar--pasangan .pakai-layar--hp {
-    width: auto;
-    justify-self: stretch;
+    grid-template-columns: minmax(0, 300px);
+    justify-content: center;
   }
   /* One upright screen (a phone, the popup) beside its words. */
   .pakai-bagian--samping {
