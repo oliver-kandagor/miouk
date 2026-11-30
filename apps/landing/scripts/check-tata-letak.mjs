@@ -16,9 +16,10 @@
 //   - a control's touch target is under 44 px on a touch screen (target-kecil),
 //   - at the top of the page, the fixed nav covers text, a control or the
 //     mascot (tertutup-nav),
-//   - on a phone, the first screen of the home page does not hold the title
-//     and the main button (brief 9.5), and, up to text at 1.3 times, the
-//     mascot, the chips and the sentence too (the owner, 24 Nov) (layar-pertama),
+//   - on a phone, the first screen of the home page does not hold the title,
+//     and, up to text at 1.3 times, the mascot, the chips and the sentence too
+//     (the owner, 24 Nov); the download is not on that first screen but at the
+//     install card below it (the owner, 30 Nov) (layar-pertama),
 //   - two mascots, or two warm lights, can be on one screen at once (brief 2
 //     and 4.1, TETAP) (dua-maskot, dua-cahaya),
 //   - the Windows and Mac switch of a guide stands in two rows where one fits (saklar-terbungkus).
@@ -274,7 +275,7 @@ const FIND = ({ touch, sentuh, rumah, hp, pertamaPenuh }) => {
   // The home page's first screen on a phone.
   if (rumah && hp && scrollY === 0) {
     const pertama = (sel) => [...document.querySelectorAll(sel)].find(shown) ?? null;
-    const wajib = [['judul', 'h1'], ['tombol utama', '.pembuka .tombol']];
+    const wajib = [['judul', 'h1']];
     if (pertamaPenuh) wajib.push(['maskot', '.pembuka [data-maskot]'], ['cip', '.pembuka .cip'], ['kalimat', '.pembuka-pendukung']);
     for (const [nama, sel] of wajib) {
       const el = pertama(sel);
@@ -282,6 +283,9 @@ const FIND = ({ touch, sentuh, rumah, hp, pertamaPenuh }) => {
       else if (el.getBoundingClientRect().bottom > vh + 0.5) say('layar-pertama', el, `${nama} berakhir di ${Math.round(el.getBoundingClientRect().bottom)} > ${vh}`);
     }
     if (pertamaPenuh) for (const c of document.querySelectorAll('.pembuka .cip')) if (shown(c) && c.getBoundingClientRect().bottom > vh + 0.5) say('layar-pertama', c, 'cip di luar layar pertama');
+    // The download belongs at the bottom of the page, not on the first screen (the owner, 30 Nov 2026).
+    const unduh = [...document.querySelectorAll('.pembuka [data-tombol-utama]')].find(shown);
+    if (unduh) say('layar-pertama', unduh, 'tombol unduh masih di layar pertama');
   }
 
   return found;

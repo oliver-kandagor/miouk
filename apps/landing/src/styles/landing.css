@@ -796,6 +796,17 @@ html[data-perangkat="ios"] p[data-untuk~="ios"] {
     width: 100%;
     max-width: 360px;
   }
+  /* On a phone the hero stays a first look, not a shop: no download button above the fold. The
+     install card (before the questions) and the closing block carry the download, so the page ends on it.
+     The guide link stays, so a reader can still see how installing works from here. */
+  html .pembuka-teks .pembuka-tombol [data-tombol-utama],
+  html .pembuka-teks p.pembuka-catatan,
+  html .pembuka-teks p.pembuka-unduh {
+    display: none;
+  }
+  .pembuka-tombol:has([data-tombol-utama]) {
+    margin-top: 16px;
+  }
   /* The phone and its piece share one grid cell, so the piece is placed against the phone itself, never
      against the note under it. */
   .panggung {

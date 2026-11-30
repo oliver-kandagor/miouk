@@ -83,6 +83,81 @@
   }
 }
 
+/* ---------- A phone: the hero hands over to the app, and the sections arrive with it ---------- */
+
+/* The app onboarding's step (apps/mobile/src/onboarding/motion.ts): the content leaves 16 px aside and is gone,
+   the next arrives over 24 px with a soft stop, siblings one after another. Here the scroll is the pager: on a
+   phone the hero's words rise away while the phone settles, and each section's pieces arrive as they cross the
+   reading line. Transform and opacity only, tied to the visitor's scroll (no hijacking, no smoothing); without
+   support, without script, or under reduced motion everything stands in its final place. */
+@keyframes onb-teks-keluar {
+  to {
+    opacity: 0;
+    translate: 0 -30px;
+  }
+}
+@keyframes onb-hp-masuk {
+  from {
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    transform: translateY(-18px) scale(1);
+  }
+}
+@keyframes onb-masuk {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 47.9375em) {
+    :root[data-gerak="penuh"] .pembuka-teks {
+      animation-name: onb-teks-keluar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 18vh 58vh;
+    }
+    /* The phone settles as the hero's words leave; the tile's own entrance is separate, so the two never fight
+       for the same property. */
+    :root[data-gerak="penuh"] .pembuka .panggung .perangkat--hp {
+      animation-name: onb-hp-masuk;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 55vh;
+    }
+  }
+}
+/* Only where the one-shot entrances were skipped (hidup/gerak.ts sets the attribute): each piece has its own
+   view timeline, so the ones lower down arrive later by themselves, as the app's screens do one after another. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 47.9375em) {
+    :root[data-gerak="penuh"][data-gulir-onb] :is(
+        .bagian-kepala > *,
+        .fakta-daftar > *,
+        .sumber-daftar > *,
+        .bento-grid > *,
+        .privasi-peta,
+        .privasi-alamat > *,
+        .privasi-daftar > *,
+        .privasi-izin > *,
+        .privasi-bawah,
+        .pasang-grid > *,
+        .tanya-gambar,
+        .tanya-daftar > *,
+        .penutup-isi > *
+      ) {
+      animation-name: onb-masuk;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
 /* ---------- Scrolling on a laptop: the pieces go into the screen and become its rows (brief 5, A to D) ---------- */
 
 /* Each piece moves to the row or card it shows in the laptop's own screen (hidup/gerak.ts measures it there

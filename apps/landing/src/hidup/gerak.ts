@@ -11,6 +11,11 @@ import { JARAK, MASUK, siapkanNaik, type DaftarNaik } from './naik';
 const html = document.documentElement;
 const gerak = html.dataset.gerak ?? 'diam';
 const CERITA = 'cubic-bezier(0.16, 1, 0.3, 1)';
+/** A phone gets the app onboarding's step tied to the scroll (styles/gerak.css): the sections' pieces enter
+    as they cross the reading line, instead of the one-shot entrances below. Set here, before siapkanNaik, so
+    nothing is ever held twice. */
+const gulirHp = matchMedia('(max-width: 47.9375em)').matches && gerak === 'penuh' && CSS.supports('animation-timeline: view()');
+if (gulirHp) html.setAttribute('data-gulir-onb', '');
 
 /** Holds the animations at their first frame, and plays them once the element is a fifth in view. */
 function sekaliSaatTerlihat(el: Element, buat: () => Animation[]): void {
@@ -188,7 +193,7 @@ function siapkanArus(): void {
 }
 
 if (gerak !== 'diam') {
-  siapkanNaik(NAIK);
+  if (!gulirHp) siapkanNaik(NAIK);
   siapkanSekali();
   if (gerak === 'penuh') siapkanArus();
   if (gerak === 'penuh' && CSS.supports('animation-timeline: scroll()')) siapkanPotongan();
