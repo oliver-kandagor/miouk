@@ -4,7 +4,7 @@
 
 import { EMPTY_PRESENSI, type PresensiData } from './presensi/types';
 import type { TaskStateMap } from './tasks/local-state';
-import type { ChangeLogEntry, CourseId, CourseRecord, CourseSnapshot, KeyValueStore, SyncOutcome, Task, UnixSeconds, UserId } from './types';
+import type { ChangeLogEntry, CourseContents, CourseId, CourseRecord, CourseSnapshot, KeyValueStore, SyncOutcome, Task, UnixSeconds, UserId } from './types';
 import { withOwnTasks, type OwnTask } from './tasks/own';
 import type { GradeReads, TaskGrades } from './tasks/grade-service';
 
@@ -79,6 +79,8 @@ export interface UserData {
   changes: ChangeLogEntry[];
   /** Course structure snapshots, keyed by course id (lib/radar/diff.ts). */
   snapshots: Record<string, CourseSnapshot>;
+  /** Sections and modules read when a course detail opens, keyed by course id. */
+  courseContents: Record<string, CourseContents>;
   radar: RadarMeta;
   /** Attendance (M7.3): monitored courses only, fetched when the Presensi page is opened. */
   presensi: PresensiData;
@@ -132,6 +134,7 @@ export const DEFAULTS: { [K in keyof UserData]: UserData[K] } = {
   stats: { notifyFailures: 0, lastNotifyFailureAt: null },
   changes: [],
   snapshots: {},
+  courseContents: {},
   radar: { stateCheckedAt: {}, notificationsLastId: null, calendarBaseline: false },
   presensi: EMPTY_PRESENSI,
   ownTasks: [],

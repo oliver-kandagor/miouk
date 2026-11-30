@@ -13,6 +13,7 @@ export const ALLOWED_FUNCTIONS = [
   'core_session_time_remaining',
   'core_calendar_get_action_events_by_timesort',
   'core_courseformat_get_state',
+  'core_completion_get_activities_completion_status',
   'message_popup_get_popup_notifications',
   'core_course_get_enrolled_courses_by_timeline_classification',
 ] as const;
@@ -60,6 +61,12 @@ export const calls = {
   courseformatState: (courseid: CourseId): MoodleCall => ({
     methodname: 'core_courseformat_get_state',
     args: { courseid },
+  }),
+
+  /** Which activities the student has completed (Moodle's own completion tracking). */
+  completionStatus: (courseid: CourseId, userid: UserId): MoodleCall => ({
+    methodname: 'core_completion_get_activities_completion_status',
+    args: { courseid, userid },
   }),
 
   popupNotifications: (useridto: UserId, limit: number = NOTIFICATIONS_LIMIT): MoodleCall => ({

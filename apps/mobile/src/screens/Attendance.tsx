@@ -7,18 +7,21 @@
 // nothing. The app bar's Perbarui refreshes the course list alone, so the
 // completion figures are fresh without a full sync.
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { activeCourseIds } from '@memotic/core/courses/active-score';
 import { assignCourseColors } from '@memotic/core/courses/colors';
 import { courseAlias } from '@memotic/core/courses/display-name';
+import { COURSE_CONTENTS_TTL_SEC, unitProgress } from '@memotic/core/courses/contents';
 import { formatDateKey } from '@memotic/core/calendar/countdown';
 import { assessmentItems, type AssessmentItem } from '@memotic/core/attendance/cards';
 import { formatAgo } from '@memotic/core/format/time';
+import { SIKOLA_ORIGIN } from '@memotic/core/moodle/limits';
 import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
 import { localParts } from '@memotic/core/reminders/zoned';
 import { gradedCmIds } from '@memotic/core/tasks/grade-view';
-import type { CourseRecord } from '@memotic/core/types';
+import type { CourseContents, CourseRecord } from '@memotic/core/types';
 import { useI18n } from '@memotic/ui/i18n';
+import { ExternalIcon } from '@memotic/ui/icons';
 import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
 import { AnimatedNumber } from '@memotic/ui/mobile/animated-number';
 import { Card, Chip, EmptyCard, Tile } from '@memotic/ui/mobile/cards';
@@ -30,7 +33,7 @@ import { Private, usePrivacy } from '@memotic/ui/private';
 import { timeZone, useMobileData } from '../shell/data';
 import type { Screen } from '../shell/nav';
 import { useScreenRefresh } from '../shell/screen-refresh';
-import { refreshProgress } from '../sync';
+import { refreshCourseUnits, refreshProgress } from '../sync';
 
 const pct = (v: number, locale: string) => v.toLocaleString(locale === 'en' ? 'en-US' : 'id-ID', { maximumFractionDigits: 0 });
 
@@ -46,11 +49,14 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
   const d = mobileDash(locale);
   const pw = d.presensi;
   const w = mobileWords(locale);
-  const { data, platform } = useMobileData();
+  const { data, platform, actions } = useMobileData();
   const user = data!.user!;
   const masked = usePrivacy();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
+  const [unitsBusy, setUnitsBusy] = useState(false);
+  const [unitsNote, setUnitsNote] = useState('');
+  const unitsAsked = useRef<string | null>(null);
   const followed = useMemo(() => {
     const active = activeCourseIds(user.courses);
     return user.courses.filter((c) => active.has(c.id)).sort((a, b) => courseAlias(a).localeCompare(courseAlias(b), 'id'));
@@ -68,12 +74,36 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
   const when = updatedAt !== null ? pw.updated(formatAgo(updatedAt, data!.now, m)) : pw.never;
   const fresh = updatedAt !== null && data!.now - updatedAt < 300;
 
+  const units = courseId === null ? null : (user.courseContents?.[String(courseId)] ?? null);
+  const unitsStale = units === null || data!.now - units.fetchedAt >= COURSE_CONTENTS_TTL_SEC;
+
+  const loadUnits = async (force: boolean, id = courseId) => {
+    if (id === null) return;
+    setUnitsBusy(true);
+    const result = await refreshCourseUnits(platform, id, force).catch(() => ({ status: 'failed' as const, reason: 'network' }));
+    setUnitsBusy(false);
+    setUnitsNote(result.status === 'failed' ? (result.reason === 'offline' ? w.app.offline : pw.unitsFailed) : '');
+  };
+
+  useEffect(() => {
+    unitsAsked.current = null;
+    setUnitsNote('');
+  }, [courseId]);
+
+  useEffect(() => {
+    if (courseId === null || !unitsStale || unitsAsked.current === String(courseId)) return;
+    unitsAsked.current = String(courseId);
+    void loadUnits(false, courseId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [courseId, unitsStale]);
+
   const ask = async (): Promise<string> => {
     setBusy(true);
     const result = await refreshProgress(platform).catch(() => ({ status: 'failed' as const, reason: 'network' }));
     setBusy(false);
     const line = result.status === 'ok' ? '' : result.reason === 'offline' ? w.app.offline : pw.progressFailed;
     setNote(line);
+    if (courseId !== null) void loadUnits(true, courseId);
     return line;
   };
   useScreenRefresh(ask);
@@ -84,6 +114,15 @@ export function ProgressScreen({ courseId, go }: { courseId: number | null; go: 
       <div className="space-y-3">
         <CourseHeader course={course} color={colors.get(course.id) ?? null} d={d} locale={locale} when={note || when} />
         <CourseProgress items={itemsByCourse.get(course.id) ?? []} d={d} />
+        <CourseUnits
+          course={course}
+          contents={units}
+          busy={unitsBusy}
+          note={unitsNote}
+          onRetry={() => void loadUnits(true, course.id)}
+          onOpen={(url) => actions.openExternal(url)}
+          d={d}
+        />
       </div>
     );
   }
@@ -416,5 +455,122 @@ function ActivityRings({ rings, label, size = 88, stroke = 6.5 }: { rings: { val
         );
       })}
     </svg>
+  );
+}
+
+/** The course's sections and modules, each opening on SOMAS in the browser. */
+function CourseUnits({
+  course,
+  contents,
+  busy,
+  note,
+  onRetry,
+  onOpen,
+  d,
+}: {
+  course: CourseRecord;
+  contents: CourseContents | null;
+  busy: boolean;
+  note: string;
+  onRetry: () => void;
+  onOpen: (url: string) => void;
+  d: ReturnType<typeof mobileDash>;
+}) {
+  const pw = d.presensi;
+  const masked = usePrivacy();
+  if (!contents) {
+    return (
+      <Card>
+        <p className="text-m15 font-semibold">{pw.unitsTitle}</p>
+        <p className="mt-1 text-m13 text-muted-foreground">{busy ? pw.progressLoading : note || pw.unitsFailed}</p>
+        {!busy && (
+          <div className="mt-3">
+            <PillButton small onPress={onRetry}>
+              {pw.refresh}
+            </PillButton>
+          </div>
+        )}
+      </Card>
+    );
+  }
+  const units = contents.units.filter((unit) => unit.modules.some((m) => m.uservisible));
+  if (units.length === 0) {
+    return (
+      <Card>
+        <p className="text-m15 font-semibold">{pw.unitsTitle}</p>
+        <p className="mt-1 text-m13 text-muted-foreground">{pw.unitsNone}</p>
+      </Card>
+    );
+  }
+  const moduleLabel = (modname: string) => {
+    if (modname === 'assign') return pw.assignment;
+    if (modname === 'quiz') return 'Quiz';
+    return modname.charAt(0).toUpperCase() + modname.slice(1);
+  };
+  const sectionUrl = (section: number) => `${SIKOLA_ORIGIN}/course/view.php?id=${course.id}&section=${section}`;
+  const absolute = (url: string) => (url.startsWith('http') ? url : `${SIKOLA_ORIGIN}${url.startsWith('/') ? '' : '/'}${url}`);
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-m15 font-semibold">{pw.unitsTitle}</p>
+        <p className="text-m12 text-muted-foreground tabular-nums">{pw.unitsCount(units.length)}</p>
+      </div>
+      <p className="mt-1 flex items-center gap-1 text-m11 text-muted-foreground">
+        <ExternalIcon className="size-3 shrink-0" aria-hidden="true" />
+        {pw.unitsHint}
+      </p>
+      <div className="mt-2 space-y-3">
+        {units.map((unit) => {
+          const progress = unitProgress(unit);
+          const modules = unit.modules.filter((m) => m.uservisible);
+          const name = unit.name || pw.unitFallback(unit.section + 1);
+          return (
+            <section key={unit.id}>
+              <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-m13 font-semibold">{name}</p>
+                  <p className="text-m11 text-muted-foreground">{progress.total === 0 ? pw.noTracked : pw.doneOf(progress.done, progress.total)}</p>
+                </div>
+                {progress.percent !== null ? (
+                  <ProgressRing
+                    value={progress.percent}
+                    size={30}
+                    stroke={3}
+                    color="var(--text)"
+                    label={masked ? name : `${name} ${progress.percent}%`}
+                    masked={masked}
+                  />
+                ) : (
+                  <span className="text-m12 text-muted-foreground">–</span>
+                )}
+              </div>
+              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                {modules.map((module) => (
+                  <button
+                    key={module.cmId}
+                    type="button"
+                    onClick={() => onOpen(module.url ? absolute(module.url) : sectionUrl(unit.section))}
+                    aria-label={pw.openModule(module.name)}
+                    className="m-hit flex min-h-11 min-w-0 items-start gap-1.5 rounded-xl bg-m-inset p-2 text-left"
+                  >
+                    <span
+                      className={`mt-1 size-1.5 shrink-0 rounded-full ${
+                        module.done ? 'bg-foreground' : module.completion > 0 ? 'bg-muted-foreground/40' : 'bg-transparent ring-1 ring-m-line'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate text-m11 text-muted-foreground">{moduleLabel(module.modname)}</span>
+                      <span className="line-clamp-2 text-m12">{module.name}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+      {note && <p className="mt-3 text-m12 text-muted-foreground">{note}</p>}
+    </Card>
   );
 }

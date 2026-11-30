@@ -207,6 +207,37 @@ export interface CourseSnapshot {
   items: Record<string, SnapshotItem>; // keyed by cmId as string
 }
 
+/** One activity in a course's structure, from the course format state. */
+export interface CourseModuleInfo {
+  cmId: number;
+  name: string;
+  /** Moodle's module name ('assign', 'quiz', 'resource', ...). */
+  modname: string;
+  url: string | null;
+  visible: boolean;
+  uservisible: boolean;
+  /** 0 = completion not tracked, 1 = manual, 2 = automatic. */
+  completion: number;
+  /** completiondata.state 1 or 2; false when not tracked or incomplete. */
+  done: boolean;
+}
+
+/** One course section (a unit/module in OUK's wording) and its activities. */
+export interface CourseUnitInfo {
+  id: number;
+  /** The section number used in the course page's URL. */
+  section: number;
+  name: string;
+  visible: boolean;
+  modules: CourseModuleInfo[];
+}
+
+/** What a course's unit page looked like when last read. */
+export interface CourseContents {
+  fetchedAt: UnixSeconds;
+  units: CourseUnitInfo[];
+}
+
 /** A Moodle notification reduced to the fields Memotic may keep (docs/PRIVASI.md). */
 export interface KeptNotification {
   id: number;

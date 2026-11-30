@@ -151,10 +151,22 @@ export const enrolledCoursesSchema = z.looseObject({
   nextoffset: z.number().int(),
 });
 
+/** Per-activity completion status (core_completion_get_activities_completion_status). */
+export const completionStatusSchema = z.looseObject({
+  statuses: z.array(
+    z.looseObject({
+      cmid: idLike,
+      state: z.number().int(),
+      tracking: z.number().int().nullish(),
+    }),
+  ),
+});
+
 export const FUNCTION_SCHEMAS = {
   core_session_time_remaining: sessionTimeRemainingSchema,
   core_calendar_get_action_events_by_timesort: calendarActionEventsSchema,
   core_courseformat_get_state: courseformatStateSchema,
+  core_completion_get_activities_completion_status: completionStatusSchema,
   message_popup_get_popup_notifications: popupNotificationsSchema,
   core_course_get_enrolled_courses_by_timeline_classification: enrolledCoursesSchema,
 } satisfies Record<AllowedFunction, z.ZodType>;

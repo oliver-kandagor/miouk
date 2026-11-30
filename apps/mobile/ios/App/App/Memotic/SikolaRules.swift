@@ -70,6 +70,7 @@ enum SikolaRequest {
         "core_session_time_remaining",
         "core_calendar_get_action_events_by_timesort",
         "core_courseformat_get_state",
+        "core_completion_get_activities_completion_status",
         "message_popup_get_popup_notifications",
         "core_course_get_enrolled_courses_by_timeline_classification",
     ]

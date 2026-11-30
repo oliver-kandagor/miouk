@@ -12,6 +12,7 @@ import { gradeSweep, SWEEP_OPEN, type SweepResult } from '@memotic/core/tasks/gr
 import { MANUAL_COOLDOWN_SEC, SIKOLA_ORIGIN } from '@memotic/core/moodle/limits';
 import { calls } from '@memotic/core/moodle/calls';
 import { parseCall } from '@memotic/core/moodle/schemas';
+import { refreshCourseContents as fetchCourseContents } from '@memotic/core/courses/contents';
 import { writeSession, readSession } from '@memotic/core/moodle/session';
 import { createSessionAgeLogger } from '@memotic/core/net/session-age';
 import type { Platform } from '@memotic/core/platform';
@@ -164,6 +165,15 @@ export async function refreshProgress(platform: Platform): Promise<{ status: 'ok
   const sync = await readUser(platform.store, userId, 'sync');
   await writeUserIfCurrent(platform.store, userId, 'sync', { ...sync, lastCourseListAt: platform.clock.now() });
   return { status: 'ok' };
+}
+
+/** A course detail's units: sections, modules and their completion state. Cached 6 hours. */
+export async function refreshCourseUnits(platform: Platform, courseId: number, force = false) {
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return { status: 'ok' as const, contents: { fetchedAt: platform.clock.now(), units: [] } };
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return { status: 'failed' as const, reason: 'offline' };
+  const userId = await currentUser(platform.store);
+  if (userId === null) return { status: 'failed' as const, reason: 'no_user' };
+  return fetchCourseContents({ client: sikolaClient(platform, { userInitiated: true }), store: platform.store, clock: platform.clock, userId, courseId, force });
 }
 
 /**
