@@ -1,0 +1,55 @@
+/* The download bar on a phone: one row at the bottom edge, above the gesture bar, with the
+   same button the hero uses. It is not a second call to action competing with the page: it
+   only appears once the hero's own button is out of view, and leaves when the install section
+   (which carries its own button) arrives. */
+.unduh-bawah {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px var(--pinggir) calc(10px + env(safe-area-inset-bottom));
+  background: var(--kartu);
+  border-top: 1px solid var(--garis);
+  box-shadow: 0 -8px 24px -18px rgb(16 16 24 / 0.35);
+  translate: 0 0;
+  transition: translate 200ms ease-out, opacity 200ms ease-out;
+}
+.unduh-bawah[hidden] {
+  display: none;
+}
+.unduh-bawah .tombol {
+  flex: 1;
+  min-height: 44px;
+}
+.unduh-bawah-catatan {
+  margin: 0;
+  color: var(--abu);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  max-width: 7.5rem;
+}
+/* A wide screen keeps the buttons where they are; the bar would only repeat them. */
+@media (min-width: 48em) {
+  .unduh-bawah {
+    display: none;
+  }
+}
+/* Large text: the note goes, the button keeps its full width. */
+@media (max-width: 22em) {
+  .unduh-bawah-catatan {
+    display: none;
+  }
+}
+
+/* The bar is a phone's, and its button is the Android one whatever the browser says: the
+   device rules that pick between downloads are for the page's own buttons, where a desktop
+   visitor must not be offered an APK. */
+.unduh-bawah [data-untuk] {
+  display: none;
+}
+.unduh-bawah [data-untuk~="android"],
+.unduh-bawah [data-untuk~="tanpa-js"] {
+  display: inline-flex;
+}

@@ -739,20 +739,27 @@ html[data-perangkat="ios"] p[data-untuk~="ios"] {
   text-align: center;
 }
 
-/* The UI pieces: around the title on a wide screen, stacked by the phone on a narrow one. */
+/* The UI pieces of the app, standing beside the phone on a wide screen and stacked by it on a
+   narrow one. They are placed from the phone's own centre (--hp is the stage's width), not from
+   the page's edges, so the same 28 px gap holds on every screen and the two sides mirror each
+   other. Placed from the bottom of the hero, so they follow the phone when the text above grows. */
 .potongan {
   position: absolute;
   width: 280px;
   z-index: 1;
+  --hp: 320px;
+  --celah: 28px;
 }
 /* The shadow on the app's card itself (round, like the card), not a filter on the piece. */
 .potongan > * {
   box-shadow: 0 14px 22px rgb(16 16 24 / 0.1);
 }
-.potongan--tugas-1 { left: max(var(--pinggir), calc(50% - 650px)); top: 150px; }
-.potongan--presensi { left: max(var(--pinggir), calc(var(--potongan-tepi) - 220px)); top: var(--potongan-bawah); width: 220px; }
-.potongan--kalender { right: max(var(--pinggir), calc(50% - 640px)); top: 170px; width: 240px; }
-.potongan--tugas-2 { right: max(var(--pinggir), calc(var(--potongan-tepi) - 320px)); top: var(--potongan-bawah); width: 320px; }
+/* Left of the phone: the task card at the top of the phone's screen, attendance by its middle. */
+.potongan--tugas-1 { right: calc(50% + var(--hp) / 2 + var(--celah)); bottom: 430px; }
+.potongan--presensi { right: calc(50% + var(--hp) / 2 + var(--celah)); bottom: 150px; width: 220px; }
+/* Right of it, mirrored and a little higher: the calendar, then the second task card. */
+.potongan--kalender { left: calc(50% + var(--hp) / 2 + var(--celah)); bottom: 500px; width: 240px; }
+.potongan--tugas-2 { left: calc(50% + var(--hp) / 2 + var(--celah)); bottom: 230px; width: 320px; }
 .potongan-hp {
   display: none;
 }
@@ -839,8 +846,11 @@ html[data-perangkat="ios"] p[data-untuk~="ios"] {
     align-self: end;
     justify-self: end;
     position: relative;
-    width: 52%;
-    margin-bottom: 8%;
+    /* The piece hangs off the phone's right edge (the phone takes 60 % on the left), so it reads as
+       something lying on top of it rather than a second, separate card. */
+    width: 56%;
+    margin-bottom: 7%;
+    margin-right: -4%;
     z-index: 4;
     container-type: inline-size;
   }

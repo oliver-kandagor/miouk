@@ -14,6 +14,7 @@ import Sumber from '../bagian/Sumber.astro';
 import Sehari from '../bagian/Sehari.astro';
 import Tumpuk from '../bagian/Tumpuk.astro';
 import Bento from '../bagian/Bento.astro';
+import UnduhBawah from './UnduhBawah.astro';
 import Arah from '../bagian/Arah.astro';
 import Privasi from '../bagian/Privasi.astro';
 import Pasang from '../bagian/Pasang.astro';
@@ -50,16 +51,19 @@ const jsonLd = {
   <main>
     <Pembuka bahasa={bahasa} />
     <Fakta bahasa={bahasa} />
-    <Sumber bahasa={bahasa} />
+    {/* The app first: what it looks like, what it does, then where the data comes from, and the download at the bottom. */}
     <Sehari bahasa={bahasa} />
     <Tumpuk bahasa={bahasa} />
     <Bento bahasa={bahasa} />
     <Arah bahasa={bahasa} />
+    <Sumber bahasa={bahasa} />
     <Privasi bahasa={bahasa} />
-    <Pasang bahasa={bahasa} />
     <Tanya bahasa={bahasa} />
+    <Pasang bahasa={bahasa} />
     <Penutup bahasa={bahasa} />
   </main>
+  {/* The download that travels with a phone reader, from the hero's button to the install section. */}
+  <UnduhBawah bahasa={bahasa} />
   <Kaki bahasa={bahasa} path={path} />
 </Dasar>
 <script>

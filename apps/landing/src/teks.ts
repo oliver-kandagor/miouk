@@ -40,6 +40,7 @@ export const teks = {
     },
     // After the download starts: one quiet line in place of the note (read aloud once, nothing sent).
     unduhMulai: (menit: number) => `Unduhan dimulai. Ikuti panduan pasangnya, sekitar ${menit} menit.`,
+    unduhBawah: 'Android. Gratis.',
     dataContoh: 'Tampilan memakai data contoh.',
     pratinjau: 'Pratinjau. Tombol unduh aktif saat versi 1.0.0 terbit.',
     layarHp: 'Ringkasan di aplikasi Miouk di HP',
@@ -74,6 +75,7 @@ export const teks = {
       aplikasi: 'If the download does not start, open this page in Chrome.',
     },
     unduhMulai: (menit: number) => `Your download has started. Follow the install guide, about ${menit} minutes.`,
+    unduhBawah: 'Android. Free.',
     dataContoh: 'The screens show sample data.',
     pratinjau: 'Preview. The download buttons work once version 1.0.0 is out.',
     layarHp: "Ringkasan in Miouk's phone app",

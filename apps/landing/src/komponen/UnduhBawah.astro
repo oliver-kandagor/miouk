@@ -1,0 +1,29 @@
+---
+// The download, kept at the bottom of the screen on a phone.
+//
+// On a wide screen the hero's button is always near enough and the install
+// section sits at the end of the page. On a phone the page is long, so the one
+// thing a visitor may want — the APK — travels with them: it appears once the
+// hero's own button has scrolled away, and steps aside when the install section
+// (which has its own, larger button) is on screen. Without script it stays
+// hidden: the button is in the hero and in the install section either way.
+import { tombolUnduh } from '../data/unduhan';
+import type { Bahasa } from '../teks';
+import { teks } from '../teks';
+import TombolUnduh from './TombolUnduh.astro';
+import '../styles/bagian/unduh-bawah.css';
+
+interface Props {
+  bahasa: Bahasa;
+}
+const { bahasa } = Astro.props;
+const unduh = tombolUnduh(bahasa);
+const t = teks[bahasa];
+---
+<div class="unduh-bawah" data-unduh-bawah hidden>
+  <TombolUnduh bahasa={bahasa} unduh={unduh} />
+  <p class="unduh-bawah-catatan">{t.unduhBawah}</p>
+</div>
+<script>
+  import '../hidup/unduh-bawah';
+</script>
