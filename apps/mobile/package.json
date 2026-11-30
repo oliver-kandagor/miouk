@@ -1,6 +1,6 @@
 {
   "name": "@miouk/mobile",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "Miouk for Android (Capacitor). Unofficial, not affiliated with Universitas Hasanuddin.",
   "license": "MIT",
@@ -16,6 +16,7 @@
     "maskot:lab": "vite --mode web --port 5199 --strictPort --open /lab/",
     "build:web": "vite build",
     "doctor": "node scripts/doctor.mjs",
+    "android:icon": "node scripts/android-icon.mjs",
     "apk:debug": "node scripts/apk-debug.mjs",
     "install:apk": "node scripts/install-apk.mjs",
     "fetch:apk": "node scripts/fetch-apk.mjs",
