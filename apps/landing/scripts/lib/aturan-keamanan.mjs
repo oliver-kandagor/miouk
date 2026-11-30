@@ -33,7 +33,7 @@ export const HEADER_UMUM = [
   ['Permissions-Policy', 'accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), browsing-topics=()'],
 ];
 
-/** Who may frame a page: no one, except the device screens (/layar/), which this site's own pages frame. */
+/** Who may frame a page: no one, except the device screens (/screens/), which this site's own pages frame. */
 export const headerBingkai = (olehSitusIni) => [
   ['Content-Security-Policy', cspHeader(olehSitusIni ? "'self'" : "'none'")],
   ['X-Frame-Options', olehSitusIni ? 'SAMEORIGIN' : 'DENY'],
@@ -45,14 +45,14 @@ export const CACHE_ASET = 'public, max-age=31536000, immutable';
 /**
  * The same headers as Vercel reads them: the "headers" of apps/landing/vercel.json, which a test holds to
  * this (Vercel reads no _headers file). The two framing rules never match one path together (every path but
- * /layar/, then /layar/ alone), so no header is ever sent with two values.
+ * /screens/, then /screens/ alone), so no header is ever sent with two values.
  */
 export function headersVercel() {
   const daftar = (pasangan) => pasangan.map(([key, value]) => ({ key, value }));
   return [
     { source: '/(.*)', headers: daftar(HEADER_UMUM) },
-    { source: '/:path((?!layar/).*)', headers: daftar(headerBingkai(false)) },
-    { source: '/layar/(.*)', headers: daftar(headerBingkai(true)) },
+    { source: '/:path((?!screens/).*)', headers: daftar(headerBingkai(false)) },
+    { source: '/screens/(.*)', headers: daftar(headerBingkai(true)) },
     { source: '/_astro/(.*)', headers: daftar([['Cache-Control', CACHE_ASET]]) },
   ];
 }
@@ -71,7 +71,7 @@ export function headersCloudflare() {
     ...baris(HEADER_UMUM),
     '',
     "# The device screens are framed by this site's own pages, and by no one else.",
-    '/layar/*',
+    '/screens/*',
     ...headerBingkai(true).map(([kunci]) => `  ! ${kunci}`),
     ...baris(headerBingkai(true)),
     '',

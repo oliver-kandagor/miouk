@@ -25,7 +25,7 @@ export const pakaiEn: KataPakai = {
   indeks: {
     judul: 'The Miouk guide.',
     kenapa: 'What Miouk is for, how it connects to SOMAS, and what you can do on each of its pages.',
-    deskripsi: 'The full guide to Miouk: what it is for, how to connect SOMAS, and every feature of the browser extension and the Android app.',
+    deskripsi: 'The full guide to Miouk: what it is for, how to connect SOMAS, and every feature of the Android app.',
     fungsi: {
       judul: 'What Miouk is for',
       isi: [
@@ -34,7 +34,6 @@ export const pakaiEn: KataPakai = {
         'Miouk only shows and reminds. Tasks are still handed in on SOMAS.',
       ],
       gambar: [
-        { jenis: 'dasbor', nama: 'ringkasan', ket: "The extension on a laptop: Miouk's dashboard, the Overview page." },
         { jenis: 'hp', nama: 'ringkasan', ket: 'The phone app: the Overview screen.' },
       ],
     },
@@ -59,15 +58,6 @@ export const pakaiEn: KataPakai = {
     sikola: {
       judul: 'Connecting to SOMAS',
       isi: "Miouk has no sign-in page. You sign in on SOMAS's real page, and Miouk uses that session.",
-      ekstensi: {
-        nama: 'In the extension (Chrome or Edge)',
-        langkah: [
-          'Once installed, Miouk opens its welcome page. Click Open SOMAS.',
-          'Sign in to SOMAS as usual in that tab. Miouk recognises it at once.',
-          'Choose the courses to follow. The ones running now are already ticked.',
-          'Miouk gets your tasks, courses and attendance. Done.',
-        ],
-      },
       android: {
         nama: 'In the phone app',
         langkah: [
@@ -82,192 +72,14 @@ export const pakaiEn: KataPakai = {
     pilih: {
       judul: 'Each feature, explained',
       isi: 'The same features, in different layouts. Pick the one you use.',
-      ekstensi: { nama: 'The extension on a laptop', isi: 'Popup, dashboard, tasks, attendance, calendar and reminders.' },
       android: { nama: 'The Android app', isi: 'Overview, tasks, calendar, attendance, the Week board, watching for new tasks and reminders.' },
     },
   },
-  ekstensi: {
-    nama: 'Extension',
-    judul: 'The extension guide.',
-    kenapa: 'Everything you can do in the Chrome and Edge extension, from the popup to the calendar.',
-    deskripsi: "The full guide to Miouk's extension for Chrome and Edge: popup, dashboard, tasks, attendance, academic calendar and reminders.",
-    bagian: [
-      {
-        id: 'popup',
-        judul: 'The popup, where you start',
-        isi: [
-          'Click the Miouk icon at the top right of the browser to open the popup. To keep the icon in view, click the puzzle icon at the top right of the browser and pin Miouk.',
-          'The popup lists the tasks due soonest, grouped as Overdue, Today and tomorrow, This week, and Later. Three icons sit at its top right: Update, Copy list, and Settings (the gear).',
-        ],
-        bisa: [
-          'Open the dashboard: click the gear icon, then choose Open dashboard.',
-          'Click the Update icon to check SOMAS right away.',
-          'Click a task to open it on SOMAS.',
-          'The three-dot menu on a task: Mark as done, Snooze reminder, or Add to Google Calendar.',
-          "Click the Copy list icon to copy this week's tasks, or everything not handed in yet, and paste it into a class group chat.",
-          'Also behind the gear icon: the due time format, the language, reminders, and choosing courses.',
-          'See the latest updates and the nearest important date of the academic calendar.',
-        ],
-        gambar: [{ jenis: 'popup', ket: 'The Miouk popup: the tasks due soonest. The gear icon at the top right opens Settings and the dashboard.' }],
-        catatan: 'Nearly every feature is in the dashboard, and the dashboard opens from the popup: the gear icon at the top right, then Open dashboard. You can bookmark that page to open it again quickly.',
-      },
-      {
-        id: 'ringkasan',
-        judul: 'Overview',
-        isi: ["The dashboard's first page. One screen to know how this week looks without opening anything."],
-        bisa: [
-          'Read the summary beside the mascot: deadlines this week, overdue tasks, and days left until finals.',
-          'See the tasks for Today, Tomorrow and This week, and tick off the ones you finished.',
-          'See the next academic calendar event and which lecture week it is.',
-          'Read the load of the next 14 days: the deeper the colour, the more is due that day. Exam days are always marked.',
-          'See the latest updates and your average attendance.',
-        ],
-        gambar: [{ jenis: 'dasbor', nama: 'ringkasan', ket: 'Overview in the dashboard: tasks, the academic calendar, and the page menu on the left.' }],
-      },
-      {
-        id: 'tugas',
-        judul: 'Tasks',
-        isi: [
-          'Every task from the courses you follow, sorted by due date. Tasks come from the SOMAS calendar, up to 90 days ahead.',
-          'Click a task to open its details. Everything you write there is kept in your browser only.',
-        ],
-        bisa: [
-          'Search for a task or a course, and filter by course.',
-          'Filter by status: Not done, Graded, Marked as done, Probably handed in, Long past due, Course not followed, or All.',
-          'See which tasks are graded on SOMAS. A graded task is marked as done on its own, and its number stays hidden until you choose Show grades.',
-          'Add your own task with Add a task at the top right, for work from your lecturer that is not on SOMAS.',
-          'Split a task into small steps and tick them off one by one.',
-          'Write a note for yourself.',
-          'Set a personal due date for a task SOMAS gives no due date, so you are still reminded.',
-          'Snooze the reminder for 1 hour, 3 hours or until tomorrow morning.',
-          'Open the task on SOMAS, add it to Google Calendar, or download it as an .ics file for Mac Calendar and Outlook.',
-          'Mark it as done, and undo that after a wrong click.',
-        ],
-        gambar: [
-          { jenis: 'dasbor', nama: 'tugas', ket: 'The Tasks page: search, the course filter and the status filter.' },
-          { jenis: 'dasbor', nama: 'tugas-rincian', ket: "One task's details: steps, a note and its action buttons." },
-        ],
-        catatan: 'Mark as done only marks it in Miouk, so its reminders stop. Handing in the task still happens on SOMAS.',
-      },
-      {
-        id: 'mata-kuliah',
-        judul: 'Courses',
-        isi: ['Tasks, updates and attendance come only from the courses you follow. This is where you choose them.'],
-        bisa: [
-          'Turn following on or off for each course with the switch on its right.',
-          'Change the display name. Clear it to go back to the SOMAS name.',
-          "Change a course's colour. The colour is used on every page.",
-          'Click Reload list when a new course is not there yet.',
-        ],
-        gambar: [{ jenis: 'dasbor', nama: 'mata-kuliah', ket: 'The Courses page: colour dots, names and the Followed switch.' }],
-      },
-      {
-        id: 'presensi',
-        judul: 'Attendance',
-        isi: ['Your attendance from SOMAS. It updates on its own once a day, and the sessions of a course load when you open it.'],
-        bisa: [
-          'See the percentage, recorded sessions and points of each course.',
-          'See your average attendance and the course with the lowest percentage.',
-          'Click a course to see the status of each session: Present, Late, Excused or Absent, with its remarks.',
-          'Click Update for the latest data, at most every 2 minutes.',
-        ],
-        gambar: [
-          { jenis: 'dasbor', nama: 'presensi', ket: "The Attendance page: each course's percentage." },
-          { jenis: 'dasbor', nama: 'presensi-rincian', ket: "One course's attendance: the status of each session." },
-        ],
-        catatan: 'Miouk only reads attendance. Recording your attendance still happens on SOMAS.',
-      },
-      {
-        id: 'kalender',
-        judul: 'The academic calendar',
-        isi: ['The OUK academic calendar and your deadlines in one calendar. Each event names its source, and an estimated date is marked as one.'],
-        bisa: [
-          'Switch between the Month and List views.',
-          'Click a category (Academic, Exams, Administration, Holidays, Graduation, Tasks) to hide or show it.',
-          'Click a date to see what happens and what is due that day.',
-          'See which lecture week it is and how many days are left until finals.',
-          'Add a public calendar (Inti S1, Wisuda, Libur nasional) to Google Calendar, Outlook or Apple, so it shows on your phone too.',
-          'Click the bell icon to set notifications for KRS, tuition, midterms, finals and other deadlines.',
-        ],
-        gambar: [{ jenis: 'dasbor', nama: 'kalender', ket: 'The Calendar page: the month view, categories and upcoming events.' }],
-        catatan: 'A subscribed calendar holds public academic dates only, with none of your data. Google Calendar refreshes it on its own schedule, up to a day.',
-      },
-      {
-        id: 'pengingat',
-        judul: 'Reminders and notifications',
-        isi: ['Browser notifications before a deadline. Set them in the dashboard, Settings, the Task reminders section.'],
-        bisa: [
-          'Choose when to be reminded, from 3 days to 1 hour before the deadline.',
-          'Set quiet hours (22:00 to 06:00 by default). The last reminder before a deadline can still come through.',
-          'Turn on the morning summary: one notification with the tasks of that day, at the time you choose.',
-          'Right from the notification: Snooze or Mark as done.',
-          'Choose which updates notify you: new materials and tasks, changed deadlines, grades and feedback, forums and announcements.',
-          'Choose which academic calendar dates remind you: KRS, tuition, midterms, finals and other deadlines.',
-          'Click Send a test notification to make sure notifications show.',
-        ],
-        gambar: [{ jenis: 'dasbor', nama: 'pengaturan-pengingat', ket: 'Reminder settings: when to remind, quiet hours and the morning summary.' }],
-        catatan: "If the test notification does not show, turn on notifications for Chrome or Edge in your computer's system settings. On macOS, Snooze and Mark as done sit behind the Options button on a notification.",
-      },
-      {
-        id: 'pengaturan',
-        judul: 'Other settings',
-        isi: ["Open the dashboard, then Settings. The three used most are also under Settings in the popup."],
-        bisa: [
-          'Theme: Follow system, Light or Dark.',
-          'Language: Indonesian or English.',
-          'Due time format: time left, due time, both, or a countdown.',
-          'A nickname for the greeting on Overview. Kept in your browser only.',
-          'Your intake year, to highlight study evaluations in the calendar that name it.',
-          'Copy info for a bug report: the version and technical notes, with no name, student number or task contents.',
-        ],
-        gambar: [{ jenis: 'dasbor', nama: 'pengaturan', ket: 'The Settings page: appearance, about you and notifications.' }],
-      },
-      {
-        id: 'data',
-        judul: 'Data and privacy',
-        isi: [
-          "All of Miouk's data is kept in your browser. Nothing is sent to its maker, and nothing is tracked.",
-          'Use Miouk on your own laptop, not on a shared computer.',
-        ],
-        bisa: [
-          'Delete everything: Settings, the Delete data section, then Delete all data. Nothing on SOMAS is touched.',
-          'Removing the extension deletes everything too.',
-          "If you sign in to SOMAS with another account, Miouk hides the previous account's data at once and asks which account to use.",
-        ],
-        gambar: [{ jenis: 'dasbor', nama: 'pengaturan-data', ket: 'The Data, Bug report and Delete data sections in Settings.' }],
-      },
-      {
-        id: 'kapan',
-        judul: 'When Miouk checks SOMAS',
-        isi: ['Miouk checks sparingly so it does not burden SOMAS. That is why new data sometimes shows a little later.'],
-        bisa: [
-          'On its own about every 3 hours, while the browser is open and the laptop is in use.',
-          'Shortly after the browser opens.',
-          'When you click Update in the popup or the dashboard.',
-          'Just opening the popup or the dashboard does not check for new tasks. What you see is the data from the last check.',
-          'Opening the Tasks page reads the grades pages of the courses you follow, at most once every 10 minutes.',
-          'Never from 00:00 to 06:00, and not while the laptop is idle.',
-        ],
-        catatan: 'Miouk does not keep your SOMAS session alive. When the session ends, Miouk tells you once, and updates on its own as soon as you sign in to SOMAS again.',
-      },
-      {
-        id: 'masalah',
-        judul: 'When something looks off',
-        isi: ["The full answers are in the dashboard's Help page. These are asked most."],
-        bisa: [
-          'A task is missing: check that its course is followed. A task with no due date in the SOMAS calendar, or one due more than 90 days away, does not show yet.',
-          'The list does not change: make sure you are still signed in to SOMAS, then click Update.',
-          "Reminders do not show: try Send a test notification, then check quiet hours and the browser's notification permission on your computer.",
-          'Miouk says it cannot read SOMAS properly: click Copy info and send the text through the feedback form.',
-        ],
-      },
-    ],
-  },
   android: {
-    nama: 'Android and iPhone',
+    nama: 'Android',
     judul: 'The phone app guide.',
-    kenapa: "Everything you can do in Miouk's app for Android and iPhone, from Overview to the Week board. What differs on iPhone is marked in its section.",
-    deskripsi: "The full guide to Miouk's app for Android and iPhone: overview, tasks, academic calendar, attendance, the Week board, watching for new tasks and reminders.",
+    kenapa: "Everything you can do in Miouk's Android app, from Overview to the Week board.",
+    deskripsi: "The full guide to Miouk's Android app: overview, tasks, academic calendar, attendance, the Week board, watching for new tasks and reminders.",
     bagian: [
       {
         id: 'ringkasan',
@@ -297,7 +109,7 @@ export const pakaiEn: KataPakai = {
           'Tap the + button on top to add your own task, such as a presentation that is not on SOMAS.',
           'In the details: split the task into small steps and write a note.',
           'In the details: set a personal due date for a task SOMAS gives no due date.',
-          'From the three-dot button: Open on SOMAS, Add to the phone’s calendar (on iPhone, Google Calendar too), or Snooze reminder.',
+          'From the three-dot button: Open on SOMAS, Add to the phone’s calendar, or Snooze reminder.',
         ],
         gambar: [
           { jenis: 'hp', nama: 'tugas', ket: 'The Tasks tab: filters on top, tasks grouped by day.' },
@@ -314,7 +126,7 @@ export const pakaiEn: KataPakai = {
           'Switch between the List and Month views.',
           'Tap a category to filter: Academic, Exams, Administration, Holidays and more.',
           'Tap the bell icon to choose which dates remind you: KRS, tuition, midterms, finals and other deadlines.',
-          'Add a public calendar to Google Calendar, or on iPhone to its own Calendar too, from the "Add to your calendar" section.',
+          'Add a public calendar to Google Calendar from the "Add to your calendar" section.',
         ],
         gambar: [{ jenis: 'hp', nama: 'kalender', ket: 'The Calendar tab: the countdown to finals and the list of events.' }],
       },
@@ -357,7 +169,6 @@ export const pakaiEn: KataPakai = {
       {
         id: 'pantau',
         judul: 'Watch for new tasks',
-        iphone: 'The iPhone has no such watch: it gives apps like Miouk no fixed time in the background. New tasks show when Miouk is opened, and deadline reminders still come from the latest data.',
         isi: [
           'Turn it on under More, Settings, the Notifications section. Miouk then checks SOMAS in the background, about every 20 minutes by day and 110 minutes at night, and tells you about a new task, a moved deadline, a grade, a forum post or a new material.',
           'While it is on, your SOMAS session stays active on this phone, so you are rarely asked to sign in again. That is why Miouk offers the app lock.',
@@ -374,7 +185,6 @@ export const pakaiEn: KataPakai = {
       {
         id: 'pengingat',
         judul: 'Deadline reminders',
-        iphone: 'On iPhone, reminders are scheduled for the next 7 days from the latest data, so open Miouk now and then. If they do not show, check Miouk’s notification permission and your Focus mode.',
         isi: ['Notifications on your phone before a deadline. They are scheduled on this phone for the next 7 days, so open Miouk now and then to keep them current.'],
         bisa: [
           'Choose when to be reminded, from 3 days to 1 hour before the deadline.',
@@ -388,7 +198,6 @@ export const pakaiEn: KataPakai = {
       {
         id: 'keamanan',
         judul: 'Lock, privacy and data',
-        iphone: 'On iPhone, the SOMAS session is kept in the Keychain, and the app lock uses Face ID or the iPhone passcode. Choose Sign out and delete data before deleting the app, as the iPhone keeps Keychain items after an app is deleted.',
         isi: ['Your SOMAS session is stored encrypted with a key in the Android Keystore, and never leaves this phone.'],
         bisa: [
           "App lock: asks for your fingerprint or the phone's screen lock each time Miouk opens.",
@@ -401,7 +210,6 @@ export const pakaiEn: KataPakai = {
       {
         id: 'versi',
         judul: 'Updating the app',
-        iphone: 'On iPhone, a new version is installed from a laptop with Sideloadly, as the first time. Sideloadly renews a free Apple ID’s 7 days by itself while your laptop is on and the iPhone shares its Wi-Fi.',
         isi: ['Miouk is not on Google Play yet, so a new version is installed from an APK file. Miouk tells you when there is one, and never downloads it by itself.'],
         bisa: [
           'When "New version available" shows, tap Download. The phone\'s browser opens the download.',
@@ -413,7 +221,6 @@ export const pakaiEn: KataPakai = {
       {
         id: 'masalah',
         judul: 'When something looks off',
-        iphone: 'On iPhone, a Miouk that will not open has usually run out of its 7 days before Sideloadly could refresh it. Install it again with Sideloadly on your laptop, with the same Apple ID; your data stays.',
         isi: ['The full answers are under More, Help. These are asked most.'],
         bisa: [
           'A task is missing: check that its course is followed under More, Courses.',
