@@ -11,16 +11,16 @@
 //   mipmap-*/ic_launcher.png, ic_launcher_round.png     legacy fallback, light
 //   mipmap-night-*/...                                  legacy fallback, dark
 //
-// The adaptive canvas is 108 dp and the launcher mask shows the inner 72 dp.
-// The badge is drawn 60 dp wide: its widest point sits 35 dp from the centre,
-// inside the 36 dp mask radius, so no launcher shape crops it. The notification
-// icon is left untouched.
+// The adaptive canvas is 108 dp and Android guarantees the inner 66 dp circle
+// is never clipped. The badge is drawn 56 dp wide, which puts its widest point
+// 32.8 dp from the centre: inside that safe circle on every launcher mask. The
+// notification icon is left untouched.
 //
 //   node scripts/android-icon.mjs [path/to/badge.png]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { MOBILE, ROOT } from './env.mjs';
+import { MOBILE } from './env.mjs';
 
 const BADGE = process.argv[2] ?? join(MOBILE, 'assets/logo/miouk-badge.png');
 const RES = join(MOBILE, 'android/app/src/main/res');
@@ -75,7 +75,7 @@ def hexrgb(h):
 
 LIGHT_TOP, LIGHT_BOTTOM = hexrgb('#FFBB6B'), hexrgb('#F19B39')
 DARK_TOP, DARK_BOTTOM = hexrgb('#323234'), hexrgb('#17171A')
-MARK_SHARE = 60 / 108  # 60 dp wide; widest point stays inside the 72 dp mask.
+MARK_SHARE = 56 / 108  # 56 dp wide; widest point stays inside the 66 dp safe circle.
 
 def scaled_mark(canvas, share):
     side = max(1, round(canvas * share))
@@ -87,7 +87,7 @@ def centered(mark, canvas):
     out.paste(mark, ((canvas - mark.width) // 2, (canvas - mark.height) // 2), mark)
     return out
 
-def gamma_lift(im, gamma=0.68):
+def gamma_lift(im, gamma=0.62):
     """Lift the chocolate body for dark screens without blowing out the cream check."""
     out = im.copy()
     px = out.load()
