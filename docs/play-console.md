@@ -41,13 +41,14 @@ The app it describes: **Miouk**, package `com.kanda.miouk`, `versionName` from
 - [ ] **Full description**, 4000 characters or fewer. It must say the app is
       unofficial and not affiliated with the Open University of Kenya, and it must
       match what the app does (Play removes listings that promise more).
-- [ ] **App icon**: 512 × 512 PNG, 32-bit, no transparency. Source:
-      `packages/ui/src/assets/miouk-mark.png`.
-- [ ] **Feature graphic**: 1024 × 500 PNG or JPEG, no transparency, no device art
-      cropped oddly.
+- [ ] **App icon**: 512 × 512 PNG, 32-bit, no transparency. Ready at
+      `.output/store/icon-512.png` (`pnpm mobile:store`).
+- [ ] **Feature graphic**: 1024 × 500 PNG or JPEG, no transparency. Ready at
+      `.output/store/feature-graphic.png`.
 - [ ] **Phone screenshots**: 2 to 8, 16:9 or 9:16, at least 1080 px on the short
-      side. Take them from the app itself (`pnpm mobile:shots` writes to
-      `.output/mobile-shots/`), not from the website preview.
+      side, no transparency. Five are ready at `.output/store/screenshots/`
+      (1080 × 2400, English names), made by `pnpm mobile:store` from the app's own
+      demo account.
 - [ ] **Category**: Education. **Tags**: study, university, timetable.
 - [ ] **Contact details**: email, and the website `https://miouk.vercel.app`.
 - [ ] **Privacy policy URL**: `https://miouk.vercel.app/privacy/`.
@@ -125,6 +126,36 @@ back to SOMAS. Nothing reaches the developer, so:
       generates, or the console's bundle explorer.
 - [ ] R8's mapping file kept for this version (`apps/mobile/android/app/build/outputs/mapping/release/mapping.txt`)
       in case a crash report needs deobfuscation.
+
+## 6b. How the console scans the app
+
+Everything below happens on upload, with nothing to install or configure:
+
+1. **Create the app** in the console with package `com.kanda.miouk` and upload the
+   bundle to *Testing → Internal testing → Create new release*. The upload is what
+   puts the app under Google's scanners.
+2. **Play Protect scanning** runs on the uploaded bundle within minutes and shows
+   as *App bundle → Play Protect* (and on the *Publishing overview* as a warning
+   if it finds anything). A clean scan is what lets the app install from a Play
+   URL without the "unknown app" warning.
+3. **The pre-launch report** starts by itself once the internal track has a
+   release: Google installs the app on real and virtual phones, crawls the screens
+   it can reach without signing in, and reports crashes, ANRs, accessibility
+   findings and screenshots. Read it under *Testing → Pre-launch report*.
+   Miouk needs a SOMAS sign-in, so the crawl stops at the notice — supply the test
+   account in *App content → App access* so reviewers (not the crawler) can go on.
+4. **The bundle explorer** (App bundle → version) lists the resulting APKs, the
+   signing certificate and the permissions Google read from the manifest. Compare
+   them with the six permissions in section 7b.
+5. **Content rating and Data safety** are reviewed by hand after the first upload;
+   the app cannot go to production until both are approved.
+
+The pictures the listing needs come from the app itself:
+
+```bash
+pnpm mobile:store     # .output/store/icon-512.png, feature-graphic.png, screenshots/
+pnpm mobile:aab:release   # .output/miouk-<version>-android.aab
+```
 
 ## 7. Testing tracks
 

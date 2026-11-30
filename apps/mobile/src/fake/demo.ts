@@ -48,10 +48,39 @@ export function demoVariant(tasks: readonly Task[], now: UnixSeconds, variant: s
   return [...tasks];
 }
 
+/** ?names=en: the demo's own course and task names in English, for a picture that will be read in English. */
+const NAMA_EN: Record<string, string> = {
+  'MEKANIKA FLUIDA': 'FLUID MECHANICS',
+  'ETIKA PROFESI DAN KOMUNIKASI BMI': 'PROFESSIONAL ETHICS AND COMMUNICATION',
+  'PERENCANAAN WILAYAH': 'REGIONAL PLANNING',
+  'STATISTIKA I': 'STATISTICS I',
+  'TEKNIK SIPIL': 'CIVIL ENGINEERING',
+  'Praktikum Lapangan Terpadu': 'Integrated Field Practical',
+  'Laporan praktikum aliran saluran terbuka': 'Lab report: open channel flow',
+  'Tugas sudah dinilai': 'Task already graded',
+};
+
+/** Every string in the seeded data, through the English table; the numbered tasks and the slope analysis by rule. */
+export function englishNames(value: unknown): unknown {
+  if (typeof value === 'string') {
+    if (NAMA_EN[value]) return NAMA_EN[value];
+    const tugas = /^Tugas (\d+)$/.exec(value);
+    if (tugas) return `Assignment ${tugas[1]}`;
+    const lereng = /^Analisis kestabilan lereng dengan metode irisan dan perbandingan hasil terhadap perangkat lunak geoteknik bagian (\d+)$/.exec(value);
+    if (lereng) return `Slope stability analysis, method of slices, part ${lereng[1]}`;
+    return value;
+  }
+  if (Array.isArray(value)) return value.map(englishNames);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, englishNames(v)]));
+  return value;
+}
+
 export async function seedDemo(store: KeyValueStore, now: UnixSeconds): Promise<void> {
   const params = typeof location === 'undefined' ? new URLSearchParams() : new URLSearchParams(location.search);
   // ?presensi=none: attendance not fetched yet.
-  const data = { ...(shiftTimes(seed.storage, now - seed.generatedAt) as Record<string, unknown>), ...(params.get('presensi') === 'none' ? {} : demoPresensi(now)) };
+  const seeded = { ...(shiftTimes(seed.storage, now - seed.generatedAt) as Record<string, unknown>), ...(params.get('presensi') === 'none' ? {} : demoPresensi(now)) };
+  // ?names=en: the same account with English course and task names (the store pictures).
+  const data = (params.get('names') === 'en' ? englishNames(seeded) : seeded) as Record<string, unknown>;
   // The course without sessions opens on an empty detail (mobile only; the extension's demo stays as it is).
   const presensi = data['u:1:presensi'] as { details: Record<string, unknown>; recap: { fetchedAt: number } } | undefined;
   if (presensi) data['u:1:presensi'] = { ...presensi, details: { ...presensi.details, 9405: { fetchedAt: presensi.recap.fetchedAt, sessions: [] } } };
