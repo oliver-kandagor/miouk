@@ -172,7 +172,7 @@ export const dashEn: DashMessages = {
     cooldown: 'Just updated. Try again in a moment.',
     unknownShape: "Memotic can't read SOMAS's attendance page yet. Showing your last data.",
     failed: "Couldn't get attendance. Try again later.",
-    noAttendanceYet: "Memotic hasn't found attendance on SOMAS yet. Open one course's attendance page on SOMAS once, then click Update.",
+    noAttendanceYet: "SOMAS has no attendance activity in the courses you follow yet. When a course adds one, click Update.",
     notFetched: 'Not updated yet',
     back: 'All courses',
     sessionsTitle: 'Sessions',

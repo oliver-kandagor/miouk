@@ -70,11 +70,12 @@ describe('the one line after a fetch (presensiNote)', async () => {
     expect(presensiNote({ status: 'failed', reason: 'x' }, 'detail', false, false, w)).toBe(w.failed);
     expect(presensiNote({ status: 'user_unverified' }, 'recap', true, true, w)).toBe(w.failed);
   });
-  it('the cooldown line only for Perbarui pressed again with data on screen', () => {
+  it('the cooldown line whenever a recent request is why the screen is empty', () => {
     const cooldown = { status: 'cooldown' as const, retryAt: 0 };
     expect(presensiNote(cooldown, 'recap', true, true, w)).toBe(w.cooldown);
-    expect(presensiNote(cooldown, 'recap', true, false, w)).toBe('');
-    expect(presensiNote(cooldown, 'detail', false, true, w)).toBe('');
+    // No data on screen: the cooldown is still why it is empty, so it is said.
+    expect(presensiNote(cooldown, 'recap', true, false, w)).toBe(w.cooldown);
+    expect(presensiNote(cooldown, 'detail', false, true, w)).toBe(w.cooldown);
   });
   it('a changed page and no attendance activity', () => {
     expect(presensiNote({ status: 'unknown_shape' }, 'detail', false, false, w)).toBe(w.unknownShape);

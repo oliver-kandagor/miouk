@@ -175,7 +175,7 @@ export const dashId = {
     cooldown: 'Baru saja diperbarui. Coba lagi sebentar lagi.',
     unknownShape: 'Memotic belum bisa membaca halaman presensi SOMAS. Data terakhir tetap tampil.',
     failed: 'Presensi belum bisa diambil. Coba lagi nanti.',
-    noAttendanceYet: 'Memotic belum menemukan presensi di SOMAS. Buka halaman presensi salah satu mata kuliah di SOMAS sekali, lalu klik Perbarui.',
+    noAttendanceYet: 'SOMAS belum memiliki aktivitas presensi di mata kuliah yang kamu ikuti. Kalau nanti ditambahkan, klik Perbarui.',
     notFetched: 'Belum diperbarui',
     back: 'Semua mata kuliah',
     sessionsTitle: 'Sesi',

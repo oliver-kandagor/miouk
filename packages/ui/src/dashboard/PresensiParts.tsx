@@ -26,13 +26,14 @@ type W = DashMessages['presensi'];
 
 /**
  * The one line under the header after a fetch: nothing for fresh data, the
- * cooldown only for Perbarui pressed again with data on screen, a safe
+ * cooldown whenever a recent request is why the screen is still empty, a safe
  * message for a changed page, and never silence for a failure.
  */
-export function presensiNote(outcome: PresensiOutcome | null, target: 'recap' | 'detail', force: boolean, hasData: boolean, w: W): string {
+export function presensiNote(outcome: PresensiOutcome | null, target: 'recap' | 'detail', _force: boolean, _hasData: boolean, w: W): string {
   if (!outcome) return w.failed;
   if (outcome.status === 'ok' || outcome.status === 'fresh') return '';
-  if (outcome.status === 'cooldown') return force && hasData ? w.cooldown : '';
+  // Even with no data: a cooldown is why the screen is still empty, and the reader deserves to know.
+  if (outcome.status === 'cooldown') return w.cooldown;
   if (outcome.status === 'unknown_shape') return w.unknownShape;
   if (outcome.status === 'no_attendance') return target === 'recap' ? w.noAttendanceYet : '';
   return w.failed;

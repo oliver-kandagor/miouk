@@ -169,12 +169,24 @@ describe('fetching: monitored courses only, 24-hour cache, 2-minute cooldown', (
     expect((await readPresensi(store, 1)).details['950002']?.sessions).toHaveLength(7);
   });
 
-  it('no attendance activity anywhere (structures known, none has one): says so, sends nothing', async () => {
-    const { client, deps, store } = await setup();
+  it('no attendance activity anywhere: re-reads the stored structures on a click, then says so', async () => {
+    const { deps, store } = await setup();
     const none = (courseId: number) => ({ userId: 1, courseId, fetchedAt: NOW, parserVersion: 1, items: {} });
     await writeUser(store, 1, 'snapshots', { '94001': none(94001), '94002': none(94002) } as never);
+    const posts: number[] = [];
+    deps.client = {
+      async callBatch(callList) {
+        posts.push(callList[0]!.args.courseid as number);
+        return { kind: 'ok', results: [{ ok: true, data: stateJson(null) }] };
+      },
+      async fetchPage() {
+        throw new Error('no page expected');
+      },
+    };
     expect(await refreshRecap(deps, { force: true })).toEqual({ status: 'no_attendance' });
-    expect(client.pages).toEqual([]);
+    // A structure read before an attendance activity was added is worth one re-read; never a page.
+    expect(posts).toEqual([94001, 94002]);
+    expect((await readPresensi(store, 1)).lastOutcome).toMatchObject({ status: 'no_attendance', probes: 2 });
   });
 
   it('a page of another shape: "unknown_shape", the old copy stays', async () => {
@@ -364,6 +376,14 @@ describe('finding an attendance activity for the recap (stop at the first that w
     expect((await findRecapCmid({ ...deps, store: hidden.store, monitored: hidden.monitored }, await readPresensi(hidden.store, 1), false)).cmid).toBe(77);
   });
 
+  it('a stored structure without attendance is re-read when the student asks, and finds a newly added activity', async () => {
+    const { store, monitored } = await bareSetup([10], { '10': snap(10, [{ cmId: 9, module: 'assign' }]) });
+    const { client, posts } = probeClient({ 10: 950001 });
+    const deps = { client, store, clock: fixedClock(), timeZone: TZ, userId: 1, monitored };
+    expect(await findRecapCmid(deps, await readPresensi(store, 1), 1)).toEqual({ cmid: 950001, via: 'probe', probes: 1 });
+    expect(posts).toEqual([10]);
+  });
+
   it('b. from a cmid seen before, without a request', async () => {
     const { store, monitored } = await bareSetup([94002], {}, [950002]);
     const { client, posts } = probeClient({});
@@ -384,7 +404,7 @@ describe('finding an attendance activity for the recap (stop at the first that w
     expect((await readPresensi(store, 1)).knownCmids?.[0]).toBe(950001);
   });
 
-  it('c. at most 3 course structures per click; a course whose stored structure has none is not asked', async () => {
+  it('c. at most 3 course structures per click, never-read courses before a stored one without attendance', async () => {
     const { store, monitored } = await bareSetup([1, 2, 3, 4, 5, 6], { '6': snap(6, [{ cmId: 9, module: 'assign' }]) });
     const { client, posts, pages } = probeClient({});
     const deps = { client, store, clock: fixedClock(), timeZone: TZ, userId: 1, monitored };

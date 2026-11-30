@@ -28,6 +28,7 @@ import { presensiNote } from '@memotic/ui/dashboard/PresensiParts';
 import { useI18n } from '@memotic/ui/i18n';
 import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
 import { Card, Chip, EmptyCard, Tile } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 import { HalfGauge } from '@memotic/ui/mobile/gauge';
 import { ProgressRing } from '@memotic/ui/mobile/ring';
 import { courseTint, initials, type TintColor } from '@memotic/ui/mobile/tint';
@@ -58,6 +59,7 @@ export function AttendanceScreen({ courseId, go }: { courseId: number | null; go
   const colors = useMemo(() => assignCourseColors(followed), [followed]);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
+  const retry = useRef<number | null>(null);
   const cards = useMemo(
     () =>
       buildAttendanceCards({
@@ -86,9 +88,26 @@ export function AttendanceScreen({ courseId, go }: { courseId: number | null; go
     setBusy(false);
     const line = outcome?.status === 'failed' && outcome.reason === 'offline' ? w.app.offline : presensiNote(outcome, target, force, hasData, pw);
     setNote(force ? '' : line);
+    // A sync may have used the 2-minute cooldown just before this screen opened. Nothing was written, so without
+    // a retry the screen would sit on "Not updated yet" for ever. Come back once, when the cooldown ends.
+    if (retry.current !== null) window.clearTimeout(retry.current);
+    retry.current = null;
+    if (outcome?.status === 'cooldown' && !hasData) {
+      const wait = Math.max(1000, (outcome.retryAt - platform.clock.now()) * 1000 + 250);
+      retry.current = window.setTimeout(() => {
+        retry.current = null;
+        void ask(true);
+      }, wait);
+    }
     return line;
   };
   useScreenRefresh(() => ask(true));
+  useEffect(
+    () => () => {
+      if (retry.current !== null) window.clearTimeout(retry.current);
+    },
+    [],
+  );
 
   const opened = useRef<string | null>(null);
   useEffect(() => {
@@ -101,11 +120,22 @@ export function AttendanceScreen({ courseId, go }: { courseId: number | null; go
   }, [courseId]);
 
   const when = fetchedAt !== null ? pw.updated(formatAgo(fetchedAt, data!.now, m)) : busy ? pw.loading : pw.never;
+  // What the last attempt (often the sync's own) found, when this open did not say anything: "no attendance
+  // anywhere" tells the reader what to do; an empty "Not updated yet" does not.
+  const lastNote = (() => {
+    const o = presensi.lastOutcome;
+    if (!o || o.status === 'ok' || o.status === 'fresh') return '';
+    if (o.status === 'no_attendance') return pw.noAttendanceYet;
+    if (o.status === 'unknown_shape') return pw.unknownShape;
+    if (o.status === 'failed') return pw.failed;
+    return '';
+  })();
+  const line = note || lastNote || when;
 
   if (course)
     return (
       <div className="space-y-3">
-        <CourseHeader course={course} color={colors.get(course.id) ?? null} row={row} d={d} locale={locale} when={note || when} />
+        <CourseHeader course={course} color={colors.get(course.id) ?? null} row={row} d={d} locale={locale} when={line} />
         <Sessions sessions={detail?.sessions ?? null} loading={busy && !detail} d={d} locale={locale} />
       </div>
     );
@@ -115,11 +145,16 @@ export function AttendanceScreen({ courseId, go }: { courseId: number | null; go
   return (
     <div className="space-y-3">
       {cards.percent === null ? (
-        <div role="status">
-          <EmptyCard mascot={<MemoticMascot mood="neutral" size={48} />} text={note || when} />
+        <div role="status" className="space-y-2">
+          <EmptyCard mascot={<MemoticMascot mood="neutral" size={48} />} text={line} />
+          <div className="flex justify-center">
+            <PillButton onPress={() => void ask(true)} disabled={busy}>
+              {busy ? pw.loading : pw.refresh}
+            </PillButton>
+          </div>
         </div>
       ) : (
-        <GaugeCard percent={cards.percent} buckets={cards.buckets} d={d} locale={locale} masked={masked} note={note || when} />
+        <GaugeCard percent={cards.percent} buckets={cards.buckets} d={d} locale={locale} masked={masked} note={line} />
       )}
 
       <section aria-label={pw.cardsLead}>

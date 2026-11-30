@@ -98,10 +98,12 @@ export async function findRecapCmid(deps: PresensiDeps, data: PresensiData, maxP
   if (data.knownCmids && data.knownCmids.length > 0) return { cmid: data.knownCmids[0]!, via: 'known', probes: 0 };
   if (limit <= 0) return { cmid: null, via: null, probes: 0 };
   const checked = (await readUser(deps.store, deps.userId, 'radar')).stateCheckedAt;
+  const hasAttendance = (snap: CourseSnapshot | undefined): boolean => Object.values(snap?.items ?? {}).some((i) => i.module === 'attendance');
   const candidates = [...deps.monitored]
-    // A course whose stored structure has no attendance is not asked again.
-    .filter((id) => !snapshots[String(id)])
-    .sort((a, b) => (checked[String(a)] ?? 0) - (checked[String(b)] ?? 0) || a - b)
+    // A stored structure without attendance is still worth one re-read when the student asks (an activity added
+    // after the structure was read). Never-checked courses go first; a stored one only after them.
+    .filter((id) => !hasAttendance(snapshots[String(id)]))
+    .sort((a, b) => (snapshots[String(a)] ? 1 : 0) - (snapshots[String(b)] ? 1 : 0) || (checked[String(a)] ?? 0) - (checked[String(b)] ?? 0) || a - b)
     .slice(0, limit);
   let probes = 0;
   for (const courseId of candidates) {
