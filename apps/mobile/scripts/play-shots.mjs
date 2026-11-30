@@ -26,7 +26,7 @@ const page = await browser.newPage({ viewport: { width: 360, height: 800 }, devi
 const base = `http://localhost:${PORT}/?demo=1&lang=en&names=en`;
 
 // The icon: the badge, flattened onto the page colour, exactly 512 x 512.
-const mark = readFileSync(join(ROOT, 'packages/ui/src/assets/miouk-mark.png')).toString('base64');
+const mark = readFileSync(join(ROOT, 'packages/ui/src/assets/memotic-mark.png')).toString('base64');
 const iconPage = await browser.newPage({ viewport: { width: 512, height: 512 } });
 await iconPage.setContent(`<body style="margin:0"><div style="width:512px;height:512px;background:#fafafb;display:grid;place-items:center"><img src="data:image/png;base64,${mark}" style="width:400px;height:400px"></div></body>`);
 await iconPage.waitForTimeout(300);
@@ -39,7 +39,7 @@ await graphicPage.setContent(`<body style="margin:0;font-family:Inter,system-ui,
   <div style="width:1024px;height:500px;background:linear-gradient(135deg,#fdf6f0 0%,#fafafb 55%,#f6efe8 100%);display:flex;align-items:center;gap:40px;padding:0 72px;box-sizing:border-box">
     <img src="data:image/png;base64,${mark}" style="width:220px;height:220px">
     <div>
-      <div style="font-size:64px;font-weight:700;letter-spacing:-0.02em;color:#1b1a17">Miouk</div>
+      <div style="font-size:64px;font-weight:700;letter-spacing:-0.02em;color:#1b1a17">Memotic</div>
       <div style="font-size:28px;color:#5b5750;margin-top:10px;line-height:1.35">Your OUK tasks, classes<br>and attendance in one place</div>
       <div style="font-size:19px;color:#8a8479;margin-top:18px">Unofficial. Reads your own SOMAS. No password.</div>
     </div>
@@ -51,8 +51,8 @@ await graphicPage.close();
 // Five screens, in the order a student meets them, reached the way the app
 // reaches them: the demo account, then the tab bar.
 await page.goto(base, { waitUntil: 'load' });
-await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-await page.evaluate(() => window.__mioukEnterDemo?.());
+await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+await page.evaluate(() => window.__memoticEnterDemo?.());
 await page.waitForTimeout(2500);
 const notNow = page.getByRole('button', { name: /^(not now|nanti)$/i }).first();
 if (await notNow.isVisible().catch(() => false)) {

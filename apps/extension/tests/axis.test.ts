@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { yAxisRange } from '@miouk/core/grades/axis';
+import { yAxisRange } from '@memotic/core/grades/axis';
 
 describe('semester GPA chart: adaptive y axis', () => {
   it('all 4.00: at least half a point of range, from 3.50', () => {

@@ -13,15 +13,15 @@ vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: { checkPe
 
 const { createMobilePlatform } = await import('../src/platform');
 const { applyTestConfig, clearTestConfig, readTestConfig, testConfigUrlOk } = await import('../src/dev/test-config');
-const { readRemoteConfig, REMOTE_CONFIG_KEY } = await import('@miouk/core/remote/remote-config');
+const { readRemoteConfig, REMOTE_CONFIG_KEY } = await import('@memotic/core/remote/remote-config');
 
-const GOOD = 'https://raw.githubusercontent.com/Ikrar06/miouk-data/mobile-keepalive/config.json';
+const GOOD = 'https://raw.githubusercontent.com/Ikrar06/memotic-data/mobile-keepalive/config.json';
 const reply = (body: unknown, ok = true) => (async () => ({ ok, json: async () => (typeof body === 'string' ? JSON.parse(body) : body) })) as unknown as typeof fetch;
 
 describe('test config (debug screen)', () => {
-  it('only Miouk data URLs are taken', () => {
+  it('only Memotic data URLs are taken', () => {
     expect(testConfigUrlOk(GOOD)).toBe(true);
-    for (const bad of ['http://raw.githubusercontent.com/Ikrar06/miouk-data/main/config.json', 'https://raw.githubusercontent.com/someone/miouk-data/main/config.json', 'https://ikrar06.github.io/sulo-data/config.json', 'https://raw.githubusercontent.com/Ikrar06/miouk-data.evil.com/x', 'https://raw.githubusercontent.com/Ikrar06/miouk-datax/main/config.json', ''])
+    for (const bad of ['http://raw.githubusercontent.com/Ikrar06/memotic-data/main/config.json', 'https://raw.githubusercontent.com/someone/memotic-data/main/config.json', 'https://ikrar06.github.io/sulo-data/config.json', 'https://raw.githubusercontent.com/Ikrar06/memotic-data.evil.com/x', 'https://raw.githubusercontent.com/Ikrar06/memotic-datax/main/config.json', ''])
       expect(testConfigUrlOk(bad)).toBe(false);
   });
   it('a URL outside the prefix is refused and nothing is fetched', async () => {
@@ -56,7 +56,7 @@ describe('test config (debug screen)', () => {
 describe('made-up release (debug screen, the update test)', () => {
   it('writes a required release for Android and the iPhone, and "Kembali ke config resmi" removes it', async () => {
     const { applyFakeRelease } = await import('../src/dev/test-config');
-    const { parseIosRelease, parseRelease, releaseNotice } = await import('@miouk/core/remote/release');
+    const { parseIosRelease, parseRelease, releaseNotice } = await import('@memotic/core/remote/release');
     const platform = createMobilePlatform();
     await applyFakeRelease(platform, 'required');
     const config = await readRemoteConfig(platform.store);
@@ -70,7 +70,7 @@ describe('made-up release (debug screen, the update test)', () => {
   });
   it('"tersedia" is a card, not a block', async () => {
     const { applyFakeRelease } = await import('../src/dev/test-config');
-    const { parseIosRelease, releaseNotice } = await import('@miouk/core/remote/release');
+    const { parseIosRelease, releaseNotice } = await import('@memotic/core/remote/release');
     const platform = createMobilePlatform();
     await applyFakeRelease(platform, 'available');
     const ios = parseIosRelease((await readRemoteConfig(platform.store)).mobile);

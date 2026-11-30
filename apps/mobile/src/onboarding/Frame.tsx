@@ -28,7 +28,7 @@ export function watchViewport(): void {
   vv.addEventListener('resize', set);
   window.addEventListener('resize', set);
 }
-import { ChevronLeftIcon } from '@miouk/ui/icons';
+import { ChevronLeftIcon } from '@memotic/ui/icons';
 
 export interface FrameAction {
   label: string;

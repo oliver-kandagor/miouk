@@ -1,5 +1,5 @@
 // The academic calendar the extension uses: the copy bundled at build time,
-// replaced by a newer file from miouk-data (once a day, through the generic
+// replaced by a newer file from memotic-data (once a day, through the generic
 // public fetcher: no cookies, no headers, Zod-validated, data only).
 // Pure: scheduler, storage and clock are injected.
 

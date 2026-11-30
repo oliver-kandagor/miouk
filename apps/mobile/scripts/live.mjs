@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // pnpm mobile:live: live reload on the phone over Wi-Fi. The phone loads the
 // UI from this computer's dev server (same network), development only.
-// MioukSession stays native as in the APK.
+// MemoticSession stays native as in the APK.
 import { execFileSync, spawn } from 'node:child_process';
 import { networkInterfaces } from 'node:os';
 import { MOBILE, androidEnv } from './env.mjs';

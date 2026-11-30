@@ -12,7 +12,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ALLOWED_HOSTS = new Set([
-  // Data: the only hosts Miouk requests.
+  // Data: the only hosts Memotic requests.
   'somas.ouk.ac.ke',
   'ikrar06.github.io',
   // Sipakamase (1.1.0, hard rule 17): five read paths, GET only, once the student connects it (optional host).

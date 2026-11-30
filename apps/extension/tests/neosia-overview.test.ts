@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { showInvite } from '@miouk/core/neosia/invite';
-import { classesToday, nextClass } from '@miouk/core/neosia/today';
-import type { ClassMeeting } from '@miouk/core/neosia/view';
+import { showInvite } from '@memotic/core/neosia/invite';
+import { classesToday, nextClass } from '@memotic/core/neosia/today';
+import type { ClassMeeting } from '@memotic/core/neosia/view';
 
 const m = (weekday: number, start: string, end: string, name = 'X'): ClassMeeting => ({ code: null, name, shortName: null, className: null, sks: 2, weekday, start, end, room: null, lecturers: [] });
 

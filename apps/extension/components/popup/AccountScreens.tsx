@@ -1,6 +1,6 @@
-import { useI18n } from '@miouk/ui/i18n';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Button } from '@miouk/ui/ui/button';
+import { useI18n } from '@memotic/ui/i18n';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Button } from '@memotic/ui/ui/button';
 
 /**
  * Another SOMAS account is signed in. Nothing of the stored account is
@@ -21,7 +21,7 @@ export function MismatchScreen({
   const a = useI18n().m.popup.account;
   return (
     <div className="flex flex-col items-center px-6 pt-4 pb-6 text-center">
-      <MioukMascot mood="stale" size={104} motion={still ? 'off' : undefined} />
+      <MemoticMascot mood="stale" size={104} motion={still ? 'off' : undefined} />
       <h2 className="mt-3 font-heading text-[17px] leading-[22px] text-balance">{deferred ? a.deferredTitle : a.title}</h2>
       <p className="mt-1.5 text-[13px] leading-[19px] text-muted-foreground">{deferred ? a.deferredBody : a.body}</p>
       <div className="mt-4 flex w-full flex-col gap-2">

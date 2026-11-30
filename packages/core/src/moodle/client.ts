@@ -91,7 +91,7 @@ export interface RequestOptions {
 }
 
 /** The marker for RequestOptions.freshConnection, read by the mobile HTTP adaptor (never sent to SOMAS). */
-export const FRESH_CONNECTION_HEADER = 'X-Miouk-Fresh-Connection';
+export const FRESH_CONNECTION_HEADER = 'X-Memotic-Fresh-Connection';
 
 export interface MoodleClient {
   callBatch(calls: readonly MoodleCall[], options?: RequestOptions): Promise<BatchOutcome>;
@@ -169,7 +169,7 @@ async function noteSessionAge(deps: MoodleClientDeps, kind: string): Promise<voi
   else if (kind === 'login_required') await deps.sessionAge.expired(now).catch(() => undefined);
 }
 
-/** The batch endpoint. nosessionupdate keeps Miouk's checks from extending the SOMAS session. */
+/** The batch endpoint. nosessionupdate keeps Memotic's checks from extending the SOMAS session. */
 export function batchPath(sesskey: string, noSessionUpdate: boolean = SEND_NOSESSIONUPDATE): string {
   const query = `sesskey=${encodeURIComponent(sesskey)}${noSessionUpdate ? '&nosessionupdate=true' : ''}`;
   return `/lib/ajax/service.php?${query}`;

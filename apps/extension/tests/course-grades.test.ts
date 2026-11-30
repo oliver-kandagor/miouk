@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { matchesStatus } from '@miouk/core/dashboard/tasks';
-import { courseReportPath, isReadOnlyCourseReportUrl, parseCourseReport } from '@miouk/core/tasks/course-grades';
-import { gradeBadge } from '@miouk/core/tasks/grade-view';
+import { matchesStatus } from '@memotic/core/dashboard/tasks';
+import { courseReportPath, isReadOnlyCourseReportUrl, parseCourseReport } from '@memotic/core/tasks/course-grades';
+import { gradeBadge } from '@memotic/core/tasks/grade-view';
 
 // Moodle 4.x's user report (gradereport_user): a category row, assignment rows, a quiz, the course total. The
 // grade cell may carry screen-reader words; the feedback cell has a lecturer's comment that must never come out.
@@ -45,7 +45,7 @@ describe('grades in the lists', () => {
     expect(gradeBadge(read, { gradesShown: true, privacyMode: false }, 'id-ID')).toEqual({ kind: 'value', text: '90 (A)' });
     expect(gradeBadge(read, { gradesShown: true, privacyMode: true }, 'id-ID')).toEqual({ kind: 'masked' });
   });
-  it('"Sudah dinilai" is any status Miouk knows was graded', () => {
+  it('"Sudah dinilai" is any status Memotic knows was graded', () => {
     expect(matchesStatus({ status: 'pending', graded: true }, 'graded')).toBe(true);
     expect(matchesStatus({ status: 'done', graded: false }, 'graded')).toBe(false);
     expect(matchesStatus({ status: 'past', graded: false }, 'past')).toBe(true);
@@ -55,7 +55,7 @@ describe('grades in the lists', () => {
 
 describe('finished tasks', () => {
   it('are done, handed in, long past or graded: no countdown and nothing to add to a calendar', async () => {
-    const { isFinishedItem } = await import('@miouk/core/dashboard/tasks');
+    const { isFinishedItem } = await import('@memotic/core/dashboard/tasks');
     const graded = { kind: 'graded' as const, text: '90', got: 90, max: null, letter: null };
     expect(isFinishedItem({ status: 'pending', gradeRead: null })).toBe(false);
     expect(isFinishedItem({ status: 'inactive', gradeRead: null })).toBe(false);

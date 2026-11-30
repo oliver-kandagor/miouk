@@ -1,7 +1,7 @@
 // Lab maskot: the owner's bench for judging the mascot. Every expression
 // and reaction a click away, at any size, theme and motion mode, slowed
 // down or stepped frame by frame. Development only (pnpm maskot:lab, and
-// the measuring APK built with MIOUK_LAB=1); never part of a release.
+// the measuring APK built with MEMOTIC_LAB=1); never part of a release.
 //
 // For scripts (frame sheets, clips, measurements): query switches
 //   ?bare=1 only the mascot  &mood= &size= &theme=light|dark &mode=full|lite|off
@@ -9,11 +9,11 @@
 // and window.__lab: setMood, react, pause, step, setRate.
 import { StrictMode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CHECK_QUIET } from '@miouk/ui/mascot/machine';
-import { MOODS, type Mood } from '@miouk/ui/mascot/moods';
-import type { ReactionName } from '@miouk/ui/mascot/motion';
-import type { MotionMode } from '@miouk/ui/mascot/rig';
-import { MioukMascot, type MioukMascotHandle } from '@miouk/ui/mascot/MioukMascot';
+import { CHECK_QUIET } from '@memotic/ui/mascot/machine';
+import { MOODS, type Mood } from '@memotic/ui/mascot/moods';
+import type { ReactionName } from '@memotic/ui/mascot/motion';
+import type { MotionMode } from '@memotic/ui/mascot/rig';
+import { MemoticMascot, type MemoticMascotHandle } from '@memotic/ui/mascot/MemoticMascot';
 import tileDark from '../../extension/assets/brand/tile-dark.svg';
 import tileLight from '../../extension/assets/brand/tile-light.svg';
 import './lab.css';
@@ -116,7 +116,7 @@ function Lab() {
     }, 500);
     return () => window.clearInterval(t);
   }, [measure]);
-  const fresh = useRef<MioukMascotHandle>(null);
+  const fresh = useRef<MemoticMascotHandle>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -157,7 +157,7 @@ function Lab() {
   }, []);
 
   const newMascot = (px: number, key?: string) => (
-    <MioukMascot
+    <MemoticMascot
       key={key}
       ref={px === size ? fresh : undefined}
       mood={mood}

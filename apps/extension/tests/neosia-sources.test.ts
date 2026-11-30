@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_CALENDAR_NOTIFY } from '@miouk/core/calendar/notify-settings';
-import { NEOSIA_HOME, NEOSIA_KHS, NEOSIA_KRS, NEOSIA_MATAKULIAH, NEOSIA_TRANSKRIP } from '@miouk/core/links';
-import { CAPTURE_SCHEMA_VERSION, ENDPOINTS, OBSERVE_ONLY, type EndpointId } from '@miouk/core/neosia/allowlist';
-import { showInvite } from '@miouk/core/neosia/invite';
-import { matchUrl } from '@miouk/core/neosia/match';
-import { projectResponse } from '@miouk/core/neosia/project';
-import type { ReadinessItem } from '@miouk/core/neosia/view';
-import { readinessLink } from '@miouk/ui/dashboard/NeosiaParts';
+import { DEFAULT_CALENDAR_NOTIFY } from '@memotic/core/calendar/notify-settings';
+import { NEOSIA_HOME, NEOSIA_KHS, NEOSIA_KRS, NEOSIA_MATAKULIAH, NEOSIA_TRANSKRIP } from '@memotic/core/links';
+import { CAPTURE_SCHEMA_VERSION, ENDPOINTS, OBSERVE_ONLY, type EndpointId } from '@memotic/core/neosia/allowlist';
+import { showInvite } from '@memotic/core/neosia/invite';
+import { matchUrl } from '@memotic/core/neosia/match';
+import { projectResponse } from '@memotic/core/neosia/project';
+import type { ReadinessItem } from '@memotic/core/neosia/view';
+import { readinessLink } from '@memotic/ui/dashboard/NeosiaParts';
 import { SECRET, SYNTHETIC } from './neosia-synthetic';
-import { connectFlow } from '@miouk/core/neosia/connect-flow';
-import { neosiaNudges, nudgeTarget } from '@miouk/core/neosia/nudges';
-import { arrivalMessage, arrivals, CHECKLIST_SOURCES, completion, fromOtherSemester, isOlderThan, overviewNeosiaCard, SOURCES, sourceDone, sourceStatuses } from '@miouk/core/neosia/sources';
-import { pruneUnlistedSnapshots, type NeosiaSnapshot, type Snapshots } from '@miouk/core/neosia/store';
-import { planReminders } from '@miouk/core/reminders/plan';
-import { DEFAULT_REMINDERS } from '@miouk/core/reminders/settings';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
-import type { Kegiatan } from '@miouk/core/calendar/schema';
+import { connectFlow } from '@memotic/core/neosia/connect-flow';
+import { neosiaNudges, nudgeTarget } from '@memotic/core/neosia/nudges';
+import { arrivalMessage, arrivals, CHECKLIST_SOURCES, completion, fromOtherSemester, isOlderThan, overviewNeosiaCard, SOURCES, sourceDone, sourceStatuses } from '@memotic/core/neosia/sources';
+import { pruneUnlistedSnapshots, type NeosiaSnapshot, type Snapshots } from '@memotic/core/neosia/store';
+import { planReminders } from '@memotic/core/reminders/plan';
+import { DEFAULT_REMINDERS } from '@memotic/core/reminders/settings';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
+import type { Kegiatan } from '@memotic/core/calendar/schema';
 
 const snap = (endpoint: EndpointId, seenAt = 100): NeosiaSnapshot => ({ endpoint, v: CAPTURE_SCHEMA_VERSION, data: {}, changedAt: seenAt, seenAt, unknownShapeAt: null });
 

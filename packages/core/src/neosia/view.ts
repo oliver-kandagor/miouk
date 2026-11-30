@@ -1,7 +1,7 @@
 // What the dashboard shows from NEOSIA snapshots (M7 part E). Pure: the
 // snapshots are already projected and validated; this only reads them.
 // Every value is optional: an endpoint not seen yet, or seen in a shape
-// Miouk does not know, gives null, and the UI says "Belum ada data dari
+// Memotic does not know, gives null, and the UI says "Belum ada data dari
 // NEOSIA" instead of guessing.
 
 import type { EndpointId } from './allowlist';

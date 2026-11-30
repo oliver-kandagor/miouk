@@ -9,23 +9,23 @@
 
 import { offscreenRow } from './LongList';
 import { useMemo, useState } from 'react';
-import { countdownOf, formatDateKey, formatRange } from '@miouk/core/calendar/countdown';
-import { calendarEvents, CALENDAR_GROUPS, eventsOnDay, holidayDays, type CalEvent, type CalendarGroup, type TaskForCalendar } from '@miouk/core/calendar/groups';
-import { monthGrid, shiftMonth } from '@miouk/core/calendar/month';
-import { calendarStatus } from '@miouk/core/calendar/status';
-import { MAX_CLASSES, type ClassSlot } from '@miouk/core/calendar/timetable';
-import { nextImportant } from '@miouk/core/calendar/upcoming';
-import { buildTaskItems } from '@miouk/core/dashboard/tasks';
-import { formatClock } from '@miouk/core/format/time';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { localParts } from '@miouk/core/reminders/zoned';
-import { SourceFooter, useRange, useWeekText, WeekBar } from '@miouk/ui/dashboard/CalendarParts';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronLeftIcon, ChevronRightIcon } from '@miouk/ui/icons';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Card, Chip, EmptyCard, SectionHead, Tile } from '@miouk/ui/mobile/cards';
-import { IconButton, Segmented } from '@miouk/ui/mobile/controls';
-import { courseTint, tintBg, type TintColor } from '@miouk/ui/mobile/tint';
+import { countdownOf, formatDateKey, formatRange } from '@memotic/core/calendar/countdown';
+import { calendarEvents, CALENDAR_GROUPS, eventsOnDay, holidayDays, type CalEvent, type CalendarGroup, type TaskForCalendar } from '@memotic/core/calendar/groups';
+import { monthGrid, shiftMonth } from '@memotic/core/calendar/month';
+import { calendarStatus } from '@memotic/core/calendar/status';
+import { MAX_CLASSES, type ClassSlot } from '@memotic/core/calendar/timetable';
+import { nextImportant } from '@memotic/core/calendar/upcoming';
+import { buildTaskItems } from '@memotic/core/dashboard/tasks';
+import { formatClock } from '@memotic/core/format/time';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { localParts } from '@memotic/core/reminders/zoned';
+import { SourceFooter, useRange, useWeekText, WeekBar } from '@memotic/ui/dashboard/CalendarParts';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronLeftIcon, ChevronRightIcon } from '@memotic/ui/icons';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Card, Chip, EmptyCard, SectionHead, Tile } from '@memotic/ui/mobile/cards';
+import { IconButton, Segmented } from '@memotic/ui/mobile/controls';
+import { courseTint, tintBg, type TintColor } from '@memotic/ui/mobile/tint';
 import { timeZone, useMobileData } from '../shell/data';
 import { ClassSheet, type ClassDraft } from './ClassSheet';
 import { WeekBoard } from './WeekBoard';
@@ -195,7 +195,7 @@ function EventList({ events, today, d }: { events: readonly CalEvent[]; today: s
   const shown = [...events].filter((e) => showPast || e.end >= today).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.id.localeCompare(b.id));
   const months = [...new Set(shown.map((e) => e.start.slice(0, 7)))];
   // pnpm check:fit (web build only): the longest event name in the calendar data.
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') (window as unknown as { __mioukEventTitles?: string[] }).__mioukEventTitles = events.map((e) => e.title);
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') (window as unknown as { __memoticEventTitles?: string[] }).__memoticEventTitles = events.map((e) => e.title);
   return (
     <div className="space-y-4">
       {pastCount > 0 && (
@@ -204,7 +204,7 @@ function EventList({ events, today, d }: { events: readonly CalEvent[]; today: s
         </button>
       )}
       {shown.length === 0 ? (
-        <EmptyCard mascot={<MioukMascot mood="happy" size={48} />} text={k.listEmpty} />
+        <EmptyCard mascot={<MemoticMascot mood="happy" size={48} />} text={k.listEmpty} />
       ) : (
         months.map((month) => (
           <section key={month}>

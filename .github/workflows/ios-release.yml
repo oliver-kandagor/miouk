@@ -18,7 +18,7 @@ permissions:
 jobs:
   release-ipa:
     # Only in the owner's repository.
-    if: github.repository == 'Ikrar06/miouk'
+    if: github.repository == 'Ikrar06/memotic'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
@@ -46,7 +46,7 @@ jobs:
         working-directory: apps/mobile
         run: pnpm ios:test
 
-      # Production web build with its checks (no debug code, only Miouk's hosts, the NEOSIA page script's
+      # Production web build with its checks (no debug code, only Memotic's hosts, the NEOSIA page script's
       # rules), cap sync, an unsigned Release archive, then ios-verify: version, app id, no signing profile,
       # no debug string, no dev-server address.
       - name: .ipa rilis
@@ -56,18 +56,18 @@ jobs:
       - name: SHA-256 dan pemindai data pribadi
         run: |
           VERSION=$(node -p "require('./apps/mobile/package.json').version")
-          OUT=".output/miouk-$VERSION-ios.ipa"
-          (cd .output && shasum -a 256 "miouk-$VERSION-ios.ipa" > "miouk-$VERSION-ios.ipa.sha256")
-          cat ".output/miouk-$VERSION-ios.ipa.sha256"
+          OUT=".output/memotic-$VERSION-ios.ipa"
+          (cd .output && shasum -a 256 "memotic-$VERSION-ios.ipa" > "memotic-$VERSION-ios.ipa.sha256")
+          cat ".output/memotic-$VERSION-ios.ipa.sha256"
           node apps/extension/scripts/check-leaks.mjs --zip "$OUT"
 
       - name: Simpan .ipa rilis
         uses: actions/upload-artifact@v7
         with:
-          name: miouk-ios-release
+          name: memotic-ios-release
           path: |
-            .output/miouk-*-ios.ipa
-            .output/miouk-*-ios.ipa.sha256
+            .output/memotic-*-ios.ipa
+            .output/memotic-*-ios.ipa.sha256
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

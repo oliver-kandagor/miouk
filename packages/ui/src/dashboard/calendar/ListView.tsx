@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useI18n } from '../../i18n';
-import { MioukMascot } from '../../mascot/MioukMascot';
-import { formatDateKey, formatRange } from '@miouk/core/calendar/countdown';
-import type { CalEvent } from '@miouk/core/calendar/groups';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import { MemoticMascot } from '../../mascot/MemoticMascot';
+import { formatDateKey, formatRange } from '@memotic/core/calendar/countdown';
+import type { CalEvent } from '@memotic/core/calendar/groups';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 import { DateBlock } from './DateBlock';
 
 /** Events by month: date block, name and range, category chip. Past events hide behind a button. */
@@ -25,7 +25,7 @@ export function ListView({ events, today, d }: { events: readonly CalEvent[]; to
       {shown.length === 0 ? (
         // The one mascot on the calendar page.
         <div className="flex flex-col items-center gap-3 rounded-xl border border-border bg-surface px-5 py-8 text-center">
-          <MioukMascot mood="happy" size={40} />
+          <MemoticMascot mood="happy" size={40} />
           <p className="text-[14px] text-muted-foreground">{k.listEmpty}</p>
         </div>
       ) : (

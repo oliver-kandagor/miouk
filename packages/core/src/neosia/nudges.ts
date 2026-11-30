@@ -1,4 +1,4 @@
-// Academic-calendar periods when opening a NEOSIA page keeps Miouk's copy
+// Academic-calendar periods when opening a NEOSIA page keeps Memotic's copy
 // fresh (M7.1): grade input and grade appeals ("Nilai mungkin sudah
 // keluar"), and KRS windows ("KRS sudah buka"). Gated by the calendar
 // notification settings; month-level estimates and admissions never count. Pure.

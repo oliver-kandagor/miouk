@@ -1,4 +1,4 @@
-// What a click on "Perbarui" tells the user when Miouk sends nothing. Pure.
+// What a click on "Perbarui" tells the user when Memotic sends nothing. Pure.
 // Within the 2-minute cooldown, at the hard daily limit or while backing
 // off, no request goes out; if the data is less than 12 hours old the
 // button just says "Sudah terbaru". Older data is left to the status notice.

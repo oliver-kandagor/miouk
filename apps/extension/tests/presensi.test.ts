@@ -1,16 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { MoodleCall } from '@miouk/core/moodle/calls';
-import { createMoodleClient, type MoodleClient, type PageOutcome } from '@miouk/core/moodle/client';
-import { parseDetail, parseRecap, statusOf } from '@miouk/core/presensi/parse';
-import { MIN_ATTENDANCE_PERCENT, PRESENSI_CACHE_SEC, PRESENSI_COOLDOWN_SEC } from '@miouk/core/presensi/rules';
-import { attendanceCmids, averagePercent, lowestBelowAverage, mayRequest, onlyMonitored, readPresensi, refreshDetail, refreshRecap, type PresensiDeps } from '@miouk/core/presensi/service';
-import { detailPath, isReadOnlyAttendanceUrl, recapPath } from '@miouk/core/presensi/urls';
-import { pageUserId } from '@miouk/core/presensi/page-user';
-import { ACCOUNT_PENDING_KEY } from '@miouk/core/account/pending';
-import { switchUser, writeUser } from '@miouk/core/storage';
-import { runSync } from '@miouk/core/sync/run-sync';
-import type { SyncTrigger } from '@miouk/core/types';
+import type { MoodleCall } from '@memotic/core/moodle/calls';
+import { createMoodleClient, type MoodleClient, type PageOutcome } from '@memotic/core/moodle/client';
+import { parseDetail, parseRecap, statusOf } from '@memotic/core/presensi/parse';
+import { MIN_ATTENDANCE_PERCENT, PRESENSI_CACHE_SEC, PRESENSI_COOLDOWN_SEC } from '@memotic/core/presensi/rules';
+import { attendanceCmids, averagePercent, lowestBelowAverage, mayRequest, onlyMonitored, readPresensi, refreshDetail, refreshRecap, type PresensiDeps } from '@memotic/core/presensi/service';
+import { detailPath, isReadOnlyAttendanceUrl, recapPath } from '@memotic/core/presensi/urls';
+import { pageUserId } from '@memotic/core/presensi/page-user';
+import { ACCOUNT_PENDING_KEY } from '@memotic/core/account/pending';
+import { switchUser, writeUser } from '@memotic/core/storage';
+import { runSync } from '@memotic/core/sync/run-sync';
+import type { SyncTrigger } from '@memotic/core/types';
 import { fixedClock, memoryStore } from './helpers';
 
 const page = (name: string) => readFileSync(new URL(`../fixtures/synthetic/pages/${name}.html`, import.meta.url), 'utf8');
@@ -126,7 +126,7 @@ async function setup(monitored = new Set([94001, 94002])) {
 describe('fetching: monitored courses only, 24-hour cache, 2-minute cooldown', () => {
   it('finds the attendance activity in the stored course structures, without a request', async () => {
     const { store } = await setup();
-    const { readUser } = await import('@miouk/core/storage');
+    const { readUser } = await import('@memotic/core/storage');
     expect([...attendanceCmids(await readUser(store, 1, 'snapshots'))]).toEqual([[94001, 950001]]);
   });
 
@@ -159,7 +159,7 @@ describe('fetching: monitored courses only, 24-hour cache, 2-minute cooldown', (
     expect(client.pages).toHaveLength(2);
   });
 
-  it('details: one GET per monitored course opened; never for a course Miouk does not follow', async () => {
+  it('details: one GET per monitored course opened; never for a course Memotic does not follow', async () => {
     const { client, deps, store } = await setup();
     await refreshRecap(deps, { force: false });
     expect(await refreshDetail(deps, 99999, { force: false })).toEqual({ status: 'not_monitored' });
@@ -275,7 +275,7 @@ describe("automatic recap in syncs (owner's rule of 18 Nov 2026)", () => {
     const store = memoryStore();
     const { client, pages } = syncClient();
     await sync(client, store, 0, 'onboarding');
-    const { BUDGET_KEY } = await import('@miouk/core/moodle/budget');
+    const { BUDGET_KEY } = await import('@memotic/core/moodle/budget');
     await store.set(BUDGET_KEY, { date: '2026-09-22', used: 90, calls: 200 });
     await sync(client, store, 25);
     expect(pages.filter((p) => p.includes('mode=1'))).toHaveLength(1);
@@ -307,9 +307,9 @@ describe("automatic recap in syncs (owner's rule of 18 Nov 2026)", () => {
 
 // ---------- M7.3 fix: finding the attendance activity ----------
 
-import { courseStatus, diagnose, findRecapCmid, MAX_CMID_PROBES, recordSeenCmid } from '@miouk/core/presensi/service';
-import { attendanceCmidFromUrl } from '@miouk/core/presensi/urls';
-import { readUser as readUserFor } from '@miouk/core/storage';
+import { courseStatus, diagnose, findRecapCmid, MAX_CMID_PROBES, recordSeenCmid } from '@memotic/core/presensi/service';
+import { attendanceCmidFromUrl } from '@memotic/core/presensi/urls';
+import { readUser as readUserFor } from '@memotic/core/storage';
 
 /** A course structure answer with or without an attendance activity. */
 function stateJson(cmId: number | null) {

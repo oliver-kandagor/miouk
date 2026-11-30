@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// pnpm mobile:emu        starts the AVD "miouk" (cold boot, nothing snapshotted)
+// pnpm mobile:emu        starts the AVD "memotic" (cold boot, nothing snapshotted)
 // pnpm mobile:emu:stop   shuts it down cleanly so it stops using memory
 // One AVD, one image (Android 14, Google APIs, arm64). Setup: docs/MOBILE-SETUP.md.
 import { execFileSync, spawn } from 'node:child_process';
@@ -7,7 +7,7 @@ import { existsSync, openSync } from 'node:fs';
 import { join } from 'node:path';
 import { adbPath, sdkRoot } from './env.mjs';
 
-const AVD = 'miouk';
+const AVD = 'memotic';
 const adb = (...args) => execFileSync(adbPath(), args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const emulators = () => adb('devices').split('\n').filter((l) => /^emulator-\d+\s+device/.test(l)).map((l) => l.split(/\s+/)[0]);
 
@@ -33,9 +33,9 @@ if (emulators().length > 0) {
   process.exit(0);
 }
 // -no-snapshot: always a cold boot, no snapshot file that grows on disk. Its log goes to the scratch of the OS, not the repo.
-const log = openSync(join(process.env.TMPDIR ?? '/tmp', 'miouk-emulator.log'), 'a');
+const log = openSync(join(process.env.TMPDIR ?? '/tmp', 'memotic-emulator.log'), 'a');
 spawn(bin, ['-avd', AVD, '-partition-size', '2048', '-no-snapshot', '-no-boot-anim', '-netdelay', 'none', '-netspeed', 'full'], { detached: true, stdio: ['ignore', log, log], env: { ...process.env, ANDROID_HOME: sdk, ANDROID_SDK_ROOT: sdk } }).unref();
-console.log('Menyalakan emulator "miouk" (boot dingin, sekitar 1 menit)...');
+console.log('Menyalakan emulator "memotic" (boot dingin, sekitar 1 menit)...');
 const until = Date.now() + 240_000;
 while (Date.now() < until) {
   const s = emulators()[0];
@@ -52,5 +52,5 @@ while (Date.now() < until) {
   }
   execFileSync('sleep', ['3']);
 }
-console.error('Emulator belum siap setelah 4 menit. Lihat log di $TMPDIR/miouk-emulator.log.');
+console.error('Emulator belum siap setelah 4 menit. Lihat log di $TMPDIR/memotic-emulator.log.');
 process.exit(1);

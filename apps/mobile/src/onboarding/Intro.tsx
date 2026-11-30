@@ -9,8 +9,8 @@
 // or a tap changes the page with a short fade.
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
-import type { MascotExpression } from '@miouk/core/dashboard/mascot-mood';
-import type { OnboardingWords } from '@miouk/core/i18n/mobile-onboarding';
+import type { MascotExpression } from '@memotic/core/dashboard/mascot-mood';
+import type { OnboardingWords } from '@memotic/core/i18n/mobile-onboarding';
 import { MascotSpot, useMascot } from './FlyingMascot';
 import { BackButton, Frame, useTitleFocus } from './Frame';
 import { dur, isLite } from '../perf';

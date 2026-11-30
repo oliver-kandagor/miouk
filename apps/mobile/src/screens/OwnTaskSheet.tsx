@@ -4,17 +4,17 @@
 // it saves through core (tasks/own.ts).
 
 import { useEffect, useId, useMemo, useState } from 'react';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { mobileDash } from '@miouk/core/i18n/mobile';
-import { localParts, zonedToUnix } from '@miouk/core/reminders/zoned';
-import { cleanTitle, OWN_TITLE_MAX, type OwnTask, type OwnTaskInput } from '@miouk/core/tasks/own';
-import type { CourseId, CourseRecord, UnixSeconds } from '@miouk/core/types';
-import { useI18n } from '@miouk/ui/i18n';
-import { Chip } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { Sheet } from '@miouk/ui/mobile/sheet';
-import { Input } from '@miouk/ui/ui/input';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { mobileDash } from '@memotic/core/i18n/mobile';
+import { localParts, zonedToUnix } from '@memotic/core/reminders/zoned';
+import { cleanTitle, OWN_TITLE_MAX, type OwnTask, type OwnTaskInput } from '@memotic/core/tasks/own';
+import type { CourseId, CourseRecord, UnixSeconds } from '@memotic/core/types';
+import { useI18n } from '@memotic/ui/i18n';
+import { Chip } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { Sheet } from '@memotic/ui/mobile/sheet';
+import { Input } from '@memotic/ui/ui/input';
 import { timeZone } from '../shell/data';
 
 /** A datetime-local value from a time, in the phone's zone; '' for none. */

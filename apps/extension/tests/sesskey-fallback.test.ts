@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { BUDGET_KEY } from '@miouk/core/moodle/budget';
-import { createMoodleClient } from '@miouk/core/moodle/client';
-import { FALLBACK_KEY, extractSesskeyFromHtml, trySesskeyFallbackFromPopup } from '@miouk/core/moodle/sesskey-fallback';
+import { BUDGET_KEY } from '@memotic/core/moodle/budget';
+import { createMoodleClient } from '@memotic/core/moodle/client';
+import { FALLBACK_KEY, extractSesskeyFromHtml, trySesskeyFallbackFromPopup } from '@memotic/core/moodle/sesskey-fallback';
 import { fakeFetch, fixedClock, memoryStore } from './helpers';
 
 const BASE = 'https://somas.ouk.ac.ke';

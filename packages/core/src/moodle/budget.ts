@@ -52,7 +52,7 @@ export async function reserveRequest(
   if (current.pausedUntil !== undefined && now < current.pausedUntil) return false;
   // Grade pages (source 'assign', owner's rule of 27 Nov 2026) are bounded by their own rules (tasks/grade-sweep.ts:
   // one sweep every 10 minutes, every course at most once in it, the day's budget): outside the loop guard's count,
-  // so one sync can read every course without pausing Miouk. A pause already in force still stops them.
+  // so one sync can read every course without pausing Memotic. A pause already in force still stops them.
   const guarded = source !== 'assign';
   const recent = (current.recent ?? []).filter((t) => now - t < LOOP_GUARD.windowSec);
   if (guarded && recent.length >= LOOP_GUARD.posts) {

@@ -1,7 +1,7 @@
 // The MKPK card (docs/mkpk/RENCANA.md, F1): credits on the transcript, the
 // MKPK courses in this semester's KRS, and the ones the study program
-// offers, all from NEOSIA data Miouk already has. The study program's load
-// (20 or 10 credits) is Miouk's estimate until the student confirms or
+// offers, all from NEOSIA data Memotic already has. The study program's load
+// (20 or 10 credits) is Memotic's estimate until the student confirms or
 // changes it; before that the card shows the credits without a scale.
 // Credits are masked in privacy mode, like the overview's other credits.
 
@@ -11,17 +11,17 @@ import { ChevronDownIcon } from '../icons';
 import { Private, usePrivacy } from '../private';
 import { Button } from '../ui/button';
 import { Card } from '../card';
-import { formatAgo } from '@miouk/core/format/time';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
-import { MKPK_INFO_URL } from '@miouk/core/links';
-import { estimateLoad, type MkpkLoadChoice } from '@miouk/core/mkpk/load';
-import { mkpkProgress, sksText } from '@miouk/core/mkpk/progress';
-import { reminderText, type MkpkReminder } from '@miouk/core/mkpk/reminders';
-import type { SipakamaseSummary } from '@miouk/core/mkpk/sipakamase-summary';
-import { sipakamaseWords, type SipakamaseWords } from '@miouk/core/i18n/sipakamase';
+import { formatAgo } from '@memotic/core/format/time';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
+import { MKPK_INFO_URL } from '@memotic/core/links';
+import { estimateLoad, type MkpkLoadChoice } from '@memotic/core/mkpk/load';
+import { mkpkProgress, sksText } from '@memotic/core/mkpk/progress';
+import { reminderText, type MkpkReminder } from '@memotic/core/mkpk/reminders';
+import type { SipakamaseSummary } from '@memotic/core/mkpk/sipakamase-summary';
+import { sipakamaseWords, type SipakamaseWords } from '@memotic/core/i18n/sipakamase';
 import { AlertCircleIcon } from '../dashboard-icons';
-import type { MkpkTranscript } from '@miouk/core/mkpk/transcript';
-import type { Snapshots } from '@miouk/core/neosia/store';
+import type { MkpkTranscript } from '@memotic/core/mkpk/transcript';
+import type { Snapshots } from '@memotic/core/neosia/store';
 
 interface Props {
   snapshots: Snapshots;

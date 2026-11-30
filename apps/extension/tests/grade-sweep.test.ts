@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { BUDGET_KEY } from '@miouk/core/moodle/budget';
-import type { MoodleClient } from '@miouk/core/moodle/client';
-import { SESSION_KEY } from '@miouk/core/moodle/session';
-import { CURRENT_USER_KEY, userKey } from '@miouk/core/storage';
-import { reserveRequest } from '@miouk/core/moodle/budget';
-import { COURSE_SWEEP_FRESH_SEC, COURSE_SYNC_FRESH_SEC, gradeSweep, reportDue, SWEEP_GAP_SEC, SWEEP_OPEN, SWEEP_SYNC } from '@miouk/core/tasks/grade-sweep';
-import type { CourseId, CourseRecord } from '@miouk/core/types';
+import { BUDGET_KEY } from '@memotic/core/moodle/budget';
+import type { MoodleClient } from '@memotic/core/moodle/client';
+import { SESSION_KEY } from '@memotic/core/moodle/session';
+import { CURRENT_USER_KEY, userKey } from '@memotic/core/storage';
+import { reserveRequest } from '@memotic/core/moodle/budget';
+import { COURSE_SWEEP_FRESH_SEC, COURSE_SYNC_FRESH_SEC, gradeSweep, reportDue, SWEEP_GAP_SEC, SWEEP_OPEN, SWEEP_SYNC } from '@memotic/core/tasks/grade-sweep';
+import type { CourseId, CourseRecord } from '@memotic/core/types';
 import { memoryStore } from './helpers';
 
 const NOW = Date.UTC(2026, 10, 27, 4, 0) / 1000;
@@ -81,7 +81,7 @@ describe('grades without a tap: opening Tugas, and each sync', () => {
     expect(await gradeSweep(ended.deps, SWEEP_OPEN)).toEqual({ read: 0, markedDone: 0 });
     expect([...low.paths, ...ended.paths]).toHaveLength(0);
   });
-  it('a refusal stops it; a report Miouk cannot read is skipped from then on', () => {
+  it('a refusal stops it; a report Memotic cannot read is skipped from then on', () => {
     expect(reportDue(undefined, NOW)).toBe(true);
     expect(reportDue({ fetchedAt: null, requestAt: NOW, unreadable: true }, NOW + 99_999)).toBe(false);
     expect(reportDue({ fetchedAt: null, requestAt: NOW - 60, }, NOW)).toBe(false);

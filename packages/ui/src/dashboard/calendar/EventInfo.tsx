@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { useI18n } from '../../i18n';
-import { formatRange } from '@miouk/core/calendar/countdown';
-import { mentionsAngkatan } from '@miouk/core/calendar/month';
-import type { Kegiatan, Libur } from '@miouk/core/calendar/schema';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import { formatRange } from '@memotic/core/calendar/countdown';
+import { mentionsAngkatan } from '@memotic/core/calendar/month';
+import type { Kegiatan, Libur } from '@memotic/core/calendar/schema';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 
 /** Small outlined tag; color is never the only signal. Warning colors stay reserved for lateness, so "check this" is a strong neutral. */
 export function Tag({ children, tone = 'muted' }: { children: ReactNode; tone?: 'muted' | 'strong' | 'accent' }) {

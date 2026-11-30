@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CLOSE_MS, GUARD_MS, afterSheetClosed, closeTopSheet, flushSheetWork, dragEnd, openSheetCount, pushSheet, releaseSpeed, resetSheetMotion, sheetClosed, sheetClosing } from '@miouk/ui/mobile/sheet-motion';
+import { CLOSE_MS, GUARD_MS, afterSheetClosed, closeTopSheet, flushSheetWork, dragEnd, openSheetCount, pushSheet, releaseSpeed, resetSheetMotion, sheetClosed, sheetClosing } from '@memotic/ui/mobile/sheet-motion';
 
 afterEach(() => {
   resetSheetMotion();

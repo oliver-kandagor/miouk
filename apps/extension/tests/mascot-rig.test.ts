@@ -5,11 +5,11 @@
 // for all three); it never runs in lite or reduced motion; nothing is left
 // waiting once the component is gone.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CHECK_QUIET } from '@miouk/ui/mascot/machine';
-import { MOODS } from '@miouk/ui/mascot/moods';
-import { MascotRig, type MotionMode, type RigParts, type SizeTier } from '@miouk/ui/mascot/rig';
-import { tierFor } from '@miouk/ui/mascot/MioukMascot';
-import { IDLE_HZ } from '@miouk/ui/mascot/tempo';
+import { CHECK_QUIET } from '@memotic/ui/mascot/machine';
+import { MOODS } from '@memotic/ui/mascot/moods';
+import { MascotRig, type MotionMode, type RigParts, type SizeTier } from '@memotic/ui/mascot/rig';
+import { tierFor } from '@memotic/ui/mascot/MemoticMascot';
+import { IDLE_HZ } from '@memotic/ui/mascot/tempo';
 
 /** A stand-in for a Web Animation: it runs for its duration (on the fake timers), holds if asked to, and can be cancelled. */
 class FakeAnimation {

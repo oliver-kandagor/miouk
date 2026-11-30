@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { wipeAllData } from '@miouk/core/account/actions';
+import { wipeAllData } from '@memotic/core/account/actions';
 import {
   disableModule,
   enableModule,
@@ -11,7 +11,7 @@ import {
   type ModuleDeps,
   type RegisteredScript,
   type ScriptingApi,
-} from '@miouk/core/neosia/module';
+} from '@memotic/core/neosia/module';
 import { memoryStore } from './helpers';
 
 const NOW = 1_794_000_000;
@@ -76,7 +76,7 @@ describe('turning the module on', () => {
     const b = fakeBrowser();
     const store = memoryStore();
     expect(await enableModule(b.deps(store))).toBe('enabled');
-    expect(b.registered().map((s) => s.id)).toEqual(['miouk-neosia-main', 'miouk-neosia-bridge']);
+    expect(b.registered().map((s) => s.id)).toEqual(['memotic-neosia-main', 'memotic-neosia-bridge']);
     expect(await readModuleState(store)).toEqual({ enabled: true, changedAt: NOW });
   });
 
@@ -162,7 +162,7 @@ describe('startup and a removed permission', () => {
   });
 
   it('removes scripts left behind while the module is off', async () => {
-    const b = fakeBrowser({ scripts: ['miouk-neosia-main'] });
+    const b = fakeBrowser({ scripts: ['memotic-neosia-main'] });
     expect(await reconcileModule(b.deps())).toBe('off');
     expect(b.registered()).toEqual([]);
   });

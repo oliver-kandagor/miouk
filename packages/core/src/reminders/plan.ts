@@ -88,7 +88,7 @@ export type Notice =
   | { kind: 'calendar'; key: string; stage: CalendarStage; event: CalendarEventLite; source: string }
   /** The KRS window from NEOSIA closes in 3 days or tomorrow. */
   | { kind: 'krs'; key: string; stage: 'h3' | 'h1'; end: string; caption: string | null }
-  /** Open a NEOSIA page so Miouk's copy is fresh: grades may be out, or KRS opened. */
+  /** Open a NEOSIA page so Memotic's copy is fresh: grades may be out, or KRS opened. */
   | { kind: 'nudge'; key: string; nudge: 'grades' | 'krs' };
 
 export interface Plan {

@@ -1,17 +1,17 @@
-// The browser stand-in for MioukSession (pnpm mobile:web, tests). It answers
+// The browser stand-in for MemoticSession (pnpm mobile:web, tests). It answers
 // from synthetic fixtures; nothing leaves the browser.
 
-import type { BatchReply, PageReply, SessionStatus, MioukSessionPlugin } from '../session';
+import type { BatchReply, PageReply, SessionStatus, MemoticSessionPlugin } from '../session';
 import { FAKE_DATA, FAKE_PAGES } from './fixtures';
 
 /** Screenshot switches: ?session=connected starts signed in (a cold open with data, scripts/perf-measure.mjs); ?session=expired signs in to an ended session; ?session=ended opens on an ended session over the stored data (signing in again then connects); ?signin=cancel|offline closes the sign-in page; ?lock=wait, ?lock=fail or ?lock=nolock answers the app lock so. */
 const param = (name: string) => (typeof location === 'undefined' ? null : new URLSearchParams(location.search).get(name));
 // The measuring APK opens cold after signing in once: the stand-in remembers it (this browser or app only).
-const FAKE_SIGNED_IN = 'miouk:fake:signedIn';
+const FAKE_SIGNED_IN = 'memotic:fake:signedIn';
 const remembered = () => { try { return localStorage.getItem(FAKE_SIGNED_IN) === '1'; } catch { return false; } };
 let status: SessionStatus = param('session') === 'ended' ? 'expired' : param('session') === 'connected' || remembered() ? 'connected' : 'none';
 
-export function fakeSession(): MioukSessionPlugin {
+export function fakeSession(): MemoticSessionPlugin {
   return {
     login: async () => {
       // ?signin=cancel or ?signin=offline: the sign-in page closed without signing in (screenshots).

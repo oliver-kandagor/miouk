@@ -1,5 +1,5 @@
 // SOMAS session age log (M7 part F): how long a session lasts, measured
-// only from what Miouk already does. Never a ping or an extra request, and
+// only from what Memotic already does. Never a ping or an extra request, and
 // sync behaves exactly as before: the Moodle client reports outcomes here
 // after the fact. The phone logs in every build (owner's decision of 26 Nov
 // 2026, shown on its hidden Diagnostik screen); the extension's background

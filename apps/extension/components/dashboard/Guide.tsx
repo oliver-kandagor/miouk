@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { GUIDE_STEPS, GUIDE_TIP, GUIDE_TITLE, type GuideLocale, type GuideStep } from '@miouk/core/help/guide';
-import { Card } from '@miouk/ui/card';
+import { GUIDE_STEPS, GUIDE_TIP, GUIDE_TITLE, type GuideLocale, type GuideStep } from '@memotic/core/help/guide';
+import { Card } from '@memotic/ui/card';
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 

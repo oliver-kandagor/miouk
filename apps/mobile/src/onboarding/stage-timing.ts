@@ -1,4 +1,4 @@
-// When each row of "Menyiapkan Miouk" shows its result (M8c.2). The rows
+// When each row of "Menyiapkan Memotic" shows its result (M8c.2). The rows
 // follow the real sync stages; a stage that ends very quickly still shows
 // its check for at least MIN_SHOWN_MS before the next row changes, so it can
 // be read, and the extra wait over the real end is never more than

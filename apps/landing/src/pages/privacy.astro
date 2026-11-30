@@ -11,18 +11,18 @@ import {
   MOBILE_PRIVACY_SUMMARY,
   MOBILE_PRIVACY_TITLE,
   MOBILE_PRIVACY_UPDATED,
-} from '@miouk/core/privacy/mobile';
+} from '@memotic/core/privacy/mobile';
 import Dasar from '../tata/Dasar.astro';
 import Nav from '../komponen/Nav.astro';
 import Kaki from '../bagian/Kaki.astro';
 import '../styles/bagian/umum.css';
 
-const judul = 'Privacy policy, Miouk';
+const judul = 'Privacy policy, Memotic';
 const ringkas = MOBILE_PRIVACY_SUMMARY;
 const bagian = MOBILE_PRIVACY_SECTIONS;
 ---
 
-<Dasar bahasa="en" judul={judul} path="/privacy/" deskripsi="What Miouk reads from SOMAS, where it stays, and how to delete it. Miouk has no server, no ads and no trackers.">
+<Dasar bahasa="en" judul={judul} path="/privacy/" deskripsi="What Memotic reads from SOMAS, where it stays, and how to delete it. Memotic has no server, no ads and no trackers.">
   <Nav bahasa="en" path="/" />
   <main id="isi" class="kebijakan">
     <div class="isi">
@@ -39,7 +39,7 @@ const bagian = MOBILE_PRIVACY_SECTIONS;
       </ul>
 
       <p class="kebijakan-lead">
-        Miouk is an unofficial academic companion for students of the Open University of Kenya. It is not affiliated with or
+        Memotic is an unofficial academic companion for students of the Open University of Kenya. It is not affiliated with or
         endorsed by the university. It reads your own SOMAS account, on your phone, and keeps what it reads there. Nothing is
         sent to the developer or to anyone else.
       </p>
@@ -64,9 +64,9 @@ const bagian = MOBILE_PRIVACY_SECTIONS;
       <section>
         <h2>The app asks before it reads</h2>
         <p>
-          When you tap Sign in to SOMAS, and again whenever this policy changes, Miouk opens a notice with what it reads and what
+          When you tap Sign in to SOMAS, and again whenever this policy changes, Memotic opens a notice with what it reads and what
           it never touches and waits for you to agree. Until you do, the login page does not open and nothing is read. You can
-          withdraw your agreement at any time in Settings, which deletes Miouk’s data on this phone.
+          withdraw your agreement at any time in Settings, which deletes Memotic’s data on this phone.
         </p>
       </section>
 

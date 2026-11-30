@@ -1,11 +1,11 @@
-// How long a Sipakamase session lasts, measured from what Miouk already does
+// How long a Sipakamase session lasts, measured from what Memotic already does
 // (owner's decision of 26 Nov 2026, docs/ios/PENJAGA-SESI.md A2): no request
 // of its own. Every read that came back signed in, every read that landed on
 // the login page, and the gaps between them. Times only, never a cookie.
 //
 // The keeper's pace follows it: half the shortest lifetime seen since the
 // last activity, or half the longest gap a session survived, within the
-// remote config's floor (Miouk's hard rule 17: every 3 hours or slower) and
+// remote config's floor (Memotic's hard rule 17: every 3 hours or slower) and
 // 12 hours. Without any of that, the config's own pace. Pure, with a store
 // wrapper.
 

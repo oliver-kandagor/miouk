@@ -5,28 +5,28 @@
 // Perbarui; each is the user's own activity (nosessionupdate=false). An
 // ended session keeps the data on screen with one calm line.
 
-import { MascotScopeContext } from '@miouk/ui/mascot/context';
+import { MascotScopeContext } from '@memotic/ui/mascot/context';
 import { App as CapApp } from '@capacitor/app';
 import { usePerfTier } from './perf';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { resolveLocale, type Locale } from '@miouk/core/i18n';
-import { mobileWords, type MobileWords } from '@miouk/core/i18n/mobile';
-import { onboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import { readPrefs } from '@miouk/core/prefs';
-import type { Platform } from '@miouk/core/platform';
-import { readBudget, restKind } from '@miouk/core/moodle/budget';
-import type { SyncOutcome, UnixSeconds } from '@miouk/core/types';
-import { I18nProvider } from '@miouk/ui/i18n';
-import { PrivacyProvider } from '@miouk/ui/private';
-import { ToastProvider } from '@miouk/ui/ui/toast';
+import { resolveLocale, type Locale } from '@memotic/core/i18n';
+import { mobileWords, type MobileWords } from '@memotic/core/i18n/mobile';
+import { onboardingWords } from '@memotic/core/i18n/mobile-onboarding';
+import { readPrefs } from '@memotic/core/prefs';
+import type { Platform } from '@memotic/core/platform';
+import { readBudget, restKind } from '@memotic/core/moodle/budget';
+import type { SyncOutcome, UnixSeconds } from '@memotic/core/types';
+import { I18nProvider } from '@memotic/ui/i18n';
+import { PrivacyProvider } from '@memotic/ui/private';
+import { ToastProvider } from '@memotic/ui/ui/toast';
 import { DEV_EVENT, REFRESHED_EVENT, REPLAY_ONBOARDING_EVENT } from './events';
 import { SCENE_TEMPO_KEY, setSceneTempo } from './onboarding/motion';
 import { LOCK_KEY, signOutEverything } from './account';
 import { refreshPublicData } from './public-data';
 import { enterReadOnly, isReadOnly } from './read-only';
-import { readRemoteConfig } from '@miouk/core/remote/remote-config';
+import { readRemoteConfig } from '@memotic/core/remote/remote-config';
 import { applyWatchPlan, processWatchQueue } from './watch-native';
-import { markChangesHandled } from '@miouk/core/watch/queue';
+import { markChangesHandled } from '@memotic/core/watch/queue';
 import { scheduleIfNoneScheduled, scheduleReminders } from './reminders';
 import { ConsentSheet } from './screens/ConsentSheet';
 import { askConsent } from './consent-gate';
@@ -35,20 +35,20 @@ import { OnboardingFlow } from './onboarding/OnboardingFlow';
 import { SwitchAccount } from './onboarding/SwitchAccount';
 import { holdWatching, keepPreviousAccount, switchPending, useOtherAccount } from './switch-account';
 import { readSavedFlow, saveFlow } from './onboarding/data';
-import { flushSheetWork } from '@miouk/ui/mobile/sheet';
-import { resume, start, type FlowState } from '@miouk/core/onboarding/mobile-flow';
-import { MioukSession, type SessionStatus } from './session';
+import { flushSheetWork } from '@memotic/ui/mobile/sheet';
+import { resume, start, type FlowState } from '@memotic/core/onboarding/mobile-flow';
+import { MemoticSession, type SessionStatus } from './session';
 import { AppShell } from './shell/AppShell';
 import { MobileDataProvider, useMobileData } from './shell/data';
 import { checkNow, lastSyncAt, manualFresh, resumeNeedsCheck, resumeNeedsSync, sikolaClient, syncAfterLogin, syncNow } from './sync';
-import type { SyncDeps } from '@miouk/core/sync/run-sync';
-import { calls } from '@miouk/core/moodle/calls';
+import type { SyncDeps } from '@memotic/core/sync/run-sync';
+import { calls } from '@memotic/core/moodle/calls';
 import { TEST_BUDGET_FLAG, TEST_CHECK_GAP_MS, testCheckLimit } from './dev/test-budget';
 import { alignSession } from './session-truth';
 import { afterStage, DONE_MS, holdLeft, IDLE, running, type SyncUi } from './shell/sync-status';
 
 /** The debug screen: loaded only in debug builds; a release build has no trace of it (scripts/check-no-dev-code.mjs). */
-const DevScreen = __MIOUK_DEV__ ? lazy(() => import('./DevScreen').then((m) => ({ default: m.DevScreen }))) : null;
+const DevScreen = __MEMOTIC_DEV__ ? lazy(() => import('./DevScreen').then((m) => ({ default: m.DevScreen }))) : null;
 /** Every build: seven taps on the version (screens/Diagnostik.tsx). */
 const Diagnostik = lazy(() => import('./screens/Diagnostik').then((m) => ({ default: m.Diagnostik })));
 
@@ -62,16 +62,16 @@ export function outcomeNote(o: SyncOutcome, w: MobileWords, rest: 'short' | 'day
   if (o.status === 'skipped' && o.reason === 'BUDGET_EXHAUSTED') return rest === 'short' ? w.app.restShort : w.app.restDay;
   // Paused by the maintainer: the calm notice says so; no failure line.
   if (o.status === 'skipped' && o.reason === 'DISABLED_REMOTELY') return '';
-  // Below a required update: the "Miouk perlu diperbarui" screen says it all; no failure line.
+  // Below a required update: the "Memotic perlu diperbarui" screen says it all; no failure line.
   if (o.status === 'skipped' && o.reason === 'UPDATE_REQUIRED') return '';
   if (o.status === 'offline') return w.app.offline;
   return w.connected.failed;
 }
 
-/** Debug builds: pnpm mobile:test-restart may hold the sync on open (localStorage "miouk:dev:holdResume" = "1"). */
+/** Debug builds: pnpm mobile:test-restart may hold the sync on open (localStorage "memotic:dev:holdResume" = "1"). */
 function devHoldResume(): boolean {
   try {
-    return localStorage.getItem('miouk:dev:holdResume') === '1';
+    return localStorage.getItem('memotic:dev:holdResume') === '1';
   } catch {
     return false;
   }
@@ -80,12 +80,12 @@ function devHoldResume(): boolean {
 /** Core's session state follows the vault; a change goes into the session history. */
 async function alignAndNote(platform: Platform, vault: SessionStatus): Promise<void> {
   const changed = await alignSession(platform, vault).catch(() => null);
-  if (changed) await MioukSession.note({ e: changed }).catch(() => undefined);
+  if (changed) await MemoticSession.note({ e: changed }).catch(() => undefined);
 }
 
 /** The idle mount of Ringkasan waits at most this long. */
 const WARM_IDLE_TIMEOUT_MS = 1000;
-/** "Buka Miouk" before then: the mascot waits at most this long for the hero to be there. */
+/** "Buka Memotic" before then: the mascot waits at most this long for the hero to be there. */
 const HERO_WAIT_MS = 800;
 
 /** requestIdleCallback with a timeout, or a short timer where it is missing; returns its cancel. */
@@ -119,7 +119,7 @@ export function App({ platform }: { platform: Platform }) {
   const [switching, setSwitching] = useState(false);
   /** The onboarding mascot is landing on Ringkasan (both are mounted). */
   const [landing, setLanding] = useState(false);
-  /** Ringkasan is mounted, hidden, under the done screen: "Buka Miouk" then only reveals it. */
+  /** Ringkasan is mounted, hidden, under the done screen: "Buka Memotic" then only reveals it. */
   const [warm, setWarm] = useState(false);
   const warmRef = useRef(false);
   const idleMount = useRef<(() => void) | null>(null);
@@ -146,7 +146,7 @@ export function App({ platform }: { platform: Platform }) {
   const w = mobileWords(locale);
 
   const refreshState = useCallback(async () => {
-    setStatus((await MioukSession.status()).status);
+    setStatus((await MemoticSession.status()).status);
     setLast(await lastSyncAt(platform));
   }, [platform]);
 
@@ -211,7 +211,7 @@ export function App({ platform }: { platform: Platform }) {
       showDone();
       return w.connected.upToDate;
     }
-    return sync((onStage) => syncNow(platform, { userInitiated: true, dev: __MIOUK_DEV__, onStage }));
+    return sync((onStage) => syncNow(platform, { userInitiated: true, dev: __MEMOTIC_DEV__, onStage }));
   }, [platform, sync, showDone, w]);
   // The start effect runs once; it reaches the current refresh through this.
   const refreshRef = useRef(refresh);
@@ -219,29 +219,29 @@ export function App({ platform }: { platform: Platform }) {
 
   // Debug builds only: pnpm mobile:test-restart starts a sync like pull-to-refresh (to end the process mid-sync).
   useEffect(() => {
-    if (!__MIOUK_DEV__) return;
-    const w = window as unknown as { __mioukDevSync?: () => Promise<string>; __mioukDevCheck?: (fresh?: boolean) => Promise<string>; __mioukDevTestBudget?: () => Promise<string> };
+    if (!__MEMOTIC_DEV__) return;
+    const w = window as unknown as { __memoticDevSync?: () => Promise<string>; __memoticDevCheck?: (fresh?: boolean) => Promise<string>; __memoticDevTestBudget?: () => Promise<string> };
     let lastCheck = 0;
-    w.__mioukDevSync = () => refreshRef.current();
+    w.__memoticDevSync = () => refreshRef.current();
     // One core_session_time_remaining through core's client (gates, budget, queue): the session check of the staged tests.
     // The owner's one-off test budget (dev/test-budget.ts): today only, debug only, this check only.
-    w.__mioukDevTestBudget = async () => {
+    w.__memoticDevTestBudget = async () => {
       const today = platform.clock.localDate();
       localStorage.setItem(TEST_BUDGET_FLAG, today);
-      await MioukSession.devTestBudget({ date: today }).catch(() => undefined);
+      await MemoticSession.devTestBudget({ date: today }).catch(() => undefined);
       return today;
     };
-    w.__mioukDevCheck = async (fresh = false) => {
+    w.__memoticDevCheck = async (fresh = false) => {
       // At least 10 seconds apart, one at a time (the client's queue).
       if (Date.now() - lastCheck < TEST_CHECK_GAP_MS) return 'too_soon';
       lastCheck = Date.now();
-      const dailyBudget = testCheckLimit({ dev: __MIOUK_DEV__, flagDate: localStorage.getItem(TEST_BUDGET_FLAG), today: platform.clock.localDate() });
+      const dailyBudget = testCheckLimit({ dev: __MEMOTIC_DEV__, flagDate: localStorage.getItem(TEST_BUDGET_FLAG), today: platform.clock.localDate() });
       return (await sikolaClient(platform, { userInitiated: true, dailyBudget }).callBatch([calls.sessionTimeRemaining()], { source: 'manual', freshConnection: fresh })).kind;
     };
     return () => {
-      delete w.__mioukDevSync;
-      delete w.__mioukDevCheck;
-      delete w.__mioukDevTestBudget;
+      delete w.__memoticDevSync;
+      delete w.__memoticDevCheck;
+      delete w.__memoticDevTestBudget;
     };
   }, []);
 
@@ -253,11 +253,11 @@ export function App({ platform }: { platform: Platform }) {
       setLocale(loc);
       if ((await platform.store.get<boolean>(LOCK_KEY)) === true) setLocked(true);
       await refreshState();
-      const now = (await MioukSession.status()).status;
+      const now = (await MemoticSession.status()).status;
       await alignAndNote(platform, now);
       const signedIn = now !== 'none';
       // A question left open when the app was closed: it is asked again, and nothing runs meanwhile.
-      const demoSwitch = __MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web' && new URLSearchParams(location.search).get('switch') === '1';
+      const demoSwitch = __MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web' && new URLSearchParams(location.search).get('switch') === '1';
       if (demoSwitch || (now === 'connected' && (await switchPending(platform)))) {
         await holdWatching();
         setSwitching(true);
@@ -271,22 +271,22 @@ export function App({ platform }: { platform: Platform }) {
       const config = await readRemoteConfig(platform.store);
       setPaused(config.enabled ? null : config.message.trim() || mobileWords(loc).watch.paused);
       await applyWatchPlan(platform).catch(() => undefined);
-      const held = now === 'connected' ? await MioukSession.suspect().catch(() => ({ suspect: false, deferred: false })) : { suspect: false, deferred: false };
-      if ((held.suspect || held.deferred === true) && !(__MIOUK_DEV__ && devHoldResume())) void refreshRef.current();
+      const held = now === 'connected' ? await MemoticSession.suspect().catch(() => ({ suspect: false, deferred: false })) : { suspect: false, deferred: false };
+      if ((held.suspect || held.deferred === true) && !(__MEMOTIC_DEV__ && devHoldResume())) void refreshRef.current();
     })();
     const onDev = () => setDev(true);
     // Debug builds: the scenes' pace chosen on the dev screen, and a replay of the onboarding from the first screen.
     const onReplay = () => {
-      if (!__MIOUK_DEV__) return;
+      if (!__MEMOTIC_DEV__) return;
       setDev(false);
       setFlow(start('first'));
     };
-    if (__MIOUK_DEV__) void platform.store.get<number>(SCENE_TEMPO_KEY).then((v) => typeof v === 'number' && setSceneTempo(v));
+    if (__MEMOTIC_DEV__) void platform.store.get<number>(SCENE_TEMPO_KEY).then((v) => typeof v === 'number' && setSceneTempo(v));
     window.addEventListener(DEV_EVENT, onDev);
-    if (__MIOUK_DEV__) window.addEventListener(REPLAY_ONBOARDING_EVENT, onReplay);
+    if (__MEMOTIC_DEV__) window.addEventListener(REPLAY_ONBOARDING_EVENT, onReplay);
     return () => {
       window.removeEventListener(DEV_EVENT, onDev);
-      if (__MIOUK_DEV__) window.removeEventListener(REPLAY_ONBOARDING_EVENT, onReplay);
+      if (__MEMOTIC_DEV__) window.removeEventListener(REPLAY_ONBOARDING_EVENT, onReplay);
     };
   }, [platform, refreshState]);
 
@@ -299,21 +299,21 @@ export function App({ platform }: { platform: Platform }) {
       if ((await platform.store.get<boolean>(LOCK_KEY)) === true) setLocked(true);
       void checkRequired();
       void refreshPublicData(platform, true).then(checkRequired);
-      const s = (await MioukSession.status()).status;
+      const s = (await MemoticSession.status()).status;
       await alignAndNote(platform, s);
       setStatus(s);
       // The different-account question is open: no sync, no background plan, until it is answered.
       if (await switchPending(platform)) return;
       const queue = await processWatchQueue(platform).catch(() => ({ applied: 0, fullSync: false }));
       if (queue.applied > 0) await scheduleReminders(platform).catch(() => 0);
-      // Notifications allowed in the phone's settings while Miouk was in the background: the reminders start now.
+      // Notifications allowed in the phone's settings while Memotic was in the background: the reminders start now.
       else await scheduleIfNoneScheduled(platform).catch(() => 0);
       // Background watching thought the session ended: only this sync (asking twice) may say so.
       // Suspicion from background watching, or a sync held back while the app was closing.
-      const held = s === 'connected' ? await MioukSession.suspect().catch(() => ({ suspect: false, deferred: false })) : { suspect: false, deferred: false };
+      const held = s === 'connected' ? await MemoticSession.suspect().catch(() => ({ suspect: false, deferred: false })) : { suspect: false, deferred: false };
       const suspect = held.suspect || held.deferred === true;
       // Debug builds: the staged tests can hold the sync on open, to check the session before it runs.
-      if (__MIOUK_DEV__ && devHoldResume()) return;
+      if (__MEMOTIC_DEV__ && devHoldResume()) return;
       const last = await lastSyncAt(platform);
       if (s === 'connected' && (suspect || queue.fullSync || resumeNeedsSync(last, platform.clock.now()))) void refresh();
       // Data from 5 to 15 minutes ago: one light check, quietly (no spinner); the screen updates from storage.
@@ -328,7 +328,7 @@ export function App({ platform }: { platform: Platform }) {
     // The notice comes first, at the tap that would read the account (consent-gate.ts).
     if (!(await askConsent(platform))) return;
     const bar = onboardingWords(locale).signin;
-    const r = await MioukSession.login({ close: bar.close, offline: bar.offline, retry: bar.retry });
+    const r = await MemoticSession.login({ close: bar.close, offline: bar.offline, retry: bar.retry });
     if (r.status !== 'connected') {
       setNote(r.status === 'offline' ? w.app.offline : w.onboarding.cancelled);
       return;
@@ -336,7 +336,7 @@ export function App({ platform }: { platform: Platform }) {
     // The same frame the login screen leaves: "Masuk lagi" becomes the updating line before anything is sent.
     setStatus('connected');
     setSyncUi(running());
-    await sync((onStage) => syncAfterLogin(platform, __MIOUK_DEV__, onStage));
+    await sync((onStage) => syncAfterLogin(platform, __MEMOTIC_DEV__, onStage));
     // Another account than the one whose data is here: the sync wrote nothing; ask.
     if (await switchPending(platform)) {
       await holdWatching();
@@ -346,9 +346,9 @@ export function App({ platform }: { platform: Platform }) {
 
   // pnpm mobile:web only: the screenshot and check scripts enter the demo account past the onboarding.
   useEffect(() => {
-    if (!(__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web')) return;
-    (window as unknown as { __mioukEnterDemo?: () => Promise<void> }).__mioukEnterDemo = async () => {
-      await MioukSession.login();
+    if (!(__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web')) return;
+    (window as unknown as { __memoticEnterDemo?: () => Promise<void> }).__memoticEnterDemo = async () => {
+      await MemoticSession.login();
       await sync((onStage) => syncAfterLogin(platform, false, onStage));
       // Kept as finished, so a reload opens Ringkasan (a cold open with data, scripts/perf-measure.mjs).
       await saveFlow(platform, { step: 'finished', mode: 'first' });
@@ -360,7 +360,7 @@ export function App({ platform }: { platform: Platform }) {
   useEffect(() => {
     if (status === null || flow === null) return;
     let b = 0;
-    const a = requestAnimationFrame(() => (b = requestAnimationFrame(() => void MioukSession.ready().catch(() => undefined))));
+    const a = requestAnimationFrame(() => (b = requestAnimationFrame(() => void MemoticSession.ready().catch(() => undefined))));
     return () => {
       cancelAnimationFrame(a);
       cancelAnimationFrame(b);
@@ -460,7 +460,7 @@ export function App({ platform }: { platform: Platform }) {
               onNearlyDone={() => void refreshState()}
               onCelebrated={() => mountWarmWhenIdle()}
               onFinish={() => {
-                // "Buka Miouk": the onboarding is finished on disk now, before any landing motion
+                // "Buka Memotic": the onboarding is finished on disk now, before any landing motion
                 // (a process ended during it would otherwise come back on "Semua siap").
                 void saveFlow(platform, { step: 'finished', mode: flow.mode });
                 const land = () => {
@@ -471,7 +471,7 @@ export function App({ platform }: { platform: Platform }) {
                   window.setTimeout(() => void refreshState(), 700);
                 };
                 if (warmRef.current) return land();
-                // "Buka Miouk" before the idle mount: Ringkasan mounts now, and the mascot flies once its hero is there.
+                // "Buka Memotic" before the idle mount: Ringkasan mounts now, and the mascot flies once its hero is there.
                 mountWarmNow();
                 void untilHero().then(land);
               }}

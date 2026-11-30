@@ -2,7 +2,7 @@
 // (core_session_time_remaining), next to the session age log. Local only,
 // never in a bug report; numbers and times, nothing else.
 
-import type { KeyValueStore } from '@miouk/core/types';
+import type { KeyValueStore } from '@memotic/core/types';
 
 export const TIME_REMAINING_KEY = 'mobile:dev:timeRemaining';
 const MAX = 50;
@@ -13,7 +13,7 @@ export interface TimeRemainingEntry {
 }
 
 export async function recordTimeRemaining(store: KeyValueStore, at: number, body: string): Promise<void> {
-  if (!__MIOUK_DEV__) return;
+  if (!__MEMOTIC_DEV__) return;
   let seconds: unknown;
   try {
     const first = (JSON.parse(body) as { error?: boolean; data?: { timeremaining?: unknown } }[])[0];

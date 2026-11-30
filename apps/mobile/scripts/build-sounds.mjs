@@ -3,8 +3,8 @@
 //   node scripts/build-sounds.mjs [--check]
 //
 //   sounds/src/<n>.wav (and <n>.mp3)      the owner's files, untouched
-//   android/app/src/main/res/raw/miouk_notif_<n>.<ext>   what Android's notification channels play
-//   public/sounds/miouk_notif_<n>.<ext>                  the same bytes, for the preview in Pengaturan
+//   android/app/src/main/res/raw/memotic_notif_<n>.<ext>   what Android's notification channels play
+//   public/sounds/memotic_notif_<n>.<ext>                  the same bytes, for the preview in Pengaturan
 //
 // For each sound it reports the length, the channels, the peak, how loud it
 // is, and the silence at its start and end; then it cuts the silence at the
@@ -136,7 +136,7 @@ const encoder = has('ffmpeg', ['-hide_banner', '-h', 'encoder=libvorbis']) && /l
 const ext = encoder === 'ffmpeg' || encoder === 'oggenc' ? 'ogg' : 'mp3';
 console.log(`Alat: ${encoder ?? 'tidak ada (MP3 pemilik disalin apa adanya)'}; format keluaran: ${ext.toUpperCase()}`);
 
-const tmp = mkdtempSync(join(tmpdir(), 'miouk-sounds-'));
+const tmp = mkdtempSync(join(tmpdir(), 'memotic-sounds-'));
 const rows = [];
 try {
   if (!checkOnly) for (const dir of [RAW, PREVIEW]) mkdirSync(dir, { recursive: true });
@@ -159,7 +159,7 @@ try {
     const after = measure(out);
     rows.push({ n, before, gainDb, after });
     if (checkOnly) continue;
-    const name = `miouk_notif_${n}.${ext}`;
+    const name = `memotic_notif_${n}.${ext}`;
     const target = join(RAW, name);
     if (encoder === null) {
       copyFileSync(join(SRC, `${n}.mp3`), target);
@@ -180,6 +180,6 @@ const f1 = (v) => v.toFixed(1);
 console.log('\nSumber (WAV pemilik):');
 for (const { n, before: b } of rows) console.log(`  ${n}.wav  ${b.seconds.toFixed(3)} s  ${b.channels} kanal  ${b.rate} Hz  puncak ${f1(b.peakDb)} dBFS  kekerasan ${f1(b.loudDb)} dB  hening awal ${Math.round(b.leadMs)} ms, akhir ${Math.round(b.tailMs)} ms${b.seconds > LONG_S ? `  LEBIH DARI ${LONG_S} s (tidak dipotong)` : ''}`);
 console.log(`\nSesudah (hening awal dipangkas, ekor ${TAIL_MS} ms yang memudar, kekerasan disamakan ke ${TARGET_DB} dB, puncak paling tinggi ${PEAK_CEILING_DB} dBFS):`);
-for (const { n, before: b, gainDb, after: a } of rows) console.log(`  miouk_notif_${n}  ${a.seconds.toFixed(3)} s (tadinya ${b.seconds.toFixed(3)} s)  penguatan ${gainDb >= 0 ? '+' : ''}${f1(gainDb)} dB  puncak ${f1(a.peakDb)} dBFS  kekerasan ${f1(a.loudDb)} dB  sampel terakhir ${f1(db(Math.abs(a.lastSample)))} dBFS`);
+for (const { n, before: b, gainDb, after: a } of rows) console.log(`  memotic_notif_${n}  ${a.seconds.toFixed(3)} s (tadinya ${b.seconds.toFixed(3)} s)  penguatan ${gainDb >= 0 ? '+' : ''}${f1(gainDb)} dB  puncak ${f1(a.peakDb)} dBFS  kekerasan ${f1(a.loudDb)} dB  sampel terakhir ${f1(db(Math.abs(a.lastSample)))} dBFS`);
 if (encoder === null) console.log('\nPERHATIAN: tidak ada alat pengubah format; MP3 pemilik disalin apa adanya dan kekerasannya TIDAK disamakan.');
-if (!checkOnly) console.log(`\nDitulis: ${RAW}/miouk_notif_<n>.${ext} dan ${PREVIEW}/miouk_notif_<n>.${ext}`);
+if (!checkOnly) console.log(`\nDitulis: ${RAW}/memotic_notif_<n>.${ext} dan ${PREVIEW}/memotic_notif_<n>.${ext}`);

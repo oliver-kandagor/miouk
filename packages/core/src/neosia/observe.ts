@@ -9,7 +9,7 @@
 
 import type { UrlMatch } from './match';
 
-export const OBSERVE_TYPE = 'miouk:observe:v1';
+export const OBSERVE_TYPE = 'memotic:observe:v1';
 
 export interface Observation {
   type: typeof OBSERVE_TYPE;

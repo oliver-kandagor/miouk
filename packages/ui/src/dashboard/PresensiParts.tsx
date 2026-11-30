@@ -7,13 +7,13 @@
 // hidden, as on the phone. The session count and each session's status stay.
 
 import type { ReactNode } from 'react';
-import { routeHash } from '@miouk/core/dashboard/routes';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
-import { remarkText, sessionTimeText } from '@miouk/core/presensi/display';
-import { courseStatus, type PresensiOutcome } from '@miouk/core/presensi/service';
-import type { AttendanceStatus, RecapRow, SessionRow } from '@miouk/core/presensi/types';
-import type { CourseRecord } from '@miouk/core/types';
+import { routeHash } from '@memotic/core/dashboard/routes';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
+import { remarkText, sessionTimeText } from '@memotic/core/presensi/display';
+import { courseStatus, type PresensiOutcome } from '@memotic/core/presensi/service';
+import type { AttendanceStatus, RecapRow, SessionRow } from '@memotic/core/presensi/types';
+import type { CourseRecord } from '@memotic/core/types';
 import { Card } from '../card';
 import { ChevronRightIcon } from '../icons';
 import { Chip } from '../mobile/cards';

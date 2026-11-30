@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dragEnd } from '@miouk/ui/mobile/sheet-motion';
+import { dragEnd } from '@memotic/ui/mobile/sheet-motion';
 import { EDGE_PX, edgeDirection, edgeStarts, LOCK_PX } from '../src/shell/edge-back';
 
 describe('the iPhone swipe back from the left edge', () => {

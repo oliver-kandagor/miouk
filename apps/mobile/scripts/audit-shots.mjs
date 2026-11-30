@@ -65,8 +65,8 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 async function session({ width, theme, lang, query = '', lock = false, finished = false, full: fullAllowed = true, dir }, steps) {
   const [w, h] = SIZE[width];
   const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, isMobile: true, hasTouch: true, locale: lang === 'en' ? 'en-US' : 'id-ID', timezoneId: 'Asia/Makassar', colorScheme: theme, reducedMotion: 'reduce' });
-  if (lock) await context.addInitScript(() => localStorage.setItem('CapacitorStorage.miouk:mobile:lockEnabled', 'true'));
-  if (finished) await context.addInitScript(() => localStorage.setItem('CapacitorStorage.miouk:mobile:onboarding', JSON.stringify({ step: 'finished', mode: 'first' })));
+  if (lock) await context.addInitScript(() => localStorage.setItem('CapacitorStorage.memotic:mobile:lockEnabled', 'true'));
+  if (finished) await context.addInitScript(() => localStorage.setItem('CapacitorStorage.memotic:mobile:onboarding', JSON.stringify({ step: 'finished', mode: 'first' })));
   const page = await context.newPage();
   await page.clock.setFixedTime(NOW);
   const t = WORDS[lang];
@@ -100,8 +100,8 @@ async function session({ width, theme, lang, query = '', lock = false, finished 
   };
   /** Past the onboarding: the demo account, signed in; the reminders question answered "later". */
   const enter = async () => {
-    await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-    await page.evaluate(() => window.__mioukEnterDemo());
+    await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+    await page.evaluate(() => window.__memoticEnterDemo());
     await page.waitForTimeout(900);
     const later = btn(t.mobile.notify.later, true);
     if (await later.isVisible().catch(() => false)) await later.click();
@@ -304,8 +304,8 @@ async function app(width, theme, lang, dir, wide) {
   // The new-version card, its row on Tentang, and the screen that replaces the app below the required version.
   await session({ ...base, query: '?release=available' }, [
     ['versi baru', async (c) => {
-      await c.page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-      await c.page.evaluate(() => window.__mioukEnterDemo());
+      await c.page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+      await c.page.evaluate(() => window.__memoticEnterDemo());
       await c.page.waitForTimeout(2600);
       // The reminders question's "later" comes first; the release card's own "later" stays.
       if (await c.page.getByText(c.t.onboarding.reminders.allow).isVisible().catch(() => false)) await c.btn(c.t.mobile.notify.later, true).click();
@@ -317,8 +317,8 @@ async function app(width, theme, lang, dir, wide) {
   ]);
   await session({ ...base, query: '?release=required' }, [
     ['perlu diperbarui', async (c) => {
-      await c.page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-      await c.page.evaluate(() => window.__mioukEnterDemo());
+      await c.page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+      await c.page.evaluate(() => window.__memoticEnterDemo());
       await c.page.waitForTimeout(2000);
       await c.page.reload();
       await c.page.waitForTimeout(1500);

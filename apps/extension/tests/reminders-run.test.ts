@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { notificationId, parseNotificationId, pruneSent, runNotifyCycle, type Notifier } from '@miouk/core/reminders/run';
-import { SESSION_KEY } from '@miouk/core/moodle/session';
-import { CURRENT_USER_KEY, pruneOrphanUserKeys, userKey, writeUserIfCurrent } from '@miouk/core/storage';
-import type { CourseRecord, Task } from '@miouk/core/types';
+import { notificationId, parseNotificationId, pruneSent, runNotifyCycle, type Notifier } from '@memotic/core/reminders/run';
+import { SESSION_KEY } from '@memotic/core/moodle/session';
+import { CURRENT_USER_KEY, pruneOrphanUserKeys, userKey, writeUserIfCurrent } from '@memotic/core/storage';
+import type { CourseRecord, Task } from '@memotic/core/types';
 import { memoryStore } from './helpers';
 
 const H = 3600;

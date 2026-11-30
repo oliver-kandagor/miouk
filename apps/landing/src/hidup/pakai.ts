@@ -2,7 +2,7 @@
 // by the same rule the apps' own documents use (core scrollspy: the last
 // section whose top has passed a line near the top of the screen). Without
 // this script the list is a plain list of links.
-import { getActiveSection, SCROLLSPY_OFFSET } from '@miouk/ui/scrollspy';
+import { getActiveSection, SCROLLSPY_OFFSET } from '@memotic/ui/scrollspy';
 
 /**
  * The rule's line sits 96 px down. Here a floating navigation covers the top

@@ -4,7 +4,7 @@
 // - Kept fields: id, subject, component, eventtype, timecreated, read and a
 //   filtered contexturl. customdata is read once for the course id (only the
 //   number is kept) and dropped. Bodies never pass validation (schemas.ts).
-// - Miouk never marks Moodle notifications as read.
+// - Memotic never marks Moodle notifications as read.
 
 import type { FunctionData } from '../moodle/schemas';
 import type { Change, CourseId, KeptNotification } from '../types';

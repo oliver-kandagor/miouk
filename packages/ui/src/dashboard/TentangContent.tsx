@@ -1,12 +1,12 @@
 import { useId, type ComponentType, type ReactNode, type SVGProps } from 'react';
 import { ExternalIcon } from '../icons';
-import { CREATOR_LINKS, CREATOR_NAME, FEEDBACK_FORM_URL, isShownLink, REPO_URL, TRAKTEER_URL, type CreatorLinkId } from '@miouk/core/links';
+import { CREATOR_LINKS, CREATOR_NAME, FEEDBACK_FORM_URL, isShownLink, REPO_URL, TRAKTEER_URL, type CreatorLinkId } from '@memotic/core/links';
 import { DocLayout } from '../ui/doc-layout';
 import { SupportButton } from '../ui/support-button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 import { EyeOffIcon, GitHubIcon, GlobeIcon, InfoCircleIcon, InstagramIcon, LinkedInIcon, ShieldIcon } from '../dashboard-icons';
 import { Card } from '../card';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
@@ -63,7 +63,7 @@ export function TentangContent({ d, version: appVersion, onOpenPrivacy, versionE
   );
   return (
     <DocLayout aside={version}>
-      <section id="tentang-miouk">
+      <section id="tentang-memotic">
         <Card title={t.aboutTitle}>
           <p className="text-[14px] leading-normal">
             {t.intro} {t.neosia}
@@ -83,7 +83,7 @@ export function TentangContent({ d, version: appVersion, onOpenPrivacy, versionE
       </section>
 
       {/* The maker's name only as a small muted signature, never as a title. */}
-      <section id="di-balik-miouk">
+      <section id="di-balik-memotic">
         <Card title={t.behindTitle}>
           <p className="text-[14px] leading-normal">{t.behindBody}</p>
           <p className="mt-2 text-[12px] leading-normal text-muted-foreground">{t.signature(CREATOR_NAME)}</p>

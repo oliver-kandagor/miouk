@@ -1,15 +1,15 @@
-// The Android app's implementation of @miouk/core/platform.
-import { systemClock } from '@miouk/core/clock';
-import { resolveLocale } from '@miouk/core/i18n';
-import type { Platform, SecretStore } from '@miouk/core/platform';
-import { readPrefs } from '@miouk/core/prefs';
+// The Android app's implementation of @memotic/core/platform.
+import { systemClock } from '@memotic/core/clock';
+import { resolveLocale } from '@memotic/core/i18n';
+import type { Platform, SecretStore } from '@memotic/core/platform';
+import { readPrefs } from '@memotic/core/prefs';
 import { createSessionHttp } from './http';
 import { createAlarmScheduler, createNotifier } from './notifications';
 import { createPreferencesStore } from './store';
 
 /**
  * Secrets never live in JavaScript on Android: the SOMAS cookie and the
- * sesskey stay inside MioukSession's Keystore vault. This store therefore
+ * sesskey stay inside MemoticSession's Keystore vault. This store therefore
  * holds nothing and refuses writes.
  */
 const nativeOnlySecrets: SecretStore = {

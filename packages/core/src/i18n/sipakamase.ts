@@ -27,7 +27,7 @@ const id = {
   refreshing: 'Memperbarui',
   openSite: 'Buka Sipakamase',
   chromeNext: 'Setelah ini Chrome meminta izin membuka halaman sipakamase.unhas.ac.id.',
-  afterConnect: 'Lalu masuk di tab Sipakamase yang terbuka. Miouk mulai membaca begitu kamu masuk.',
+  afterConnect: 'Lalu masuk di tab Sipakamase yang terbuka. Memotic mulai membaca begitu kamu masuk.',
   denied: 'Izinnya belum diberikan, jadi Sipakamase belum terhubung.',
   failed: 'Sipakamase belum bisa dihubungkan. Coba lagi.',
   wait: (time: string) => `Bisa diperbarui lagi pukul ${time}.`,
@@ -37,8 +37,8 @@ const id = {
     needs_login: 'Masuk lagi ke Sipakamase untuk memperbarui.',
     live: 'Terhubung dan dijaga.',
     resting: 'Tidak ada yang ditunggu di Sipakamase.',
-    paused_idle: 'Miouk berhenti menjaga koneksi ini karena 7 hari tidak dibuka.',
-    paused_remote: 'Pembaruan Sipakamase sedang dihentikan pengelola Miouk.',
+    paused_idle: 'Memotic berhenti menjaga koneksi ini karena 7 hari tidak dibuka.',
+    paused_remote: 'Pembaruan Sipakamase sedang dihentikan pengelola Memotic.',
     broken: 'Sipakamase berubah, data MKPK belum bisa dibaca.',
   } satisfies Record<ConnState, string>,
   browserClosed: 'Sesi Sipakamase di browser hilang saat browser ditutup. Setelah itu kamu diminta masuk lagi.',
@@ -93,7 +93,7 @@ const en: SipakamaseWords = {
   refreshing: 'Updating',
   openSite: 'Open Sipakamase',
   chromeNext: 'Next, Chrome asks for permission to open sipakamase.unhas.ac.id pages.',
-  afterConnect: 'Then sign in on the Sipakamase tab that opens. Miouk starts reading once you are signed in.',
+  afterConnect: 'Then sign in on the Sipakamase tab that opens. Memotic starts reading once you are signed in.',
   denied: 'The permission was not given, so Sipakamase is not connected.',
   failed: 'Sipakamase could not be connected. Try again.',
   wait: (time: string) => `You can update again at ${time}.`,
@@ -103,8 +103,8 @@ const en: SipakamaseWords = {
     needs_login: 'Sign in to Sipakamase again to update.',
     live: 'Connected and kept signed in.',
     resting: 'Nothing pending in Sipakamase.',
-    paused_idle: 'Miouk stopped keeping this connection because it was not opened for 7 days.',
-    paused_remote: 'Sipakamase updates are paused by Miouk’s maintainer.',
+    paused_idle: 'Memotic stopped keeping this connection because it was not opened for 7 days.',
+    paused_remote: 'Sipakamase updates are paused by Memotic’s maintainer.',
     broken: 'Sipakamase has changed, so MKPK data cannot be read yet.',
   },
   browserClosed: 'The browser drops the Sipakamase session when it closes. After that you are asked to sign in again.',
@@ -140,13 +140,13 @@ const en: SipakamaseWords = {
 /** The iPhone keeps the session only when iOS gives the keeper time (B3): nothing promised. */
 const IPHONE_ID: SipakamaseWords = {
   ...id,
-  phoneHelp: 'Kegiatan MKPK, SKS yang dikonversi, dan mata kuliah yang lulus. Diperbarui saat Miouk dibuka.',
-  state: { ...id.state, live: 'Terhubung, diperbarui saat Miouk dibuka.' },
+  phoneHelp: 'Kegiatan MKPK, SKS yang dikonversi, dan mata kuliah yang lulus. Diperbarui saat Memotic dibuka.',
+  state: { ...id.state, live: 'Terhubung, diperbarui saat Memotic dibuka.' },
 };
 const IPHONE_EN: SipakamaseWords = {
   ...en,
-  phoneHelp: 'MKPK activities, converted credits and passed courses. Updated when you open Miouk.',
-  state: { ...en.state, live: 'Connected, updated when you open Miouk.' },
+  phoneHelp: 'MKPK activities, converted credits and passed courses. Updated when you open Memotic.',
+  state: { ...en.state, live: 'Connected, updated when you open Memotic.' },
 };
 
 export function sipakamaseWords(locale: Locale): SipakamaseWords {

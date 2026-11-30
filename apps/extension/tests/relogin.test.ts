@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { announceRelogin, isSignedInSikolaPage, RELOGIN_WINDOW_SEC, reloginStep, type ReloginMarker } from '@miouk/core/sync/relogin';
-import type { SessionState } from '@miouk/core/types';
+import { announceRelogin, isSignedInSikolaPage, RELOGIN_WINDOW_SEC, reloginStep, type ReloginMarker } from '@memotic/core/sync/relogin';
+import type { SessionState } from '@memotic/core/types';
 
 const NOW = 1_800_000_000;
 const PAGE = 'https://somas.ouk.ac.ke/my/';

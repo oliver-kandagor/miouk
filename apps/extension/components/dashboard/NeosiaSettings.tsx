@@ -3,18 +3,18 @@
 // Cancel, or a refused permission, leaves the switch off.
 
 import { useId, useState } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { Switch } from '@miouk/ui/ui/switch';
-import { Input } from '@miouk/ui/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@miouk/ui/ui/select';
-import { parseLoadChoice } from '@miouk/core/mkpk/load';
-import { DEFAULT_SKS_TARGET, SKS_TARGET_MAX, SKS_TARGET_MIN } from '@miouk/core/neosia/view';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@miouk/ui/ui/alert-dialog';
-import { formatAgo } from '@miouk/core/format/time';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
-import { neosiaUrl } from '@miouk/core/links';
-import { neosiaStatus } from '@miouk/core/neosia/view';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { Switch } from '@memotic/ui/ui/switch';
+import { Input } from '@memotic/ui/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@memotic/ui/ui/select';
+import { parseLoadChoice } from '@memotic/core/mkpk/load';
+import { DEFAULT_SKS_TARGET, SKS_TARGET_MAX, SKS_TARGET_MIN } from '@memotic/core/neosia/view';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@memotic/ui/ui/alert-dialog';
+import { formatAgo } from '@memotic/core/format/time';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
+import { neosiaUrl } from '@memotic/core/links';
+import { neosiaStatus } from '@memotic/core/neosia/view';
 import type { DashboardActions, DashboardData } from './data';
 import { useNeosiaConnect } from './neosia-connect';
 import { NeosiaChecklist } from './NeosiaChecklist';

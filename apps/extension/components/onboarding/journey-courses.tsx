@@ -4,17 +4,17 @@
 // when not, no border; the search field only for more than eight courses.
 
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { assignCourseColors } from '@miouk/core/courses/colors';
-import { ACTIVE_THRESHOLD, isCourseActive } from '@miouk/core/courses/active-score';
-import { courseNameWithClass } from '@miouk/core/courses/display-name';
-import type { CourseId, CourseRecord } from '@miouk/core/types';
-import { extOnboardingWords } from '@miouk/core/i18n/ext-onboarding';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronDownIcon, SearchIcon } from '@miouk/ui/icons';
-import { Tile } from '@miouk/ui/mobile/cards';
-import { courseTint, initials, tintBg } from '@miouk/ui/mobile/tint';
-import { Button } from '@miouk/ui/ui/button';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@miouk/ui/ui/collapsible';
+import { assignCourseColors } from '@memotic/core/courses/colors';
+import { ACTIVE_THRESHOLD, isCourseActive } from '@memotic/core/courses/active-score';
+import { courseNameWithClass } from '@memotic/core/courses/display-name';
+import type { CourseId, CourseRecord } from '@memotic/core/types';
+import { extOnboardingWords } from '@memotic/core/i18n/ext-onboarding';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronDownIcon, SearchIcon } from '@memotic/ui/icons';
+import { Tile } from '@memotic/ui/mobile/cards';
+import { courseTint, initials, tintBg } from '@memotic/ui/mobile/tint';
+import { Button } from '@memotic/ui/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@memotic/ui/ui/collapsible';
 import { JActions, JAfter, JLine, JStatus, JTitle, story, useMascot } from './journey';
 
 const words = (locale: 'id' | 'en') => extOnboardingWords(locale);

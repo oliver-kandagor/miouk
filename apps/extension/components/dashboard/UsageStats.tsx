@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import { exportUsage, readUsage, USAGE_COUNTERS, USAGE_KEY, type Usage } from '@miouk/core/stats/usage';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import { exportUsage, readUsage, USAGE_COUNTERS, USAGE_KEY, type Usage } from '@memotic/core/stats/usage';
 import { local } from './data';
 import type { PageProps } from './types';
-import { statsWords } from '@miouk/core/i18n/stats-dev';
+import { statsWords } from '@memotic/core/i18n/stats-dev';
 
 /**
  * Local usage counters with a voluntary export. The file is made in the
@@ -34,7 +34,7 @@ export default function UsageStats({ data }: Pick<PageProps, 'data'>) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `miouk-statistik-${data.today}.json`;
+    a.download = `memotic-statistik-${data.today}.json`;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };

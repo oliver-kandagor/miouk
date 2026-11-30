@@ -1,16 +1,16 @@
 // "Pantau tugas baru" as one switch row with its explanation, shared by the
-// settings, the setup's last step and "Yang baru di Miouk". The choice is
+// settings, the setup's last step and "Yang baru di Memotic". The choice is
 // stored by the service worker (message watch/set), which also moves the
 // alarm. `defaultOn`: the setup turns it on for a new install that has
 // never chosen, and the user can turn it off right there.
 
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { useI18n } from '@miouk/ui/i18n';
-import { SwitchRow } from '@miouk/ui/ui/switch-row';
-import { watchWords } from '@miouk/core/i18n/watch';
-import { readRemoteConfig } from '@miouk/core/remote/remote-config';
-import { EXTENSION_WATCH_KEY, readExtensionWatch, watchInForce } from '@miouk/core/watch/extension';
+import { useI18n } from '@memotic/ui/i18n';
+import { SwitchRow } from '@memotic/ui/ui/switch-row';
+import { watchWords } from '@memotic/core/i18n/watch';
+import { readRemoteConfig } from '@memotic/core/remote/remote-config';
+import { EXTENSION_WATCH_KEY, readExtensionWatch, watchInForce } from '@memotic/core/watch/extension';
 import { createWatchedStore } from '@/src/platform/store';
 
 const local = createWatchedStore(browser.storage.local, 'local');

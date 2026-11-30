@@ -5,7 +5,7 @@ import { memoryStore } from './memory-store';
 
 export const local = memoryStore();
 export const timeZone = 'Asia/Makassar';
-export type { DashboardData } from '@miouk/core/view/dashboard-data';
+export type { DashboardData } from '@memotic/core/view/dashboard-data';
 
 export function DashboardProvider({ children }: { children: ReactNode }) {
   return <>{children}</>;

@@ -1,6 +1,6 @@
 // "Mulai pakai" in Bantuan: eight steps (the last two need NEOSIA), each with a short muted clip and a
 // numbered list of what it shows (plain text, for everyone and for screen
-// readers), after a one-line tip about pinning Miouk. Clips and their
+// readers), after a one-line tip about pinning Memotic. Clips and their
 // posters come from `pnpm guide:shots` (synthetic demo data, public/guide/).
 
 export type GuideLocale = 'id' | 'en';
@@ -26,8 +26,8 @@ export const GUIDE_TITLE: Text = { id: 'Mulai pakai', en: 'Getting started' };
 
 /** One line under the title instead of a step: pinning lives in the browser, which cannot be recorded. */
 export const GUIDE_TIP: Text = {
-  id: 'Supaya Miouk gampang dibuka, klik ikon puzzle di kanan atas browser lalu sematkan Miouk.',
-  en: 'To open Miouk easily, click the puzzle icon at the top right of the browser and pin Miouk.',
+  id: 'Supaya Memotic gampang dibuka, klik ikon puzzle di kanan atas browser lalu sematkan Memotic.',
+  en: 'To open Memotic easily, click the puzzle icon at the top right of the browser and pin Memotic.',
 };
 
 export const GUIDE_STEPS: readonly GuideStep[] = [
@@ -41,7 +41,7 @@ export const GUIDE_STEPS: readonly GuideStep[] = [
     clip: 'popup',
     size: { width: 1200, height: 1642 },
     maxWidth: 380,
-    alt: { id: 'Popup Miouk dengan daftar tugas terdekat.', en: 'The Miouk popup with the tasks due soonest.' },
+    alt: { id: 'Popup Memotic dengan daftar tugas terdekat.', en: 'The Memotic popup with the tasks due soonest.' },
     points: [
       { id: 'Tugas yang paling dekat tenggatnya ada di atas.', en: 'The tasks due soonest are at the top.' },
       { id: 'Perbarui mengecek SOMAS sekarang. Kalau baru saja diperbarui, tombolnya cukup bilang "Sudah terbaru".', en: 'Update checks SOMAS now. Right after an update it just says "Up to date".' },
@@ -118,8 +118,8 @@ export const GUIDE_STEPS: readonly GuideStep[] = [
     id: 'kabar',
     title: { id: 'Ikuti kabar terbaru', en: 'Follow the latest updates' },
     body: {
-      id: 'Miouk mencatat materi dan tugas baru, perubahan tenggat, nilai, dan pengumuman. Kamu memilih mana yang dikirim sebagai notifikasi.',
-      en: 'Miouk notes new materials and tasks, changed deadlines, grades and announcements. You choose which ones notify you.',
+      id: 'Memotic mencatat materi dan tugas baru, perubahan tenggat, nilai, dan pengumuman. Kamu memilih mana yang dikirim sebagai notifikasi.',
+      en: 'Memotic notes new materials and tasks, changed deadlines, grades and announcements. You choose which ones notify you.',
     },
     clip: 'kabar',
     size: { width: 1200, height: 602 },
@@ -149,15 +149,15 @@ export const GUIDE_STEPS: readonly GuideStep[] = [
     id: 'neosia',
     title: { id: 'Hubungkan NEOSIA (opsional)', en: 'Connect NEOSIA (optional)' },
     body: {
-      id: 'Jadwal kuliah, kesiapan KRS, dan nilai baru dari NEOSIA. Miouk hanya membaca saat kamu membuka NEOSIA sendiri, dan tidak pernah menghubungi NEOSIA.',
-      en: 'Class schedule, KRS readiness and new grades from NEOSIA. Miouk only reads while you open NEOSIA yourself and never contacts NEOSIA.',
+      id: 'Jadwal kuliah, kesiapan KRS, dan nilai baru dari NEOSIA. Memotic hanya membaca saat kamu membuka NEOSIA sendiri, dan tidak pernah menghubungi NEOSIA.',
+      en: 'Class schedule, KRS readiness and new grades from NEOSIA. Memotic only reads while you open NEOSIA yourself and never contacts NEOSIA.',
     },
     clip: 'neosia',
     size: { width: 1200, height: 752 },
     alt: { id: 'Kartu NEOSIA di Pengaturan, layar persetujuan, lalu kartu yang sudah terhubung.', en: 'The NEOSIA card in Settings, the consent screen, then the connected card.' },
     points: [
       { id: 'Di Pengaturan, nyalakan Hubungkan NEOSIA.', en: 'In Settings, turn on Connect NEOSIA.' },
-      { id: 'Baca apa yang disimpan dan apa yang dibuang, lalu pilih Hubungkan. Chrome menanyakan izinnya, lalu Miouk membuka beranda NEOSIA.', en: 'Read what is kept and what is dropped, then choose Connect. Chrome asks for permission, then Miouk opens the NEOSIA home page.' },
+      { id: 'Baca apa yang disimpan dan apa yang dibuang, lalu pilih Hubungkan. Chrome menanyakan izinnya, lalu Memotic membuka beranda NEOSIA.', en: 'Read what is kept and what is dropped, then choose Connect. Chrome asks for permission, then Memotic opens the NEOSIA home page.' },
       { id: 'Lengkapi data dari NEOSIA: buka halaman yang belum ada datanya. Matikan kapan saja lewat Putuskan dan hapus data.', en: 'Complete your data from NEOSIA: open the pages without data. Turn it off anytime with Disconnect and delete data.' },
     ],
   },

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The notification sounds for iOS, from the ones the Android app ships (already trimmed and evened out by
 // scripts/build-sounds.mjs): iOS plays only aiff, wav or caf for a notification, never MP3 or Ogg
-// (UNNotificationSound). Each becomes ios/App/App/Sounds/miouk_notif_<n>.caf (IMA4, mono), through macOS's
+// (UNNotificationSound). Each becomes ios/App/App/Sounds/memotic_notif_<n>.caf (IMA4, mono), through macOS's
 // own afconvert: nothing to install. Run after build-sounds.mjs changes a sound; the files are committed.
 //   node scripts/ios-sounds.mjs [--check]
 import { spawnSync } from 'node:child_process';
@@ -20,7 +20,7 @@ if (process.platform !== 'darwin') {
   process.exit(1);
 }
 mkdirSync(OUT, { recursive: true });
-const sources = readdirSync(RAW).filter((f) => /^miouk_notif_\d+\.(mp3|ogg|wav)$/.test(f)).sort();
+const sources = readdirSync(RAW).filter((f) => /^memotic_notif_\d+\.(mp3|ogg|wav)$/.test(f)).sort();
 let failed = false;
 for (const src of sources) {
   const name = src.replace(/\.[a-z0-9]+$/, '.caf');

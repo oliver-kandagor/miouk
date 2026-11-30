@@ -2,7 +2,7 @@
 // /pasang/android (brief 6.13): five drawn steps, the warnings explained as
 // they are, what to do if something goes wrong, updating, removing, and the
 // SHA-256 and signing certificate for those who want to check.
-import flame from '../assets/brand/miouk-logo.png?url';
+import flame from '../assets/brand/memotic-logo.png?url';
 import rilis from '../data/rilis.json';
 import { berkas } from '../data/unduhan';
 import { panduan, layarOs } from '../teks/panduan';
@@ -26,7 +26,7 @@ const a = t.android;
 const os = layarOs[bahasa].android;
 const apk = berkas('android', bahasa);
 const unduhApk = rumah2[bahasa].pasang.unduhApk;
-const nama = apk.versi ? `miouk-${apk.versi}-android.apk` : 'miouk-android.apk';
+const nama = apk.versi ? `memotic-${apk.versi}-android.apk` : 'memotic-android.apk';
 ---
 <TataPanduan bahasa={bahasa} perangkat="android" judul={a.judul} kenapa={a.kenapa} deskripsi={a.kenapa} ringkas={{ waktu: a.waktu, butuh: a.butuh }}>
   <div slot="kepala" class="panduan-miring" aria-hidden="true">
@@ -91,7 +91,7 @@ const nama = apk.versi ? `miouk-${apk.versi}-android.apk` : 'miouk-android.apk';
     <Langkah nomor={4} judul={a.langkah[3].judul} isi={a.langkah[3].isi} alt={a.ilustrasi.pasang} label={t.umum.langkah}>
       <Hp slot="gambar" layar="redup">
         <div class="il-dialog">
-          <p class="il-aplikasi"><img src={flame} alt="" width="28" height="28" />Miouk</p>
+          <p class="il-aplikasi"><img src={flame} alt="" width="28" height="28" />Memotic</p>
           <p class="il-teks">{os.tanya}</p>
           <p class="il-aksi"><span>{os.batal}</span><Lingkar><span class="il-aksi-utama">{os.instal}</span></Lingkar></p>
         </div>
@@ -101,7 +101,7 @@ const nama = apk.versi ? `miouk-${apk.versi}-android.apk` : 'miouk-android.apk';
     <Langkah nomor={5} judul={a.langkah[4].judul} isi={a.langkah[4].isi} alt={a.ilustrasi.buka} label={t.umum.langkah}>
       <Hp slot="gambar">
         <div class="il-selesai">
-          <p class="il-aplikasi"><img src={flame} alt="" width="40" height="40" />Miouk</p>
+          <p class="il-aplikasi"><img src={flame} alt="" width="40" height="40" />Memotic</p>
           <p class="il-teks">{os.terinstal}</p>
           <p class="il-aksi il-aksi--bawah"><span>{os.selesai}</span><Lingkar><span class="il-aksi-utama">{os.buka}</span></Lingkar></p>
         </div>

@@ -1,16 +1,16 @@
 import { useI18n } from '../../i18n';
-import { formatDateKey, formatRange } from '@miouk/core/calendar/countdown';
-import { eventsOnDay, upcomingEvents, type CalEvent } from '@miouk/core/calendar/groups';
-import { countdownLabel } from '@miouk/core/format/countdown';
-import { countdownOrLate, formatClock } from '@miouk/core/format/time';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import { formatDateKey, formatRange } from '@memotic/core/calendar/countdown';
+import { eventsOnDay, upcomingEvents, type CalEvent } from '@memotic/core/calendar/groups';
+import { countdownLabel } from '@memotic/core/format/countdown';
+import { countdownOrLate, formatClock } from '@memotic/core/format/time';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 import { Card } from '../../card';
 import { EventInfo, HolidayInfo } from './EventInfo';
 import { DateBlock } from './DateBlock';
 
 export { DateBlock };
 
-/** The device's time zone, as everywhere in Miouk's display layer. */
+/** The device's time zone, as everywhere in Memotic's display layer. */
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 /** Category dot: the group's color, never the only cue (the category is written next to it). */

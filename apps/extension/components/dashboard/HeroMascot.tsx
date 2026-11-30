@@ -12,9 +12,9 @@
 // target keyboards cannot reach.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { moodFor, type Mood } from '@miouk/core/dashboard/mascot-mood';
-import type { ReactionName } from '@miouk/ui/mascot/motion';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
+import { moodFor, type Mood } from '@memotic/core/dashboard/mascot-mood';
+import type { ReactionName } from '@memotic/ui/mascot/motion';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
 
 /** The data a sync brought may land a moment after it ends: the reaction is picked once it has. */
 const SETTLE_MS = 450;
@@ -60,7 +60,7 @@ export function HeroMascot({ mood, ticked, pending, syncing, failed, size = 56 }
 
   return (
     <div ref={box} className="shrink-0">
-      <MioukMascot mood={moodFor(mood.state, mood.alert)} size={size} followCursor effects reaction={reaction} />
+      <MemoticMascot mood={moodFor(mood.state, mood.alert)} size={size} followCursor effects reaction={reaction} />
     </div>
   );
 }

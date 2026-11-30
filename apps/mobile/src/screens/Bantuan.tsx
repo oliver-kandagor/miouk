@@ -6,15 +6,15 @@
 // feedback button.
 
 import { useEffect, useId, useMemo, useState } from 'react';
-import { searchFaq } from '@miouk/core/help/mobile';
-import { FEEDBACK_FORM_URL, isShownLink } from '@miouk/core/links';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import type { FaqEntry } from '@miouk/core/help/content';
-import { XIcon } from '@miouk/ui/dashboard-icons';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronDownIcon, SearchIcon } from '@miouk/ui/icons';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
+import { searchFaq } from '@memotic/core/help/mobile';
+import { FEEDBACK_FORM_URL, isShownLink } from '@memotic/core/links';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import type { FaqEntry } from '@memotic/core/help/content';
+import { XIcon } from '@memotic/ui/dashboard-icons';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronDownIcon, SearchIcon } from '@memotic/ui/icons';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 
 /** `initialOpen`: a question to open and bring into view (a link such as #bantuan/seberapa-cepat-hp). */
 export function BantuanScreen({ initialOpen = null }: { initialOpen?: string | null }) {

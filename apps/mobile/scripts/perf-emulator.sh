@@ -5,14 +5,14 @@
 #   - WebView older than the app's minimum (capacitor.config.ts): the update
 #     page must show instead of a blank screen, in both languages, and no
 #     background check may be scheduled. Screenshots and the job list are kept.
-#   - Otherwise, per tier: cold open until the "miouk-perf ringkasan" line in
+#   - Otherwise, per tier: cold open until the "memotic-perf ringkasan" line in
 #     logcat (device clock on both ends), three runs; then scripts/perf-cdp.mjs
 #     (frames, memory, onboarding) through adb's devtools socket.
 # Usage: perf-emulator.sh <apk> <outDir> [minutes]
 # No pipefail: info commands are piped into head/grep on purpose.
 set -eu
 APK="$1"; OUT="$2"; MINUTES="${3:-5}"
-PKG=ke.ac.ouk.miouk
+PKG=ke.ac.ouk.memotic
 MIN_WEBVIEW="$(grep -oE 'minWebViewVersion: *[0-9]+' "$(dirname "$0")/../capacitor.config.ts" | grep -oE '[0-9]+')"
 mkdir -p "$OUT"
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -78,7 +78,7 @@ for TIER in full lite; do
   for RUN in 1 2 3; do
     launch
     LINE=""
-    for _ in $(seq 1 120); do LINE="$(log_since | grep -m1 'miouk-perf ringkasan' || true)"; [ -n "$LINE" ] && break; sleep 0.5; done
+    for _ in $(seq 1 120); do LINE="$(log_since | grep -m1 'memotic-perf ringkasan' || true)"; [ -n "$LINE" ] && break; sleep 0.5; done
     START="$( (log_since | grep -m1 -E 'START u0 .*'"$PKG" | awk '{print $1}') || true)"
     SHOWN="$(echo "$LINE" | awk '{print $1}')"
     if [ -n "$START" ] && [ -n "$SHOWN" ]; then COLD+=("$(awk -v a="$START" -v b="$SHOWN" 'BEGIN { printf "%d", (b - a) * 1000 }')"); else COLD+=("null"); fi

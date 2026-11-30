@@ -1,14 +1,14 @@
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
-import { pickSesskey } from '@miouk/core/sesskey';
-import { isLoggedOutPage, readPageSignals } from '@miouk/core/sikola/page-signals';
-import { SIKOLA_ORIGIN } from '@miouk/core/moodle/limits';
+import { pickSesskey } from '@memotic/core/sesskey';
+import { isLoggedOutPage, readPageSignals } from '@memotic/core/sikola/page-signals';
+import { SIKOLA_ORIGIN } from '@memotic/core/moodle/limits';
 import type { Message } from '@/lib/messages';
-import { attendanceCmidFromUrl } from '@miouk/core/presensi/urls';
+import { attendanceCmidFromUrl } from '@memotic/core/presensi/urls';
 
 // Passive: reads the sesskey already present in the page DOM and hands it to
 // the service worker, or reports a logged-out page (login form, no sesskey;
-// structure only, lib/sikola/page-signals.ts) so Miouk stops without a
+// structure only, lib/sikola/page-signals.ts) so Memotic stops without a
 // request. Makes no requests and does not modify the page.
 export default defineContentScript({
   matches: ['https://somas.ouk.ac.ke/*'],

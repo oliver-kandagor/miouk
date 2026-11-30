@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { BUDGET_KEY, loopPaused, readBudget, reserveRequest } from '@miouk/core/moodle/budget';
-import { DAILY_BUDGET, DAILY_CALL_BUDGET, LOOP_GUARD, SOFT_DAILY_POSTS } from '@miouk/core/moodle/limits';
-import type { Clock } from '@miouk/core/types';
+import { BUDGET_KEY, loopPaused, readBudget, reserveRequest } from '@memotic/core/moodle/budget';
+import { DAILY_BUDGET, DAILY_CALL_BUDGET, LOOP_GUARD, SOFT_DAILY_POSTS } from '@memotic/core/moodle/limits';
+import type { Clock } from '@memotic/core/types';
 import { fixedClock, memoryStore } from './helpers';
 
 /** A clock whose time can move, for the loop guard. */

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, weekday } from '@miouk/core/calendar/dates';
-import { buildFeed, buildIcs, escapeText, feedEvents, foldLine } from '@miouk/core/calendar/ics';
-import { CALENDAR_FILE_KEY, CALENDAR_KEY, bundledCalendar, readCalendar, refreshCalendar } from '@miouk/core/calendar/remote';
-import { buildRecurringEvent, expandOccurrences, planRecurrence, VTIMEZONE_NAIROBI, type RecurringClass } from '@miouk/core/calendar/rrule';
-import { createScheduler } from '@miouk/core/net/scheduler';
+import { addDays, weekday } from '@memotic/core/calendar/dates';
+import { buildFeed, buildIcs, escapeText, feedEvents, foldLine } from '@memotic/core/calendar/ics';
+import { CALENDAR_FILE_KEY, CALENDAR_KEY, bundledCalendar, readCalendar, refreshCalendar } from '@memotic/core/calendar/remote';
+import { buildRecurringEvent, expandOccurrences, planRecurrence, VTIMEZONE_NAIROBI, type RecurringClass } from '@memotic/core/calendar/rrule';
+import { createScheduler } from '@memotic/core/net/scheduler';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const cal = bundledCalendar();
@@ -20,11 +20,11 @@ describe('ICS writer', () => {
     expect(folded.replace(/\r\n /g, '')).toBe(long);
   });
 
-  it('one event: UID @miouk, exclusive DTEND, SEQUENCE and LAST-MODIFIED from the revision, CATEGORIES, URL, source in DESCRIPTION, no VALARM', () => {
+  it('one event: UID @memotic, exclusive DTEND, SEQUENCE and LAST-MODIFIED from the revision, CATEGORIES, URL, source in DESCRIPTION, no VALARM', () => {
     const uts = cal.kegiatan.find((k) => k.id === '2026-27-uts-mid-session-mar-2026')!;
     const ics = buildIcs([{ id: uts.id, judul: uts.judul, mulai: uts.mulai, selesai: uts.selesai, kategori: uts.kategori, keterangan: [] }], cal, { name: 'x', description: 'y' });
     const [event] = vevents(ics);
-    expect(event).toContain(`UID:${uts.id}@miouk\r\n`);
+    expect(event).toContain(`UID:${uts.id}@memotic\r\n`);
     expect(event).toContain('DTSTART;VALUE=DATE:20260309\r\n');
     expect(event).toContain('DTEND;VALUE=DATE:20260321\r\n');
     expect(event).toContain('SEQUENCE:1\r\n');
@@ -125,7 +125,7 @@ describe('recurring classes (RRULE, for M7)', () => {
   });
 });
 
-describe('calendar download from miouk-data', () => {
+describe('calendar download from memotic-data', () => {
   const URL_ = 'https://ikrar06.github.io/sulo-data/calendar/latest.json';
   const deps = (body: unknown, store = memoryStore()) => {
     const fetch = fakeFetch(() => jsonResponse(body));

@@ -1,17 +1,17 @@
-import { isNewTaskActivity, TASK_MODULES } from '@miouk/core/radar/task-modules';
+import { isNewTaskActivity, TASK_MODULES } from '@memotic/core/radar/task-modules';
 import { describe, expect, it } from 'vitest';
 import gradesFx from '../fixtures/synthetic/popup-notifications.grades.json';
 import stateFx from '../fixtures/synthetic/courseformat-state.normal.json';
-import { parseCall } from '@miouk/core/moodle/schemas';
-import { diffCourse } from '@miouk/core/radar/diff';
-import { appendChanges, countPopupOpen, LOG_LIMIT, markAllSeen, taskMarkers } from '@miouk/core/radar/log';
-import { notificationKind } from '@miouk/core/radar/notification-kinds';
-import { courseIdFromCustomdata, filterContextUrl, scanNotifications } from '@miouk/core/radar/notifications';
-import { pickCoursesToCheck, coursesDueSoon } from '@miouk/core/radar/schedule';
-import { itemsFromState, type FreshItem } from '@miouk/core/radar/snapshot';
-import { diffTasks } from '@miouk/core/radar/tasks-diff';
-import type { Change, CourseSnapshot, Task } from '@miouk/core/types';
-import { PARSER_VERSION } from '@miouk/core/types';
+import { parseCall } from '@memotic/core/moodle/schemas';
+import { diffCourse } from '@memotic/core/radar/diff';
+import { appendChanges, countPopupOpen, LOG_LIMIT, markAllSeen, taskMarkers } from '@memotic/core/radar/log';
+import { notificationKind } from '@memotic/core/radar/notification-kinds';
+import { courseIdFromCustomdata, filterContextUrl, scanNotifications } from '@memotic/core/radar/notifications';
+import { pickCoursesToCheck, coursesDueSoon } from '@memotic/core/radar/schedule';
+import { itemsFromState, type FreshItem } from '@memotic/core/radar/snapshot';
+import { diffTasks } from '@memotic/core/radar/tasks-diff';
+import type { Change, CourseSnapshot, Task } from '@memotic/core/types';
+import { PARSER_VERSION } from '@memotic/core/types';
 
 const ORIGIN = 'https://somas.ouk.ac.ke';
 const NOW = 1_795_000_000;

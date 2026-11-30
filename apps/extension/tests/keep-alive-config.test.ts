@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { isPublicFetchDue, PUBLIC_MIN_GAP_H } from '@miouk/core/remote/fetch-public';
-import { DEFAULT_KEEP_ALIVE, keepAliveFrom, parseKeepAlive } from '@miouk/core/remote/keep-alive';
-import { remoteConfigSchema } from '@miouk/core/remote/remote-config';
+import { isPublicFetchDue, PUBLIC_MIN_GAP_H } from '@memotic/core/remote/fetch-public';
+import { DEFAULT_KEEP_ALIVE, keepAliveFrom, parseKeepAlive } from '@memotic/core/remote/keep-alive';
+import { remoteConfigSchema } from '@memotic/core/remote/remote-config';
 
 const H = 3600;
 const ok = { enabled: false, dayIntervalMinutes: 30, nightIntervalMinutes: 90, radarEvery: 2, message: { id: 'Dimatikan sementara.', en: 'Off for now.' } };

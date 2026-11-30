@@ -1,7 +1,7 @@
 // The privacy notice's acceptance, as the app stores it.
 //
 // Play's policy asks for the notice to be shown before anything is read and for
-// the person to accept it, not for the acceptance to be assumed. Miouk reads a
+// the person to accept it, not for the acceptance to be assumed. Memotic reads a
 // student's SOMAS account, so the acceptance is recorded once, with the version
 // of the notice it belongs to: a notice that changes needs accepting again.
 //

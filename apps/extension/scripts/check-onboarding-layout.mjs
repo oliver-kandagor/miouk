@@ -217,7 +217,7 @@ for (const [w, h] of [[1280, 800], [1440, 900], [1024, 768], [900, 700]]) {
           if (m.scene.width < 440 - 0.5 || m.scene.width > 480 + 0.5) findings.push(`${tag}: lebar adegan ${Math.round(m.scene.width)} (440 sampai 480)`);
           const sceneMid = m.scene.top + m.scene.height / 2;
           if (!near(sceneMid, 64 + area / 2, 2)) findings.push(`${tag}: adegan tidak di tengah area (${Math.round(sceneMid)} vs ${Math.round(64 + area / 2)})`);
-          // A step with actions has the usual block; a shorter one (Menyiapkan Miouk) keeps the mascot's place.
+          // A step with actions has the usual block; a shorter one (Menyiapkan Memotic) keeps the mascot's place.
           const blockMid = (m.mascot.top + m.blockBottom) / 2;
           if (m.actions && Math.abs(blockMid - sceneMid) > 48) findings.push(`${tag}: blok kanan ${Math.round(blockMid - sceneMid)} px dari sumbu adegan`);
         }

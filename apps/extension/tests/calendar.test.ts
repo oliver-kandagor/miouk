@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { bundledCalendar } from '@miouk/core/calendar/remote';
-import { calendarFileSchema } from '@miouk/core/calendar/schema';
-import { calendarStatus } from '@miouk/core/calendar/status';
+import { bundledCalendar } from '@memotic/core/calendar/remote';
+import { calendarFileSchema } from '@memotic/core/calendar/schema';
+import { calendarStatus } from '@memotic/core/calendar/status';
 
 // The dates the app ships, against the sources they were built from
 // (apps/mobile/scripts/calendar-ouk.ts): OUK's own session schedules and

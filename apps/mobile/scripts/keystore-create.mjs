@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // pnpm mobile:keystore:buat — the owner runs this in their own terminal, once.
-// Creates Miouk's release keystore with keytool, outside the repository, and
+// Creates Memotic's release keystore with keytool, outside the repository, and
 // shows only the certificate's SHA-256 fingerprint, which it also writes to
 // apps/mobile/release-cert.json (a public constant the release workflow
 // checks every signed APK against).
@@ -18,13 +18,13 @@ import { java21 } from './env.mjs';
 
 const REPO = resolve(new URL('../../..', import.meta.url).pathname);
 const CERT_FILE = join(REPO, 'apps/mobile/release-cert.json');
-const DEFAULT_PATH = join(homedir(), 'miouk-rilis', 'miouk-release.p12');
-const ALIAS = 'miouk';
+const DEFAULT_PATH = join(homedir(), 'memotic-rilis', 'memotic-release.p12');
+const ALIAS = 'memotic';
 // 30 years: an Android app must keep one signing key for its whole life.
 const VALIDITY_DAYS = 30 * 365;
 const MIN_PASSWORD = 12;
 // Only the product, no person: the certificate is public inside every APK.
-const DNAME = 'CN=Miouk, O=Miouk, C=ID';
+const DNAME = 'CN=Memotic, O=Memotic, C=ID';
 
 const fail = (msg) => {
   console.error(`\n${msg}`);
@@ -86,7 +86,7 @@ function insideRepo(path) {
   return real === REPO || real.startsWith(REPO + sep);
 }
 
-console.log('Kunci rilis Miouk (sekali seumur aplikasi). Bacaan: docs/rilis/keystore.md\n');
+console.log('Kunci rilis Memotic (sekali seumur aplikasi). Bacaan: docs/rilis/keystore.md\n');
 const typed = await ask(`Simpan di mana? [${DEFAULT_PATH}] `);
 const path = resolve(typed === '' ? DEFAULT_PATH : typed.replace(/^~(?=$|\/)/, homedir()));
 if (insideRepo(path)) fail('Tolak: berkas kunci tidak boleh berada di dalam repo.');
@@ -104,16 +104,16 @@ try {
 
 mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
 // PKCS12: one password for the store and the key (Android's default type).
-const env = { ...process.env, MIOUK_KS_PASS: password };
+const env = { ...process.env, MEMOTIC_KS_PASS: password };
 try {
-  execFileSync(keytool, ['-genkeypair', '-v', '-storetype', 'PKCS12', '-keystore', path, '-alias', ALIAS, '-keyalg', 'RSA', '-keysize', '4096', '-validity', String(VALIDITY_DAYS), '-dname', DNAME, '-storepass:env', 'MIOUK_KS_PASS', '-keypass:env', 'MIOUK_KS_PASS'], { env, stdio: ['ignore', 'ignore', 'pipe'] });
+  execFileSync(keytool, ['-genkeypair', '-v', '-storetype', 'PKCS12', '-keystore', path, '-alias', ALIAS, '-keyalg', 'RSA', '-keysize', '4096', '-validity', String(VALIDITY_DAYS), '-dname', DNAME, '-storepass:env', 'MEMOTIC_KS_PASS', '-keypass:env', 'MEMOTIC_KS_PASS'], { env, stdio: ['ignore', 'ignore', 'pipe'] });
 } catch (e) {
   fail(`keytool gagal membuat kunci (${String(e.stderr ?? '').split('\n')[0] || 'tanpa keterangan'}).`);
 }
 chmodSync(path, 0o600);
 
 // Only the SHA-256 line of the certificate listing is read; the rest is discarded.
-const listing = execFileSync(keytool, ['-list', '-v', '-keystore', path, '-alias', ALIAS, '-storepass:env', 'MIOUK_KS_PASS'], { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+const listing = execFileSync(keytool, ['-list', '-v', '-keystore', path, '-alias', ALIAS, '-storepass:env', 'MEMOTIC_KS_PASS'], { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 password = '';
 const sha256 = listing.match(/SHA256:\s*([0-9A-F:]{95})/)?.[1];
 if (!sha256) fail('Kunci dibuat, tetapi sidik jarinya tidak terbaca. Jalankan docs/rilis/keystore.md langkah 4.');

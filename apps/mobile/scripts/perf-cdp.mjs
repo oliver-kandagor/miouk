@@ -126,8 +126,8 @@ if (phase === 'probe') {
 if (phase === 'setup') {
   // The demo account with 50 tasks, signed in, this tier kept for the cold opens.
   await navigate(`${ORIGIN}/?demo=banyak&perf=${tier}`);
-  await until(() => typeof window.__mioukEnterDemo === 'function', [], 60000, 'demo hook');
-  await run(() => window.__mioukEnterDemo());
+  await until(() => typeof window.__memoticEnterDemo === 'function', [], 60000, 'demo hook');
+  await run(() => window.__memoticEnterDemo());
   await until(() => !!document.querySelector('[data-mascot-spot="hero"]'), [], 60000, 'Ringkasan');
   result.tierInPage = await run(() => document.documentElement.dataset.perf);
   log(`siap, tier ${result.tierInPage}`);

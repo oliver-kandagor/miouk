@@ -4,8 +4,8 @@
 // invented and built at runtime so the repository leak scan does not flag
 // this file.
 import { describe, expect, it } from 'vitest';
-import { DROPPED_FIELDS, ENDPOINTS, isSumSpec, type FieldSpec } from '@miouk/core/neosia/allowlist';
-import { projectResponse, projectValue } from '@miouk/core/neosia/project';
+import { DROPPED_FIELDS, ENDPOINTS, isSumSpec, type FieldSpec } from '@memotic/core/neosia/allowlist';
+import { projectResponse, projectValue } from '@memotic/core/neosia/project';
 
 /** The owner's list (19 Nov 2026), as NEOSIA spells the keys. */
 const FORBIDDEN = ['nim', 'nik', 'nisn', 'nilai_angka', 'total_nilai', 'kontak', 'alamat', 'tanggal_lahir', 'nominal', 'tagihan', 'biaya', 'survey_url'] as const;

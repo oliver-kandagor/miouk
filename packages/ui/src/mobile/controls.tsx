@@ -10,7 +10,7 @@ import { ChevronDownIcon } from '../icons';
 const ring = 'outline-none focus-ring:ring-2 focus-ring:ring-focus';
 
 /** Primary: a 44 pill in the accent. Secondary: a 40 pill on the inset layer. */
-/** A pill button; with `href` it is a plain outside link that opens a new tab (Miouk's rule for links to outside services). */
+/** A pill button; with `href` it is a plain outside link that opens a new tab (Memotic's rule for links to outside services). */
 export function PillButton({ children, onPress, href, kind = 'secondary', disabled = false, full = false, icon: Icon, small = false, danger = false }: { children: ReactNode; onPress?: () => void; href?: string; kind?: 'primary' | 'secondary'; disabled?: boolean; full?: boolean; icon?: ComponentType<SVGProps<SVGSVGElement>>; small?: boolean; danger?: boolean }) {
   // Heights are minimums: a label that no longer fits on one line (large text) wraps and the pill grows.
   const size = small ? 'min-h-8 px-3 py-1 text-m13' : kind === 'primary' ? 'min-h-11 px-5 py-2 text-m15' : 'min-h-10 px-4 py-1.5 text-m15';

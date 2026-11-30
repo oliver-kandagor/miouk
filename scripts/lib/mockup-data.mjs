@@ -1,7 +1,7 @@
 // Livelier synthetic data for mockups (pnpm shots:mockup), laid over the demo
 // seed both apps already use (apps/extension/fixtures/guide/demo-seed.json):
 // task titles that read like coursework instead of "Tugas 7", and no pile of
-// overdue work on a screen meant to introduce Miouk. Written by hand; nothing
+// overdue work on a screen meant to introduce Memotic. Written by hand; nothing
 // here comes from a real account: no person, student number, email or grade.
 
 /** Titles per course id of the demo seed, used in the order that course's tasks come. */

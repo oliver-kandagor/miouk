@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { refreshNoticeAt } from '../src/ios-refresh';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
 
 const TZ = 'Asia/Makassar';
 const QUIET = { enabled: true, startMin: 22 * 60, endMin: 6 * 60 };
 
-describe('iPhone: "Miouk perlu disegarkan besok"', () => {
+describe('iPhone: "Memotic perlu disegarkan besok"', () => {
   it('a day before the profile ends', () => {
     const expires = zonedToUnix('2026-12-03', 14 * 60, TZ);
     expect(refreshNoticeAt(expires, zonedToUnix('2026-11-27', 9 * 60, TZ), TZ, QUIET)).toBe(zonedToUnix('2026-12-02', 14 * 60, TZ));

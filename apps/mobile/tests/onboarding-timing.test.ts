@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_EXTRA_MS, MIN_SHOWN_MS, prepOutcome, shownTimes } from '../src/onboarding/stage-timing';
 
-describe('Menyiapkan Miouk: when each row shows', () => {
+describe('Menyiapkan Memotic: when each row shows', () => {
   it('follows the real stages when they are slow', () => {
     const out = shownTimes([
       { row: 'tasks', result: 'ok', at: 1000 },

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { BACKOFF_KEY } from '@miouk/core/moodle/backoff';
-import { BUDGET_KEY } from '@miouk/core/moodle/budget';
-import { createMoodleClient, type MoodleClientDeps } from '@miouk/core/moodle/client';
-import { SESSION_KEY } from '@miouk/core/moodle/session';
-import { REMOTE_CONFIG_KEY } from '@miouk/core/remote/remote-config';
+import { BACKOFF_KEY } from '@memotic/core/moodle/backoff';
+import { BUDGET_KEY } from '@memotic/core/moodle/budget';
+import { createMoodleClient, type MoodleClientDeps } from '@memotic/core/moodle/client';
+import { SESSION_KEY } from '@memotic/core/moodle/session';
+import { REMOTE_CONFIG_KEY } from '@memotic/core/remote/remote-config';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const BASE = 'https://somas.ouk.ac.ke';

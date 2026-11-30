@@ -1,7 +1,7 @@
 # Android launcher icon
 
 The home-screen icon is built by `apps/mobile/scripts/android-icon.mjs` from the
-official badge (`apps/mobile/assets/logo/miouk-badge.png`) and the light/dark
+official badge (`apps/mobile/assets/logo/memotic-badge.png`) and the light/dark
 colour scheme of the icon exports in `App_Icon/Icon Exports/`:
 
 | Resource | Purpose |

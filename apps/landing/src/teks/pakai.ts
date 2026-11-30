@@ -1,4 +1,4 @@
-// The user guide's shape (/guide/): what Miouk is for, how it connects to
+// The user guide's shape (/guide/): what Memotic is for, how it connects to
 // SOMAS, and the Android app's features, each beside the app's own screen.
 // The words are in pakai-en.ts; this file is only the shape they must fit.
 // The facts follow the app's own help (packages/core/src/help) and its words

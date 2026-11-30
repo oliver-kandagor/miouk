@@ -1,4 +1,4 @@
-// Initial type contract for Miouk.
+// Initial type contract for Memotic.
 // Move to lib/types.ts during scaffold. Adjust field names once real,
 // sanitized fixtures confirm the exact Moodle response shapes.
 

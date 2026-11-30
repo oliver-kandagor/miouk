@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { IDLE_PAUSE_KEY, idleTooLong, LAST_OPEN_KEY, markOpened, pauseIfIdle } from '@miouk/core/watch/idle';
+import { IDLE_PAUSE_KEY, idleTooLong, LAST_OPEN_KEY, markOpened, pauseIfIdle } from '@memotic/core/watch/idle';
 import { memoryStore } from './helpers';
 
 const DAY = 86_400;
 
-describe('7 days without opening Miouk', () => {
+describe('7 days without opening Memotic', () => {
   it('counts exactly 7 days, not 6 days 23 hours, and never before a first open', () => {
     expect(idleTooLong(0, 7 * DAY)).toBe(true);
     expect(idleTooLong(0, 7 * DAY - 3600)).toBe(false);

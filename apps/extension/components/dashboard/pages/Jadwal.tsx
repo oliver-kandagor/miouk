@@ -1,30 +1,30 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronLeftIcon, ChevronRightIcon } from '@miouk/ui/icons';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Private } from '@miouk/ui/private';
-import { Button } from '@miouk/ui/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@miouk/ui/ui/popover';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@miouk/ui/ui/select';
-import { addDays } from '@miouk/core/calendar/dates';
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import { courseNameWithClass } from '@miouk/core/courses/display-name';
-import { formatAgo } from '@miouk/core/format/time';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
-import { NEOSIA_HOME, NEOSIA_KRS } from '@miouk/core/links';
-import { fromOtherSemester, sourceDone } from '@miouk/core/neosia/sources';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronLeftIcon, ChevronRightIcon } from '@memotic/ui/icons';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Private } from '@memotic/ui/private';
+import { Button } from '@memotic/ui/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@memotic/ui/ui/popover';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@memotic/ui/ui/select';
+import { addDays } from '@memotic/core/calendar/dates';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import { courseNameWithClass } from '@memotic/core/courses/display-name';
+import { formatAgo } from '@memotic/core/format/time';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
+import { NEOSIA_HOME, NEOSIA_KRS } from '@memotic/core/links';
+import { fromOtherSemester, sourceDone } from '@memotic/core/neosia/sources';
 import { NeosiaChecklist } from '../NeosiaChecklist';
-import { setCourseLink } from '@miouk/core/neosia/course-map';
-import { linkedMeetings, type LinkedMeeting } from '@miouk/core/neosia/linked';
-import { holidayOn, holidayRanges, mondayOf, scheduleIcs, semesterRange } from '@miouk/core/neosia/schedule';
-import { classMeetings, krsSemester, neosiaStatus } from '@miouk/core/neosia/view';
-import { blockBox, blockLayout, gridDays, gridRange, HOUR_PX, lanes, NO_SCROLL_SPAN, SLOT_MIN } from '@miouk/core/neosia/week-grid';
-import { localParts } from '@miouk/core/reminders/zoned';
-import type { CourseRecord } from '@miouk/core/types';
+import { setCourseLink } from '@memotic/core/neosia/course-map';
+import { linkedMeetings, type LinkedMeeting } from '@memotic/core/neosia/linked';
+import { holidayOn, holidayRanges, mondayOf, scheduleIcs, semesterRange } from '@memotic/core/neosia/schedule';
+import { classMeetings, krsSemester, neosiaStatus } from '@memotic/core/neosia/view';
+import { blockBox, blockLayout, gridDays, gridRange, HOUR_PX, lanes, NO_SCROLL_SPAN, SLOT_MIN } from '@memotic/core/neosia/week-grid';
+import { localParts } from '@memotic/core/reminders/zoned';
+import type { CourseRecord } from '@memotic/core/types';
 import { local, timeZone } from '../data';
-import { InfoCircleIcon } from '@miouk/ui/dashboard-icons';
+import { InfoCircleIcon } from '@memotic/ui/dashboard-icons';
 import { useNeosiaConnect } from '../neosia-connect';
-import { Card } from '@miouk/ui/card';
+import { Card } from '@memotic/ui/card';
 import type { PageProps } from '../types';
 
 // Weekly class schedule from NEOSIA (M7.1). Wide screens (1100 px and up):
@@ -92,7 +92,7 @@ export function JadwalPage({ data, actions }: PageProps) {
     return (
       <Card>
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <MioukMascot mood="neutral" size={56} />
+          <MemoticMascot mood="neutral" size={56} />
           <p className="min-w-0 flex-1 text-[14px]">{w.invite.text}</p>
           <Button onClick={consent.start}>{w.invite.connect}</Button>
         </div>

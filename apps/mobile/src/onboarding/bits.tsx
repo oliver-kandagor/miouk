@@ -2,8 +2,8 @@
 // at its real size, a result chip, the spark burst, and timing hooks.
 
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { BellIcon } from '@miouk/ui/icons';
-import { Card, IconTile } from '@miouk/ui/mobile/cards';
+import { BellIcon } from '@memotic/ui/icons';
+import { Card, IconTile } from '@memotic/ui/mobile/cards';
 import { reducedMotion, sceneTempo, simpleScenes } from './motion';
 
 /** A reminder as the phone shows it: the bell tile, the task, when and where. `bellRef` lets a scene ring the bell. */

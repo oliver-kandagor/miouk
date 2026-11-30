@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '../ui/alert-dialog';
 import { Button } from '../ui/button';
 import { useToast } from '../ui/toast';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
-import { readTechLog } from '@miouk/core/net/tech-log';
-import { readSyncStatus } from '@miouk/core/storage';
-import { buildBugReport } from '@miouk/core/support/bug-report';
-import { readModuleState } from '@miouk/core/neosia/module';
-import { readSnapshots } from '@miouk/core/neosia/store';
-import { neosiaStatus } from '@miouk/core/neosia/view';
-import type { KeyValueStore } from '@miouk/core/types';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
+import { readTechLog } from '@memotic/core/net/tech-log';
+import { readSyncStatus } from '@memotic/core/storage';
+import { buildBugReport } from '@memotic/core/support/bug-report';
+import { readModuleState } from '@memotic/core/neosia/module';
+import { readSnapshots } from '@memotic/core/neosia/store';
+import { neosiaStatus } from '@memotic/core/neosia/view';
+import type { KeyValueStore } from '@memotic/core/types';
 
 /** "Salin info untuk laporan bug": the exact text is shown first; nothing leaves the device unless the user pastes it somewhere. */
 export function BugReport({ d, lastSyncAt, store, version, buttonClassName }: { d: DashMessages; lastSyncAt: number | null; store: KeyValueStore; version: string; buttonClassName?: string }) {

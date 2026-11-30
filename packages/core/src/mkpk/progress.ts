@@ -1,4 +1,4 @@
-// The MKPK card's numbers, from data Miouk already has: the transcript
+// The MKPK card's numbers, from data Memotic already has: the transcript
 // summary (mkpk/transcript.ts), the KRS and the classes on offer (NEOSIA
 // snapshots, which carry no grades). Pure.
 

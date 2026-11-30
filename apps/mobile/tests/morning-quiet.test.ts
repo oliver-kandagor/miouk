@@ -16,10 +16,10 @@ vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: { checkPe
 
 const { createMobilePlatform } = await import('../src/platform');
 const { planReminders } = await import('../src/reminders');
-const { switchUser, writeUser } = await import('@miouk/core/storage');
-const { zonedToUnix } = await import('@miouk/core/reminders/zoned');
-const { DEFAULT_REMINDERS } = await import('@miouk/core/reminders/settings');
-const { DEFAULT_PREFS } = await import('@miouk/core/prefs');
+const { switchUser, writeUser } = await import('@memotic/core/storage');
+const { zonedToUnix } = await import('@memotic/core/reminders/zoned');
+const { DEFAULT_REMINDERS } = await import('@memotic/core/reminders/settings');
+const { DEFAULT_PREFS } = await import('@memotic/core/prefs');
 
 const TZ = 'Asia/Makassar';
 const H = 3600;

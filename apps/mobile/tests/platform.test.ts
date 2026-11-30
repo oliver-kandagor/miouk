@@ -24,13 +24,13 @@ vi.mock('@capacitor/local-notifications', () => ({
   },
 }));
 
-// MioukSession: record what reaches the "native" side.
+// MemoticSession: record what reaches the "native" side.
 const sent: { body: string; userInitiated: boolean }[] = [];
 let nativeReply: Record<string, unknown> = {};
 const pagesAsked: { path: string; userInitiated: boolean }[] = [];
 let pageReply: Record<string, unknown> = {};
 vi.mock('../src/session', () => ({
-  MioukSession: {
+  MemoticSession: {
     request: async (o: { body: string; userInitiated: boolean }) => (sent.push(o), nativeReply),
     page: async (o: { path: string; userInitiated: boolean }) => (pagesAsked.push(o), pageReply),
     status: async () => ({ status: 'connected' }),
@@ -54,7 +54,7 @@ describe('KeyValueStore on @capacitor/preferences', () => {
     const seen: string[][] = [];
     const stop = store.watch((c) => seen.push(Object.keys(c)));
     await store.set('global:prefs', { locale: 'id' });
-    expect(prefs.get('miouk:global:prefs')).toBe('{"locale":"id"}');
+    expect(prefs.get('memotic:global:prefs')).toBe('{"locale":"id"}');
     expect(await store.get('global:prefs')).toEqual({ locale: 'id' });
     expect(await store.keys('global:')).toEqual(['global:prefs']);
     await store.remove(['global:prefs']);
@@ -65,7 +65,7 @@ describe('KeyValueStore on @capacitor/preferences', () => {
   });
 });
 
-describe('HttpClient through MioukSession', () => {
+describe('HttpClient through MemoticSession', () => {
   const batch = (q = `sesskey=${NATIVE_SESSKEY}&nosessionupdate=true`) => [`https://somas.ouk.ac.ke/lib/ajax/service.php?${q}`, { method: 'POST', body: '[{"index":0,"methodname":"core_session_time_remaining","args":{}}]' }] as const;
 
   it('hands the batch and userInitiated to the native side, never a sesskey', async () => {
@@ -131,13 +131,13 @@ describe('the second ask over a new connection', () => {
     sent.length = 0;
     nativeReply = { httpStatus: 200, body: '[]', sessionStatus: 'connected' };
     const body = JSON.stringify([{ index: 0, methodname: 'core_session_time_remaining', args: {} }]);
-    await createSessionHttp(true).request('https://somas.ouk.ac.ke/lib/ajax/service.php?sesskey=x', { method: 'POST', body, headers: { 'X-Miouk-Fresh-Connection': '1' } });
+    await createSessionHttp(true).request('https://somas.ouk.ac.ke/lib/ajax/service.php?sesskey=x', { method: 'POST', body, headers: { 'X-Memotic-Fresh-Connection': '1' } });
     await createSessionHttp(true).request('https://somas.ouk.ac.ke/lib/ajax/service.php?sesskey=x', { method: 'POST', body });
     expect(sent.map((o) => (o as { fresh?: boolean }).fresh ?? false)).toEqual([true, false]);
   });
 });
 
-describe('attendance pages through MioukSession.page', () => {
+describe('attendance pages through MemoticSession.page', () => {
   const origin = 'https://somas.ouk.ac.ke';
   beforeEach(() => {
     pagesAsked.length = 0;

@@ -1,11 +1,11 @@
 // Hidden screen, debug builds only (seven taps on the version): the session
 // age log and the remaining time SOMAS reported. Numbers and times only.
 import { useEffect, useState } from 'react';
-import { readSessionAge, sessionAgeStats, medianSessionHours, type SessionAgeState } from '@miouk/core/net/session-age';
-import type { MobileWords } from '@miouk/core/i18n/mobile';
-import type { Platform } from '@miouk/core/platform';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
+import { readSessionAge, sessionAgeStats, medianSessionHours, type SessionAgeState } from '@memotic/core/net/session-age';
+import type { MobileWords } from '@memotic/core/i18n/mobile';
+import type { Platform } from '@memotic/core/platform';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 import { TIME_REMAINING_KEY, type TimeRemainingEntry } from './dev-log';
 import { NotifyTests } from './dev/NotifyTests';
 import { PerfDev } from './dev/PerfDev';

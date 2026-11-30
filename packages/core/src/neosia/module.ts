@@ -25,8 +25,8 @@ export const NEOSIA_PERMISSIONS = {
   origins: [...NEOSIA_HOST_PERMISSIONS],
 } as const;
 
-export const MAIN_SCRIPT_ID = 'miouk-neosia-main';
-export const BRIDGE_SCRIPT_ID = 'miouk-neosia-bridge';
+export const MAIN_SCRIPT_ID = 'memotic-neosia-main';
+export const BRIDGE_SCRIPT_ID = 'memotic-neosia-bridge';
 
 /** Built by WXT as unlisted scripts (entrypoints/neosia-main.ts, neosia-bridge.ts). */
 export const MAIN_SCRIPT_FILE = 'neosia-main.js';

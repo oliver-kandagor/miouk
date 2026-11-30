@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent } from 'react';
-import { COURSE_COLOR_COUNT } from '@miouk/core/courses/colors';
+import { COURSE_COLOR_COUNT } from '@memotic/core/courses/colors';
 
 /**
  * Course color as a row of 24 px swatches: the eight course tokens (1.1.0:

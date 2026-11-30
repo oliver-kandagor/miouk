@@ -5,19 +5,19 @@ release notes and the README are where the unofficial statement lives.
 Keep the notes in the user's words; the commit list does not belong here.
 -->
 
-Bukan aplikasi resmi Unhas. Miouk tidak resmi dan tidak berafiliasi dengan Universitas Hasanuddin.
-(Not an official Unhas app. Miouk is unofficial and not affiliated with Universitas Hasanuddin.)
+Bukan aplikasi resmi Unhas. Memotic tidak resmi dan tidak berafiliasi dengan Universitas Hasanuddin.
+(Not an official Unhas app. Memotic is unofficial and not affiliated with Universitas Hasanuddin.)
 
-## Yang baru di Miouk <versi> / What's new
+## Yang baru di Memotic <versi> / What's new
 
 - ...
 
 ## Sebelum memasang / Before you install
 
-1. Cocokkan SHA-256 berkas dengan `miouk-<versi>-android.apk.sha256` di halaman ini:
-   `shasum -a 256 miouk-<versi>-android.apk`
-   (Windows: `certutil -hashfile miouk-<versi>-android.apk SHA256`)
-2. Kalau punya Android SDK: `apksigner verify --print-certs miouk-<versi>-android.apk`. Baris "certificate SHA-256 digest" harus sama persis dengan yang tertulis di README (bagian Android). APK dengan sidik jari lain bukan dari proyek ini.
+1. Cocokkan SHA-256 berkas dengan `memotic-<versi>-android.apk.sha256` di halaman ini:
+   `shasum -a 256 memotic-<versi>-android.apk`
+   (Windows: `certutil -hashfile memotic-<versi>-android.apk SHA256`)
+2. Kalau punya Android SDK: `apksigner verify --print-certs memotic-<versi>-android.apk`. Baris "certificate SHA-256 digest" harus sama persis dengan yang tertulis di README (bagian Android). APK dengan sidik jari lain bukan dari proyek ini.
 
 The APK's SHA-256 must match the `.sha256` file on this page, and the "certificate SHA-256 digest" that `apksigner verify --print-certs` prints must be exactly the one given in the README.
 

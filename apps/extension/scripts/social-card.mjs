@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // pnpm social:card: the link preview image (Open Graph, 1200 x 630) shown
-// when a link to Miouk is shared on WhatsApp, Instagram and elsewhere. Drawn
+// when a link to Memotic is shared on WhatsApp, Instagram and elsewhere. Drawn
 // as an HTML page with the brand's own fonts, palette tokens and lockup,
 // photographed by Chromium (no network, no image library).
 //

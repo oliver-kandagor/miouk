@@ -4,12 +4,12 @@
 // responses that fail validation are kept, with the issue paths attached,
 // so the fixtures can be used to correct the schemas.
 
-import { calls, type AllowedFunction, type MoodleCall } from '@miouk/core/moodle/calls';
-import type { CallResult, MoodleClient } from '@miouk/core/moodle/client';
-import { FUNCTION_SCHEMAS, describeIssues } from '@miouk/core/moodle/schemas';
-import { sanitizeJson } from '@miouk/core/sanitize/json';
-import { leakReport } from '@miouk/core/sanitize/leaks';
-import type { Clock } from '@miouk/core/types';
+import { calls, type AllowedFunction, type MoodleCall } from '@memotic/core/moodle/calls';
+import type { CallResult, MoodleClient } from '@memotic/core/moodle/client';
+import { FUNCTION_SCHEMAS, describeIssues } from '@memotic/core/moodle/schemas';
+import { sanitizeJson } from '@memotic/core/sanitize/json';
+import { leakReport } from '@memotic/core/sanitize/leaks';
+import type { Clock } from '@memotic/core/types';
 
 export interface RecordedCall {
   methodname: AllowedFunction;

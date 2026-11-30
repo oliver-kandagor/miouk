@@ -171,7 +171,7 @@ try {
               const holder = document.querySelector('[data-onb-mascot]');
               const res = [];
               for (const n of ['neutral', 'happy', 'lookUp', 'lookLeft', 'lookRight', 'lookDown', 'proud', 'busy', 'sad', 'celebrate', 'wink', 'surprised']) {
-                window.__mioukMascot.express(n);
+                window.__memoticMascot.express(n);
                 await new Promise((r) => setTimeout(r, 120));
                 const box = holder.getBoundingClientRect();
                 const k = box.width / 176;
@@ -182,7 +182,7 @@ try {
                 }
                 if (out > 2) res.push(`${n} ${out.toFixed(1)} px`);
               }
-              window.__mioukMascot.express('neutral');
+              window.__memoticMascot.express('neutral');
               return res;
             });
             for (const x of worst) findings.push(`${tag} ${name}: ekspresi ${x} keluar dari wadah maskot`);

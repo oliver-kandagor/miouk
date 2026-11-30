@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attendanceSpread } from '@miouk/core/presensi/service';
+import { attendanceSpread } from '@memotic/core/presensi/service';
 
 const row = (courseId: number, got: number, max: number, taken = 1) => ({ courseId, cmid: courseId + 1000, taken, points: { got, max }, percent: max > 0 ? Math.round((got / max) * 1000) / 10 : null });
 

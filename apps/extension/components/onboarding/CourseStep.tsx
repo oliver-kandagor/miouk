@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
-import { ChevronDownIcon, SearchIcon } from '@miouk/ui/icons';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Button } from '@miouk/ui/ui/button';
-import { Checkbox } from '@miouk/ui/ui/checkbox';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@miouk/ui/ui/collapsible';
-import { ACTIVE_THRESHOLD, isCourseActive } from '@miouk/core/courses/active-score';
-import { courseNameWithClass } from '@miouk/core/courses/display-name';
-import { useI18n } from '@miouk/ui/i18n';
-import type { CourseId, CourseRecord } from '@miouk/core/types';
+import { ChevronDownIcon, SearchIcon } from '@memotic/ui/icons';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Button } from '@memotic/ui/ui/button';
+import { Checkbox } from '@memotic/ui/ui/checkbox';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@memotic/ui/ui/collapsible';
+import { ACTIVE_THRESHOLD, isCourseActive } from '@memotic/core/courses/active-score';
+import { courseNameWithClass } from '@memotic/core/courses/display-name';
+import { useI18n } from '@memotic/ui/i18n';
+import type { CourseId, CourseRecord } from '@memotic/core/types';
 import { Lead, Title } from './Shell';
 
 
@@ -69,7 +69,7 @@ export function StepCourses({ courses, onToggle, title, lead }: StepCoursesProps
   return (
     <div className="space-y-6">
       <div className="flex items-end gap-4">
-        <MioukMascot mood="neutral" size={72} followCursor grounded className="-mb-1 shrink-0" />
+        <MemoticMascot mood="neutral" size={72} followCursor grounded className="-mb-1 shrink-0" />
         <Title>{title ?? t.courses.title}</Title>
       </div>
       <Lead>{lead ?? t.courses.lead(suggested)}</Lead>

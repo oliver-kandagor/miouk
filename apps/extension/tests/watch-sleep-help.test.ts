@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HELD_BACK_SEC, sleepHelpDue } from '@miouk/core/watch/sleep-help';
+import { HELD_BACK_SEC, sleepHelpDue } from '@memotic/core/watch/sleep-help';
 
 const late = (by: number, at = 10_000) => ({ plannedAt: at, ranAt: at + by });
 

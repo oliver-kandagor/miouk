@@ -5,29 +5,29 @@
 // planner's rules hold as in the extension (stages, quiet hours, calendar),
 // with the session notice estimated locally while watching is off.
 
-import { runNotifyCycle } from '@miouk/core/reminders/run';
-import type { NotificationView } from '@miouk/core/reminders/text';
-import { readPending } from '@miouk/core/account/pending';
-import type { Platform } from '@miouk/core/platform';
-import type { KeyValueStore, UnixSeconds } from '@miouk/core/types';
+import { runNotifyCycle } from '@memotic/core/reminders/run';
+import type { NotificationView } from '@memotic/core/reminders/text';
+import { readPending } from '@memotic/core/account/pending';
+import type { Platform } from '@memotic/core/platform';
+import type { KeyValueStore, UnixSeconds } from '@memotic/core/types';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { notificationsAllowed, numericId, scheduleOnChannels } from './platform/notifications';
 import { applyNotifyChannels } from './notify-sound';
-import { currentUser, readUser } from '@miouk/core/storage';
-import { readRemoteConfig } from '@miouk/core/remote/remote-config';
-import { keepAliveFrom } from '@miouk/core/remote/keep-alive';
+import { currentUser, readUser } from '@memotic/core/storage';
+import { readRemoteConfig } from '@memotic/core/remote/remote-config';
+import { keepAliveFrom } from '@memotic/core/remote/keep-alive';
 import { WATCH_KEY } from './watch';
-import { readSession } from '@miouk/core/moodle/session';
-import { readPrefs } from '@miouk/core/prefs';
+import { readSession } from '@memotic/core/moodle/session';
+import { readPrefs } from '@memotic/core/prefs';
 import { endedSources } from './relogin';
 import { Capacitor } from '@capacitor/core';
-import { resolveLocale } from '@miouk/core/i18n';
-import { mobileWords } from '@miouk/core/i18n/mobile';
+import { resolveLocale } from '@memotic/core/i18n';
+import { mobileWords } from '@memotic/core/i18n/mobile';
 import { REFRESH_NOTICE_PREFIX, refreshNoticeAt } from './ios-refresh';
-import { MioukSession } from './session';
+import { MemoticSession } from './session';
 
 export const HORIZON_DAYS = 7;
-/** Android keeps a few hundred alarms per app; Miouk stays far below. */
+/** Android keeps a few hundred alarms per app; Memotic stays far below. */
 export const MAX_SCHEDULED = 48;
 export const SCHEDULED_KEY = 'mobile:scheduledReminders';
 
@@ -121,7 +121,7 @@ export async function scheduleReminders(platform: Platform): Promise<number> {
     id: numericId(p.id),
     title: p.view.title,
     body: p.view.message,
-    extra: { mioukId: p.id },
+    extra: { memoticId: p.id },
     // Due now (missed while the app was closed): a moment from now.
     schedule: { at: new Date(Math.max(p.at * 1000, Date.now() + 5_000)), allowWhileIdle: true },
     isExactNotification: false,
@@ -134,21 +134,21 @@ export async function scheduleReminders(platform: Platform): Promise<number> {
 }
 
 /**
- * iPhone: "Miouk perlu disegarkan besok", silent, from the profile's end date in the app's own bundle
+ * iPhone: "Memotic perlu disegarkan besok", silent, from the profile's end date in the app's own bundle
  * (ios-refresh.ts). Scheduled with the reminders, so it is replaced with them; returns its id when set.
  */
 async function scheduleRefreshNotice(platform: Platform, timeZone: string): Promise<number[]> {
   if (Capacitor.getPlatform() !== 'ios') return [];
   const prefs = await readPrefs(platform.store);
   if (!prefs.refreshReminder) return [];
-  const expiry = (await MioukSession.profileExpiry().catch(() => ({ at: null }))).at;
+  const expiry = (await MemoticSession.profileExpiry().catch(() => ({ at: null }))).at;
   const at = expiry === null ? null : refreshNoticeAt(expiry, platform.clock.now(), timeZone, prefs.reminders.quiet);
   if (expiry === null || at === null) return [];
   const words = mobileWords(resolveLocale(prefs.locale, navigator.language)).iphone;
-  const mioukId = `${REFRESH_NOTICE_PREFIX}${expiry}`;
-  const id = numericId(mioukId);
+  const memoticId = `${REFRESH_NOTICE_PREFIX}${expiry}`;
+  const id = numericId(memoticId);
   // Quiet (platform/notifications.ts gives the refresh kind no sound).
-  await scheduleOnChannels(platform.store, [{ id, title: words.refreshTitle, body: words.refreshBody, extra: { mioukId }, schedule: { at: new Date(at * 1000), allowWhileIdle: true } }]);
+  await scheduleOnChannels(platform.store, [{ id, title: words.refreshTitle, body: words.refreshBody, extra: { memoticId }, schedule: { at: new Date(at * 1000), allowWhileIdle: true } }]);
   return [id];
 }
 
@@ -164,7 +164,7 @@ export async function scheduleIfNoneScheduled(platform: Platform): Promise<numbe
   return scheduleReminders(platform);
 }
 
-/** Cancels every reminder Miouk scheduled (sign-out, account switch). */
+/** Cancels every reminder Memotic scheduled (sign-out, account switch). */
 export async function clearScheduledReminders(platform: Platform): Promise<void> {
   const previous = (await platform.store.get<number[]>(SCHEDULED_KEY)) ?? [];
   if (previous.length > 0) await LocalNotifications.cancel({ notifications: previous.map((id) => ({ id })) });

@@ -1,31 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { sikolaUrl } from '@miouk/core/links';
+import { sikolaUrl } from '@memotic/core/links';
 import { browser } from 'wxt/browser';
-import { I18nProvider } from '@miouk/ui/i18n';
+import { I18nProvider } from '@memotic/ui/i18n';
 import { PopupView } from '@/components/popup/PopupView';
 import { createBrowserStore } from '@/src/platform/store';
-import { systemClock } from '@miouk/core/clock';
-import { formatCopyList, type CopyScope } from '@miouk/core/format/copy-list';
-import { taskCalendarUrl } from '@miouk/core/format/gcal';
-import { messagesFor, resolveLocale, type Locale } from '@miouk/core/i18n';
+import { systemClock } from '@memotic/core/clock';
+import { formatCopyList, type CopyScope } from '@memotic/core/format/copy-list';
+import { taskCalendarUrl } from '@memotic/core/format/gcal';
+import { messagesFor, resolveLocale, type Locale } from '@memotic/core/i18n';
 import type { Message } from '@/lib/messages';
-import { DAILY_BUDGET, DAILY_CALL_BUDGET } from '@miouk/core/moodle/limits';
-import { refreshFeedback } from '@miouk/core/view/refresh-feedback';
-import { undoDone } from '@miouk/core/tasks/done-undo';
-import type { SyncOutcome } from '@miouk/core/types';
-import { readRequestLog } from '@miouk/core/net/request-log';
-import type { RequestLogEntry } from '@miouk/core/net/scheduler';
-import { DEFAULT_PREFS, readPrefs, writePrefs, type DueFormat, type Prefs } from '@miouk/core/prefs';
-import { currentUser, readUser, writeUser } from '@miouk/core/storage';
-import type { ReminderSettings } from '@miouk/core/reminders/settings';
-import { markAllSeen } from '@miouk/core/radar/log';
-import type { UpdateSettings } from '@miouk/core/radar/settings';
-import { setDone, setSnooze } from '@miouk/core/tasks/local-state';
-import { loadPopupInput } from '@miouk/core/view/load';
-import { buildPopupView, type PopupView as View, type TaskRow } from '@miouk/core/view/popup-view';
+import { DAILY_BUDGET, DAILY_CALL_BUDGET } from '@memotic/core/moodle/limits';
+import { refreshFeedback } from '@memotic/core/view/refresh-feedback';
+import { undoDone } from '@memotic/core/tasks/done-undo';
+import type { SyncOutcome } from '@memotic/core/types';
+import { readRequestLog } from '@memotic/core/net/request-log';
+import type { RequestLogEntry } from '@memotic/core/net/scheduler';
+import { DEFAULT_PREFS, readPrefs, writePrefs, type DueFormat, type Prefs } from '@memotic/core/prefs';
+import { currentUser, readUser, writeUser } from '@memotic/core/storage';
+import type { ReminderSettings } from '@memotic/core/reminders/settings';
+import { markAllSeen } from '@memotic/core/radar/log';
+import type { UpdateSettings } from '@memotic/core/radar/settings';
+import { setDone, setSnooze } from '@memotic/core/tasks/local-state';
+import { loadPopupInput } from '@memotic/core/view/load';
+import { buildPopupView, type PopupView as View, type TaskRow } from '@memotic/core/view/popup-view';
 import { applyTheme } from '@/lib/ui/theme';
-import { bumpUsage } from '@miouk/core/stats/usage';
-import { localParts } from '@miouk/core/reminders/zoned';
+import { bumpUsage } from '@memotic/core/stats/usage';
+import { localParts } from '@memotic/core/reminders/zoned';
 
 // Popup container: renders from stored data only. Opening the popup never
 // sends a request to SOMAS or anywhere else; only "Perbarui" asks the
@@ -49,7 +49,7 @@ const send = async (message: Message): Promise<unknown> => {
 
 /**
  * Development builds only: one core_session_time_remaining call, to check
- * that Miouk's batches do not extend the SOMAS session (nosessionupdate).
+ * that Memotic's batches do not extend the SOMAS session (nosessionupdate).
  * The condition is a build-time constant, so other builds drop the message.
  */
 const probeSession = (m: ReturnType<typeof messagesFor>): (() => Promise<string>) | undefined =>
@@ -175,7 +175,7 @@ export default function App({ startedAt }: { startedAt: number }) {
     await writeUser(local, userId, 'taskState', setSnooze(state, eventId, until));
   };
 
-  // A link opened by the user's click. Miouk sends nothing to Google.
+  // A link opened by the user's click. Memotic sends nothing to Google.
   const onAddToCalendar = (row: TaskRow) => {
     if (row.dueAt === null) return;
     const url = taskCalendarUrl({ name: row.name, courseName: row.courseName, dueAt: row.dueAt, url: row.url }, m.popup.row.calendarDetails);
@@ -185,7 +185,7 @@ export default function App({ startedAt }: { startedAt: number }) {
   const onReport = async () => {
     // Diagnostic text without personal data, for the tester to send to the maintainer.
     const outcome = (await local.get<{ lastOutcome?: { status: string; where?: string } }>('global:syncStatus'))?.lastOutcome;
-    const info = `Miouk ${browser.runtime.getManifest().version}: ${outcome?.status ?? '-'} ${outcome?.where ?? ''} (${new Date().toISOString().slice(0, 16)})`;
+    const info = `Memotic ${browser.runtime.getManifest().version}: ${outcome?.status ?? '-'} ${outcome?.where ?? ''} (${new Date().toISOString().slice(0, 16)})`;
     await navigator.clipboard.writeText(info.trim());
     setNote(m.banner.reportCopied);
   };

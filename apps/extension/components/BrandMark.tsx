@@ -1,7 +1,7 @@
 import flameUrl from '@/assets/brand/flame-full.svg';
 
 /**
- * Miouk's static brand mark (the flame from docs/BRAND.md), for the dashboard
+ * Memotic's static brand mark (the flame from docs/BRAND.md), for the dashboard
  * sidebar and the popup header. Not the animated mascot, which only appears
  * in the overview hero, empty states, the "Masih bingung?" card and setup.
  */

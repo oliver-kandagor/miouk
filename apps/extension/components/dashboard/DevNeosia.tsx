@@ -4,10 +4,10 @@
 
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { Button } from '@miouk/ui/ui/button';
-import { ENDPOINTS } from '@miouk/core/neosia/allowlist';
+import { Button } from '@memotic/ui/ui/button';
+import { ENDPOINTS } from '@memotic/core/neosia/allowlist';
 import { OBSERVED_KEY, observationsMarkdown, type StoredObservation } from '@/lib/dev/neosia-observe';
-import { Card } from '@miouk/ui/card';
+import { Card } from '@memotic/ui/card';
 
 export function DevNeosia({ now }: { now: number }) {
   const [list, setList] = useState<StoredObservation[]>([]);

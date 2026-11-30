@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockBox, blockLayout, gridDays, gridRange, lanes } from '@miouk/core/neosia/week-grid';
+import { blockBox, blockLayout, gridDays, gridRange, lanes } from '@memotic/core/neosia/week-grid';
 
 const m = (start: string, end: string, weekday = 1) => ({ start, end, weekday });
 

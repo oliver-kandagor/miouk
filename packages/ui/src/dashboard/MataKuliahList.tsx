@@ -3,17 +3,17 @@ import { AlertIcon, ChevronDownIcon } from '../icons';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { Switch } from '../ui/switch';
-import { isCourseActive } from '@miouk/core/courses/active-score';
-import { assignCourseColors } from '@miouk/core/courses/colors';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { ALIAS_MAX } from '@miouk/core/courses/edit';
-import { applyCourseEdit, partitionCourses, sikolaName, type CourseEdit } from '@miouk/core/courses/row';
-import type { CourseAccess, UserData } from '@miouk/core/storage';
-import type { CourseRecord } from '@miouk/core/types';
+import { isCourseActive } from '@memotic/core/courses/active-score';
+import { assignCourseColors } from '@memotic/core/courses/colors';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { ALIAS_MAX } from '@memotic/core/courses/edit';
+import { applyCourseEdit, partitionCourses, sikolaName, type CourseEdit } from '@memotic/core/courses/row';
+import type { CourseAccess, UserData } from '@memotic/core/storage';
+import type { CourseRecord } from '@memotic/core/types';
 import { ColorSwatches } from './ColorSwatches';
 import { PencilIcon } from '../dashboard-icons';
 import { Card } from '../card';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 import type { UpdateUser } from './done-undo';
 
 /**

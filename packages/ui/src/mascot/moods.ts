@@ -3,7 +3,7 @@
 // expression must be told from the others by silhouette and eyes alone, at
 // 24 px too, so no two share both. Pure data: no DOM.
 
-import { MASCOT_MOODS, type MascotMood } from '@miouk/core/dashboard/mascot-mood';
+import { MASCOT_MOODS, type MascotMood } from '@memotic/core/dashboard/mascot-mood';
 import { EYE, type Eyes } from './eyes';
 import { REST, type Pose } from './warp';
 

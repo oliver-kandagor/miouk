@@ -80,7 +80,7 @@ export function buildRecurringEvent(cls: RecurringClass, o: RecurrenceOptions, d
   const untilUtc = utcStamp(zonedToUnix(r.until, 23 * 60 + 59, SCHEDULE_TZID) + 59);
   const lines = [
     'BEGIN:VEVENT',
-    `UID:${cls.uidBase}@miouk`,
+    `UID:${cls.uidBase}@memotic`,
     `DTSTAMP:${dtstamp}`,
     `DTSTART;TZID=${SCHEDULE_TZID}:${localStamp(cls.firstDate, cls.start)}`,
     `DTEND;TZID=${SCHEDULE_TZID}:${localStamp(cls.firstDate, cls.end)}`,

@@ -5,12 +5,12 @@
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import type { RecapRow, SessionRow } from '@miouk/core/presensi/types';
-import type { CourseRecord } from '@miouk/core/types';
-import { I18nProvider } from '@miouk/ui/i18n';
-import { ProgressRing } from '@miouk/ui/mobile/ring';
-import { PrivacyProvider } from '@miouk/ui/private';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import type { RecapRow, SessionRow } from '@memotic/core/presensi/types';
+import type { CourseRecord } from '@memotic/core/types';
+import { I18nProvider } from '@memotic/ui/i18n';
+import { ProgressRing } from '@memotic/ui/mobile/ring';
+import { PrivacyProvider } from '@memotic/ui/private';
 import { CourseCard, CourseHeader, Sessions } from '../src/screens/Attendance';
 
 const course = { id: 401, fullname: 'MEKANIKA FLUIDA B', shortname: 'CE201-Mekanika Fluida B', alias: 'Mekanika Fluida' } as unknown as CourseRecord;

@@ -24,7 +24,7 @@
 import { createInterface } from 'node:readline/promises';
 import { adbFor, pickDevice } from './device.mjs';
 
-const PKG = 'com.kanda.miouk';
+const PKG = 'com.kanda.memotic';
 const adb = adbFor(pickDevice().serial);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -40,24 +40,24 @@ const between = (lo, hi) => Math.round(lo + random() * (hi - lo));
 const PROBE = `
 cd /data/user/0/${PKG} || exit 1
 P=shared_prefs
-F=files/miouk_session.json
+F=files/memotic_session.json
 if [ -f $F ]; then
   echo "vault=$(grep -o '"state":"[a-z]*"' $F | sed 's/.*:"\\(.*\\)"/\\1/')"
   echo "vaultBlobBytes=$(grep -o '"blob":"[^"]*"' $F | wc -c)"
   echo "vaultSuspect=$(grep -o '"suspect":"[0-9]*"' $F | grep -o '[0-9][0-9]*')"
 else
-  v=$(grep -o 'name="state">[a-z]*<' $P/miouk_session.xml 2>/dev/null | sed 's/.*>\\(.*\\)</\\1/')
+  v=$(grep -o 'name="state">[a-z]*<' $P/memotic_session.xml 2>/dev/null | sed 's/.*>\\(.*\\)</\\1/')
   echo "vault=\${v:-none}"
-  echo "vaultBlobBytes=$(grep -o 'name="blob">[^<]*' $P/miouk_session.xml 2>/dev/null | wc -c)"
+  echo "vaultBlobBytes=$(grep -o 'name="blob">[^<]*' $P/memotic_session.xml 2>/dev/null | wc -c)"
 fi
-echo "coreSession=$(grep -o 'name="miouk:global:session">[^<]*' $P/CapacitorStorage.xml 2>/dev/null | grep -o 'state&quot;:&quot;[A-Z]*' | sed 's/.*;//')"
-echo "onboardingStep=$(grep -o 'name="miouk:mobile:onboarding">[^<]*' $P/CapacitorStorage.xml 2>/dev/null | grep -o '&quot;step&quot;:&quot;[a-z0-9]*' | sed 's/.*;//')"
-echo "coursesBytes=$(grep -o 'name="miouk:u:[0-9]*:courses">[^<]*' $P/CapacitorStorage.xml 2>/dev/null | wc -c)"
-echo "prefsBytes=$(grep -o 'name="miouk:global:prefs">[^<]*' $P/CapacitorStorage.xml 2>/dev/null | wc -c)"
-echo "watchOn=$(grep -o 'name="plan">[^<]*' $P/miouk_watch.xml 2>/dev/null | grep -c '&quot;enabled&quot;:true')"
-echo "inFlight=$(grep -c '"at"' files/miouk_inflight.json 2>/dev/null)"
-echo "cookies=$(grep -o 'name="[a-z]*">[0-9]*' $P/miouk_cookie_stats.xml 2>/dev/null | sed 's/name="//; s/">/=/' | tr '\n' ' ')"
-echo "events=$(grep -o 'name="events">[^<]*' $P/miouk_diag.xml 2>/dev/null | grep -o '&quot;e&quot;:&quot;[A-Za-z0-9_:.>+-]*' | sed 's/.*;//' | tr '\\n' ' ')"
+echo "coreSession=$(grep -o 'name="memotic:global:session">[^<]*' $P/CapacitorStorage.xml 2>/dev/null | grep -o 'state&quot;:&quot;[A-Z]*' | sed 's/.*;//')"
+echo "onboardingStep=$(grep -o 'name="memotic:mobile:onboarding">[^<]*' $P/CapacitorStorage.xml 2>/dev/null | grep -o '&quot;step&quot;:&quot;[a-z0-9]*' | sed 's/.*;//')"
+echo "coursesBytes=$(grep -o 'name="memotic:u:[0-9]*:courses">[^<]*' $P/CapacitorStorage.xml 2>/dev/null | wc -c)"
+echo "prefsBytes=$(grep -o 'name="memotic:global:prefs">[^<]*' $P/CapacitorStorage.xml 2>/dev/null | wc -c)"
+echo "watchOn=$(grep -o 'name="plan">[^<]*' $P/memotic_watch.xml 2>/dev/null | grep -c '&quot;enabled&quot;:true')"
+echo "inFlight=$(grep -c '"at"' files/memotic_inflight.json 2>/dev/null)"
+echo "cookies=$(grep -o 'name="[a-z]*">[0-9]*' $P/memotic_cookie_stats.xml 2>/dev/null | sed 's/name="//; s/">/=/' | tr '\n' ' ')"
+echo "events=$(grep -o 'name="events">[^<]*' $P/memotic_diag.xml 2>/dev/null | grep -o '&quot;e&quot;:&quot;[A-Za-z0-9_:.>+-]*' | sed 's/.*;//' | tr '\\n' ' ')"
 `;
 
 function probe() {
@@ -143,11 +143,11 @@ const MOMENTS = {
   /** Somewhere while it sits there. */
   idle: async () => between(200, 20000),
   /** Mid-sync, like pull-to-refresh. */
-  sync: async () => ((await inApp('window.__mioukDevSync ? (window.__mioukDevSync(), "sync") : "no hook"')), between(200, 4000)),
+  sync: async () => ((await inApp('window.__memoticDevSync ? (window.__memoticDevSync(), "sync") : "no hook"')), between(200, 4000)),
   /** Mid-vault-write: the same session written again and again. */
-  vault: async () => ((await inApp('window.Capacitor.Plugins.MioukSession.devVaultChurn({ ms: 5000 }), "churn"')), between(200, 3000)),
+  vault: async () => ((await inApp('window.Capacitor.Plugins.MemoticSession.devVaultChurn({ ms: 5000 }), "churn"')), between(200, 3000)),
   /** Mid-background-check ("Jalankan cek sekarang"). */
-  worker: async () => ((await inApp('window.Capacitor.Plugins.MioukSession.watchRunNow(), "worker"')), between(200, 3000)),
+  worker: async () => ((await inApp('window.Capacitor.Plugins.MemoticSession.watchRunNow(), "worker"')), between(200, 3000)),
 };
 
 async function loop(rounds) {
@@ -173,7 +173,7 @@ async function loop(rounds) {
     await sleep(wait);
     // Is the request service's notification on screen right now (it should not be, for a short request)?
     // Posted notifications only (not the channel list): a record of ours on the request service's channel.
-    if (/NotificationRecord\([^\n]*pkg=dev\.ikrar\.miouk[^\n]*\n(?:[^\n]*\n){0,12}?[^\n]*channel=miouk_updating/.test(adb(['shell', 'dumpsys', 'notification', '--noredact']))) shown++;
+    if (/NotificationRecord\([^\n]*pkg=dev\.ikrar\.memotic[^\n]*\n(?:[^\n]*\n){0,12}?[^\n]*channel=memotic_updating/.test(adb(['shell', 'dumpsys', 'notification', '--noredact']))) shown++;
     // Force-stop only with nothing in flight; otherwise this round swipes.
     const flying = !['0', ''].includes(probe().inFlight);
     if (flying) cut++;
@@ -192,7 +192,7 @@ async function loop(rounds) {
     if (problems.length && after.vault !== 'connected') break;
   }
   const last = probe();
-  console.log(`\n${cut} putaran digeser saat request sedang berjalan; notifikasi Miouk terpasang ${shown} kali`);
+  console.log(`\n${cut} putaran digeser saat request sedang berjalan; notifikasi Memotic terpasang ${shown} kali`);
   console.log(`Set-Cookie MoodleSession: ${last.cookies || 'belum tercatat'}`);
   console.log(failures.length ? `\ntest-restart: GAGAL di putaran ${failures.join(', ')} (ulangi dengan --seed=${firstSeed}).` : `\ntest-restart: ${rounds} putaran, sesi dan data utuh di setiap putaran.`);
   return failures.length === 0;
@@ -209,7 +209,7 @@ async function neosia(rounds) {
     await end(how);
     launch();
     await sleep(5000);
-    await inApp("window.__neo = 'pending', window.Capacitor.Plugins.MioukNeosia.open({ page: 'home', close: 'Tutup' }).then((r) => (window.__neo = r.result)), 'opened'");
+    await inApp("window.__neo = 'pending', window.Capacitor.Plugins.MemoticNeosia.open({ page: 'home', close: 'Tutup' }).then((r) => (window.__neo = r.result)), 'opened'");
     await sleep(9000);
     const path = await inApp('location.pathname', 'neosia.unhas.ac.id');
     const result = await inApp('String(window.__neo)');
@@ -228,7 +228,7 @@ const STEPS = {
   now: { ask: null, expect: () => [] },
   login: { ask: 'Masuk SOMAS di aplikasi (onboarding sampai layar memuat selesai).', expect: (a) => [['vault', 'connected'], ['onboardingNotBack', !['splash', 'intro1', 'intro2', 'intro3', 'signin', ''].includes(a.onboardingStep)]] },
   courses: { ask: 'Pilih mata kuliah dan tekan Lanjut.', expect: () => [['vault', 'connected']] },
-  done: { ask: 'Selesaikan onboarding dan tekan "Buka Miouk".', expect: () => [['vault', 'connected'], ['onboardingStep', 'finished']] },
+  done: { ask: 'Selesaikan onboarding dan tekan "Buka Memotic".', expect: () => [['vault', 'connected'], ['onboardingStep', 'finished']] },
 };
 
 async function step(name, rl) {

@@ -10,20 +10,20 @@
 // are still off, and they are used the moment the user allows them.
 
 import { registerPlugin } from '@capacitor/core';
-import { resolveLocale } from '@miouk/core/i18n';
-import { mobileWords } from '@miouk/core/i18n/mobile';
-import { channelPlan, DEFAULT_NOTIFY_SOUND, isNotifySound, type ChannelPlan, type NotifySound } from '@miouk/core/notify/channels';
-import { readPrefs } from '@miouk/core/prefs';
-import type { KeyValueStore } from '@miouk/core/types';
+import { resolveLocale } from '@memotic/core/i18n';
+import { mobileWords } from '@memotic/core/i18n/mobile';
+import { channelPlan, DEFAULT_NOTIFY_SOUND, isNotifySound, type ChannelPlan, type NotifySound } from '@memotic/core/notify/channels';
+import { readPrefs } from '@memotic/core/prefs';
+import type { KeyValueStore } from '@memotic/core/types';
 
 export const NOTIFY_SOUND_KEY = 'mobile:notifySound';
 
-interface MioukNotifyPlugin {
+interface MemoticNotifyPlugin {
   /** Brings the phone's channels to the plan (core ChannelPlan as JSON). Asks the user nothing. */
   applyChannels(options: { plan: string }): Promise<{ created: string[]; removed: string[]; channels: string[] }>;
 }
 
-export const MioukNotify = registerPlugin<MioukNotifyPlugin>('MioukNotify', {
+export const MemoticNotify = registerPlugin<MemoticNotifyPlugin>('MemoticNotify', {
   // pnpm mobile:web and Vitest: there are no channels in a browser.
   web: () => ({ applyChannels: async () => ({ created: [], removed: [], channels: [] }) }),
   // iOS has no notification channels: each notification carries its own sound.
@@ -51,7 +51,7 @@ export async function readChannelPlan(store: KeyValueStore): Promise<ChannelPlan
  */
 export async function applyNotifyChannels(store: KeyValueStore): Promise<ChannelPlan> {
   const plan = await readChannelPlan(store);
-  await MioukNotify.applyChannels({ plan: JSON.stringify(plan) }).catch(() => undefined);
+  await MemoticNotify.applyChannels({ plan: JSON.stringify(plan) }).catch(() => undefined);
   return plan;
 }
 
@@ -64,5 +64,5 @@ export async function changeNotifySound(store: KeyValueStore, sound: NotifySound
 /** The file Pengaturan plays as a preview (the same bytes as the channel's sound), or null when there is nothing to play. */
 export function previewFile(sound: NotifySound): string | null {
   const n = /^sound([1-4])$/.exec(sound)?.[1];
-  return n ? `sounds/miouk_notif_${n}.mp3` : null;
+  return n ? `sounds/memotic_notif_${n}.mp3` : null;
 }

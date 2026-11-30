@@ -9,21 +9,21 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { App as CapApp } from '@capacitor/app';
-import { formatAgo } from '@miouk/core/format/time';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { buildTaskItems } from '@miouk/core/dashboard/tasks';
-import { routeHash } from '@miouk/core/dashboard/routes';
-import { ArrowLeftIcon } from '@miouk/ui/dashboard-icons';
-import { useI18n } from '@miouk/ui/i18n';
-import { BellIcon, RefreshIcon } from '@miouk/ui/icons';
-import { IconButton } from '@miouk/ui/mobile/controls';
-import { closeTopSheet } from '@miouk/ui/mobile/sheet-motion';
-import { useToast } from '@miouk/ui/ui/toast';
+import { formatAgo } from '@memotic/core/format/time';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { buildTaskItems } from '@memotic/core/dashboard/tasks';
+import { routeHash } from '@memotic/core/dashboard/routes';
+import { ArrowLeftIcon } from '@memotic/ui/dashboard-icons';
+import { useI18n } from '@memotic/ui/i18n';
+import { BellIcon, RefreshIcon } from '@memotic/ui/icons';
+import { IconButton } from '@memotic/ui/mobile/controls';
+import { closeTopSheet } from '@memotic/ui/mobile/sheet-motion';
+import { useToast } from '@memotic/ui/ui/toast';
 import { back as goBack, current, motionBetween, open, parseScreen, START, tapTab, type NavState, type Screen, type Tab } from './nav';
 import { useEdgeBack } from './edge-back';
 import { opensSignIn, screenForNotification } from './notify-route';
-import { MioukSession } from '../session';
-import { readRemoteConfig } from '@miouk/core/remote/remote-config';
+import { MemoticSession } from '../session';
+import { readRemoteConfig } from '@memotic/core/remote/remote-config';
 import { useMobileData } from './data';
 import { PullToRefresh } from './PullToRefresh';
 import { ScreenHeaderProvider } from './screen-header';
@@ -72,7 +72,7 @@ export interface ShellProps {
   onSignedOut: () => void;
   /** iPhone, "Lihat data terakhir" (read-only.ts): the kept data only, no refresh, one line that stays. */
   readOnly?: boolean;
-  /** Opens the guide's "Memperbarui Miouk" part. */
+  /** Opens the guide's "Memperbarui Memotic" part. */
   onUpdateHelp?: () => void;
   /** Set once by App when a reminder was tapped while the app was closed. */
   initialScreen?: Screen | null;
@@ -110,7 +110,7 @@ export function AppShell(props: ShellProps) {
   const { data, platform } = useMobileData();
   const [nav, setNav] = useState<NavState>(() => (props.initialScreen ? open(START, props.initialScreen) : START));
   const [online, setOnline] = useState(() => navigator.onLine);
-  /** The maintainer paused Miouk (config enabled false): its message, else null. */
+  /** The maintainer paused Memotic (config enabled false): its message, else null. */
   const [paused, setPaused] = useState<string | null>(null);
   const [taskDate, setTaskDate] = useState<string | null>(null);
   const [slotTools, setSlotTools] = useState<HTMLElement | null>(null);
@@ -194,7 +194,7 @@ export function AppShell(props: ShellProps) {
   useEffect(() => platform.notifier.onClick(openNotice), [platform, openNotice]);
   // A background-watching notification tapped (posted natively): its id waits in the worker's store.
   useEffect(() => {
-    const take = () => void MioukSession.watchTakeOpen().then(({ id }) => id && openNotice(id)).catch(() => undefined);
+    const take = () => void MemoticSession.watchTakeOpen().then(({ id }) => id && openNotice(id)).catch(() => undefined);
     take();
     const onVisible = () => document.visibilityState === 'visible' && take();
     document.addEventListener('visibilitychange', onVisible);

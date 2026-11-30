@@ -16,7 +16,7 @@ import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 
 const RILIS = resolve(new URL('../src/data/rilis.json', import.meta.url).pathname);
-const REPO = 'https://github.com/Ikrar06/miouk';
+const REPO = 'https://github.com/Ikrar06/memotic';
 const args = process.argv.slice(2);
 const tag = args.find((a) => !a.startsWith('--'));
 const opsi = (nama) => {
@@ -64,13 +64,13 @@ function sertifikat(path) {
 const lama = JSON.parse(readFileSync(RILIS, 'utf8'));
 const baru = {
   ...lama,
-  android: { ...berkas(apk, `miouk-${versi}-android.apk`), sidikSertifikat: sertifikat(apk), androidMin: lama.android?.androidMin ?? '8.0' },
-  ekstensi: berkas(zip, `miouk-${versi}-ekstensi.zip`),
-  iphone: opsi('ipa') ? { ...berkas(opsi('ipa'), `miouk-${versi}-ios.ipa`), iosMin: lama.iphone?.iosMin ?? '16.4' } : lama.iphone,
+  android: { ...berkas(apk, `memotic-${versi}-android.apk`), sidikSertifikat: sertifikat(apk), androidMin: lama.android?.androidMin ?? '8.0' },
+  ekstensi: berkas(zip, `memotic-${versi}-ekstensi.zip`),
+  iphone: opsi('ipa') ? { ...berkas(opsi('ipa'), `memotic-${versi}-ios.ipa`), iosMin: lama.iphone?.iosMin ?? '16.4' } : lama.iphone,
 };
 writeFileSync(RILIS, `${JSON.stringify(baru, null, 2)}\n`);
 console.log(`landing:rilis: ${RILIS} diisi untuk ${tag}.`);
 console.log(`  APK ${baru.android.ukuranByte} byte, SHA-256 ${baru.android.sha256}`);
 console.log(`  zip ${baru.ekstensi.ukuranByte} byte, SHA-256 ${baru.ekstensi.sha256}`);
 if (opsi('ipa')) console.log(`  ipa ${baru.iphone.ukuranByte} byte, SHA-256 ${baru.iphone.sha256}`);
-console.log('Jalankan pnpm --filter @miouk/landing check:rilis, lalu build.');
+console.log('Jalankan pnpm --filter @memotic/landing check:rilis, lalu build.');

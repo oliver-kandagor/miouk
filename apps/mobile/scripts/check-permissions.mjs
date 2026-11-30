@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The release APK asks for exactly the permissions Miouk explains (M8e E2,
+// The release APK asks for exactly the permissions Memotic explains (M8e E2,
 // docs/rilis/justifikasi-izin.md "daftar izin final"): one more, or one
 // missing, fails the release. Read from the built APK, not the manifest
 // source, so permissions merged in from libraries count too.
@@ -7,13 +7,13 @@
 import { execFileSync } from 'node:child_process';
 
 export const PERMISSIONS = {
-  'android.permission.INTERNET': 'reading SOMAS and Miouk\'s public data repository',
+  'android.permission.INTERNET': 'reading SOMAS and Memotic\'s public data repository',
   'android.permission.ACCESS_NETWORK_STATE': 'watching waits for a connection (WorkManager)',
   'android.permission.USE_BIOMETRIC': 'the optional app lock',
   'android.permission.POST_NOTIFICATIONS': 'reminders and new updates',
   'android.permission.RECEIVE_BOOT_COMPLETED': 'reminders and checks rescheduled after a restart (WorkManager, local-notifications)',
   'android.permission.WAKE_LOCK': "WorkManager's own, while one job runs",
-  'com.kanda.miouk.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION': "AndroidX's internal permission for unexported receivers",
+  'com.kanda.memotic.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION': "AndroidX's internal permission for unexported receivers",
 };
 
 const apk = process.argv[2];

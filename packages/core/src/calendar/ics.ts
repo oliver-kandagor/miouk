@@ -1,6 +1,6 @@
 // ICS output for the public subscription feeds (docs/KALENDER-AKADEMIK.md,
 // "Aturan ICS"). Pure. Only public academic dates; never personal data.
-// - UID `{id}@miouk`, stable across revisions; SEQUENCE = revisi and
+// - UID `{id}@memotic`, stable across revisions; SEQUENCE = revisi and
 //   LAST-MODIFIED = diperbarui, so a re-import updates instead of duplicating
 // - all-day events, exclusive DTEND (the data keeps inclusive ends)
 // - CATEGORIES, URL and DESCRIPTION name the source and the decree number
@@ -9,7 +9,7 @@
 import { addDays, toBasic } from './dates.ts';
 import type { CalendarFile, Kategori, Kegiatan, Libur } from './schema.ts';
 
-export const ICS_PRODID = '-//Miouk//OUK Academic Calendar (unofficial)//ID';
+export const ICS_PRODID = '-//Memotic//OUK Academic Calendar (unofficial)//ID';
 
 /** RFC 5545 TEXT escaping. */
 export function escapeText(value: string): string {
@@ -66,7 +66,7 @@ export function eventLines(e: FeedEvent, fallback: CalendarFile): string[] {
   ].join('\n');
   return [
     'BEGIN:VEVENT',
-    `UID:${e.id}@miouk`,
+    `UID:${e.id}@memotic`,
     `DTSTAMP:${stamp(file.diperbarui)}`,
     `LAST-MODIFIED:${stamp(file.diperbarui)}`,
     `SEQUENCE:${file.revisi}`,
@@ -127,18 +127,18 @@ export type FeedId = 'inti-s1' | 'wisuda' | 'libur-nasional';
 
 export const FEEDS: Record<FeedId, FeedOptions & { file: string }> = {
   'inti-s1': {
-    file: 'miouk-inti-s1.ics',
-    name: 'OUK academic calendar: core courses (Miouk, unofficial)',
-    description: 'KRS, perkuliahan, UTS, UAS, libur semester, nilai, evaluasi, KKN, dan batas administrasi untuk mahasiswa S1. Disusun Miouk dari kalender akademik resmi. Tidak resmi; rujuk dokumen resmi.',
+    file: 'memotic-inti-s1.ics',
+    name: 'OUK academic calendar: core courses (Memotic, unofficial)',
+    description: 'KRS, perkuliahan, UTS, UAS, libur semester, nilai, evaluasi, KKN, dan batas administrasi untuk mahasiswa S1. Disusun Memotic dari kalender akademik resmi. Tidak resmi; rujuk dokumen resmi.',
   },
   wisuda: {
-    file: 'miouk-wisuda.ics',
-    name: 'OUK graduation (Miouk, unofficial)',
+    file: 'memotic-wisuda.ics',
+    name: 'OUK graduation (Memotic, unofficial)',
     description: 'Periode wisuda dari kalender akademik resmi. Tidak resmi; rujuk dokumen resmi.',
   },
   'libur-nasional': {
-    file: 'miouk-libur-nasional.ics',
-    name: 'National holidays in the OUK academic calendar (Miouk, unofficial)',
+    file: 'memotic-libur-nasional.ics',
+    name: 'National holidays in the OUK academic calendar (Memotic, unofficial)',
     description: 'Hari libur nasional dan cuti bersama sebagaimana tercantum di PDF kalender akademik. Tidak resmi; rujuk dokumen resmi.',
   },
 };

@@ -1,17 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createScheduler } from '@miouk/core/net/scheduler';
-import { remoteConfigSchema } from '@miouk/core/remote/remote-config';
-import { DEFAULT_SOURCES, parseSources, sourcesFrom } from '@miouk/core/remote/sources';
-import { SIPAKAMASE_ORIGIN } from '@miouk/core/sipakamase/allowlist';
-import { CONNECTION_KEY, OFF, transition, type Connection } from '@miouk/core/sipakamase/connection';
-import { afterAuto, KEEP_ORDER, KEEPER, planKeeper, planRefresh, START } from '@miouk/core/sipakamase/keeper';
-import { disableSipakamase, enableSipakamase, readSipakamaseModule, reconcileSipakamase, READER_MATCHES, SIPAKAMASE_MODULE_KEY, type ModuleDeps, type ReaderScript } from '@miouk/core/sipakamase/module';
-import { keep, passive, refresh, type SipakamaseDeps } from '@miouk/core/sipakamase/run';
-import { readPage } from '@miouk/core/sipakamase/reader';
-import { parsePassive, PASSIVE_MESSAGE_TYPE } from '@miouk/core/sipakamase/schema';
-import { activities, applyFragment, EMPTY_DATA, FRAGMENT_PATH, hasPending, SIPAKAMASE_DATA_KEY, type SipakamaseData } from '@miouk/core/sipakamase/store';
-import type { RemoteConfig } from '@miouk/core/types';
+import { createScheduler } from '@memotic/core/net/scheduler';
+import { remoteConfigSchema } from '@memotic/core/remote/remote-config';
+import { DEFAULT_SOURCES, parseSources, sourcesFrom } from '@memotic/core/remote/sources';
+import { SIPAKAMASE_ORIGIN } from '@memotic/core/sipakamase/allowlist';
+import { CONNECTION_KEY, OFF, transition, type Connection } from '@memotic/core/sipakamase/connection';
+import { afterAuto, KEEP_ORDER, KEEPER, planKeeper, planRefresh, START } from '@memotic/core/sipakamase/keeper';
+import { disableSipakamase, enableSipakamase, readSipakamaseModule, reconcileSipakamase, READER_MATCHES, SIPAKAMASE_MODULE_KEY, type ModuleDeps, type ReaderScript } from '@memotic/core/sipakamase/module';
+import { keep, passive, refresh, type SipakamaseDeps } from '@memotic/core/sipakamase/run';
+import { readPage } from '@memotic/core/sipakamase/reader';
+import { parsePassive, PASSIVE_MESSAGE_TYPE } from '@memotic/core/sipakamase/schema';
+import { activities, applyFragment, EMPTY_DATA, FRAGMENT_PATH, hasPending, SIPAKAMASE_DATA_KEY, type SipakamaseData } from '@memotic/core/sipakamase/store';
+import type { RemoteConfig } from '@memotic/core/types';
 import { fakeFetch, fixedClock, memoryStore } from './helpers';
 
 const fx = (name: string) => readFileSync(new URL(`../fixtures/synthetic/sipakamase/${name}.html`, import.meta.url), 'utf8');
@@ -324,7 +324,7 @@ describe('the reader on a page', () => {
 
 describe('the phone worker and the app share one keeper', () => {
   it('folds the worker reads into the count and the interval, once each', async () => {
-    const { foldWorker, ownReadsToday } = await import('@miouk/core/sipakamase/keeper');
+    const { foldWorker, ownReadsToday } = await import('@memotic/core/sipakamase/keeper');
     const mine = { ...START, autoDate: 'd', autoCount: 2, lastAutoAt: 100 };
     const once = foldWorker(mine, { lastAt: 500, date: 'd', count: 3, loginAt: 0 }, 'd');
     expect(once).toMatchObject({ autoCount: 5, workerCounted: 3, lastAutoAt: 500 });

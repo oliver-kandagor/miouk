@@ -7,8 +7,8 @@
 // the line stays and every number goes.
 
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { yAxisRange } from '@miouk/core/grades/axis';
-import { columns, labelPlacements, tooltipPosition } from '@miouk/core/grades/chart-layout';
+import { yAxisRange } from '@memotic/core/grades/axis';
+import { columns, labelPlacements, tooltipPosition } from '@memotic/core/grades/chart-layout';
 
 export interface GpaPoint {
   label: string;

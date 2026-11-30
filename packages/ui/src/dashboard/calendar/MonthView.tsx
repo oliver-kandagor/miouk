@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useI18n } from '../../i18n';
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import { addDays } from '@miouk/core/calendar/dates';
-import { eventsOnDay, type CalEvent } from '@miouk/core/calendar/groups';
-import { monthGrid } from '@miouk/core/calendar/month';
-import { layoutWeek, periodAt, type WeekBar } from '@miouk/core/calendar/week-layout';
-import { gridRowHeight, lanesForRow } from '@miouk/core/calendar/row-height';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import { addDays } from '@memotic/core/calendar/dates';
+import { eventsOnDay, type CalEvent } from '@memotic/core/calendar/groups';
+import { monthGrid } from '@memotic/core/calendar/month';
+import { layoutWeek, periodAt, type WeekBar } from '@memotic/core/calendar/week-layout';
+import { gridRowHeight, lanesForRow } from '@memotic/core/calendar/row-height';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 
 /**
  * One month as one grid with 1 px lines (radius only on the outer corners).

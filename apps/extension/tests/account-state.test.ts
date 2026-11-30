@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mayCheckWhilePending, newPending, resolveCheck } from '@miouk/core/account/pending';
+import { mayCheckWhilePending, newPending, resolveCheck } from '@memotic/core/account/pending';
 import {
   accountStatus,
   decideOnboardingMode,
@@ -9,10 +9,10 @@ import {
   type AccountStatus,
   type OnboardingModeInput,
   type SetupStatus,
-} from '@miouk/core/account/state';
-import { hasCourseChanges, mergeDraft, toggleDraft } from '@miouk/core/onboarding/course-draft';
-import { ONBOARDING_STEPS, visibleSteps } from '@miouk/core/onboarding/flow';
-import type { CourseRecord } from '@miouk/core/types';
+} from '@memotic/core/account/state';
+import { hasCourseChanges, mergeDraft, toggleDraft } from '@memotic/core/onboarding/course-draft';
+import { ONBOARDING_STEPS, visibleSteps } from '@memotic/core/onboarding/flow';
+import type { CourseRecord } from '@memotic/core/types';
 
 const NOW = 1_794_000_000;
 const pending = newPending(2, NOW);

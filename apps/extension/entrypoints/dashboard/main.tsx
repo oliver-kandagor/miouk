@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { browser } from 'wxt/browser';
 import { DashboardApp } from '@/components/dashboard/App';
 import { createBrowserStore } from '@/src/platform/store';
-import { readPrefs } from '@miouk/core/prefs';
+import { readPrefs } from '@memotic/core/prefs';
 import { installInputModality } from '@/lib/ui/input-modality';
 import { applyTheme } from '@/lib/ui/theme';
 import '@/assets/tailwind.css';

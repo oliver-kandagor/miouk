@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { ATTENDANCE_GOAL, bucketShare, buildAttendanceCards, classifyAssessment, countPercent } from '@miouk/core/attendance/cards';
-import type { RecapRow } from '@miouk/core/presensi/types';
-import type { Task } from '@miouk/core/types';
+import { ATTENDANCE_GOAL, bucketShare, buildAttendanceCards, classifyAssessment, countPercent } from '@memotic/core/attendance/cards';
+import type { RecapRow } from '@memotic/core/presensi/types';
+import type { Task } from '@memotic/core/types';
 
 const NOW = 1_800_000_000;
 

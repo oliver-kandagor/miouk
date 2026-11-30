@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import type { AlarmScheduler } from '@miouk/core/platform';
+import type { AlarmScheduler } from '@memotic/core/platform';
 
 /** chrome.alarms. Chrome fires an alarm no sooner than 30 seconds from now. */
 export function createAlarmScheduler(): AlarmScheduler {

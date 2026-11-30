@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { sikolaUrl } from '@miouk/core/links';
+import { sikolaUrl } from '@memotic/core/links';
 import ReactDOM from 'react-dom/client';
 import { browser } from 'wxt/browser';
 import { AccountMismatch } from '@/components/onboarding/AccountMismatch';
@@ -13,29 +13,29 @@ import { ConnectText, SceneConnect } from '@/components/onboarding/journey-conne
 import { CoursesText, SceneCourses } from '@/components/onboarding/journey-courses';
 import { DoneText, doneTasks, SceneDone } from '@/components/onboarding/journey-done';
 import { ScenePreparing } from '@/components/onboarding/journey-preparing';
-import { ONBOARDING_STAGES_KEY, type OnboardingStages } from '@miouk/core/onboarding/stages';
-import { ACCOUNT_PENDING_KEY, readPending } from '@miouk/core/account/pending';
-import { accountStatus, decideOnboardingMode, resumeStep, SETUP_PROGRESS_KEY, setupStatus, type OnboardingMode } from '@miouk/core/account/state';
+import { ONBOARDING_STAGES_KEY, type OnboardingStages } from '@memotic/core/onboarding/stages';
+import { ACCOUNT_PENDING_KEY, readPending } from '@memotic/core/account/pending';
+import { accountStatus, decideOnboardingMode, resumeStep, SETUP_PROGRESS_KEY, setupStatus, type OnboardingMode } from '@memotic/core/account/state';
 import { createBrowserStore } from '@/src/platform/store';
-import { isCourseActive } from '@miouk/core/courses/active-score';
-import { systemClock } from '@miouk/core/clock';
-import { I18nProvider, useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { messagesFor, resolveLocale, type Messages } from '@miouk/core/i18n';
-import { readPrefs } from '@miouk/core/prefs';
+import { isCourseActive } from '@memotic/core/courses/active-score';
+import { systemClock } from '@memotic/core/clock';
+import { I18nProvider, useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { messagesFor, resolveLocale, type Messages } from '@memotic/core/i18n';
+import { readPrefs } from '@memotic/core/prefs';
 import type { Message } from '@/lib/messages';
-import { readSession } from '@miouk/core/moodle/session';
-import { BUDGET_KEY, restKind } from '@miouk/core/moodle/budget';
-import type { BudgetState } from '@miouk/core/types';
+import { readSession } from '@memotic/core/moodle/session';
+import { BUDGET_KEY, restKind } from '@memotic/core/moodle/budget';
+import type { BudgetState } from '@memotic/core/types';
 import type { SetupRest } from '@/components/onboarding/journey-connect';
-import { isValidSesskey } from '@miouk/core/sesskey';
-import { CURRENT_USER_KEY, currentUser, NOTICE_KEY, NOTICE_VERSION, readUser, writeUserIfCurrent } from '@miouk/core/storage';
-import { hasCourseChanges, mergeDraft, toggleDraft } from '@miouk/core/onboarding/course-draft';
-import { nextStep, ONBOARDING_STEPS, progressOf, visibleSteps, type M2StepId } from '@miouk/core/onboarding/flow';
-import { pendingWhatsNew, WHATS_NEW, type WhatsNewEntry } from '@miouk/core/onboarding/whats-new';
-import { loadPopupInput } from '@miouk/core/view/load';
-import { buildPopupView, type PopupView } from '@miouk/core/view/popup-view';
-import type { CourseId, CourseRecord, SyncOutcome } from '@miouk/core/types';
+import { isValidSesskey } from '@memotic/core/sesskey';
+import { CURRENT_USER_KEY, currentUser, NOTICE_KEY, NOTICE_VERSION, readUser, writeUserIfCurrent } from '@memotic/core/storage';
+import { hasCourseChanges, mergeDraft, toggleDraft } from '@memotic/core/onboarding/course-draft';
+import { nextStep, ONBOARDING_STEPS, progressOf, visibleSteps, type M2StepId } from '@memotic/core/onboarding/flow';
+import { pendingWhatsNew, WHATS_NEW, type WhatsNewEntry } from '@memotic/core/onboarding/whats-new';
+import { loadPopupInput } from '@memotic/core/view/load';
+import { buildPopupView, type PopupView } from '@memotic/core/view/popup-view';
+import type { CourseId, CourseRecord, SyncOutcome } from '@memotic/core/types';
 import '@/assets/tailwind.css';
 import { installInputModality } from '@/lib/ui/input-modality';
 import { applyTheme } from '@/lib/ui/theme';
@@ -57,7 +57,7 @@ const session = createBrowserStore(browser.storage.session);
 type Screen = M2StepId | 'whats-new' | 'mismatch' | 'saved' | 'no-changes';
 /** How long the lit wire stays on screen before the course step. */
 const CONNECTED_PAUSE_MS = 900;
-/** "Tersambung" shows this long before "Menyiapkan Miouk". */
+/** "Tersambung" shows this long before "Menyiapkan Memotic". */
 const CONNECTED_SHOWN_MS = 600;
 /** "Tidak ada perubahan" stays this long before the tab closes. */
 const NO_CHANGES_MS = 1100;
@@ -260,7 +260,7 @@ function App() {
     return () => browser.storage.onChanged.removeListener(onChange);
   }, [screen, tryConnect]);
 
-  // "Menyiapkan Miouk": the setup sync's stages as the background stores them, and what they found.
+  // "Menyiapkan Memotic": the setup sync's stages as the background stores them, and what they found.
   useEffect(() => {
     if (screen !== 'connect') return;
     const onChange = (changes: Record<string, { newValue?: unknown }>, area: string) => {
@@ -290,7 +290,7 @@ function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [screen]);
 
-  // "Tersambung" stays on screen 600 ms before "Menyiapkan Miouk" (the sync goes on meanwhile).
+  // "Tersambung" stays on screen 600 ms before "Menyiapkan Memotic" (the sync goes on meanwhile).
   // The new step's title takes the focus in the journey frame, once the old step has left.
   const [preparing, setPreparing] = useState(false);
   useEffect(() => {

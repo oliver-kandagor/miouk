@@ -3,10 +3,10 @@
 // Personal-looking values are invented and built at runtime so the
 // repository leak scan does not flag this file.
 import { describe, expect, it } from 'vitest';
-import { sanitizeAttendanceHtml, signedInNames, SYNTHETIC_ACCOUNT_MARKER } from '@miouk/core/sanitize/html';
-import { sanitizeJson } from '@miouk/core/sanitize/json';
-import { leakReport } from '@miouk/core/sanitize/leaks';
-import { findLeaks, plausibleNik, plausibleNip, ruleApplies, LEAK_RULES } from '@miouk/core/sanitize/leak-rules.mjs';
+import { sanitizeAttendanceHtml, signedInNames, SYNTHETIC_ACCOUNT_MARKER } from '@memotic/core/sanitize/html';
+import { sanitizeJson } from '@memotic/core/sanitize/json';
+import { leakReport } from '@memotic/core/sanitize/leaks';
+import { findLeaks, plausibleNik, plausibleNip, ruleApplies, LEAK_RULES } from '@memotic/core/sanitize/leak-rules.mjs';
 
 const ORIGIN = 'https://somas.ouk.ac.ke';
 const run = (value: unknown) => sanitizeJson(value, { timeShiftSeconds: 100, origin: ORIGIN }) as never;

@@ -21,9 +21,9 @@ export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   // Workspace (M8a): shared logic comes from packages/core as source. Build
   // output stays in .output/ at the repository root, zips keep their names.
-  alias: { '@miouk/core': fileURLToPath(new URL('../../packages/core/src', import.meta.url)), '@miouk/ui': fileURLToPath(new URL('../../packages/ui/src', import.meta.url)) },
+  alias: { '@memotic/core': fileURLToPath(new URL('../../packages/core/src', import.meta.url)), '@memotic/ui': fileURLToPath(new URL('../../packages/ui/src', import.meta.url)) },
   outDir: '../../.output',
-  zip: { name: 'miouk' },
+  zip: { name: 'memotic' },
   vite: () => ({
     plugins: [tailwindcss(), stripLocalPaths()],
   }),
@@ -44,10 +44,10 @@ export default defineConfig({
     // name and role only; the campus name stays in the description.
     default_locale: 'en',
     name: '__MSG_extName__',
-    short_name: 'Miouk',
+    short_name: 'Memotic',
     description: '__MSG_extDescription__',
     icons: ICONS,
-    action: { default_icon: ICONS, default_title: 'Miouk' },
+    action: { default_icon: ICONS, default_title: 'Memotic' },
     permissions: ['storage', 'alarms', 'notifications', 'idle'],
     host_permissions: ['https://somas.ouk.ac.ke/*'],
     // NEOSIA module (M7) and Sipakamase module (1.1.0): each asked for in its

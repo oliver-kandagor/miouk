@@ -55,7 +55,7 @@ if (size > MAX_BYTES) problems.push(`ukuran ${size} byte di atas ${MAX_BYTES}`);
 const hosts = [...new Set([...[...text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]), ...[...text.matchAll(/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.unhas\.ac\.id/gi)].map((m) => m[0])])];
 const strange = hosts.filter((h) => h !== 'api.neosia.unhas.ac.id');
 if (strange.length) problems.push(`host lain: ${strange.join(', ')}`);
-if (!dev && text.includes('miouk:observe:v1')) problems.push('daftar observasi dev ikut ke build ini');
+if (!dev && text.includes('memotic:observe:v1')) problems.push('daftar observasi dev ikut ke build ini');
 
 if (problems.length) {
   console.error(`check-neosia-main: ${file}\n${problems.map((p) => `- ${p}`).join('\n')}`);

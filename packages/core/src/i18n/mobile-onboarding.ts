@@ -16,7 +16,7 @@ const id = {
   back: 'Kembali',
   pageOf: (i: number, n: number) => `Halaman ${i} dari ${n}`,
   stepOf: (i: number, n: number) => `Langkah ${i} dari ${n}`,
-  splash: { name: 'Miouk', tagline: 'Pendamping akademik mahasiswa OUK' },
+  splash: { name: 'Memotic', tagline: 'Pendamping akademik mahasiswa OUK' },
   intro1: {
     // \u00A0: the last two words stay together where text-wrap: balance is missing (WebView 111 to 113).
     title: 'Semua tenggat, satu\u00A0tempat',
@@ -49,7 +49,7 @@ const id = {
   },
   signin: {
     title: 'Masuk ke SOMAS',
-    body: 'Kamu masuk di halaman asli. Miouk tidak melihat password-mu.',
+    body: 'Kamu masuk di halaman asli. Memotic tidak melihat password-mu.',
     address: 'somas.ouk.ac.ke',
     open: 'Masuk',
     why: 'Kenapa aman?',
@@ -60,7 +60,7 @@ const id = {
     privacyLink: 'Baca kebijakan privasi',
   },
   preparing: {
-    title: 'Menyiapkan Miouk',
+    title: 'Menyiapkan Memotic',
     stages: { tasks: 'Mengambil tugas', courses: 'Mengenali mata kuliah', calendar: 'Menyiapkan kalender', attendance: 'Mengambil presensi' },
     chips: { tasks: (n: number) => `${n} tugas`, courses: (n: number) => `${n} mata kuliah`, calendar: 'kalender siap', attendance: 'presensi siap' },
     failedTitle: 'Belum berhasil mengambil data.',
@@ -88,7 +88,7 @@ const id = {
     /** The banner's time for the earliest chosen stage. */
     inTime: (stage: string) => `${stage} lagi`,
     watchTitle: 'Pantau tugas baru',
-    watchBody: 'Miouk mengecek SOMAS berkala di latar belakang.',
+    watchBody: 'Memotic mengecek SOMAS berkala di latar belakang.',
     detail: 'Detail',
     allow: 'Izinkan pengingat',
     later: 'Nanti saja',
@@ -98,7 +98,7 @@ const id = {
     tasks: (n: number) => `${n} tugas`,
     next: (when: string) => `terdekat ${when}`,
     empty: 'Belum ada tugas',
-    open: 'Buka Miouk',
+    open: 'Buka Memotic',
   },
   switchAccount: {
     title: 'Akun berbeda',
@@ -107,8 +107,8 @@ const id = {
     cancel: 'Batal',
   },
   sheets: {
-    why: ['Kamu masuk di halaman SOMAS asli. Miouk tidak pernah melihat password-mu.', 'Sesi SOMAS disimpan terenkripsi di HP ini.', 'Tanpa server Miouk, iklan, atau pelacakan.'],
-    watch: 'Miouk mengecek SOMAS di latar belakang dan memberi tahu kalau ada tugas baru. Sesi SOMAS ikut tetap aktif. Matikan kapan saja di Pengaturan.',
+    why: ['Kamu masuk di halaman SOMAS asli. Memotic tidak pernah melihat password-mu.', 'Sesi SOMAS disimpan terenkripsi di HP ini.', 'Tanpa server Memotic, iklan, atau pelacakan.'],
+    watch: 'Memotic mengecek SOMAS di latar belakang dan memberi tahu kalau ada tugas baru. Sesi SOMAS ikut tetap aktif. Matikan kapan saja di Pengaturan.',
   },
   unofficial: 'Tidak resmi dan tidak berafiliasi dengan Open University of Kenya.',
 };
@@ -121,7 +121,7 @@ const en: Words = {
   back: 'Back',
   pageOf: (i, n) => `Page ${i} of ${n}`,
   stepOf: (i, n) => `Step ${i} of ${n}`,
-  splash: { name: 'Miouk', tagline: 'Academic companion for OUK students' },
+  splash: { name: 'Memotic', tagline: 'Academic companion for OUK students' },
   intro1: {
     title: 'Every deadline, one place',
     body: 'Tasks from all your SOMAS courses.',
@@ -153,7 +153,7 @@ const en: Words = {
   },
   signin: {
     title: 'Sign in to SOMAS',
-    body: 'You sign in on the real page. Miouk never sees it.',
+    body: 'You sign in on the real page. Memotic never sees it.',
     address: 'somas.ouk.ac.ke',
     open: 'Sign in',
     why: 'Why is this safe?',
@@ -164,7 +164,7 @@ const en: Words = {
     privacyLink: 'Read the privacy policy',
   },
   preparing: {
-    title: 'Setting up Miouk',
+    title: 'Setting up Memotic',
     stages: { tasks: 'Getting your tasks', courses: 'Finding your courses', calendar: 'Preparing the calendar', attendance: 'Getting attendance' },
     chips: { tasks: (n) => (n === 1 ? '1 task' : `${n} tasks`), courses: (n) => (n === 1 ? '1 course' : `${n} courses`), calendar: 'calendar ready', attendance: 'attendance ready' },
     failedTitle: "Couldn't get your data.",
@@ -191,7 +191,7 @@ const en: Words = {
     stages: { 1440: '1 day', 180: '3 hours', 60: '1 hour' },
     inTime: (stage) => `in ${stage}`,
     watchTitle: 'Watch for new tasks',
-    watchBody: 'Miouk checks SOMAS regularly in the background.',
+    watchBody: 'Memotic checks SOMAS regularly in the background.',
     detail: 'Details',
     allow: 'Allow reminders',
     later: 'Not now',
@@ -201,7 +201,7 @@ const en: Words = {
     tasks: (n) => (n === 1 ? '1 task' : `${n} tasks`),
     next: (when) => `next due ${when}`,
     empty: 'No tasks yet',
-    open: 'Open Miouk',
+    open: 'Open Memotic',
   },
   switchAccount: {
     title: 'Different account',
@@ -210,8 +210,8 @@ const en: Words = {
     cancel: 'Cancel',
   },
   sheets: {
-    why: ['You sign in on the real SOMAS page. Miouk never sees your password.', 'Your SOMAS session is stored encrypted on this phone.', 'No Miouk server, no ads, no tracking.'],
-    watch: 'Miouk checks SOMAS in the background and tells you about new tasks. This also keeps your SOMAS session active. Turn it off anytime in Settings.',
+    why: ['You sign in on the real SOMAS page. Memotic never sees your password.', 'Your SOMAS session is stored encrypted on this phone.', 'No Memotic server, no ads, no tracking.'],
+    watch: 'Memotic checks SOMAS in the background and tells you about new tasks. This also keeps your SOMAS session active. Turn it off anytime in Settings.',
   },
   unofficial: 'Unofficial. Not affiliated with The Open University of Kenya.',
 };
@@ -225,14 +225,14 @@ function iphone(w: Words, t: { watchTitle: string; watchBody: string; sheet: str
 
 const IPHONE_ID = iphone(id, {
   watchTitle: 'Jaga sesi SOMAS',
-  watchBody: 'Miouk menjaga sesi SOMAS saat iPhone memberi waktu.',
-  sheet: 'Saat iPhone memberi Miouk waktu di latar belakang, Miouk mengecek sesi SOMAS supaya tidak cepat habis. iPhone yang menentukan kapan, jadi tidak dijamin. Tugas baru terlihat saat kamu membuka Miouk. Matikan kapan saja di Pengaturan.',
+  watchBody: 'Memotic menjaga sesi SOMAS saat iPhone memberi waktu.',
+  sheet: 'Saat iPhone memberi Memotic waktu di latar belakang, Memotic mengecek sesi SOMAS supaya tidak cepat habis. iPhone yang menentukan kapan, jadi tidak dijamin. Tugas baru terlihat saat kamu membuka Memotic. Matikan kapan saja di Pengaturan.',
 });
 
 const IPHONE_EN = iphone(en, {
   watchTitle: 'Keep the SOMAS session',
-  watchBody: 'Miouk keeps your session when the iPhone allows.',
-  sheet: 'When the iPhone gives Miouk time in the background, Miouk checks the SOMAS session so it does not end early. The iPhone decides when, so it is not promised. New tasks show when you open Miouk. Turn it off anytime in Settings.',
+  watchBody: 'Memotic keeps your session when the iPhone allows.',
+  sheet: 'When the iPhone gives Memotic time in the background, Memotic checks the SOMAS session so it does not end early. The iPhone decides when, so it is not promised. New tasks show when you open Memotic. Turn it off anytime in Settings.',
 });
 
 export const onboardingWords = (locale: Locale): OnboardingWords =>

@@ -63,7 +63,7 @@ const rangeRefine = <T extends { mulai: string; selesai: string | null; ujung_te
 
 export const kegiatanSchema = z
   .object({
-    /** Stable across revisions; the ICS UID is `{id}@miouk`. Never derived from the Unhas UID. */
+    /** Stable across revisions; the ICS UID is `{id}@memotic`. Never derived from the Unhas UID. */
     id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     semester: z.enum(SEMESTER).nullable(),
     kategori: z.enum(KATEGORI),

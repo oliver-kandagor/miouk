@@ -99,8 +99,8 @@ export function useSecureScreen(active: boolean): void {
     let release: (() => void) | null = null;
     let cancelled = false;
     // Loaded lazily, so the plain test of secureHolder needs no Capacitor.
-    void import('../session').then(({ MioukSession }) => {
-      shared ??= secureHolder(MioukSession);
+    void import('../session').then(({ MemoticSession }) => {
+      shared ??= secureHolder(MemoticSession);
       if (!cancelled) release = shared.hold();
     });
     return () => {

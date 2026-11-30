@@ -1,6 +1,6 @@
-// MioukSession, the app's own native plugin (apps/mobile/android, Kotlin).
+// MemoticSession, the app's own native plugin (apps/mobile/android, Kotlin).
 // JavaScript only ever gets statuses and Moodle's JSON: the SOMAS cookie
-// and the sesskey never cross into this side (one of Miouk's hard rules for the phone).
+// and the sesskey never cross into this side (one of Memotic's hard rules for the phone).
 
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
@@ -32,7 +32,7 @@ export interface PageReply {
   networkError?: string;
 }
 
-export interface MioukSessionPlugin {
+export interface MemoticSessionPlugin {
   /** Low-RAM flag, total RAM, CPU cores, WebView version (perf tier; memory only, never stored or sent). */
   deviceInfo(): Promise<{ lowRamDevice?: boolean; totalRamMb?: number; cpuCores?: number; webView?: string }>;
   /** "Batal" on the different-account screen: the new session is thrown away; the state reads expired. */
@@ -64,7 +64,7 @@ export interface MioukSessionPlugin {
   ready(): Promise<void>;
   /** iPhone: when the app's 7-day profile ends (from its own bundle), or null (the simulator, Android). */
   profileExpiry(): Promise<{ at: number | null }>;
-  /** iPhone: the system share sheet for one of Miouk's own guide links (miouk.ikrar.dev only). */
+  /** iPhone: the system share sheet for one of Memotic's own guide links (memotic.ikrar.dev only). */
   share(options: { url: string; text: string }): Promise<{ shared: boolean }>;
   /** iPhone: the phone's text size as a factor (0.85 to 1.3); WKWebView does not follow it on its own. */
   textScale(): Promise<{ scale: number }>;
@@ -93,7 +93,7 @@ export interface MioukSessionPlugin {
   /** The worker's queued answers, each a JSON string, handed over once. */
   watchTake(): Promise<{ answers: string[]; fullSync: boolean }>;
   /** Timings and session ends as JSON strings, the next planned check, the queue length. */
-  /** backgroundRefresh: iOS only, whether Background App Refresh lets Miouk run ("available", "denied", "restricted"). */
+  /** backgroundRefresh: iOS only, whether Background App Refresh lets Memotic run ("available", "denied", "restricted"). */
   watchStatus(): Promise<{ timings: string; sessionEnds: string; plannedAt: number; queued: number; backgroundRefresh?: string }>;
   /** A tapped background notification's id, once. */
   watchTakeOpen(): Promise<{ id: string | null }>;
@@ -103,10 +103,10 @@ export interface MioukSessionPlugin {
   watchSimulate(options: { kind: 'task' | 'due' | 'three' | 'quiet' | 'expired'; prefix: string }): Promise<{ status: string; changes: number; notices: number }>;
 }
 
-const plugin = registerPlugin<MioukSessionPlugin>('MioukSession', {
+const plugin = registerPlugin<MemoticSessionPlugin>('MemoticSession', {
   // pnpm mobile:web and Vitest: a stand-in with fixtures, no request. Left
   // out of the APK's bundle (the phone always has the native plugin).
-  ...(__MIOUK_WEB_FAKE__ ? { web: () => import('./fake/session').then((m) => m.fakeSession()) } : {}),
+  ...(__MEMOTIC_WEB_FAKE__ ? { web: () => import('./fake/session').then((m) => m.fakeSession()) } : {}),
 });
 
 /**
@@ -115,12 +115,12 @@ const plugin = registerPlugin<MioukSessionPlugin>('MioukSession', {
  * Every call goes to the stand-in except deviceInfo, which asks the real
  * phone. Never in a release or the normal debug APK (no web fakes there).
  */
-function measuringSession(): MioukSessionPlugin {
+function measuringSession(): MemoticSessionPlugin {
   const fake = import('./fake/session').then((m) => m.fakeSession());
-  return new Proxy({} as MioukSessionPlugin, {
+  return new Proxy({} as MemoticSessionPlugin, {
     get: (_, name: string) =>
       name === 'then' ? undefined : name === 'deviceInfo' ? () => plugin.deviceInfo() : (...args: unknown[]) => fake.then((f) => (f as unknown as Record<string, (...a: unknown[]) => unknown>)[name]!(...args)),
   });
 }
 
-export const MioukSession: MioukSessionPlugin = __MIOUK_WEB_FAKE__ && Capacitor.isNativePlatform() ? measuringSession() : plugin;
+export const MemoticSession: MemoticSessionPlugin = __MEMOTIC_WEB_FAKE__ && Capacitor.isNativePlatform() ? measuringSession() : plugin;

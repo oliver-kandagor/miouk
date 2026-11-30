@@ -1,12 +1,12 @@
 // Task grades without a tap (owner's exception of 27 Nov 2026 to hard rule 4 and "one page per action", like the
 // attendance recap of 18 Nov): the grade reports of the followed courses, so the history fills in (graded tasks,
-// ones Miouk never saw in the calendar) with no course opened by hand.
+// ones Memotic never saw in the calendar) with no course opened by hand.
 // - Opening Tugas checks every followed course not read in the last COURSE_SWEEP_FRESH_SEC; each sync (not the
 //   light checks, not in saver mode) checks every followed course not read in the last COURSE_SYNC_FRESH_SEC, all
 //   at once (owner: never one by one; the first sync reads them all).
 // - At most one sweep every SWEEP_GAP_SEC whatever started it (owner: opening Tugas again and again sends nothing
 //   more). Its pages stay outside the loop guard's count (moodle/budget.ts, source 'assign'), so reading every
-//   course never pauses Miouk; the day keeps DAY_SPARE requests for syncs. A refusal, an ended session or no
+//   course never pauses Memotic; the day keeps DAY_SPARE requests for syncs. A refusal, an ended session or no
 //   connection stops it; the rest waits for the next one.
 // Through the same client and service as "Lihat nilai" (tasks/grade-service.ts): allowlist, budget, queue,
 // backoff, the account check, grades only (never comments). Never throws.
@@ -38,7 +38,7 @@ export interface SweepResult {
 
 const NONE: SweepResult = { read: 0, markedDone: 0 };
 
-/** A course whose report is due: never read, or read `fresh` ago; not one Miouk could not read, nor one just tried. */
+/** A course whose report is due: never read, or read `fresh` ago; not one Memotic could not read, nor one just tried. */
 export function reportDue(read: GradeRead | undefined, now: UnixSeconds, fresh: number = COURSE_SWEEP_FRESH_SEC): boolean {
   if (!read) return true;
   if (read.unreadable) return false;
@@ -75,7 +75,7 @@ export async function gradeSweep(deps: TaskGradeDeps, options: { fresh: number }
         markedDone += outcome.markedDone.length;
         continue;
       }
-      // One course whose report Miouk cannot read does not stop the others; anything else waits for next time.
+      // One course whose report Memotic cannot read does not stop the others; anything else waits for next time.
       if (outcome.status !== 'failed' || outcome.reason !== 'REPORT_UNREADABLE') break;
     }
     return { read, markedDone };

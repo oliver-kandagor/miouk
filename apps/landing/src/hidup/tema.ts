@@ -5,7 +5,7 @@
 // the page ("auto") follow the choice too: same-origin iframes, told directly.
 // The change itself is the browser's own View Transition (a short cross-fade),
 // except under reduced motion. Nothing is sent anywhere.
-export const KUNCI_TEMA = 'miouk-landing:tema';
+export const KUNCI_TEMA = 'memotic-landing:tema';
 
 type Tema = 'light' | 'dark';
 const gelapSistem = matchMedia('(prefers-color-scheme: dark)');

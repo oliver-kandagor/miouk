@@ -1,19 +1,19 @@
 import { useEffect } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronDownIcon, ExternalIcon } from '@miouk/ui/icons';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { DocLayout } from '@miouk/ui/ui/doc-layout';
-import { FAQ, HOW_IT_WORKS } from '@miouk/core/help/content';
-import { GUIDE_TITLE } from '@miouk/core/help/guide';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronDownIcon, ExternalIcon } from '@memotic/ui/icons';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { DocLayout } from '@memotic/ui/ui/doc-layout';
+import { FAQ, HOW_IT_WORKS } from '@memotic/core/help/content';
+import { GUIDE_TITLE } from '@memotic/core/help/guide';
 import { Guide } from '../Guide';
-import { FEEDBACK_FORM_URL, isShownLink } from '@miouk/core/links';
-import { Card } from '@miouk/ui/card';
+import { FEEDBACK_FORM_URL, isShownLink } from '@memotic/core/links';
+import { Card } from '@memotic/ui/card';
 import type { PageProps } from '../types';
 
 const secondary =
   'inline-flex h-8 items-center gap-2 rounded-lg border border-border px-3 text-[14px] font-medium outline-none hover:bg-surface-raised focus-ring:ring-2 focus-ring:ring-focus focus-ring:ring-offset-2 focus-ring:ring-offset-background';
 
-/** How Miouk works and the FAQ, from lib/help/content.ts (bundled; works offline). Document layout: text at 68ch, aside with contents. */
+/** How Memotic works and the FAQ, from lib/help/content.ts (bundled; works offline). Document layout: text at 68ch, aside with contents. */
 export function BantuanPage({ d, route }: PageProps) {
   const { locale } = useI18n();
   const b = d.bantuan;
@@ -35,7 +35,7 @@ export function BantuanPage({ d, route }: PageProps) {
   const stuck = isShownLink(FEEDBACK_FORM_URL) ? (
     <div className="rounded-xl border border-border bg-surface p-5">
       <div className="flex items-center gap-3">
-        <MioukMascot mood="neutral" size={40} motion="off" />
+        <MemoticMascot mood="neutral" size={40} motion="off" />
         <p className="text-[14px] font-semibold">{b.stuckTitle}</p>
       </div>
       <p className="mt-2 text-[12px] leading-normal text-muted-foreground">{b.stuckBody}</p>

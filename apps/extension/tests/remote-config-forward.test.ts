@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { REMOTE_CONFIG_KEY, readRemoteConfig, refreshRemoteConfig } from '@miouk/core/remote/remote-config';
+import { REMOTE_CONFIG_KEY, readRemoteConfig, refreshRemoteConfig } from '@memotic/core/remote/remote-config';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
-// miouk-data's config.json with the phone's keys (branch mobile-keepalive). The
+// memotic-data's config.json with the phone's keys (branch mobile-keepalive). The
 // same test ran against the code of v0.1.0 and of main before it was
 // published: unknown keys are dropped by their schema, never rejected.
 const NEW_CONFIG = {

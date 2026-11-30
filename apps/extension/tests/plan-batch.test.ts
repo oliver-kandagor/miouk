@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { NOTIFICATIONS_LIMIT, NOTIFICATIONS_LIMIT_SMALL } from '@miouk/core/moodle/limits';
-import { EMPTY_RADAR_PLAN, nextNotificationsWide, notificationsDue, planRadarCalls, radarPlanWith } from '@miouk/core/radar/sync-step';
-import { DEFAULTS, switchUser, writeUser } from '@miouk/core/storage';
-import { partsToDrop, planBatch, type BatchPlanInput } from '@miouk/core/sync/plan-batch';
+import { NOTIFICATIONS_LIMIT, NOTIFICATIONS_LIMIT_SMALL } from '@memotic/core/moodle/limits';
+import { EMPTY_RADAR_PLAN, nextNotificationsWide, notificationsDue, planRadarCalls, radarPlanWith } from '@memotic/core/radar/sync-step';
+import { DEFAULTS, switchUser, writeUser } from '@memotic/core/storage';
+import { partsToDrop, planBatch, type BatchPlanInput } from '@memotic/core/sync/plan-batch';
 import { memoryStore } from './helpers';
 
 const NOW = 1_794_000_000;

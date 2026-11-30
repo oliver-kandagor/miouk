@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { isLoggedOutPage, readPageSignals, SELECTORS, type QueryRoot } from '@miouk/core/sikola/page-signals';
+import { isLoggedOutPage, readPageSignals, SELECTORS, type QueryRoot } from '@memotic/core/sikola/page-signals';
 
 // Vitest runs without a DOM. This root answers exactly the three selectors
 // the content script uses, from the tag structure of a sanitized fixture,

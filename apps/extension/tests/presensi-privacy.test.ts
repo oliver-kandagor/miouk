@@ -5,13 +5,13 @@
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { dashFor } from '@miouk/core/i18n/dashboard';
-import type { RecapRow, SessionRow } from '@miouk/core/presensi/types';
-import type { CourseRecord } from '@miouk/core/types';
-import { StudiCard } from '@miouk/ui/dashboard/NeosiaParts';
-import { CourseRow, Detail } from '@miouk/ui/dashboard/PresensiParts';
-import { I18nProvider } from '@miouk/ui/i18n';
-import { PrivacyProvider } from '@miouk/ui/private';
+import { dashFor } from '@memotic/core/i18n/dashboard';
+import type { RecapRow, SessionRow } from '@memotic/core/presensi/types';
+import type { CourseRecord } from '@memotic/core/types';
+import { StudiCard } from '@memotic/ui/dashboard/NeosiaParts';
+import { CourseRow, Detail } from '@memotic/ui/dashboard/PresensiParts';
+import { I18nProvider } from '@memotic/ui/i18n';
+import { PrivacyProvider } from '@memotic/ui/private';
 
 const course = { id: 401, fullname: 'MEKANIKA FLUIDA B', shortname: 'CE201-Mekanika Fluida B', alias: 'Mekanika Fluida' } as unknown as CourseRecord;
 const row: RecapRow = { courseId: 401, cmid: 9001, taken: 7, points: { got: 11, max: 14 }, percent: 78.6 };

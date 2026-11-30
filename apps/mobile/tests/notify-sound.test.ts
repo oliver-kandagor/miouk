@@ -4,7 +4,7 @@
 // the notification permission from any of it.
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { channelChanges, channelFor, type ChannelPlan } from '@miouk/core/notify/channels';
+import { channelChanges, channelFor, type ChannelPlan } from '@memotic/core/notify/channels';
 
 const prefs = new Map<string, string>();
 vi.mock('@capacitor/preferences', () => ({
@@ -20,7 +20,7 @@ type Display = 'prompt' | 'granted' | 'denied';
 interface Scheduled {
   id: number;
   channelId?: string;
-  extra?: { mioukId?: string };
+  extra?: { memoticId?: string };
 }
 /** A stand-in phone: its channels (by id, with what each was made with), what was scheduled, and whether anything made Android ask. */
 const phone = { display: 'prompt' as Display, channels: new Map<string, { sound: string | null; importance: string; name: string }>(), applied: [] as ChannelPlan[], scheduled: [] as Scheduled[][], asked: 0 };
@@ -56,20 +56,20 @@ vi.mock('@capacitor/core', async (original) => {
       return { created: todo.create.map((c) => c.id), removed: todo.remove, channels: [...phone.channels.keys()].sort() };
     },
   };
-  return { ...real, registerPlugin: (name: string, impl?: never) => (name === 'MioukNotify' ? notify : real.registerPlugin(name, impl)) };
+  return { ...real, registerPlugin: (name: string, impl?: never) => (name === 'MemoticNotify' ? notify : real.registerPlugin(name, impl)) };
 });
 
 const { createMobilePlatform } = await import('../src/platform');
 const { applyNotifyChannels, changeNotifySound, NOTIFY_SOUND_KEY, previewFile, readChannelPlan, readNotifySound } = await import('../src/notify-sound');
 const { scheduleOnChannels } = await import('../src/platform/notifications');
 const { planReminders, scheduleReminders } = await import('../src/reminders');
-const { buildWatchPlan } = await import('@miouk/core/watch/plan');
-const { DEFAULT_KEEP_ALIVE } = await import('@miouk/core/remote/keep-alive');
-const { mobileWords } = await import('@miouk/core/i18n/mobile');
-const { switchUser, writeUser } = await import('@miouk/core/storage');
+const { buildWatchPlan } = await import('@memotic/core/watch/plan');
+const { DEFAULT_KEEP_ALIVE } = await import('@memotic/core/remote/keep-alive');
+const { mobileWords } = await import('@memotic/core/i18n/mobile');
+const { switchUser, writeUser } = await import('@memotic/core/storage');
 
 const ids = () => [...phone.channels.keys()].sort();
-const sounded = () => ids().filter((id) => /^miouk_(tenggat|kabar)_/.test(id));
+const sounded = () => ids().filter((id) => /^memotic_(tenggat|kabar)_/.test(id));
 
 beforeEach(() => {
   prefs.clear();
@@ -95,36 +95,36 @@ describe('the channels on the phone', () => {
   it('a first run makes one channel per kind, with the first sound on reminders and news', async () => {
     const { store } = createMobilePlatform();
     await applyNotifyChannels(store);
-    expect(ids()).toEqual(['miouk_jeda', 'miouk_kabar_suara1', 'miouk_pagi', 'miouk_sesi', 'miouk_tenggat_suara1']);
-    expect(phone.channels.get('miouk_tenggat_suara1')).toMatchObject({ sound: 'miouk_notif_1', importance: 'default' });
-    expect(phone.channels.get('miouk_kabar_suara1')).toMatchObject({ sound: 'miouk_notif_1', importance: 'default' });
+    expect(ids()).toEqual(['memotic_jeda', 'memotic_kabar_suara1', 'memotic_pagi', 'memotic_sesi', 'memotic_tenggat_suara1']);
+    expect(phone.channels.get('memotic_tenggat_suara1')).toMatchObject({ sound: 'memotic_notif_1', importance: 'default' });
+    expect(phone.channels.get('memotic_kabar_suara1')).toMatchObject({ sound: 'memotic_notif_1', importance: 'default' });
     // Named as the phone's settings will show them, in the app's language (here whatever this machine's language resolves to).
     const names = [mobileWords('id'), mobileWords('en')].map((w) => w.notifySound.channels);
-    expect(names.map((n) => n.due)).toContain(phone.channels.get('miouk_tenggat_suara1')!.name);
-    expect(names.map((n) => n.news)).toContain(phone.channels.get('miouk_kabar_suara1')!.name);
-    for (const id of ['miouk_pagi', 'miouk_sesi', 'miouk_jeda']) expect(phone.channels.get(id)).toMatchObject({ sound: null, importance: 'low' });
+    expect(names.map((n) => n.due)).toContain(phone.channels.get('memotic_tenggat_suara1')!.name);
+    expect(names.map((n) => n.news)).toContain(phone.channels.get('memotic_kabar_suara1')!.name);
+    for (const id of ['memotic_pagi', 'memotic_sesi', 'memotic_jeda']) expect(phone.channels.get(id)).toMatchObject({ sound: null, importance: 'low' });
   });
 
   it('channels of the version before are moved over: the worker\'s single channel and the plugin\'s catch-all are removed', async () => {
     const { store } = createMobilePlatform();
     phone.channels.set('default', { sound: 'default', importance: 'default', name: 'Default' });
-    phone.channels.set('miouk_kabar', { sound: 'default', importance: 'default', name: 'Kabar dari SOMAS' });
+    phone.channels.set('memotic_kabar', { sound: 'default', importance: 'default', name: 'Kabar dari SOMAS' });
     await applyNotifyChannels(store);
-    expect(ids()).toEqual(['miouk_jeda', 'miouk_kabar_suara1', 'miouk_pagi', 'miouk_sesi', 'miouk_tenggat_suara1']);
+    expect(ids()).toEqual(['memotic_jeda', 'memotic_kabar_suara1', 'memotic_pagi', 'memotic_sesi', 'memotic_tenggat_suara1']);
   });
 
   it('another sound makes new channels and removes the old ones: never two channels of one kind', async () => {
     const { store } = createMobilePlatform();
     await applyNotifyChannels(store);
-    const want: Record<string, [string, string | null, string]> = { sound3: ['suara3', 'miouk_notif_3', 'default'], device: ['bawaan', 'default', 'default'], silent: ['senyap', null, 'low'], sound2: ['suara2', 'miouk_notif_2', 'default'], sound4: ['suara4', 'miouk_notif_4', 'default'], sound1: ['suara1', 'miouk_notif_1', 'default'] };
+    const want: Record<string, [string, string | null, string]> = { sound3: ['suara3', 'memotic_notif_3', 'default'], device: ['bawaan', 'default', 'default'], silent: ['senyap', null, 'low'], sound2: ['suara2', 'memotic_notif_2', 'default'], sound4: ['suara4', 'memotic_notif_4', 'default'], sound1: ['suara1', 'memotic_notif_1', 'default'] };
     for (const [sound, [tag, raw, importance]] of Object.entries(want)) {
       await changeNotifySound(store, sound as never);
       expect(await readNotifySound(store)).toBe(sound);
-      expect(sounded()).toEqual([`miouk_kabar_${tag}`, `miouk_tenggat_${tag}`]);
+      expect(sounded()).toEqual([`memotic_kabar_${tag}`, `memotic_tenggat_${tag}`]);
       expect(ids()).toHaveLength(5);
       for (const id of sounded()) expect(phone.channels.get(id)).toMatchObject({ sound: raw, importance });
       // The silent kinds keep their channels through every change.
-      for (const id of ['miouk_pagi', 'miouk_sesi', 'miouk_jeda']) expect(phone.channels.has(id)).toBe(true);
+      for (const id of ['memotic_pagi', 'memotic_sesi', 'memotic_jeda']) expect(phone.channels.has(id)).toBe(true);
     }
   });
 
@@ -144,15 +144,15 @@ describe('one choice for both paths', () => {
     await changeNotifySound(store, 'sound3');
     phone.display = 'granted';
     await scheduleOnChannels(store, [
-      { id: 1, title: 'a', body: '', extra: { mioukId: 'task|101|t:101:h1' } },
-      { id: 2, title: 'b', body: '', extra: { mioukId: 'calendar|c:uts:h7' } },
-      { id: 3, title: 'c', body: '', extra: { mioukId: 'changes|task:101:added' } },
-      { id: 4, title: 'd', body: '', extra: { mioukId: 'morning|m:2026-11-23' } },
-      { id: 5, title: 'e', body: '', extra: { mioukId: 'session|s:1' } },
+      { id: 1, title: 'a', body: '', extra: { memoticId: 'task|101|t:101:h1' } },
+      { id: 2, title: 'b', body: '', extra: { memoticId: 'calendar|c:uts:h7' } },
+      { id: 3, title: 'c', body: '', extra: { memoticId: 'changes|task:101:added' } },
+      { id: 4, title: 'd', body: '', extra: { memoticId: 'morning|m:2026-11-23' } },
+      { id: 5, title: 'e', body: '', extra: { memoticId: 'session|s:1' } },
       // The test notification of Pengaturan: a reminder like any other.
-      { id: 6, title: 'f', body: '', extra: { mioukId: 'test|1' } },
+      { id: 6, title: 'f', body: '', extra: { memoticId: 'test|1' } },
     ]);
-    expect(phone.scheduled[0]!.map((n) => n.channelId)).toEqual(['miouk_tenggat_suara3', 'miouk_tenggat_suara3', 'miouk_kabar_suara3', 'miouk_pagi', 'miouk_sesi', 'miouk_tenggat_suara3']);
+    expect(phone.scheduled[0]!.map((n) => n.channelId)).toEqual(['memotic_tenggat_suara3', 'memotic_tenggat_suara3', 'memotic_kabar_suara3', 'memotic_pagi', 'memotic_sesi', 'memotic_tenggat_suara3']);
     // Every channel named exists on the phone.
     for (const n of phone.scheduled[0]!) expect(phone.channels.has(n.channelId!)).toBe(true);
   });
@@ -185,12 +185,12 @@ describe('one choice for both paths', () => {
     const carried = (JSON.parse(JSON.stringify(watch)) as { channels: ChannelPlan }).channels;
     expect(carried).toEqual(applied);
     expect(carried).toEqual(phone.applied.at(-1));
-    expect(channelFor(carried, 'changes|task:9:added')).toBe('miouk_kabar_suara4');
-    expect(channelFor(carried, 'changes_summary|cs:1')).toBe('miouk_kabar_suara4');
-    expect(channelFor(carried, 'session|watch:1795000000')).toBe('miouk_sesi');
-    expect(channelFor(carried, 'watch|paused:1795000000')).toBe('miouk_jeda');
+    expect(channelFor(carried, 'changes|task:9:added')).toBe('memotic_kabar_suara4');
+    expect(channelFor(carried, 'changes_summary|cs:1')).toBe('memotic_kabar_suara4');
+    expect(channelFor(carried, 'session|watch:1795000000')).toBe('memotic_sesi');
+    expect(channelFor(carried, 'watch|paused:1795000000')).toBe('memotic_jeda');
     // And the app's reminders of the same moment name the same channels.
-    expect(channelFor(await readChannelPlan(store), 'task|1|x')).toBe('miouk_tenggat_suara4');
+    expect(channelFor(await readChannelPlan(store), 'task|1|x')).toBe('memotic_tenggat_suara4');
   });
 
   it('a plan written before the channel plan existed still builds: the field is simply absent', () => {
@@ -220,7 +220,7 @@ describe('the notification permission is not touched', () => {
       expect(phone.asked).toBe(0);
       expect(phone.scheduled).toHaveLength(0);
       expect(await readNotifySound(platform.store)).toBe('sound2');
-      expect(sounded()).toEqual(['miouk_kabar_suara2', 'miouk_tenggat_suara2']);
+      expect(sounded()).toEqual(['memotic_kabar_suara2', 'memotic_tenggat_suara2']);
     }
   });
 
@@ -233,14 +233,14 @@ describe('the notification permission is not touched', () => {
     expect(phone.asked).toBe(0);
     const plan = await readChannelPlan(platform.store);
     for (const item of phone.scheduled.flat()) {
-      expect(item.channelId).toBe(channelFor(plan, String(item.extra?.mioukId)));
+      expect(item.channelId).toBe(channelFor(plan, String(item.extra?.memoticId)));
       expect(phone.channels.has(item.channelId!)).toBe(true);
     }
   });
 
   it('the code of this path never names the permission, and only one place in the app schedules a notification', () => {
     const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
-    for (const file of ['../src/notify-sound.ts', '../android/app/src/main/java/com/kanda/miouk/notify/NotifyChannels.kt', '../android/app/src/main/java/com/kanda/miouk/notify/MioukNotifyPlugin.kt', '../../../packages/core/src/notify/channels.ts']) {
+    for (const file of ['../src/notify-sound.ts', '../android/app/src/main/java/com/kanda/memotic/notify/NotifyChannels.kt', '../android/app/src/main/java/com/kanda/memotic/notify/MemoticNotifyPlugin.kt', '../../../packages/core/src/notify/channels.ts']) {
       expect(read(file), file).not.toMatch(/requestPermission|POST_NOTIFICATIONS|checkPermission/);
     }
     // Every notification of the app goes through scheduleOnChannels (platform/notifications.ts): no other file calls the plugin's schedule().
@@ -254,7 +254,7 @@ describe('the notification permission is not touched', () => {
 
 describe('the preview', () => {
   it('the four sounds have a file to play; the phone\'s own sound and silence have none', () => {
-    expect(['sound1', 'sound2', 'sound3', 'sound4'].map((s) => previewFile(s as never))).toEqual(['sounds/miouk_notif_1.mp3', 'sounds/miouk_notif_2.mp3', 'sounds/miouk_notif_3.mp3', 'sounds/miouk_notif_4.mp3']);
+    expect(['sound1', 'sound2', 'sound3', 'sound4'].map((s) => previewFile(s as never))).toEqual(['sounds/memotic_notif_1.mp3', 'sounds/memotic_notif_2.mp3', 'sounds/memotic_notif_3.mp3', 'sounds/memotic_notif_4.mp3']);
     expect(previewFile('device')).toBeNull();
     expect(previewFile('silent')).toBeNull();
   });
@@ -262,12 +262,12 @@ describe('the preview', () => {
   it('what is previewed is what the channel plays: the same bytes in public/sounds and res/raw, under the names the plan uses', async () => {
     const { store } = createMobilePlatform();
     for (const n of [1, 2, 3, 4]) {
-      const preview = readFileSync(new URL(`../public/sounds/miouk_notif_${n}.mp3`, import.meta.url));
-      const raw = readFileSync(new URL(`../android/app/src/main/res/raw/miouk_notif_${n}.mp3`, import.meta.url));
+      const preview = readFileSync(new URL(`../public/sounds/memotic_notif_${n}.mp3`, import.meta.url));
+      const raw = readFileSync(new URL(`../android/app/src/main/res/raw/memotic_notif_${n}.mp3`, import.meta.url));
       expect(preview.equals(raw)).toBe(true);
       expect(preview.length).toBeGreaterThan(2000);
       const plan = await changeNotifySound(store, `sound${n}` as never);
-      expect(plan.channels.find((c) => c.kind === 'due')!.sound).toBe(`miouk_notif_${n}`);
+      expect(plan.channels.find((c) => c.kind === 'due')!.sound).toBe(`memotic_notif_${n}`);
     }
     // Android resource names: lower case, digits and underscores only.
     for (const name of readdirSync(new URL('../android/app/src/main/res/raw/', import.meta.url))) expect(name).toMatch(/^[a-z0-9_]+\.[a-z0-9]+$/);

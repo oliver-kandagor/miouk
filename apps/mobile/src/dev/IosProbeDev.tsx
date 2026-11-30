@@ -6,8 +6,8 @@
 // whether reminders still show once the 7-day profile has expired. No network.
 import { useEffect, useState } from 'react';
 import { registerPlugin } from '@capacitor/core';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 
 interface ProbeStatus {
   keychainWrittenAt: number | null;
@@ -25,13 +25,13 @@ interface ProbeStatus {
   refreshNoticeAt: number | null;
 }
 
-interface MioukProbePlugin {
+interface MemoticProbePlugin {
   status(): Promise<ProbeStatus>;
   write(): Promise<{ notifications: boolean }>;
   clear(): Promise<void>;
 }
 
-const MioukProbe = registerPlugin<MioukProbePlugin>('MioukProbe');
+const MemoticProbe = registerPlugin<MemoticProbePlugin>('MemoticProbe');
 
 const time = (at: number | null) => (at === null ? '-' : new Date(at * 1000).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }));
 const yes = (at: number | null) => (at === null ? 'tidak ada' : `ada, ditulis ${time(at)}`);
@@ -39,7 +39,7 @@ const yes = (at: number | null) => (at === null ? 'tidak ada' : `ada, ditulis ${
 export function IosProbeDev() {
   const [s, setS] = useState<ProbeStatus | null>(null);
   const [note, setNote] = useState<string | null>(null);
-  const load = () => void MioukProbe.status().then(setS).catch(() => setNote('Uji iPhone tidak terbaca.'));
+  const load = () => void MemoticProbe.status().then(setS).catch(() => setNote('Uji iPhone tidak terbaca.'));
   useEffect(load, []);
   const row = 'py-2 [&:not(:last-child)]:border-b [&:not(:last-child)]:border-m-line';
   return (
@@ -48,7 +48,7 @@ export function IosProbeDev() {
       {s && (
         <ul className="mt-2">
           <li className={row}>Keychain: {yes(s.keychainWrittenAt)}</li>
-          <li className={row}>Penyimpanan Miouk: {yes(s.storeWrittenAt)}</li>
+          <li className={row}>Penyimpanan Memotic: {yes(s.storeWrittenAt)}</li>
           <li className={row}>
             Pertama dibuka: {time(s.firstLaunchAt)}, dibuka {s.launches} kali
             {s.keychainLeftAtFirstLaunch ? '. Keychain tersisa dari pemasangan sebelumnya.' : ''}
@@ -75,7 +75,7 @@ export function IosProbeDev() {
           small
           kind="primary"
           onPress={async () => {
-            const r = await MioukProbe.write().catch(() => null);
+            const r = await MemoticProbe.write().catch(() => null);
             setNote(r === null ? 'Gagal menulis uji.' : r.notifications ? 'Uji ditulis, tiga notifikasi dijadwalkan.' : 'Uji ditulis. Notifikasi tidak diizinkan.');
             load();
           }}
@@ -88,7 +88,7 @@ export function IosProbeDev() {
         <PillButton
           small
           onPress={async () => {
-            await MioukProbe.clear().catch(() => undefined);
+            await MemoticProbe.clear().catch(() => undefined);
             setNote('Uji dihapus.');
             load();
           }}

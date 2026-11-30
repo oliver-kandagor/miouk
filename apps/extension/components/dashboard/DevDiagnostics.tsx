@@ -1,18 +1,18 @@
-// miouk-dev-diagnostics: development builds only. Loaded through a lazy
+// memotic-dev-diagnostics: development builds only. Loaded through a lazy
 // import inside `import.meta.env.MODE === 'development'`, so production and tester bundles never
 // contain it (scripts/check-no-dev-code.mjs fails the build if they do).
 // Plain English on purpose: users never see budgets, backoff or turns.
 
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { loopPaused } from '@miouk/core/moodle/budget';
-import { BACKOFF_KEY } from '@miouk/core/moodle/backoff';
-import { DAILY_BUDGET, DAILY_CALL_BUDGET, MANUAL_COOLDOWN_SEC, SOFT_DAILY_POSTS } from '@miouk/core/moodle/limits';
-import { coursesDueSoon, pickCoursesToCheck } from '@miouk/core/radar/schedule';
-import type { BackoffState } from '@miouk/core/types';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { loopPaused } from '@memotic/core/moodle/budget';
+import { BACKOFF_KEY } from '@memotic/core/moodle/backoff';
+import { DAILY_BUDGET, DAILY_CALL_BUDGET, MANUAL_COOLDOWN_SEC, SOFT_DAILY_POSTS } from '@memotic/core/moodle/limits';
+import { coursesDueSoon, pickCoursesToCheck } from '@memotic/core/radar/schedule';
+import type { BackoffState } from '@memotic/core/types';
 import type { DashboardData } from './data';
-import { Card } from '@miouk/ui/card';
+import { Card } from '@memotic/ui/card';
 import { DevNeosia } from './DevNeosia';
 
 export default function DevDiagnostics({ data }: { data: DashboardData }) {

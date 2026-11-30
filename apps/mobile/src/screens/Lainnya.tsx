@@ -3,14 +3,14 @@
 // two-column grid of tiles for the other pages, and the disclaimer last.
 
 import { useState, type ComponentType, type SVGProps } from 'react';
-import { formatAgo } from '@miouk/core/format/time';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { BookIcon, GearIcon, HelpIcon, InfoIcon, ShieldIcon } from '@miouk/ui/dashboard-icons';
-import { useI18n } from '@miouk/ui/i18n';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Card, IconTile } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import type { TintColor } from '@miouk/ui/mobile/tint';
+import { formatAgo } from '@memotic/core/format/time';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { BookIcon, GearIcon, HelpIcon, InfoIcon, ShieldIcon } from '@memotic/ui/dashboard-icons';
+import { useI18n } from '@memotic/ui/i18n';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Card, IconTile } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import type { TintColor } from '@memotic/ui/mobile/tint';
 import { SignOutSheet } from './SignOutSheet';
 import { useMobileData } from '../shell/data';
 import type { Screen, ScreenName } from '../shell/nav';
@@ -37,7 +37,7 @@ export function LainnyaScreen({ go, onSignedOut }: { go: (s: Screen) => void; on
     <div className="space-y-6">
       <Card hero className="flex flex-wrap items-center gap-4">
         <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-m-inset" aria-hidden="true">
-          <MioukMascot mood="neutral" size={40} />
+          <MemoticMascot mood="neutral" size={40} />
         </span>
         <div className="min-w-[min(100%,calc(120px*var(--m-zoom)))] flex-1">
           <p className="text-m15 font-semibold break-words">{w.connected.title}</p>
@@ -63,7 +63,7 @@ function TileGrid({ items, go, label }: { items: Item[]; go: (s: Screen) => void
         <ul className="m-cols-2 [--m-col:120px]">
           {items.map(({ name, icon, tint }) => (
             <li key={name}>
-              {/* As tall as its icon and label: the whole page, Dukung Miouk and the disclaimer included, sits close. */}
+              {/* As tall as its icon and label: the whole page, Dukung Memotic and the disclaimer included, sits close. */}
               <Card dense onPress={() => go({ name, detail: null })} label={label(name)} className="h-full">
                 <div className="flex items-start justify-between">
                   <IconTile color={tint} icon={icon} size={36} />

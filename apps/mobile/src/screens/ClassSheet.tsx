@@ -1,18 +1,18 @@
 // "Tambah kelas" and "Ubah kelas ini" (29 Nov 2026): the weekly classes the
 // board on Kalender reads. SOMAS has no timetable and OUK publishes none, so
-// the student enters the unit, its day and its clock once; Miouk keeps it in
+// the student enters the unit, its day and its clock once; Memotic keeps it in
 // prefs.timetable (local, never sent anywhere) and draws it every week.
 //
 // Like OwnTaskSheet, this writes nothing itself: Kalender saves through core.
 
 import { useEffect, useId, useState } from 'react';
-import { mobileDash } from '@miouk/core/i18n/mobile';
-import { CLASS_NAME_MAX, MAX_CLASSES, ROOM_MAX, WEEKDAYS, minutesOf, type ClassSlot } from '@miouk/core/calendar/timetable';
-import { useI18n } from '@miouk/ui/i18n';
-import { Chip } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { Sheet } from '@miouk/ui/mobile/sheet';
-import { Input } from '@miouk/ui/ui/input';
+import { mobileDash } from '@memotic/core/i18n/mobile';
+import { CLASS_NAME_MAX, MAX_CLASSES, ROOM_MAX, WEEKDAYS, minutesOf, type ClassSlot } from '@memotic/core/calendar/timetable';
+import { useI18n } from '@memotic/ui/i18n';
+import { Chip } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { Sheet } from '@memotic/ui/mobile/sheet';
+import { Input } from '@memotic/ui/ui/input';
 
 export interface ClassDraft {
   name: string;

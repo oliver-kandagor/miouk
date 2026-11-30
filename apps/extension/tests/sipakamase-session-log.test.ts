@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_SESSION_LOG, keepPace, noteCookieAttrs, noteSession, onLoginPage, onSignedIn, readSessionLog } from '@miouk/core/sipakamase/session-log';
+import { EMPTY_SESSION_LOG, keepPace, noteCookieAttrs, noteSession, onLoginPage, onSignedIn, readSessionLog } from '@memotic/core/sipakamase/session-log';
 import { memoryStore } from './helpers';
 
 const H = 3600;

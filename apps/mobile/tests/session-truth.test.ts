@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { readSession, writeSession } from '@miouk/core/moodle/session';
-import type { Clock, KeyValueStore } from '@miouk/core/types';
+import { readSession, writeSession } from '@memotic/core/moodle/session';
+import type { Clock, KeyValueStore } from '@memotic/core/types';
 import { alignSession } from '../src/session-truth';
 import { confirmDelayMs } from '../src/sync';
 

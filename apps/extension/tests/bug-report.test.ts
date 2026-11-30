@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browserName, buildBugReport } from '@miouk/core/support/bug-report';
+import { browserName, buildBugReport } from '@memotic/core/support/bug-report';
 
 describe('bug report', () => {
   it('names the browser and version only', () => {
@@ -10,7 +10,7 @@ describe('bug report', () => {
   it('holds version, browser, sync status and at most 20 log lines, nothing personal', () => {
     const log = Array.from({ length: 25 }, (_, i) => ({ at: 1_794_000_000 - i * 60, fn: 'core_session_time_remaining+core_calendar_get_action_events_by_timesort', status: 'ok' }));
     const text = buildBugReport({ version: '0.1.0', userAgent: 'Chrome/142.0', lastSyncAt: 1_794_000_000, lastAttemptAt: 1_794_000_000, lastOutcome: { status: 'ok', at: 1_794_000_000, tasks: 7, courseListFetched: false }, log });
-    expect(text.split('\n')[0]).toBe('Miouk 0.1.0');
+    expect(text.split('\n')[0]).toBe('Memotic 0.1.0');
     expect(text).toContain('Browser: Chrome 142');
     expect(text.split('\n').filter((l) => l.endsWith('core_calendar_get_action_events_by_timesort'))).toHaveLength(20);
     // No task count, no ids, no names: only status words and function names.

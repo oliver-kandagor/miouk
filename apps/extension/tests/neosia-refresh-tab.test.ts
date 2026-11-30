@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { captureFrom, REFRESH_TAB_KEY, startRefresh } from '@miouk/core/neosia/refresh-tab';
+import { captureFrom, REFRESH_TAB_KEY, startRefresh } from '@memotic/core/neosia/refresh-tab';
 import { memoryStore } from './helpers';
 
 describe('Perbarui dari NEOSIA (extension)', () => {
@@ -26,7 +26,7 @@ describe('Perbarui dari NEOSIA (extension)', () => {
 });
 
 describe('the phone\'s scheduled NEOSIA visit', async () => {
-  const { visitDue, busyPeriod } = await import('@miouk/core/neosia/visit');
+  const { visitDue, busyPeriod } = await import('@memotic/core/neosia/visit');
   const k = (kategori: string, mulai: string, selesai: string) => ({ kategori, mulai, selesai }) as never;
   const cal = [k('krs', '2027-01-03', '2027-02-12'), k('nilai', '2026-12-21', '2026-12-27')];
   const base = { consented: true, configAllows: true, moduleOn: true, lastVisitAt: 0, now: 0, today: '2026-11-26', kegiatan: cal };
@@ -50,7 +50,7 @@ describe('the phone\'s scheduled NEOSIA visit', async () => {
 });
 
 describe('NEOSIA session log (debug builds)', async () => {
-  const { neosiaSessionHours, noteNeosiaSession, NEOSIA_SESSION_LOG_KEY } = await import('@miouk/core/neosia/session-log');
+  const { neosiaSessionHours, noteNeosiaSession, NEOSIA_SESSION_LOG_KEY } = await import('@memotic/core/neosia/session-log');
   it('measures each session from its first sign-in seen to the next login page', async () => {
     const { memoryStore } = await import('./helpers');
     const store = memoryStore();

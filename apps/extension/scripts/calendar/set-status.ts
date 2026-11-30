@@ -31,4 +31,4 @@ for (const entry of chosen) {
 writeFileSync(path, `${JSON.stringify(overrides, null, 2)}\n`);
 console.log(`${chosen.length} entri diubah menjadi ${status}.`);
 execFileSync(process.execPath, [new URL('./build.ts', import.meta.url).pathname], { stdio: ['ignore', 'ignore', 'inherit'] });
-console.log('Data dibangun ulang: lib/calendar/data/. Jalankan pnpm calendar:publish ../miouk-data untuk menerbitkan.');
+console.log('Data dibangun ulang: lib/calendar/data/. Jalankan pnpm calendar:publish ../memotic-data untuk menerbitkan.');

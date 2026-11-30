@@ -2,7 +2,7 @@
 // extension (core tasks/group.ts urgencyOf): overdue red, within a day the
 // "soon" yellow, within three days the "week" blue, later muted.
 
-import type { Urgency } from '@miouk/core/tasks/group';
+import type { Urgency } from '@memotic/core/tasks/group';
 
 export const URGENCY_TEXT: Record<Urgency, string> = {
   overdue: 'text-urgency-overdue',

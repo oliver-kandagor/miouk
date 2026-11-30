@@ -11,27 +11,27 @@
 // opened. Every page is checked against the active account (core).
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { assignCourseColors } from '@miouk/core/courses/colors';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import { ATTENDANCE_GOAL, buildAttendanceCards, countPercent, type Count, type GaugeBucket } from '@miouk/core/attendance/cards';
-import { formatAgo } from '@miouk/core/format/time';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { remarkText, sessionTimeText } from '@miouk/core/presensi/display';
-import { courseStatus } from '@miouk/core/presensi/service';
-import { EMPTY_PRESENSI, type AttendanceStatus, type RecapRow, type SessionRow } from '@miouk/core/presensi/types';
-import { gradedCmIds } from '@miouk/core/tasks/grade-view';
-import { localParts } from '@miouk/core/reminders/zoned';
-import type { CourseRecord } from '@miouk/core/types';
-import { presensiNote } from '@miouk/ui/dashboard/PresensiParts';
-import { useI18n } from '@miouk/ui/i18n';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Card, Chip, EmptyCard, Tile } from '@miouk/ui/mobile/cards';
-import { HalfGauge } from '@miouk/ui/mobile/gauge';
-import { ProgressRing } from '@miouk/ui/mobile/ring';
-import { courseTint, initials, type TintColor } from '@miouk/ui/mobile/tint';
-import { Private, usePrivacy } from '@miouk/ui/private';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { assignCourseColors } from '@memotic/core/courses/colors';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import { ATTENDANCE_GOAL, buildAttendanceCards, countPercent, type Count, type GaugeBucket } from '@memotic/core/attendance/cards';
+import { formatAgo } from '@memotic/core/format/time';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { remarkText, sessionTimeText } from '@memotic/core/presensi/display';
+import { courseStatus } from '@memotic/core/presensi/service';
+import { EMPTY_PRESENSI, type AttendanceStatus, type RecapRow, type SessionRow } from '@memotic/core/presensi/types';
+import { gradedCmIds } from '@memotic/core/tasks/grade-view';
+import { localParts } from '@memotic/core/reminders/zoned';
+import type { CourseRecord } from '@memotic/core/types';
+import { presensiNote } from '@memotic/ui/dashboard/PresensiParts';
+import { useI18n } from '@memotic/ui/i18n';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Card, Chip, EmptyCard, Tile } from '@memotic/ui/mobile/cards';
+import { HalfGauge } from '@memotic/ui/mobile/gauge';
+import { ProgressRing } from '@memotic/ui/mobile/ring';
+import { courseTint, initials, type TintColor } from '@memotic/ui/mobile/tint';
+import { Private, usePrivacy } from '@memotic/ui/private';
 import { timeZone, useMobileData } from '../shell/data';
 import type { Screen } from '../shell/nav';
 import { useScreenRefresh } from '../shell/screen-refresh';
@@ -116,7 +116,7 @@ export function AttendanceScreen({ courseId, go }: { courseId: number | null; go
     <div className="space-y-3">
       {cards.percent === null ? (
         <div role="status">
-          <EmptyCard mascot={<MioukMascot mood="neutral" size={48} />} text={note || when} />
+          <EmptyCard mascot={<MemoticMascot mood="neutral" size={48} />} text={note || when} />
         </div>
       ) : (
         <GaugeCard percent={cards.percent} buckets={cards.buckets} d={d} locale={locale} masked={masked} note={note || when} />
@@ -380,7 +380,7 @@ export function Sessions({ sessions, loading, d, locale }: { sessions: SessionRo
   const pw = d.presensi;
   const masked = usePrivacy();
   if (sessions === null) return loading ? <SessionsSkeleton /> : null;
-  if (sessions.length === 0) return <EmptyCard mascot={<MioukMascot mood="neutral" size={48} />} text={pw.noDetail} />;
+  if (sessions.length === 0) return <EmptyCard mascot={<MemoticMascot mood="neutral" size={48} />} text={pw.noDetail} />;
   const monthOf = (s: SessionRow) => (s.at !== null ? localParts(s.at, timeZone).dateKey.slice(0, 7) : '');
   const months = [...new Set(sessions.map(monthOf))];
   return (

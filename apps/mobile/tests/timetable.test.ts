@@ -2,7 +2,7 @@
 // falls in, which seven days a week has, and where a class and a deadline land.
 
 import { describe, expect, it } from 'vitest';
-import { boardCounts, mondayOf, nowFraction, slotOf, weekBoard, weekOf, type BoardTask, type ClassSlot } from '@miouk/core/calendar/timetable';
+import { boardCounts, mondayOf, nowFraction, slotOf, weekBoard, weekOf, type BoardTask, type ClassSlot } from '@memotic/core/calendar/timetable';
 
 const slot = (over: Partial<ClassSlot> = {}): ClassSlot => ({ id: 'c1', name: 'Intro to Statistics', day: 0, start: '08:00', end: '09:40', room: 'Lab 2', color: 1, ...over });
 const task = (over: Partial<BoardTask> = {}): BoardTask => ({ id: 't1', title: 'CAT 1', courseName: 'Statistics', dateKey: '2026-12-02', time: '23:59', color: 2, ...over });

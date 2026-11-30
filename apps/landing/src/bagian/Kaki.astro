@@ -1,10 +1,10 @@
 ---
 // The footer (brief 6.11): the logo with the page's own one-line description
-// under it, the links in three groups (using Miouk, the project, support), the
+// under it, the links in three groups (using Memotic, the project, support), the
 // language, the full "unofficial" sentence, the sample-data note, and the
 // maker's name in one small line. The tip jar sits among the other links, the
 // same weight as them (TETAP).
-import flame from '../assets/brand/miouk-logo.png?url';
+import flame from '../assets/brand/memotic-logo.png?url';
 import { KOFI, LISENSI, MASUKAN, PEMBUAT, PROFIL, REPO, pathPakai, pathPasang, pathRumah, pathYangBaru } from '../data/alamat';
 import { pakai } from '../teks/pakai-semua';
 import { rumah2 } from '../teks/rumah-2';
@@ -59,7 +59,7 @@ const [sebelumNama, sesudahNama] = t.pembuat(PEMBUAT).split(PEMBUAT);
   <div class="isi">
     <div class="kaki-atas">
       <div class="kaki-kenal">
-        <a class="kaki-merek" href={rumah}><img src={flame} alt="" width="28" height="28" />Miouk</a>
+        <a class="kaki-merek" href={rumah}><img src={flame} alt="" width="28" height="28" />Memotic</a>
         <p>{teks[bahasa].deskripsi}</p>
       </div>
       <nav class="kaki-nav" aria-label={t.label}>

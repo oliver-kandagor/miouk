@@ -5,11 +5,11 @@
 // no longer current. Every data change plans the next 7 days of reminders.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { readPending } from '@miouk/core/account/pending';
-import type { Platform } from '@miouk/core/platform';
-import { writePrefs, type Prefs } from '@miouk/core/prefs';
-import { currentUser, readUser, writeUserIfCurrent, type UserData } from '@miouk/core/storage';
-import { loadDashboardData, type DashboardData } from '@miouk/core/view/dashboard-data';
+import { readPending } from '@memotic/core/account/pending';
+import type { Platform } from '@memotic/core/platform';
+import { writePrefs, type Prefs } from '@memotic/core/prefs';
+import { currentUser, readUser, writeUserIfCurrent, type UserData } from '@memotic/core/storage';
+import { loadDashboardData, type DashboardData } from '@memotic/core/view/dashboard-data';
 import { scheduleReminders, SCHEDULED_KEY } from '../reminders';
 
 export const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;

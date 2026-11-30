@@ -6,23 +6,23 @@ apply plugin: 'org.jetbrains.kotlin.android'
 // so 0.9.x (900 + x) is always below 1.0.0 (10000). Minor and patch stay
 // under 100. scripts/version-code.mjs holds the same rule (tested), and
 // scripts/check-version-code.mjs fails a release whose code does not rise.
-def mioukVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version as String
-if (!(mioukVersion ==~ /\d+\.\d+\.\d+/)) throw new GradleException("Versi di apps/mobile/package.json harus angka dan titik (x.y.z): ${mioukVersion}")
-def mioukVersionCode = { String v ->
+def memoticVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version as String
+if (!(memoticVersion ==~ /\d+\.\d+\.\d+/)) throw new GradleException("Versi di apps/mobile/package.json harus angka dan titik (x.y.z): ${memoticVersion}")
+def memoticVersionCode = { String v ->
     def (major, minor, patch) = v.tokenize('.').collect { it as int }
     if (minor > 99 || patch > 99) throw new GradleException("Minor dan patch harus di bawah 100: ${v}")
     major * 10000 + minor * 100 + patch
 }
 
 android {
-    namespace = "com.kanda.miouk"
+    namespace = "com.kanda.memotic"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.kanda.miouk"
+        applicationId "com.kanda.memotic"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode mioukVersionCode(mioukVersion)
-        versionName mioukVersion
+        versionCode memoticVersionCode(memoticVersion)
+        versionName memoticVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -31,7 +31,7 @@ android {
         }
     }
     buildFeatures {
-        // BuildConfig.VERSION_NAME goes into the User-Agent ("Miouk/0.9.1 (Android)").
+        // BuildConfig.VERSION_NAME goes into the User-Agent ("Memotic/0.9.1 (Android)").
         buildConfig = true
     }
     compileOptions {
@@ -47,23 +47,23 @@ android {
     // unsigned.
     signingConfigs {
         // Debug builds, on CI and on a laptop, sign with one fixed debug key
-        // (miouk-debug.keystore, Android's usual debug password), so any debug
+        // (memotic-debug.keystore, Android's usual debug password), so any debug
         // APK updates any other. CI runners made a new key each run before,
         // and the phone refused the update. Not the release key.
         debug {
-            storeFile file("miouk-debug.keystore")
+            storeFile file("memotic-debug.keystore")
             storePassword "android"
             keyAlias "androiddebugkey"
             keyPassword "android"
             storeType "pkcs12"
         }
         release {
-            def keystore = System.getenv("MIOUK_KEYSTORE_FILE")
+            def keystore = System.getenv("MEMOTIC_KEYSTORE_FILE")
             if (keystore) {
                 storeFile file(keystore)
-                storePassword System.getenv("MIOUK_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("MIOUK_KEY_ALIAS") ?: "miouk"
-                keyPassword System.getenv("MIOUK_KEY_PASSWORD") ?: System.getenv("MIOUK_KEYSTORE_PASSWORD")
+                storePassword System.getenv("MEMOTIC_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("MEMOTIC_KEY_ALIAS") ?: "memotic"
+                keyPassword System.getenv("MEMOTIC_KEY_PASSWORD") ?: System.getenv("MEMOTIC_KEYSTORE_PASSWORD")
             }
             // v2 signs the APK and v3 carries the key's lineage, which is what Play Protect and
             // Play App Signing read. v1 (JAR signing) is for Android 6 and older, and this app's
@@ -73,18 +73,18 @@ android {
         }
     }
     buildTypes {
-        // The name under the icon: "Miouk", and "Miouk (debug)" for a debug build so the two never mix up.
+        // The name under the icon: "Memotic", and "Memotic (debug)" for a debug build so the two never mix up.
         debug {
             signingConfig signingConfigs.debug
-            resValue "string", "app_name", "Miouk (debug)"
-            resValue "string", "title_activity_main", "Miouk (debug)"
+            resValue "string", "app_name", "Memotic (debug)"
+            resValue "string", "title_activity_main", "Memotic (debug)"
         }
         release {
-            resValue "string", "app_name", "Miouk"
-            resValue "string", "title_activity_main", "Miouk"
-            if (System.getenv("MIOUK_KEYSTORE_FILE")) signingConfig signingConfigs.release
+            resValue "string", "app_name", "Memotic"
+            resValue "string", "title_activity_main", "Memotic"
+            if (System.getenv("MEMOTIC_KEYSTORE_FILE")) signingConfig signingConfigs.release
             // R8 (M8e E2): shrinks and obfuscates the native code, drops unused resources.
-            // Capacitor's own keep rules come with its library; Miouk's are in proguard-rules.pro.
+            // Capacitor's own keep rules come with its library; Memotic's are in proguard-rules.pro.
             minifyEnabled true
             shrinkResources true
             debuggable false

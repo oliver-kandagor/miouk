@@ -1,7 +1,7 @@
 // The MKPK load of a study program: 20 credits for the non-health cluster,
 // 10 for the health cluster (https://www.unhas.ac.id/mkpk/, with Peraturan
 // Rektor 29/UN4.1/2023). Unhas publishes no list of programs per cluster, so
-// Miouk only estimates it from the faculty letter in the student's course
+// Memotic only estimates it from the faculty letter in the student's course
 // codes, and the estimate is never used before the student confirms or
 // changes it (docs/mkpk/RENCANA.md, F1b). Pure.
 

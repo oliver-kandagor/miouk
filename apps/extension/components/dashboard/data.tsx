@@ -1,17 +1,17 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { browser } from 'wxt/browser';
-import { readPending } from '@miouk/core/account/pending';
+import { readPending } from '@memotic/core/account/pending';
 import { createBrowserStore } from '@/src/platform/store';
-import { systemClock } from '@miouk/core/clock';
+import { systemClock } from '@memotic/core/clock';
 import type { Message } from '@/lib/messages';
-import { writePrefs, type Prefs } from '@miouk/core/prefs';
-import { currentUser, readUser, writeUserIfCurrent, type UserData } from '@miouk/core/storage';
-import type { SyncOutcome } from '@miouk/core/types';
-import { loadDashboardData, type DashboardData } from '@miouk/core/view/dashboard-data';
-import { localParts } from '@miouk/core/reminders/zoned';
+import { writePrefs, type Prefs } from '@memotic/core/prefs';
+import { currentUser, readUser, writeUserIfCurrent, type UserData } from '@memotic/core/storage';
+import type { SyncOutcome } from '@memotic/core/types';
+import { loadDashboardData, type DashboardData } from '@memotic/core/view/dashboard-data';
+import { localParts } from '@memotic/core/reminders/zoned';
 import { applyTheme } from '@/lib/ui/theme';
-import { markOpened } from '@miouk/core/watch/idle';
-import { bumpUsage } from '@miouk/core/stats/usage';
+import { markOpened } from '@memotic/core/watch/idle';
+import { bumpUsage } from '@memotic/core/stats/usage';
 
 // The dashboard's data: everything comes from chrome.storage, re-read when
 // storage changes. Opening the dashboard sends no request to SOMAS; only
@@ -55,7 +55,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void reload();
     void bumpUsage(local, localParts(systemClock.now(), timeZone).dateKey, 'dashboardOpens');
-    // Opening the dashboard counts as opening Miouk (watch/idle.ts: 7 days without it pause the watch).
+    // Opening the dashboard counts as opening Memotic (watch/idle.ts: 7 days without it pause the watch).
     void markOpened(local, systemClock.now());
     // Coalesces bursts of storage writes (a sync writes several keys).
     const onChange = (_c: unknown, area: string) => {

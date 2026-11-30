@@ -4,7 +4,7 @@
 //
 // Read: the report table (class user-grade), and in each of its rows only two cells, both found by their
 // column classes, which do not depend on the interface language: the item name (the link to the assignment's
-// page, which gives its cmid, and the link's words, the assignment's name) and the grade. An assignment Miouk
+// page, which gives its cmid, and the link's words, the assignment's name) and the grade. An assignment Memotic
 // never saw in SOMAS's calendar (handed in before, nothing to submit online) is known from here. Never the
 // feedback, the weight, the range, the percentage or the contribution columns, never a row that is not an
 // assignment. Pure, text level.

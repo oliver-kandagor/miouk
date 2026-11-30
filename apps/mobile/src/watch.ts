@@ -5,7 +5,7 @@
 // themselves run natively (watch-native.ts, WatchWorker); their timings
 // come from the worker (readWatchStatus).
 
-import type { Platform } from '@miouk/core/platform';
+import type { Platform } from '@memotic/core/platform';
 
 export const WATCH_KEY = 'mobile:watch';
 

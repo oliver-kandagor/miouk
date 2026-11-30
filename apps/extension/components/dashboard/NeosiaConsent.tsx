@@ -2,11 +2,11 @@
 // permission prompt. Its text is NEOSIA_CONSENT, the same text the privacy
 // page shows. Focus starts on "Batal" (Radix AlertDialog).
 
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@miouk/ui/ui/alert-dialog';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
-import { NEOSIA_CONSENT as C } from '@miouk/core/neosia/consent';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@memotic/ui/ui/alert-dialog';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
+import { NEOSIA_CONSENT as C } from '@memotic/core/neosia/consent';
 
 export function NeosiaConsent({ open, busy, onCancel, onConnect }: { open: boolean; busy: boolean; onCancel: () => void; onConnect: () => void }) {
   const { locale } = useI18n();

@@ -1,7 +1,7 @@
 import { defineUnlistedScript } from 'wxt/utils/define-unlisted-script';
-import { installCapture, type CaptureOptions } from '@miouk/core/neosia/capture';
-import { observation } from '@miouk/core/neosia/observe';
-import { scrubPath } from '@miouk/core/neosia/match';
+import { installCapture, type CaptureOptions } from '@memotic/core/neosia/capture';
+import { observation } from '@memotic/core/neosia/observe';
+import { scrubPath } from '@memotic/core/neosia/match';
 
 // Page-world capture script for NEOSIA (world MAIN, document_start),
 // registered at runtime only while the module is on (lib/neosia/module.ts).

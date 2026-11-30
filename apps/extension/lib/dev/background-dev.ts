@@ -1,13 +1,13 @@
 import { browser } from 'wxt/browser';
 import { recordFixtures } from '../recorder';
-import { calls } from '@miouk/core/moodle/calls';
-import { parseCall } from '@miouk/core/moodle/schemas';
-import type { MoodleClient } from '@miouk/core/moodle/client';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { appendChanges } from '@miouk/core/radar/log';
-import { currentUser, readUser, writeUser } from '@miouk/core/storage';
-import type { Change } from '@miouk/core/types';
-import type { Clock, KeyValueStore, UnixSeconds } from '@miouk/core/types';
+import { calls } from '@memotic/core/moodle/calls';
+import { parseCall } from '@memotic/core/moodle/schemas';
+import type { MoodleClient } from '@memotic/core/moodle/client';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { appendChanges } from '@memotic/core/radar/log';
+import { currentUser, readUser, writeUser } from '@memotic/core/storage';
+import type { Change } from '@memotic/core/types';
+import type { Clock, KeyValueStore, UnixSeconds } from '@memotic/core/types';
 import { devMessageSchema } from './messages';
 import { recordObservation } from './neosia-observe';
 

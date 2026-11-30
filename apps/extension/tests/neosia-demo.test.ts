@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JS helper shared with the screenshot scripts
 import { demoNeosia } from '../scripts/lib/demo-neosia.mjs';
-import { CAPTURE_SCHEMA_VERSION, CAPTURE_TYPE } from '@miouk/core/neosia/allowlist';
-import { parseCapture } from '@miouk/core/neosia/schema';
+import { CAPTURE_SCHEMA_VERSION, CAPTURE_TYPE } from '@memotic/core/neosia/allowlist';
+import { parseCapture } from '@memotic/core/neosia/schema';
 
 describe('synthetic NEOSIA demo data (guide and screenshots)', () => {
   it('every snapshot has the exact shape a capture may have', () => {
@@ -16,8 +16,8 @@ describe('synthetic NEOSIA demo data (guide and screenshots)', () => {
 });
 
 describe('GPA check on the synthetic demo transcript', () => {
-  it("Miouk's count matches NEOSIA's GPA (3.06) and passed credits (31)", async () => {
-    const { computeIpk, passedSks, readTranscript, differsFromNeosia } = await import('@miouk/core/grades/transcript');
+  it("Memotic's count matches NEOSIA's GPA (3.06) and passed credits (31)", async () => {
+    const { computeIpk, passedSks, readTranscript, differsFromNeosia } = await import('@memotic/core/grades/transcript');
     const storage = demoNeosia(1_794_000_000) as Record<string, { data: never }>;
     const rows = readTranscript(storage['neosia:snap:getTranskripMahasiswa']!.data);
     expect(computeIpk(rows)).toBe(3.06);
@@ -28,7 +28,7 @@ describe('GPA check on the synthetic demo transcript', () => {
 
 describe('transcript diagnostics on the synthetic demo (reported for M7.1)', () => {
   it('every row maps to a semester through semesters[].id', async () => {
-    const { readSemesters, readTranscript, transcriptDiagnostics } = await import('@miouk/core/grades/transcript');
+    const { readSemesters, readTranscript, transcriptDiagnostics } = await import('@memotic/core/grades/transcript');
     const storage = demoNeosia(1_794_000_000) as Record<string, { data: never }>;
     const rows = readTranscript(storage['neosia:snap:getTranskripMahasiswa']!.data);
     const semesters = readSemesters(storage['neosia:snap:mahasiswa/semester']!.data);
@@ -38,9 +38,9 @@ describe('transcript diagnostics on the synthetic demo (reported for M7.1)', () 
 
 describe('MKPK on the synthetic demo', () => {
   it('shows passed, enrolled and offered MKPK courses, and estimates 20 credits', async () => {
-    const { summarizeTranscript } = await import('@miouk/core/mkpk/transcript');
-    const { mkpkProgress } = await import('@miouk/core/mkpk/progress');
-    const { estimateLoad } = await import('@miouk/core/mkpk/load');
+    const { summarizeTranscript } = await import('@memotic/core/mkpk/transcript');
+    const { mkpkProgress } = await import('@memotic/core/mkpk/progress');
+    const { estimateLoad } = await import('@memotic/core/mkpk/load');
     const storage = demoNeosia(1_794_000_000) as Record<string, { data: never }>;
     const snapshots = Object.fromEntries(Object.entries(storage).filter(([k]) => k.startsWith('neosia:snap:')).map(([k, v]) => [k.slice('neosia:snap:'.length), v]));
     const summary = summarizeTranscript(storage['neosia:snap:getTranskripMahasiswa']!.data, 1)!;

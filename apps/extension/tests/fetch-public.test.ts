@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createScheduler } from '@miouk/core/net/scheduler';
-import { FETCH_SLOT_KEY, fetchPublicJson, fetchSlotHour, isPublicFetchDue } from '@miouk/core/remote/fetch-public';
+import { createScheduler } from '@memotic/core/net/scheduler';
+import { FETCH_SLOT_KEY, fetchPublicJson, fetchSlotHour, isPublicFetchDue } from '@memotic/core/remote/fetch-public';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const NOW = 1_794_000_000;
@@ -55,7 +55,7 @@ describe('fetchPublicJson', () => {
     const { d, store } = deps(() => new Response(null, { status: 304 }));
     expect(await fetchPublicJson(d)).toEqual({ kind: 'unchanged' });
     expect(store.dump()[KEY]).toMatchObject({ fetchedAt: NOW });
-    expect(store.dump()['global:backoff:miouk-data']).toBeUndefined();
+    expect(store.dump()['global:backoff:memotic-data']).toBeUndefined();
   });
 
   it('reads the same body (same hash) as "unchanged"', async () => {

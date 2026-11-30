@@ -6,33 +6,33 @@
 // bar is hidden here. Everything writes through core (tasks/local-state).
 
 import { useId, useMemo, useState } from 'react';
-import { buildTaskItems, isFinishedItem } from '@miouk/core/dashboard/tasks';
-import { taskCalendarUrl } from '@miouk/core/format/gcal';
-import { taskEvent } from '@miouk/core/format/task-event';
-import { formatClock, formatDue, taskDueLines } from '@miouk/core/format/time';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { addDays, localParts, zonedToUnix } from '@miouk/core/reminders/zoned';
-import { urgencyOf } from '@miouk/core/tasks/group';
-import { addStep, removeStep, setCustomDue, setNote, setSnooze, STEP_MAX, toggleStep } from '@miouk/core/tasks/local-state';
-import type { UnixSeconds } from '@miouk/core/types';
-import { isOwnTask, removeOwnTask, updateOwnTask } from '@miouk/core/tasks/own';
-import { useDoneUndo } from '@miouk/ui/dashboard/done-undo';
-import { ClockIcon, MoreIcon, PencilIcon, PlusIcon, XIcon } from '@miouk/ui/dashboard-icons';
-import { useI18n } from '@miouk/ui/i18n';
-import { CalendarPlusIcon, ExternalIcon } from '@miouk/ui/icons';
-import { Card, Chip } from '@miouk/ui/mobile/cards';
-import { CheckCircle, IconButton, PillButton } from '@miouk/ui/mobile/controls';
-import { FitLine } from '@miouk/ui/mobile/fit-line';
-import { Sheet, SheetMenu, afterSheetClosed } from '@miouk/ui/mobile/sheet';
-import { useToast } from '@miouk/ui/ui/toast';
+import { buildTaskItems, isFinishedItem } from '@memotic/core/dashboard/tasks';
+import { taskCalendarUrl } from '@memotic/core/format/gcal';
+import { taskEvent } from '@memotic/core/format/task-event';
+import { formatClock, formatDue, taskDueLines } from '@memotic/core/format/time';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { addDays, localParts, zonedToUnix } from '@memotic/core/reminders/zoned';
+import { urgencyOf } from '@memotic/core/tasks/group';
+import { addStep, removeStep, setCustomDue, setNote, setSnooze, STEP_MAX, toggleStep } from '@memotic/core/tasks/local-state';
+import type { UnixSeconds } from '@memotic/core/types';
+import { isOwnTask, removeOwnTask, updateOwnTask } from '@memotic/core/tasks/own';
+import { useDoneUndo } from '@memotic/ui/dashboard/done-undo';
+import { ClockIcon, MoreIcon, PencilIcon, PlusIcon, XIcon } from '@memotic/ui/dashboard-icons';
+import { useI18n } from '@memotic/ui/i18n';
+import { CalendarPlusIcon, ExternalIcon } from '@memotic/ui/icons';
+import { Card, Chip } from '@memotic/ui/mobile/cards';
+import { CheckCircle, IconButton, PillButton } from '@memotic/ui/mobile/controls';
+import { FitLine } from '@memotic/ui/mobile/fit-line';
+import { Sheet, SheetMenu, afterSheetClosed } from '@memotic/ui/mobile/sheet';
+import { useToast } from '@memotic/ui/ui/toast';
 import { addToDeviceCalendar, hasDeviceCalendar, isIphone } from '../calendar-native';
-import { courseTint } from '@miouk/ui/mobile/tint';
-import { Input } from '@miouk/ui/ui/input';
+import { courseTint } from '@memotic/ui/mobile/tint';
+import { Input } from '@memotic/ui/ui/input';
 import { timeZone, useMobileData } from '../shell/data';
 import type { Screen } from '../shell/nav';
 import { OwnTaskSheet } from './OwnTaskSheet';
 import { TaskGradeCard } from './TaskGradeCard';
-import { showsGradeCard } from '@miouk/core/tasks/grade-view';
+import { showsGradeCard } from '@memotic/core/tasks/grade-view';
 import { URGENCY_TEXT } from './Tugas';
 
 export function TaskScreen({ eventId, go }: { eventId: number; go: (s: Screen) => void }) {

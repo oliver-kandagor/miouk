@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
-import { BUDGET_KEY } from '@miouk/core/moodle/budget';
+import { BUDGET_KEY } from '@memotic/core/moodle/budget';
 import { describe, expect, it } from 'vitest';
-import type { MoodleCall } from '@miouk/core/moodle/calls';
-import type { BatchOutcome, MoodleClient, RequestOptions } from '@miouk/core/moodle/client';
-import { SESSION_KEY } from '@miouk/core/moodle/session';
-import { ensureJitter, jitterMinutes, JITTER_KEY } from '@miouk/core/schedule';
-import { readUser, switchUser, SYNC_STATUS_KEY, writeUser } from '@miouk/core/storage';
-import { runSync, syncMode } from '@miouk/core/sync/run-sync';
-import type { SyncTrigger } from '@miouk/core/types';
+import type { MoodleCall } from '@memotic/core/moodle/calls';
+import type { BatchOutcome, MoodleClient, RequestOptions } from '@memotic/core/moodle/client';
+import { SESSION_KEY } from '@memotic/core/moodle/session';
+import { ensureJitter, jitterMinutes, JITTER_KEY } from '@memotic/core/schedule';
+import { readUser, switchUser, SYNC_STATUS_KEY, writeUser } from '@memotic/core/storage';
+import { runSync, syncMode } from '@memotic/core/sync/run-sync';
+import type { SyncTrigger } from '@memotic/core/types';
 import { fixedClock, memoryStore } from './helpers';
 
 const fx = (name: string) => JSON.parse(readFileSync(new URL(`../fixtures/synthetic/${name}.json`, import.meta.url), 'utf8'));
@@ -59,7 +59,7 @@ function fakeClient(
 const run = (client: MoodleClient, store = memoryStore(), trigger: SyncTrigger = 'manual', hour = 10, idle: 'active' | 'idle' = 'active') =>
   runSync({ client, store, clock: fixedClock('2026-09-22', hour, NOW), trigger, idleState: idle });
 
-describe('sync stages (the phone\'s "Menyiapkan Miouk" list)', () => {
+describe('sync stages (the phone\'s "Menyiapkan Memotic" list)', () => {
   it('reports tasks, courses and attendance in order as they really finish', async () => {
     const seen: string[] = [];
     await runSync({ client: fakeClient(), store: memoryStore(), clock: fixedClock('2026-09-22', 10, NOW), trigger: 'onboarding', onStage: (s, r) => seen.push(`${s}:${r}`) });

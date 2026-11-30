@@ -7,8 +7,8 @@ import { chromium } from 'playwright';
 import { MOBILE } from './env.mjs';
 
 export const TEXT = {
-  id: { intro1: 'Semua tenggat, satu tempat', switchTitle: 'Akun berbeda', next: 'Lanjut', start: 'Mulai', signin: 'Masuk', courses: 'Pantau yang mana?', allow: 'Izinkan pengingat', later: 'Nanti saja', done: 'Semua siap.', open: 'Buka Miouk', skip: 'Lewati', back: 'Kembali' },
-  en: { intro1: 'Every deadline, one place', switchTitle: 'Different account', next: 'Next', start: 'Get started', signin: 'Sign in', courses: 'Which ones to follow?', allow: 'Allow reminders', later: 'Not now', done: 'All set.', open: 'Open Miouk', skip: 'Skip', back: 'Back' },
+  id: { intro1: 'Semua tenggat, satu tempat', switchTitle: 'Akun berbeda', next: 'Lanjut', start: 'Mulai', signin: 'Masuk', courses: 'Pantau yang mana?', allow: 'Izinkan pengingat', later: 'Nanti saja', done: 'Semua siap.', open: 'Buka Memotic', skip: 'Lewati', back: 'Kembali' },
+  en: { intro1: 'Every deadline, one place', switchTitle: 'Different account', next: 'Next', start: 'Get started', signin: 'Sign in', courses: 'Which ones to follow?', allow: 'Allow reminders', later: 'Not now', done: 'All set.', open: 'Open Memotic', skip: 'Skip', back: 'Back' },
 };
 
 export async function startServer(port) {

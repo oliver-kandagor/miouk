@@ -1,30 +1,30 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronDownIcon } from '@miouk/ui/icons';
-import { Private, usePrivacy } from '@miouk/ui/private';
-import { Button } from '@miouk/ui/ui/button';
-import { Checkbox } from '@miouk/ui/ui/checkbox';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@miouk/ui/ui/collapsible';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@miouk/ui/ui/select';
-import { formatAgo } from '@miouk/core/format/time';
-import { GRADE_LETTERS } from '@miouk/core/grades/scale';
-import { bySemester, computeIpk, differsFromNeosia, improvable, passedSks, readSemesters, readTranscript, semesterLabeler, simulateIpk, transcriptDiagnostics, type TranscriptRow } from '@miouk/core/grades/transcript';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
-import { NEOSIA_KHS } from '@miouk/core/links';
-import { sourceDone } from '@miouk/core/neosia/sources';
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import { isOlderThan } from '@miouk/core/neosia/sources';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronDownIcon } from '@memotic/ui/icons';
+import { Private, usePrivacy } from '@memotic/ui/private';
+import { Button } from '@memotic/ui/ui/button';
+import { Checkbox } from '@memotic/ui/ui/checkbox';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@memotic/ui/ui/collapsible';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@memotic/ui/ui/select';
+import { formatAgo } from '@memotic/core/format/time';
+import { GRADE_LETTERS } from '@memotic/core/grades/scale';
+import { bySemester, computeIpk, differsFromNeosia, improvable, passedSks, readSemesters, readTranscript, semesterLabeler, simulateIpk, transcriptDiagnostics, type TranscriptRow } from '@memotic/core/grades/transcript';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
+import { NEOSIA_KHS } from '@memotic/core/links';
+import { sourceDone } from '@memotic/core/neosia/sources';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import { isOlderThan } from '@memotic/core/neosia/sources';
 import { NeosiaChecklist } from '../NeosiaChecklist';
-import { neosiaStatus, profile } from '@miouk/core/neosia/view';
+import { neosiaStatus, profile } from '@memotic/core/neosia/view';
 import { GpaChart } from '../GpaChart';
-import { yAxisRange } from '@miouk/core/grades/axis';
-import { XIcon } from '@miouk/ui/dashboard-icons';
-import { Card } from '@miouk/ui/card';
+import { yAxisRange } from '@memotic/core/grades/axis';
+import { XIcon } from '@memotic/ui/dashboard-icons';
+import { Card } from '@memotic/ui/card';
 import type { PageProps } from '../types';
 
 // Nilai (M7.1, NEOSIA module on only). Grades and GPA are hidden until
 // "Tampilkan nilai" (not remembered: leaving the page hides them again);
-// privacy mode still masks them. The official GPA is NEOSIA's; Miouk's own
+// privacy mode still masks them. The official GPA is NEOSIA's; Memotic's own
 // count and the simulation are estimates with letter weights still to be
 // verified (lib/grades/scale.ts). No notification, export, copy, calendar
 // file or bug report ever carries anything from this page.
@@ -113,7 +113,7 @@ export function NilaiPage({ data, actions }: PageProps) {
       {/* Development builds only: both numbers, to check the count against NEOSIA. */}
       {import.meta.env.MODE === 'development' && (
         <p className="text-[12px] text-muted-foreground tabular-nums">
-          GPA check (dev build only): Miouk {fmt(computed)} / NEOSIA {fmt(official)}
+          GPA check (dev build only): Memotic {fmt(computed)} / NEOSIA {fmt(official)}
         </p>
       )}
 

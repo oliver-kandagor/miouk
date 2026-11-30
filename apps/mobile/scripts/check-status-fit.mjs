@@ -24,8 +24,8 @@ try {
         if (zoom !== 1) await context.addInitScript((z) => document.addEventListener('DOMContentLoaded', () => document.documentElement.style.setProperty('--m-tz', String(z))), zoom);
         const page = await context.newPage();
         await page.goto(`http://localhost:${PORT}/?lang=${lang}`);
-        await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-        await page.evaluate(() => window.__mioukEnterDemo());
+        await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+        await page.evaluate(() => window.__memoticEnterDemo());
         await page.waitForTimeout(800);
         // The texts come from the page's own module graph (the same dictionary the app uses).
         const texts = await page.evaluate(async ([lang, path]) => {

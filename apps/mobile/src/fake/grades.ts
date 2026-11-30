@@ -1,15 +1,15 @@
 // pnpm mobile:web only: "Lihat nilai" against made-up SOMAS pages, so the demo runs the real path (the
 // client's allowlist, the account check, the parsers, the saving and the auto-done) with nothing leaving the
 // browser. A course's grade report lists its assignments: past ones graded "8x,00 (A)", every third one not
-// graded yet, and two earlier ones Miouk never saw in the calendar (they join the history, graded).
-// ?grade=unknown answers with a page Miouk does not recognize; ?grade=slow never answers.
+// graded yet, and two earlier ones Memotic never saw in the calendar (they join the history, graded).
+// ?grade=unknown answers with a page Memotic does not recognize; ?grade=slow never answers.
 
-import { isAllowedPage } from '@miouk/core/moodle/calls';
-import type { MoodleClient, PageOutcome } from '@miouk/core/moodle/client';
-import { currentUser, readUser } from '@miouk/core/storage';
-import { COURSE_REPORT_PATH } from '@miouk/core/tasks/course-grades';
-import { ASSIGN_PATH } from '@miouk/core/tasks/grade';
-import type { KeyValueStore } from '@miouk/core/types';
+import { isAllowedPage } from '@memotic/core/moodle/calls';
+import type { MoodleClient, PageOutcome } from '@memotic/core/moodle/client';
+import { currentUser, readUser } from '@memotic/core/storage';
+import { COURSE_REPORT_PATH } from '@memotic/core/tasks/course-grades';
+import { ASSIGN_PATH } from '@memotic/core/tasks/grade';
+import type { KeyValueStore } from '@memotic/core/types';
 
 const navbar = (userId: number) => `<nav><div class="popover-region" data-userid="${userId}"></div></nav>`;
 

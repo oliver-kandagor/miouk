@@ -89,8 +89,8 @@ try {
     await page.waitForTimeout(800);
     await shot('01-onboarding');
     // Past the onboarding (its own screens: scripts/onboarding-shots.mjs): the demo account, signed in.
-    await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-    await page.evaluate(() => window.__mioukEnterDemo());
+    await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+    await page.evaluate(() => window.__memoticEnterDemo());
     await page.waitForTimeout(800);
     if (await page.getByRole('button', { name: 'Nanti' }).isVisible()) {
       await shot('02-izin-notifikasi');

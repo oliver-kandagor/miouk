@@ -1,11 +1,11 @@
-import { neosiaWords } from '@miouk/core/i18n/neosia';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
 import { Fragment } from 'react';
 import { useI18n } from '../i18n';
-import { countdownOf, formatDateKey } from '@miouk/core/calendar/countdown';
-import type { CalendarFile } from '@miouk/core/calendar/schema';
-import { nextImportant, SHORT_LABEL_KATEGORI } from '@miouk/core/calendar/upcoming';
-import type { SummaryCountdown, SummaryPart } from '@miouk/core/dashboard/overview';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import { countdownOf, formatDateKey } from '@memotic/core/calendar/countdown';
+import type { CalendarFile } from '@memotic/core/calendar/schema';
+import { nextImportant, SHORT_LABEL_KATEGORI } from '@memotic/core/calendar/upcoming';
+import type { SummaryCountdown, SummaryPart } from '@memotic/core/dashboard/overview';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 import { useRange, WeekLine } from './CalendarParts';
 
 export function nextForSummary(calendar: CalendarFile, today: string, d: DashMessages): { label: string; countdown: SummaryCountdown } | null {

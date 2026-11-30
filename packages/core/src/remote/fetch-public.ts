@@ -1,8 +1,8 @@
-// Fetches one JSON file from the public data repository (miouk-data), at most
+// Fetches one JSON file from the public data repository (memotic-data), at most
 // once a day per file. Reused by the remote config and, later, the academic
 // calendar. Pure: scheduler, storage and clock are injected.
 //
-// - The request carries no cookie and no header or parameter of Miouk's own
+// - The request carries no cookie and no header or parameter of Memotic's own
 //   (project rule 7). The domain policy sets `cache: 'no-cache'`, so the
 //   browser revalidates its cached copy; a 304 from that revalidation, or a
 //   body whose Last-Modified or content hash did not change, is "unchanged",
@@ -94,7 +94,7 @@ export async function fetchPublicJson(deps: PublicFetchDeps, lastAttemptAt?: Uni
       ...patch,
     });
 
-  const result = await deps.scheduler.request('miouk-data', deps.url, { method: 'GET' }, { trigger: deps.trigger });
+  const result = await deps.scheduler.request('memotic-data', deps.url, { method: 'GET' }, { trigger: deps.trigger });
   if (result.kind !== 'response') {
     await save({});
     return { kind: 'failed', reason: result.kind === 'refused' ? result.reason : result.kind };

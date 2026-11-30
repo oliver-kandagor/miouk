@@ -1,10 +1,10 @@
-import { ExternalIcon } from '@miouk/ui/icons';
-import { Button } from '@miouk/ui/ui/button';
-import { useI18n } from '@miouk/ui/i18n';
-import { entryText, type WhatsNewEntry } from '@miouk/core/onboarding/whats-new';
+import { ExternalIcon } from '@memotic/ui/icons';
+import { Button } from '@memotic/ui/ui/button';
+import { useI18n } from '@memotic/ui/i18n';
+import { entryText, type WhatsNewEntry } from '@memotic/core/onboarding/whats-new';
 import { WatchSwitch } from '../WatchSwitch';
-import { dashboardPath } from '@miouk/core/dashboard/routes';
-import { sipakamaseWords } from '@miouk/core/i18n/sipakamase';
+import { dashboardPath } from '@memotic/core/dashboard/routes';
+import { sipakamaseWords } from '@memotic/core/i18n/sipakamase';
 import { Lead, Title } from './Shell';
 
 

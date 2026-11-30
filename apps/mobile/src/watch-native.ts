@@ -5,52 +5,52 @@
 // change as handled afterwards, so nothing is announced twice and changes
 // found while the app is open never notify.
 
-import { parseRelease } from '@miouk/core/remote/release';
-import { readPending } from '@miouk/core/account/pending';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { messagesFor, resolveLocale } from '@miouk/core/i18n';
+import { parseRelease } from '@memotic/core/remote/release';
+import { readPending } from '@memotic/core/account/pending';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { messagesFor, resolveLocale } from '@memotic/core/i18n';
 import { Capacitor } from '@capacitor/core';
 import { isReadOnly } from './read-only';
-import { mobileWords } from '@miouk/core/i18n/mobile';
-import type { Platform } from '@miouk/core/platform';
-import { readPrefs } from '@miouk/core/prefs';
-import { keepAliveFrom } from '@miouk/core/remote/keep-alive';
-import { readRemoteConfig } from '@miouk/core/remote/remote-config';
-import { REMOTE_CONFIG_URL } from '@miouk/core/moodle/limits';
-import { currentUser, readUser } from '@miouk/core/storage';
-import type { CheckTiming } from '@miouk/core/watch/sleep-help';
-import { buildWatchPlan } from '@miouk/core/watch/plan';
-import type { RemoteConfig } from '@miouk/core/types';
-import { sourcesFrom } from '@miouk/core/remote/sources';
-import { localParts } from '@miouk/core/reminders/zoned';
-import { applyWatchAnswers, markChangesHandled, type WatchAnswer } from '@miouk/core/watch/queue';
-import { MioukSession } from './session';
+import { mobileWords } from '@memotic/core/i18n/mobile';
+import type { Platform } from '@memotic/core/platform';
+import { readPrefs } from '@memotic/core/prefs';
+import { keepAliveFrom } from '@memotic/core/remote/keep-alive';
+import { readRemoteConfig } from '@memotic/core/remote/remote-config';
+import { REMOTE_CONFIG_URL } from '@memotic/core/moodle/limits';
+import { currentUser, readUser } from '@memotic/core/storage';
+import type { CheckTiming } from '@memotic/core/watch/sleep-help';
+import { buildWatchPlan } from '@memotic/core/watch/plan';
+import type { RemoteConfig } from '@memotic/core/types';
+import { sourcesFrom } from '@memotic/core/remote/sources';
+import { localParts } from '@memotic/core/reminders/zoned';
+import { applyWatchAnswers, markChangesHandled, type WatchAnswer } from '@memotic/core/watch/queue';
+import { MemoticSession } from './session';
 import { readWatch } from './watch';
 import { readChannelPlan } from './notify-sound';
 
 /** Where the worker reads the config: the official file, or in a debug build the dev screen's test config (the worker re-checks both). */
 async function workerConfigUrl(platform: Platform): Promise<string> {
-  if (!__MIOUK_DEV__) return REMOTE_CONFIG_URL;
+  if (!__MEMOTIC_DEV__) return REMOTE_CONFIG_URL;
   const test = await platform.store.get<{ url: string }>('mobile:dev:testConfig').catch(() => null);
   return test?.url ?? REMOTE_CONFIG_URL;
 }
 
 /** Writes the plan the worker follows (disabled when anything is off: it then stops at once). */
 export async function applyWatchPlan(platform: Platform): Promise<void> {
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') return;
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return;
   const { store, clock } = platform;
   const userId = await currentUser(store);
   // No account, or another account waiting for the user's answer: no plan in force (never the previous account's for the new session).
   // "Lihat data terakhir" (read-only.ts): the keeper stops too.
-  if (userId === null || isReadOnly() || (await readPending(store)) !== null) return void (await MioukSession.watchApply({ plan: JSON.stringify({ enabled: false }) }).catch(() => undefined));
+  if (userId === null || isReadOnly() || (await readPending(store)) !== null) return void (await MemoticSession.watchApply({ plan: JSON.stringify({ enabled: false }) }).catch(() => undefined));
   const [channels, watch, config, prefs, session, tasks, courses, snapshots, radar, changes] = await Promise.all([
     // The same channel plan the app's own notifications use: the worker reads the chosen sound from here.
     readChannelPlan(store),
     readWatch(platform),
     readRemoteConfig(store),
     readPrefs(store),
-    MioukSession.status().catch(() => ({ status: 'none' as const })),
+    MemoticSession.status().catch(() => ({ status: 'none' as const })),
     readUser(store, userId, 'tasks'),
     readUser(store, userId, 'courses'),
     readUser(store, userId, 'snapshots'),
@@ -99,7 +99,7 @@ export async function applyWatchPlan(platform: Platform): Promise<void> {
           },
         }
       : {};
-  await MioukSession.watchApply({ plan: JSON.stringify({ ...plan, ...ios }) }).catch(() => undefined);
+  await MemoticSession.watchApply({ plan: JSON.stringify({ ...plan, ...ios }) }).catch(() => undefined);
 }
 
 /**
@@ -109,8 +109,8 @@ export async function applyWatchPlan(platform: Platform): Promise<void> {
  * answer could not be read).
  */
 export async function processWatchQueue(platform: Platform): Promise<{ applied: number; fullSync: boolean }> {
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') return { applied: 0, fullSync: false };
-  const taken = await MioukSession.watchTake().catch(() => ({ answers: [] as string[], fullSync: false }));
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return { applied: 0, fullSync: false };
+  const taken = await MemoticSession.watchTake().catch(() => ({ answers: [] as string[], fullSync: false }));
   const answers = taken.answers.map((a) => JSON.parse(a) as WatchAnswer);
   const applied = answers.length > 0 ? await applyWatchAnswers({ store: platform.store, clock: platform.clock }, answers) : [];
   await markChangesHandled(platform.store, platform.clock.now());
@@ -127,8 +127,8 @@ export interface WatchTiming extends CheckTiming {
 
 /** The worker's last checks and session ends (times, durations, sizes, outcome codes). */
 export async function readWatchStatus(): Promise<{ timings: WatchTiming[]; sessionEnds: { at: number; sinceLastOkSec: number | null; heldBack: boolean }[]; plannedAt: number; queued: number; backgroundRefresh: string | null }> {
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') return { timings: [], sessionEnds: [], plannedAt: 0, queued: 0, backgroundRefresh: null };
-  const s = await MioukSession.watchStatus().catch(() => null);
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return { timings: [], sessionEnds: [], plannedAt: 0, queued: 0, backgroundRefresh: null };
+  const s = await MemoticSession.watchStatus().catch(() => null);
   if (!s) return { timings: [], sessionEnds: [], plannedAt: 0, queued: 0, backgroundRefresh: null };
   return { timings: JSON.parse(s.timings) as WatchTiming[], sessionEnds: JSON.parse(s.sessionEnds), plannedAt: s.plannedAt, queued: s.queued, backgroundRefresh: s.backgroundRefresh ?? null };
 }

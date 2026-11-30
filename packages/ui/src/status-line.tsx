@@ -6,9 +6,9 @@
 // 12 on the dashboard).
 
 import type { ReactNode } from 'react';
-import { browserTimeZone, formatDue, localeOf } from '@miouk/core/format/time';
-import type { UnixSeconds } from '@miouk/core/types';
-import type { Banner } from '@miouk/core/view/popup-view';
+import { browserTimeZone, formatDue, localeOf } from '@memotic/core/format/time';
+import type { UnixSeconds } from '@memotic/core/types';
+import type { Banner } from '@memotic/core/view/popup-view';
 import { useI18n } from './i18n';
 import { AlertIcon, BellOffIcon, ClockIcon, KeyIcon, OfflineIcon, PauseIcon } from './icons';
 

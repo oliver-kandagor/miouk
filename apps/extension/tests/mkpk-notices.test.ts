@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { sipakamaseWords } from '@miouk/core/i18n/sipakamase';
-import { mkpkNotices, nextGradeDeadline, openKrsWindow, type MkpkNoticeInput } from '@miouk/core/mkpk/notices';
-import { runMkpkNotices } from '@miouk/core/mkpk/notices-run';
-import { SIPAKAMASE_MODULE_KEY } from '@miouk/core/sipakamase/module';
-import { applyFragment, EMPTY_DATA, SIPAKAMASE_NEWS_KEY, statusChanges } from '@miouk/core/sipakamase/store';
-import type { Kegiatan } from '@miouk/core/calendar/schema';
+import { sipakamaseWords } from '@memotic/core/i18n/sipakamase';
+import { mkpkNotices, nextGradeDeadline, openKrsWindow, type MkpkNoticeInput } from '@memotic/core/mkpk/notices';
+import { runMkpkNotices } from '@memotic/core/mkpk/notices-run';
+import { SIPAKAMASE_MODULE_KEY } from '@memotic/core/sipakamase/module';
+import { applyFragment, EMPTY_DATA, SIPAKAMASE_NEWS_KEY, statusChanges } from '@memotic/core/sipakamase/store';
+import type { Kegiatan } from '@memotic/core/calendar/schema';
 import { memoryStore } from './helpers';
 
 const keg = (id: string, kategori: Kegiatan['kategori'], mulai: string, selesai: string | null) =>

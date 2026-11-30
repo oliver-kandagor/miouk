@@ -5,17 +5,17 @@ import { Button } from '../ui/button';
 import { Checkbox } from '../ui/checkbox';
 import { Input } from '../ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { isFinishedItem, type TaskItem } from '@miouk/core/dashboard/tasks';
-import { formatClock, formatDue } from '@miouk/core/format/time';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
-import { addDays, localParts, zonedToUnix } from '@miouk/core/reminders/zoned';
-import { STEP_MAX } from '@miouk/core/tasks/local-state';
-import type { UnixSeconds } from '@miouk/core/types';
+import { isFinishedItem, type TaskItem } from '@memotic/core/dashboard/tasks';
+import { formatClock, formatDue } from '@memotic/core/format/time';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
+import { addDays, localParts, zonedToUnix } from '@memotic/core/reminders/zoned';
+import { STEP_MAX } from '@memotic/core/tasks/local-state';
+import type { UnixSeconds } from '@memotic/core/types';
 import { CalendarIcon, PencilIcon, PlusIcon, XIcon } from '../dashboard-icons';
-import { isOwnTask } from '@miouk/core/tasks/own';
-import { formatAgo } from '@miouk/core/format/time';
-import type { TaskGradeOutcome } from '@miouk/core/tasks/grade-service';
-import { gradeLine } from '@miouk/core/tasks/grade-view';
+import { isOwnTask } from '@memotic/core/tasks/own';
+import { formatAgo } from '@memotic/core/format/time';
+import type { TaskGradeOutcome } from '@memotic/core/tasks/grade-service';
+import { gradeLine } from '@memotic/core/tasks/grade-view';
 import { Private } from '../private';
 import { useTaskGrade } from './task-grade';
 
@@ -232,7 +232,7 @@ export function TaskDetails({ item, d, now, timeZone, snoozeMorningMin, actions,
 
 /**
  * "Nilai": hidden until "Lihat nilai", then the answer (masked in privacy mode), checked when, and SOMAS's
- * own page where Miouk could not read it. Collapsing the task hides it again.
+ * own page where Memotic could not read it. Collapsing the task hides it again.
  */
 function GradeSection({ cmid, url, now, d, onGrade }: { cmid: number; url: string; now: UnixSeconds; d: DashMessages; onGrade: NonNullable<TaskDetailActions['onGrade']> }) {
   const { m } = useI18n();

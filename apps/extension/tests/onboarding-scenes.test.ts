@@ -10,7 +10,7 @@ import { SceneConnect } from '@/components/onboarding/journey-connect';
 import { SceneDone } from '@/components/onboarding/journey-done';
 import { introScene } from '@/components/onboarding/journey-intro';
 import { ScenePreparing } from '@/components/onboarding/journey-preparing';
-import { I18nProvider } from '@miouk/ui/i18n';
+import { I18nProvider } from '@memotic/ui/i18n';
 
 const SIGN_IN = /username|password|sign in|nama pengguna|kata sandi/i;
 /** Intro 3's privacy badge (the owner's words) says there is no password; it is not a field label. */

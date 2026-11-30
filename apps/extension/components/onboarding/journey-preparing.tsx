@@ -1,4 +1,4 @@
-// "Menyiapkan Miouk" (Tahap 2, second layout): four rows, all shown from the
+// "Menyiapkan Memotic" (Tahap 2, second layout): four rows, all shown from the
 // start, in the real order of the setup sync's events (connected, then
 // runSync's stages: tasks, courses, attendance). Each row is a 56 card: a
 // 20 status icon, the label, the real number on the right. Waiting: dimmed,
@@ -8,11 +8,11 @@
 // from a real event, no timer stands in for one.
 
 import { useEffect, useState } from 'react';
-import { STAGE_ROWS, stageResults, type OnboardingStages } from '@miouk/core/onboarding/stages';
-import type { SyncStage } from '@miouk/core/sync/run-sync';
-import { extOnboardingWords } from '@miouk/core/i18n/ext-onboarding';
-import { useI18n } from '@miouk/ui/i18n';
-import { AlertIcon } from '@miouk/ui/icons';
+import { STAGE_ROWS, stageResults, type OnboardingStages } from '@memotic/core/onboarding/stages';
+import type { SyncStage } from '@memotic/core/sync/run-sync';
+import { extOnboardingWords } from '@memotic/core/i18n/ext-onboarding';
+import { useI18n } from '@memotic/ui/i18n';
+import { AlertIcon } from '@memotic/ui/icons';
 import { sceneLevel, story, useNarrow } from './journey';
 
 const words = (locale: 'id' | 'en') => extOnboardingWords(locale);

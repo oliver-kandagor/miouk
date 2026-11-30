@@ -1,4 +1,4 @@
-// The extension's "Menyiapkan Miouk" (Tahap 2): the real stages of the setup
+// The extension's "Menyiapkan Memotic" (Tahap 2): the real stages of the setup
 // sync as they finish (runSync's onStage), put in session storage by the
 // background for the setup page. Only which stage ended and how; the page
 // reads the counts from the stored data itself.

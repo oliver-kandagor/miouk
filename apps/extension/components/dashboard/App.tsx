@@ -1,19 +1,19 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { browser } from 'wxt/browser';
-import { I18nProvider } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { NEOSIA_PAGES, parseRoute, SENSITIVE_PAGES, type Page, type Route } from '@miouk/core/dashboard/routes';
-import { PrivacyProvider } from '@miouk/ui/private';
+import { I18nProvider } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { NEOSIA_PAGES, parseRoute, SENSITIVE_PAGES, type Page, type Route } from '@memotic/core/dashboard/routes';
+import { PrivacyProvider } from '@memotic/ui/private';
 import { NeosiaArrivals } from './NeosiaArrivals';
-import { messagesFor, resolveLocale } from '@miouk/core/i18n';
-import { dashFor } from '@miouk/core/i18n/dashboard';
+import { messagesFor, resolveLocale } from '@memotic/core/i18n';
+import { dashFor } from '@memotic/core/i18n/dashboard';
 import { DashboardProvider, timeZone, useDashboard } from './data';
 import { DashboardShell } from './Shell';
-import { StatusLine } from '@miouk/ui/status-line';
-import { sikolaUrl } from '@miouk/core/links';
+import { StatusLine } from '@memotic/ui/status-line';
+import { sikolaUrl } from '@memotic/core/links';
 import { useCountdownTicker } from '@/components/countdown-ticker';
-import { ToastProvider } from '@miouk/ui/ui/toast';
-import { refreshFeedback } from '@miouk/core/view/refresh-feedback';
+import { ToastProvider } from '@memotic/ui/ui/toast';
+import { refreshFeedback } from '@memotic/core/view/refresh-feedback';
 import { MismatchCard } from './MismatchCard';
 import type { PageProps } from './types';
 
@@ -88,7 +88,7 @@ function Router() {
   useCountdownTicker(pageRoot, data?.prefs.dueFormat === 'countdown', timeZone, words);
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = `${d.nav[route.page] ?? d.nav.ringkasan} · Miouk`;
+    document.title = `${d.nav[route.page] ?? d.nav.ringkasan} · Memotic`;
   }, [locale, d, route.page]);
 
   if (!data) return null;

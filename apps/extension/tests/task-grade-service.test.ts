@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { ACCOUNT_PENDING_KEY } from '@miouk/core/account/pending';
-import type { MoodleClient, PageOutcome, RequestOptions } from '@miouk/core/moodle/client';
-import { SESSION_KEY } from '@miouk/core/moodle/session';
-import { CURRENT_USER_KEY, userKey } from '@miouk/core/storage';
-import { courseGradesForCurrent, pruneGrades, TASK_GRADES_MAX, taskGradeForCurrent, type TaskGrades } from '@miouk/core/tasks/grade-service';
-import { getTaskState } from '@miouk/core/tasks/local-state';
-import type { CourseId, Task } from '@miouk/core/types';
+import { ACCOUNT_PENDING_KEY } from '@memotic/core/account/pending';
+import type { MoodleClient, PageOutcome, RequestOptions } from '@memotic/core/moodle/client';
+import { SESSION_KEY } from '@memotic/core/moodle/session';
+import { CURRENT_USER_KEY, userKey } from '@memotic/core/storage';
+import { courseGradesForCurrent, pruneGrades, TASK_GRADES_MAX, taskGradeForCurrent, type TaskGrades } from '@memotic/core/tasks/grade-service';
+import { getTaskState } from '@memotic/core/tasks/local-state';
+import type { CourseId, Task } from '@memotic/core/types';
 import { memoryStore } from './helpers';
 
 const NOW = Date.UTC(2026, 10, 27, 2, 0) / 1000;
@@ -77,8 +77,8 @@ describe('"Lihat nilai": one page per course', () => {
     expect(await courseGradesForCurrent(deps, 1, true)).toMatchObject({ status: 'ok', markedDone: [] });
     expect(await done(7)).toBe(false);
   });
-  it('brings in every assignment Miouk never saw in the calendar: graded ones done, the rest probably handed in', async () => {
-    // Course 4: no task known (handed in before Miouk looked, or nothing to submit online).
+  it('brings in every assignment Memotic never saw in the calendar: graded ones done, the rest probably handed in', async () => {
+    // Course 4: no task known (handed in before Memotic looked, or nothing to submit online).
     const { deps, store, done } = setup(() => ({ kind: 'ok', html: report(row(401, '90.00 (A)') + row(402, '-')) }));
     expect(await courseGradesForCurrent(deps, 4, false)).toMatchObject({ status: 'ok', graded: 1, markedDone: [401] });
     const added = ((await store.get(userKey(5, 'tasks'))) as Task[]).filter((t) => t.fromReport);
@@ -97,7 +97,7 @@ describe('"Lihat nilai": one page per course', () => {
     for (const cmid of [80, 72, 99, 0, 1.5]) expect(await taskGradeForCurrent(deps, cmid, false)).toEqual({ status: 'failed', reason: 'NOT_A_TASK' });
     expect(calls).toHaveLength(0);
   });
-  it('a report Miouk cannot read: said once, then the task reads its own page on the next tap', async () => {
+  it('a report Memotic cannot read: said once, then the task reads its own page on the next tap', async () => {
     const { calls, deps, later } = setup((path) => (path.startsWith('/grade/') ? { kind: 'ok', html: `${navbar(5)}<p>Laporan dimatikan</p>` } : { kind: 'ok', html: assignPage('88,00') }));
     expect(await taskGradeForCurrent(deps, 70, false)).toEqual({ status: 'failed', reason: 'REPORT_UNREADABLE' });
     later(10);

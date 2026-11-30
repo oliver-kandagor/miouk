@@ -1,4 +1,4 @@
-// The browser side of @miouk/core sipakamase/module.ts and run.ts: Chrome's
+// The browser side of @memotic/core sipakamase/module.ts and run.ts: Chrome's
 // permissions and scripting APIs behind the injected interfaces. Service
 // worker only; the dashboard calls chrome.permissions.request itself (it
 // needs the click on "Hubungkan").
@@ -7,9 +7,9 @@
 // one off removes "scripting" only when the other is off too.
 
 import { browser } from 'wxt/browser';
-import type { KeyValueStore, UnixSeconds } from '@miouk/core/types';
-import { readModuleState } from '@miouk/core/neosia/module';
-import { readSipakamaseModule, SIPAKAMASE_PERMISSIONS, type ModuleDeps, type ScriptingApi } from '@miouk/core/sipakamase/module';
+import type { KeyValueStore, UnixSeconds } from '@memotic/core/types';
+import { readModuleState } from '@memotic/core/neosia/module';
+import { readSipakamaseModule, SIPAKAMASE_PERMISSIONS, type ModuleDeps, type ScriptingApi } from '@memotic/core/sipakamase/module';
 
 export const sipakamasePermissionRequest = () => ({ permissions: [...SIPAKAMASE_PERMISSIONS.permissions], origins: [...SIPAKAMASE_PERMISSIONS.origins] });
 

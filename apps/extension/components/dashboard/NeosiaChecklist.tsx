@@ -1,6 +1,6 @@
-// "Lengkapi data dari NEOSIA": the NEOSIA pages Miouk reads data from, each
+// "Lengkapi data dari NEOSIA": the NEOSIA pages Memotic reads data from, each
 // with a "Buka" link that opens that page in a new tab because the user
-// clicked it. Miouk never opens a tab by itself, never closes or touches one.
+// clicked it. Memotic never opens a tab by itself, never closes or touches one.
 // Status follows the stored snapshots, so it updates as soon as data comes
 // in (the dashboard re-reads storage). One list everywhere:
 // - overview: a full-width card while a required page is missing, then
@@ -9,14 +9,14 @@
 // - settings: the list only, always
 
 import { useEffect, useRef, useState } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { formatAgo } from '@miouk/core/format/time';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
-import { completion, overviewNeosiaCard, sourceStatuses, type SourceId } from '@miouk/core/neosia/sources';
-import type { Snapshots } from '@miouk/core/neosia/store';
-import { CheckCircleIcon } from '@miouk/ui/dashboard-icons';
-import { Card } from '@miouk/ui/card';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { formatAgo } from '@memotic/core/format/time';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
+import { completion, overviewNeosiaCard, sourceStatuses, type SourceId } from '@memotic/core/neosia/sources';
+import type { Snapshots } from '@memotic/core/neosia/store';
+import { CheckCircleIcon } from '@memotic/ui/dashboard-icons';
+import { Card } from '@memotic/ui/card';
 
 /** How long "Data NEOSIA lengkap" stays on the overview. */
 const DONE_MS = 5000;

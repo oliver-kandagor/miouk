@@ -3,7 +3,7 @@
 // open on it. A page is drawn at build time and stays a picture; only the ones
 // with drop-downs or an opened detail are hydrated, because those show nothing
 // until the page's own code has run.
-import type { DashboardData } from '@miouk/core/view/dashboard-data';
+import type { DashboardData } from '@memotic/core/view/dashboard-data';
 import type { ScreenName } from '../../../mobile/src/shell/nav';
 
 /** A detail picked from the sample data: the nearest task still to do, the first graded one, or the first course with recorded attendance. */

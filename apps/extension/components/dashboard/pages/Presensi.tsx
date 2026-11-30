@@ -7,18 +7,18 @@
 // (presensi/rules.ts MIN_ATTENDANCE_PERCENT). Remarks are hidden in privacy mode.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { assignCourseColors } from '@miouk/core/courses/colors';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { routeHash } from '@miouk/core/dashboard/routes';
-import { formatAgo } from '@miouk/core/format/time';
-import { diagnose, type PresensiOutcome } from '@miouk/core/presensi/service';
-import { CourseRow, Detail, presensiNote } from '@miouk/ui/dashboard/PresensiParts';
-import { EMPTY_PRESENSI } from '@miouk/core/presensi/types';
-import { ChevronLeftIcon } from '@miouk/ui/icons';
-import { Card } from '@miouk/ui/card';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { assignCourseColors } from '@memotic/core/courses/colors';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { routeHash } from '@memotic/core/dashboard/routes';
+import { formatAgo } from '@memotic/core/format/time';
+import { diagnose, type PresensiOutcome } from '@memotic/core/presensi/service';
+import { CourseRow, Detail, presensiNote } from '@memotic/ui/dashboard/PresensiParts';
+import { EMPTY_PRESENSI } from '@memotic/core/presensi/types';
+import { ChevronLeftIcon } from '@memotic/ui/icons';
+import { Card } from '@memotic/ui/card';
 import type { PageProps } from '../types';
 
 export function PresensiPage({ d, data, actions, route }: PageProps) {

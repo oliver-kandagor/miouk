@@ -1,4 +1,4 @@
-import { MataKuliahList } from '@miouk/ui/dashboard/MataKuliahList';
+import { MataKuliahList } from '@memotic/ui/dashboard/MataKuliahList';
 import { NeosiaMapping } from '../NeosiaMapping';
 import type { PageProps } from '../types';
 

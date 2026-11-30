@@ -2,10 +2,10 @@
 // exports, the data handed in (built once, ../contoh.ts), nothing read from a
 // phone. Times show in WITA, the students' own zone.
 import { createContext, useContext, type ReactNode } from 'react';
-import type { Platform } from '@miouk/core/platform';
-import type { Prefs } from '@miouk/core/prefs';
-import type { UserData } from '@miouk/core/storage';
-import type { DashboardData } from '@miouk/core/view/dashboard-data';
+import type { Platform } from '@memotic/core/platform';
+import type { Prefs } from '@memotic/core/prefs';
+import type { UserData } from '@memotic/core/storage';
+import type { DashboardData } from '@memotic/core/view/dashboard-data';
 
 export const timeZone = 'Asia/Makassar';
 

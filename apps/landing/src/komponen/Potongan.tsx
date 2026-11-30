@@ -1,22 +1,22 @@
 // Pieces of the app's UI around the hero's title: the app's own parts
-// (TaskCardView, Card, Chip, ProgressRing from @miouk/ui), filled from the same
+// (TaskCardView, Card, Chip, ProgressRing from @memotic/ui), filled from the same
 // sample data as the screens in the frames, by the same core functions the
 // screens use. Decorative: the page says all of it in words too.
-import { countdownOf } from '@miouk/core/calendar/countdown';
-import { nextImportant } from '@miouk/core/calendar/upcoming';
-import { buildTaskItems } from '@miouk/core/dashboard/tasks';
-import { formatLeft } from '@miouk/core/format/time';
-import { messagesFor } from '@miouk/core/i18n';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { attendanceSummary } from '@miouk/core/presensi/service';
-import { urgencyOf } from '@miouk/core/tasks/group';
-import type { DashboardData } from '@miouk/core/view/dashboard-data';
-import { I18nProvider } from '@miouk/ui/i18n';
-import { Card } from '@miouk/ui/mobile/cards';
-import { ProgressRing } from '@miouk/ui/mobile/ring';
-import { TaskCardView } from '@miouk/ui/mobile/task-card';
-import { courseTint } from '@miouk/ui/mobile/tint';
-import { URGENCY_TEXT } from '@miouk/ui/urgency';
+import { countdownOf } from '@memotic/core/calendar/countdown';
+import { nextImportant } from '@memotic/core/calendar/upcoming';
+import { buildTaskItems } from '@memotic/core/dashboard/tasks';
+import { formatLeft } from '@memotic/core/format/time';
+import { messagesFor } from '@memotic/core/i18n';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { attendanceSummary } from '@memotic/core/presensi/service';
+import { urgencyOf } from '@memotic/core/tasks/group';
+import type { DashboardData } from '@memotic/core/view/dashboard-data';
+import { I18nProvider } from '@memotic/ui/i18n';
+import { Card } from '@memotic/ui/mobile/cards';
+import { ProgressRing } from '@memotic/ui/mobile/ring';
+import { TaskCardView } from '@memotic/ui/mobile/task-card';
+import { courseTint } from '@memotic/ui/mobile/tint';
+import { URGENCY_TEXT } from '@memotic/ui/urgency';
 import { ZONA } from '../layar/contoh';
 import type { Bahasa } from '../teks';
 

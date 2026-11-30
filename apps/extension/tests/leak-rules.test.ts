@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findLeaks, ruleApplies } from '@miouk/core/sanitize/leak-rules.mjs';
+import { findLeaks, ruleApplies } from '@memotic/core/sanitize/leak-rules.mjs';
 
 // Sample values are assembled at runtime so this file itself does not trip
 // the repository scan.

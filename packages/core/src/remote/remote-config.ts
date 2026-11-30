@@ -1,7 +1,7 @@
-// Remote kill switch, served from the public repository Ikrar06/miouk-data.
+// Remote kill switch, served from the public repository Ikrar06/memotic-data.
 // Data only, never code. Not a SOMAS request, so it does not use the
 // Moodle client or count against the daily budget. Fetched through the
-// scheduler's miouk-data domain (lib/remote/fetch-public.ts).
+// scheduler's memotic-data domain (lib/remote/fetch-public.ts).
 
 import { z } from 'zod';
 import { BACKGROUND_INTERVAL_MIN } from '../moodle/limits';

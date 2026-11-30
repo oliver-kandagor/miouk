@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Rebuilds every Android launcher resource from the official badge
-// (assets/logo/miouk-badge.png) and the colour scheme of the icon exports in
+// (assets/logo/memotic-badge.png) and the colour scheme of the icon exports in
 // App_Icon/Icon Exports (Icon-iOS-Default and Icon-iOS-Dark):
 //
 //   drawable/ic_launcher_background_gradient.xml        light adaptive background
@@ -22,7 +22,7 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { MOBILE } from './env.mjs';
 
-const BADGE = process.argv[2] ?? join(MOBILE, 'assets/logo/miouk-badge.png');
+const BADGE = process.argv[2] ?? join(MOBILE, 'assets/logo/memotic-badge.png');
 const RES = join(MOBILE, 'android/app/src/main/res');
 
 // Sampled from App_Icon/Icon Exports/Icon-iOS-Default-1024x1024@1x.png.

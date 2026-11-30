@@ -59,9 +59,9 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Chromium untuk Playwright
-        run: pnpm --filter @miouk/mobile exec playwright install --with-deps chromium
+        run: pnpm --filter @memotic/mobile exec playwright install --with-deps chromium
       - name: Tata letak HP (lebar, ukuran font, bahasa)
-        run: pnpm --filter @miouk/mobile run check:mobile-layout:ci
+        run: pnpm --filter @memotic/mobile run check:mobile-layout:ci
       - name: Simpan potret yang gagal
         if: failure()
         uses: actions/upload-artifact@v7
@@ -90,7 +90,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck (mobile)
-        run: pnpm --filter @miouk/mobile run typecheck
+        run: pnpm --filter @memotic/mobile run typecheck
 
       - name: APK debug dan tes Kotlin
         run: pnpm mobile:apk:debug
@@ -98,8 +98,8 @@ jobs:
       - name: Simpan APK debug
         uses: actions/upload-artifact@v7
         with:
-          name: miouk-android-debug
-          path: .output/miouk-*-android-debug.apk
+          name: memotic-android-debug
+          path: .output/memotic-*-android-debug.apk
           # .output/ is a dot folder, which upload-artifact skips unless told otherwise.
           include-hidden-files: true
           if-no-files-found: error

@@ -1,6 +1,6 @@
 ---
 // "Notifikasi menumpuk" (the owner's ask, 30 Nov 2026): on a phone's lock screen
-// the day's notifications gather one by one as the page scrolls; then Miouk takes
+// the day's notifications gather one by one as the page scrolls; then Memotic takes
 // the screen and the pile goes; then one line about the app.
 //
 // The motion is CSS only, tied to the phone's own travel up the screen (styles/gerak.css,
@@ -11,7 +11,7 @@
 //
 // The phone is the app's own: the tasks screen is an iframe of /screens/..., and
 // the lock screen over it is drawn in points (402 x 874), like the one in
-// "Sehari bareng Miouk". The notifications are the app's own words from the
+// "Sehari bareng Memotic". The notifications are the app's own words from the
 // sample data (layar/tumpuk.ts), and the pile is decoration for a picture of the
 // app, so it is out of the accessibility tree.
 import { dataContoh } from '../layar/contoh';
@@ -21,7 +21,7 @@ import { rumah } from '../teks/rumah';
 import { teks, type Bahasa } from '../teks';
 import Perangkat from '../komponen/Perangkat.astro';
 import StatusBar from '../komponen/StatusBar.astro';
-import flame from '../assets/brand/miouk-logo.png?url';
+import flame from '../assets/brand/memotic-logo.png?url';
 import bingkai from '../data/bingkai.json';
 import '../styles/bagian/tumpuk.css';
 
@@ -63,7 +63,7 @@ const bawah = g.safeArea.bottom;
                 <div class="tumpuk-kartu-isi">
                   <p class="tumpuk-aplikasi">
                     <img src={flame} alt="" width="18" height="18" />
-                    <span>Miouk</span>
+                    <span>Memotic</span>
                     <span class="tumpuk-baru">{baru}</span>
                   </p>
                   <p class="tumpuk-judul">{n.judul}</p>

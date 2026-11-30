@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { formatCopyList, type CopyItem } from '@miouk/core/format/copy-list';
-import { en } from '@miouk/core/i18n/en';
-import { calendarDaysBetween, formatAgo, formatDue, formatRemaining, localDateKey, taskDueLines } from '@miouk/core/format/time';
-import { id as idWords } from '@miouk/core/i18n/id';
-import type { Task } from '@miouk/core/types';
+import { formatCopyList, type CopyItem } from '@memotic/core/format/copy-list';
+import { en } from '@memotic/core/i18n/en';
+import { calendarDaysBetween, formatAgo, formatDue, formatRemaining, localDateKey, taskDueLines } from '@memotic/core/format/time';
+import { id as idWords } from '@memotic/core/i18n/id';
+import type { Task } from '@memotic/core/types';
 
 const TZ = 'Asia/Makassar';
 const at = (y: number, mo: number, d: number, h: number, mi: number) => Date.UTC(y, mo - 1, d, h - 8, mi) / 1000; // WITA wall time

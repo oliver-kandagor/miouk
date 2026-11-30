@@ -188,19 +188,19 @@
    },
    "mixed": {
     "title": "{n} hal baru di {course}",
-    "body": "Buka Miouk untuk melihatnya."
+    "body": "Buka Memotic untuk melihatnya."
    },
    "summary": {
     "title": "{n} kabar baru dari {courses} mata kuliah",
-    "body": "Buka Miouk untuk melihat semuanya."
+    "body": "Buka Memotic untuk melihat semuanya."
    },
    "expired": {
-    "title": "Miouk",
-    "body": "Masuk lagi ke SOMAS supaya Miouk bisa memantau tugas baru."
+    "title": "Memotic",
+    "body": "Masuk lagi ke SOMAS supaya Memotic bisa memantau tugas baru."
    },
    "paused": {
-    "title": "Miouk",
-    "body": "Pemantauan dijeda. Buka Miouk untuk melanjutkan."
+    "title": "Memotic",
+    "body": "Pemantauan dijeda. Buka Memotic untuk melanjutkan."
    },
    "otherCourse": "Mata kuliah lain",
    "channel": "Kabar dari SOMAS"
@@ -1789,7 +1789,7 @@
       "id": "changes|course:11|chg:11:1795000000",
       "numericId": 130847122,
       "title": "2 hal baru di Hidrologi",
-      "body": "Buka Miouk untuk melihatnya."
+      "body": "Buka Memotic untuk melihatnya."
      },
      {
       "id": "changes|note:902",
@@ -1878,7 +1878,7 @@
       "id": "changes_summary|chs:1795000000",
       "numericId": 280847712,
       "title": "4 kabar baru dari 4 mata kuliah",
-      "body": "Buka Miouk untuk melihat semuanya."
+      "body": "Buka Memotic untuk melihat semuanya."
      }
     ],
     "hold": []
@@ -1937,7 +1937,7 @@
       "id": "changes_summary|chs:1795000000",
       "numericId": 280847712,
       "title": "1 kabar baru dari 1 mata kuliah",
-      "body": "Buka Miouk untuk melihat semuanya."
+      "body": "Buka Memotic untuk melihat semuanya."
      }
     ],
     "hold": []
@@ -2406,7 +2406,7 @@
   {
    "name": "release-with-min",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2424,7 +2424,7 @@
   {
    "name": "release-required-from",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"},\"requiredFrom\":1795000000}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"},\"requiredFrom\":1795000000}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2443,7 +2443,7 @@
   {
    "name": "release-required-from-without-min-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":0,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"},\"requiredFrom\":1795000000}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":0,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"},\"requiredFrom\":1795000000}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2460,7 +2460,7 @@
   {
    "name": "release-required-from-not-integer",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"},\"requiredFrom\":\"2026-12-01\"}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"},\"requiredFrom\":\"2026-12-01\"}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2477,7 +2477,7 @@
   {
    "name": "release-without-min",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2494,7 +2494,7 @@
   {
    "name": "release-min-zero",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":0,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":0,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2511,7 +2511,7 @@
   {
    "name": "release-url-elsewhere-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://example.com/miouk.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://example.com/memotic.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2528,7 +2528,7 @@
   {
    "name": "release-url-other-owner-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/someone/miouk/releases/download/v0.9.6/miouk.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/someone/memotic/releases/download/v0.9.6/memotic.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2545,7 +2545,7 @@
   {
    "name": "release-url-dot-segment-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/../releases/download/v0.9.6/miouk.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/../releases/download/v0.9.6/memotic.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2562,7 +2562,7 @@
   {
    "name": "release-url-not-an-asset-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/tag/v0.9.6\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/tag/v0.9.6\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2579,7 +2579,7 @@
   {
    "name": "release-min-above-version-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":907,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":907,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2596,7 +2596,7 @@
   {
    "name": "release-bad-sha-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"abc\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"abc\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2613,7 +2613,7 @@
   {
    "name": "release-name-with-suffix-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6-beta\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6-beta\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2630,7 +2630,7 @@
   {
    "name": "release-min-not-integer-ignored",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905.5,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905.5,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {
@@ -2647,7 +2647,7 @@
   {
    "name": "release-with-keepalive-off",
    "status": 200,
-   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"backgroundKeepAlive\":{\"enabled\":false},\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
+   "body": "{\"enabled\":true,\"minIntervalMinutes\":30,\"message\":\"\",\"mobile\":{\"backgroundKeepAlive\":{\"enabled\":false},\"release\":{\"versionCode\":906,\"versionName\":\"0.9.6\",\"url\":\"https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"minVersionCode\":905,\"notes\":{\"id\":\"Perbaikan keamanan.\",\"en\":\"A security fix.\"}}}}",
    "out": {
     "kind": "ok",
     "config": {

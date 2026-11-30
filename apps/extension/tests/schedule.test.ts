@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { backgroundBlockReason, isQuietHour } from '@miouk/core/schedule';
-import { hoursSince, isStale } from '@miouk/core/staleness';
+import { backgroundBlockReason, isQuietHour } from '@memotic/core/schedule';
+import { hoursSince, isStale } from '@memotic/core/staleness';
 import { fixedClock } from './helpers';
 
 describe('quiet hours and idle', () => {

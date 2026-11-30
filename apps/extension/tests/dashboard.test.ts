@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { countdownOf, formatDateKey, formatRange } from '@miouk/core/calendar/countdown';
-import { currentWeek } from '@miouk/core/calendar/current-week';
-import { bundledCalendar } from '@miouk/core/calendar/remote';
-import { setActivePin, setAlias, setColor } from '@miouk/core/courses/edit';
-import { levelOf, loadMap } from '@miouk/core/dashboard/load-map';
-import { dashboardPath, parseRoute, routeHash } from '@miouk/core/dashboard/routes';
-import { buildTaskItems, countByStatus, filterTasks, DEFAULT_TASK_FILTER } from '@miouk/core/dashboard/tasks';
-import { dashEn } from '@miouk/core/i18n/dashboard/en';
-import { dashId } from '@miouk/core/i18n/dashboard/id';
-import { DEFAULT_PREFS, PREFS_KEY, readPrefs } from '@miouk/core/prefs';
-import { addStep, getTaskState, NOTE_MAX, removeStep, setCustomDue, setNote, STEPS_MAX, toggleStep } from '@miouk/core/tasks/local-state';
-import { applyPersonalDue } from '@miouk/core/tasks/personal-due';
+import { countdownOf, formatDateKey, formatRange } from '@memotic/core/calendar/countdown';
+import { currentWeek } from '@memotic/core/calendar/current-week';
+import { bundledCalendar } from '@memotic/core/calendar/remote';
+import { setActivePin, setAlias, setColor } from '@memotic/core/courses/edit';
+import { levelOf, loadMap } from '@memotic/core/dashboard/load-map';
+import { dashboardPath, parseRoute, routeHash } from '@memotic/core/dashboard/routes';
+import { buildTaskItems, countByStatus, filterTasks, DEFAULT_TASK_FILTER } from '@memotic/core/dashboard/tasks';
+import { dashEn } from '@memotic/core/i18n/dashboard/en';
+import { dashId } from '@memotic/core/i18n/dashboard/id';
+import { DEFAULT_PREFS, PREFS_KEY, readPrefs } from '@memotic/core/prefs';
+import { addStep, getTaskState, NOTE_MAX, removeStep, setCustomDue, setNote, STEPS_MAX, toggleStep } from '@memotic/core/tasks/local-state';
+import { applyPersonalDue } from '@memotic/core/tasks/personal-due';
 import { applyTheme } from '../lib/ui/theme';
-import type { CourseRecord, Task } from '@miouk/core/types';
+import type { CourseRecord, Task } from '@memotic/core/types';
 import { memoryStore } from './helpers';
 
 const NOW = Date.UTC(2026, 10, 16, 2, 0) / 1000; // Mon 16 Nov 2026, 10.00 WITA
@@ -76,7 +76,7 @@ describe('task list', () => {
     expect(countByStatus(items)).toEqual({ pending: 2, done: 1, submitted: 1, past: 0, inactive: 1, graded: 0 });
   });
 
-  it('keeps "past" apart from "probably handed in", and filters what Miouk knows was graded', () => {
+  it('keeps "past" apart from "probably handed in", and filters what Memotic knows was graded', () => {
     const more = buildTaskItems({
       ...user,
       tasks: [...user.tasks, task(15, 1, NOW - 30 * 24 * H, { cmId: 70, missingSince: NOW, pastWindow: true }), task(16, 1, NOW - H, { cmId: 71 })],

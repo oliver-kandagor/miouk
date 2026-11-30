@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countdownLabel, formatCountdown } from '@miouk/core/format/countdown';
+import { countdownLabel, formatCountdown } from '@memotic/core/format/countdown';
 
 const S = 1000;
 const M = 60 * S;

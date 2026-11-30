@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Performance on a slow phone (M8c): the app's own web build with the
 // synthetic demo account (50 tasks, ?demo=banyak), never SOMAS. Measures
-//   - cold open until Ringkasan shows (performance mark "miouk:ringkasan")
+//   - cold open until Ringkasan shows (performance mark "memotic:ringkasan")
 //   - the longest frame while scrolling Tugas (50 cards), switching tabs,
 //     opening and closing a sheet, and on onboarding screens 1, 5 and 9
 //   - JS heap and DOM nodes after N minutes of switching tabs
@@ -81,8 +81,8 @@ const result = { tier, target, cpu: target === 'web' ? cpu : null, viewport: '36
   // First: the demo account signed in and synced, so the next open is a cold open with data.
   log('membuka');
   await page.goto(`${origin}/${q()}`);
-  await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function', null, { timeout: 30000 });
-  await page.evaluate(() => window.__mioukEnterDemo());
+  await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function', null, { timeout: 30000 });
+  await page.evaluate(() => window.__memoticEnterDemo());
   await page.locator('[data-mascot-spot="hero"]').waitFor({ timeout: 30000 });
   log('ringkasan tampil');
   result.tierInPage = await page.evaluate(() => document.documentElement.dataset.perf);
@@ -91,8 +91,8 @@ const result = { tier, target, cpu: target === 'web' ? cpu : null, viewport: '36
     const runs = [];
     for (let i = 0; i < 3; i++) {
       await page.goto(`${origin}/${q('&session=connected')}`);
-      await page.waitForFunction(() => performance.getEntriesByName('miouk:ringkasan').length > 0, null, { timeout: 30000 });
-      runs.push(Math.round(await page.evaluate(() => performance.getEntriesByName('miouk:ringkasan')[0].startTime)));
+      await page.waitForFunction(() => performance.getEntriesByName('memotic:ringkasan').length > 0, null, { timeout: 30000 });
+      runs.push(Math.round(await page.evaluate(() => performance.getEntriesByName('memotic:ringkasan')[0].startTime)));
     }
     log(`buka dingin ${runs}`);
     result.coldOpenMs = { runs, median: [...runs].sort((a, b) => a - b)[1] };
@@ -184,7 +184,7 @@ if (want('onboarding')) {
   const at = async (name) => {
     const key = name.split('-')[0];
     if (['1', '5', '9'].includes(key)) frames[key] = await takeFrames(page);
-    // 10: from "Buka Miouk" to Ringkasan settled (the landing).
+    // 10: from "Buka Memotic" to Ringkasan settled (the landing).
     if (key === '10') frames.landing = await takeFrames(page);
   };
   await walk(page, at, { lang, slow: Math.max(1, cpu / 3), onEnter: async (name) => ['1', '5', '9'].includes(name) && (await page.evaluate(() => (window.__frames = []))) });
@@ -192,7 +192,7 @@ if (want('onboarding')) {
   await close();
 }
 
-// ---- "Buka Miouk" tapped as soon as the done screen shows (before Ringkasan's idle mount) ----
+// ---- "Buka Memotic" tapped as soon as the done screen shows (before Ringkasan's idle mount) ----
 if (want('early')) {
   const { page, close } = await newPage();
   await page.goto(`${origin}/${q()}`);
@@ -206,7 +206,7 @@ if (want('early')) {
     if (name !== '9') return;
     await page.evaluate(() => (window.__frames = []));
     // At once, before the celebration ends.
-    await page.getByRole('button', { name: /^(Buka Miouk|Open Miouk)$/ }).click();
+    await page.getByRole('button', { name: /^(Buka Memotic|Open Memotic)$/ }).click();
     const t0 = Date.now();
     await page.locator('[data-mascot-spot="hero"]').waitFor({ timeout: 15000 });
     await page.waitForFunction(() => !document.querySelector('.onb-frame'), null, { timeout: 15000 });

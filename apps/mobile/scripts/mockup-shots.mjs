@@ -6,7 +6,7 @@
 // titles and nothing overdue (scripts/lib/mockup-data.mjs). Grades and the
 // Nilai screen are never shot. Every version number on screen reads 1.0.0,
 // the version that will be public (its own build in .output/mockup-mobile-web,
-// MIOUK_SHOT_VERSION; the app's real version is untouched).
+// MEMOTIC_SHOT_VERSION; the app's real version is untouched).
 //
 // The owner sets the mockups in an iPhone 18 Pro frame (23 Nov 2026), so the
 // screens are shot at that phone's screen: 402 x 874 points at scale 3
@@ -57,7 +57,7 @@ const VARIANTS = [
 // A Wednesday morning in Makassar, as in audit-shots.mjs.
 const NOW = new Date('2026-11-18T10:00:00+08:00');
 const OFFLINE = '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost';
-const TASKS_KEY = 'CapacitorStorage.miouk:u:1:tasks';
+const TASKS_KEY = 'CapacitorStorage.memotic:u:1:tasks';
 const log = (m) => process.stderr.write(`mockup-shots (mobile): ${m}\n`);
 /** [file name, hash]; Jadwal is shot apart, with the NEOSIA demo connected. */
 const SCREENS = [
@@ -76,7 +76,7 @@ const ONBOARDING = new Map([
 
 if (!process.argv.includes('--no-build')) {
   log('build web mode (production)');
-  execFileSync('pnpm', ['exec', 'vite', 'build', '--mode', 'web', '--outDir', DIST, '--emptyOutDir', '--logLevel', 'warn'], { cwd: MOBILE, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, GITHUB_SHA: 'audit00', MIOUK_SHOT_VERSION: SHOWN_VERSION } });
+  execFileSync('pnpm', ['exec', 'vite', 'build', '--mode', 'web', '--outDir', DIST, '--emptyOutDir', '--logLevel', 'warn'], { cwd: MOBILE, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, GITHUB_SHA: 'audit00', MEMOTIC_SHOT_VERSION: SHOWN_VERSION } });
 }
 const WORDS = await loadWords();
 const server = spawn('pnpm', ['exec', 'vite', 'preview', '--mode', 'web', '--outDir', DIST, '--port', String(PORT), '--strictPort'], { cwd: MOBILE, stdio: ['ignore', 'pipe', 'inherit'], detached: true });
@@ -115,8 +115,8 @@ async function phone(theme, lang, [folder, safe]) {
 /** The demo account signed in, its tasks swapped for the mockup's, the app reopened on them. */
 async function enter(page, lang, query) {
   await page.goto(`http://localhost:${PORT}/?lang=${lang}${query}`);
-  await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-  await page.evaluate(() => window.__mioukEnterDemo());
+  await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+  await page.evaluate(() => window.__memoticEnterDemo());
   await page.waitForTimeout(900);
   const later = page.getByRole('button', { name: WORDS[lang].mobile.notify.later, exact: true }).first();
   if (await later.isVisible().catch(() => false)) await later.click();
@@ -204,7 +204,7 @@ for (const theme of themes)
           const card = el('div', 'width:370px;margin:16px;padding:14px 16px;border-radius:20px;background:var(--surface);color:var(--text);border:1px solid var(--border);font-size:14px;line-height:20px');
           card.id = 'mockup-card';
           const head = el('div', 'display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--muted)');
-          head.append(el('span', 'width:16px;height:16px;border-radius:9999px;background:var(--brand-orange)'), el('span', '', 'Miouk'), el('span', '', '·'), el('span', '', when));
+          head.append(el('span', 'width:16px;height:16px;border-radius:9999px;background:var(--brand-orange)'), el('span', '', 'Memotic'), el('span', '', '·'), el('span', '', when));
           card.append(head, el('div', 'margin-top:6px;font-weight:600', title), el('div', 'margin-top:2px;color:var(--muted)', body));
           document.body.replaceChildren(card);
           document.body.style.background = 'var(--bg)';

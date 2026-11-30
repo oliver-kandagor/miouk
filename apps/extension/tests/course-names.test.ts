@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { courseAlias, courseNameWithClass, toDisplayCase } from '@miouk/core/courses/display-name';
-import { parseCourseName } from '@miouk/core/courses/parse-name';
-import { assignCourseColors, COURSE_COLOR_COUNT } from '@miouk/core/courses/colors';
-import type { CourseRecord } from '@miouk/core/types';
+import { courseAlias, courseNameWithClass, toDisplayCase } from '@memotic/core/courses/display-name';
+import { parseCourseName } from '@memotic/core/courses/parse-name';
+import { assignCourseColors, COURSE_COLOR_COUNT } from '@memotic/core/courses/colors';
+import type { CourseRecord } from '@memotic/core/types';
 
 // Invented course names that follow the real SOMAS pattern.
 describe('parseCourseName', () => {

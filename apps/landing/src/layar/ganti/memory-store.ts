@@ -1,4 +1,4 @@
-import type { KeyValueStore, StorageChange } from '@miouk/core/platform';
+import type { KeyValueStore, StorageChange } from '@memotic/core/platform';
 export function memoryStore(seed: Record<string, unknown> = {}): KeyValueStore {
   const map = new Map<string, unknown>(Object.entries(seed));
   const listeners = new Set<(c: Record<string, StorageChange>) => void>();

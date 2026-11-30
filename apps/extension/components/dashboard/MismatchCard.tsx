@@ -1,20 +1,20 @@
 // Another SOMAS account is signed in (Tahap 2, e2): the choice right on the
 // dashboard, with the popup's own words and messages. "Pakai akun ini" asks
-// first, because it deletes the previous account's data in Miouk (not in
+// first, because it deletes the previous account's data in Memotic (not in
 // SOMAS); "Nanti" keeps that data hidden until the previous account is back.
 
 import { useState } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@miouk/ui/ui/alert-dialog';
-import { Button } from '@miouk/ui/ui/button';
+import { useI18n } from '@memotic/ui/i18n';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@memotic/ui/ui/alert-dialog';
+import { Button } from '@memotic/ui/ui/button';
 
 export function MismatchCard({ deferred, onUseNew, onDefer }: { deferred: boolean; onUseNew: () => void; onDefer: () => void }) {
   const a = useI18n().m.popup.account;
   const [confirm, setConfirm] = useState(false);
   return (
     <div className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5">
-      <MioukMascot mood="stale" size={56} />
+      <MemoticMascot mood="stale" size={56} />
       <div className="min-w-0 flex-1">
         <h2 className="text-[16px] font-semibold">{deferred ? a.deferredTitle : a.title}</h2>
         <p className="mt-1 max-w-[68ch] text-[14px] text-muted-foreground">{deferred ? a.deferredBody : a.body}</p>

@@ -1,5 +1,5 @@
 // Where NEOSIA data comes from (M7.1): each NEOSIA page the user opens and
-// the API responses it triggers. Miouk never requests these itself; a "Buka"
+// the API responses it triggers. Memotic never requests these itself; a "Buka"
 // button only opens the page in a tab because the user clicked it. Pure.
 //
 // Mapping: final, from the owner's observation of 18 Nov 2026 05:00 UTC (the dev list

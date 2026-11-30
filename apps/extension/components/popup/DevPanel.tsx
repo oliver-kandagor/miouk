@@ -4,12 +4,12 @@
 
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { SESSION_AGE_KEY, sessionAgeStats, type SessionAgeState } from '@miouk/core/net/session-age';
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
+import { SESSION_AGE_KEY, sessionAgeStats, type SessionAgeState } from '@memotic/core/net/session-age';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
 import { DEV_WORDS } from '@/lib/i18n/dev';
-import type { RequestSource } from '@miouk/core/types';
-import type { PopupView as PopupViewModel } from '@miouk/core/view/popup-view';
+import type { RequestSource } from '@memotic/core/types';
+import type { PopupView as PopupViewModel } from '@memotic/core/view/popup-view';
 import type { PopupViewProps } from './PopupView';
 
 export default function DevPanel({ view, dev }: { view: PopupViewModel; dev: NonNullable<PopupViewProps['dev']> }) {

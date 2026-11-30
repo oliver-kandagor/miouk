@@ -5,7 +5,7 @@ import { ASSIGN_PATH, type AssignGrade } from './grade';
 import type { TaskGradeOutcome, TaskGrades } from './grade-service';
 
 /**
- * The assignments Miouk knows were graded, by cmid, with no request: SOMAS sent a grade or feedback
+ * The assignments Memotic knows were graded, by cmid, with no request: SOMAS sent a grade or feedback
  * notification about them (Kabar terbaru keeps its link to the assignment's page, radar/notifications.ts), or
  * "Lihat nilai" found a grade there.
  */
@@ -48,7 +48,7 @@ export function gradeBadge(read: Extract<AssignGrade, { kind: 'graded' }> | null
   return view.gradesShown ? { kind: 'value', text: formatGrade(read, intlLocale) } : { kind: 'hidden' };
 }
 
-/** A SOMAS assignment Miouk knows was graded (the "Sudah dinilai" filter). */
+/** A SOMAS assignment Memotic knows was graded (the "Sudah dinilai" filter). */
 export function isGraded(task: Task, graded: ReadonlySet<number>): boolean {
   return task.module === 'assign' && task.cmId !== null && graded.has(task.cmId);
 }
@@ -57,7 +57,7 @@ export type GradeLine =
   | { kind: 'value'; text: string; fetchedAt: UnixSeconds }
   | { kind: 'none'; fetchedAt: UnixSeconds }
   | { kind: 'not_shown'; fetchedAt: UnixSeconds }
-  /** Miouk could not read it: the screen offers "Buka di SOMAS". */
+  /** Memotic could not read it: the screen offers "Buka di SOMAS". */
   | { kind: 'unknown' }
   | { kind: 'failed' }
   | { kind: 'expired' }

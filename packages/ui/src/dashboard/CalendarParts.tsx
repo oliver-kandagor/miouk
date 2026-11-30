@@ -1,12 +1,12 @@
 import { useI18n } from '../i18n';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 import { BellIcon, ExternalIcon } from '../icons';
-import { countdownOf, formatDateKey, formatRange } from '@miouk/core/calendar/countdown';
-import { currentWeek } from '@miouk/core/calendar/current-week';
-import type { CalendarFile } from '@miouk/core/calendar/schema';
-import { nextImportant, SHORT_LABEL_KATEGORI } from '@miouk/core/calendar/upcoming';
-import { routeHash } from '@miouk/core/dashboard/routes';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import { countdownOf, formatDateKey, formatRange } from '@memotic/core/calendar/countdown';
+import { currentWeek } from '@memotic/core/calendar/current-week';
+import type { CalendarFile } from '@memotic/core/calendar/schema';
+import { nextImportant, SHORT_LABEL_KATEGORI } from '@memotic/core/calendar/upcoming';
+import { routeHash } from '@memotic/core/dashboard/routes';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 
 // Calendar pieces shared by Ringkasan and Kalender. The source of the data
 // is named once, at the foot of the Kalender page.
@@ -105,7 +105,7 @@ export function CalendarStrip({ calendar, today, d }: { calendar: CalendarFile; 
   );
 }
 
-/** The one place that names the source: decree, revision and check date from the data, the official PDF, and that Miouk is unofficial. */
+/** The one place that names the source: decree, revision and check date from the data, the official PDF, and that Memotic is unofficial. */
 export function SourceFooter({ calendar, d }: { calendar: CalendarFile; d: DashMessages }) {
   const { m } = useI18n();
   const k = d.kalender;

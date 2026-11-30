@@ -1,12 +1,12 @@
 // Which screen shows for the current place in the navigation. While another
 // SOMAS account is signed in, the previous account's data stays hidden and
-// only the choice shows (one of Miouk's hard rules: data is locked to its account).
+// only the choice shows (one of Memotic's hard rules: data is locked to its account).
 
 import { lazy, Suspense, useState } from 'react';
-import { useNewAccount } from '@miouk/core/account/actions';
-import { useI18n } from '@miouk/ui/i18n';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { mobileWords } from '@miouk/core/i18n/mobile';
+import { useNewAccount } from '@memotic/core/account/actions';
+import { useI18n } from '@memotic/ui/i18n';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { mobileWords } from '@memotic/core/i18n/mobile';
 import { useMobileData } from '../shell/data';
 import { NoDataSkeleton } from './Skeletons';
 import type { Screen } from '../shell/nav';
@@ -17,8 +17,8 @@ import { TaskScreen } from './TaskDetail';
 import { KalenderScreen } from './Kalender';
 import { AttendanceScreen } from './Attendance';
 import { LainnyaScreen } from './Lainnya';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 
 // Pages under "Lainnya" load when first opened.
 const MataKuliahScreen = lazy(() => import('./MataKuliah').then((m) => ({ default: m.MataKuliahScreen })));
@@ -79,7 +79,7 @@ function AccountPending() {
   return (
     <Card>
       <div className="flex flex-col items-center text-center">
-        <MioukMascot mood="stale" size={48} />
+        <MemoticMascot mood="stale" size={48} />
         <h2 className="mt-3 text-m18 font-semibold">{later ? a.deferredTitle : a.title}</h2>
         <p className="mt-1 text-m15r text-muted-foreground">{later ? a.deferredBody : a.body}</p>
       </div>

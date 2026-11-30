@@ -14,11 +14,11 @@ import type { AssignGrade } from '../tasks/grade';
 
 /**
  * pending: waiting; done: marked done; submitted: gone from the SOMAS calendar (probably handed in); past: its
- * due date left the calendar window before Miouk saw it handed in (tasks/from-calendar.ts); inactive: course not
+ * due date left the calendar window before Memotic saw it handed in (tasks/from-calendar.ts); inactive: course not
  * active.
  */
 export type TaskStatus = 'pending' | 'done' | 'submitted' | 'past' | 'inactive';
-/** A status, every task, or the ones Miouk knows were graded (tasks/grade-view.ts), whatever their status. */
+/** A status, every task, or the ones Memotic knows were graded (tasks/grade-view.ts), whatever their status. */
 export type TaskStatusFilter = TaskStatus | 'all' | 'graded';
 
 export interface TaskItem {
@@ -66,7 +66,7 @@ function readGrade(task: Task, answers: UserData['taskGrades'] | undefined): Tas
   return grade?.kind === 'graded' ? grade : null;
 }
 
-/** Whether a task belongs under a status filter: "Sudah dinilai" is any status Miouk knows was graded. */
+/** Whether a task belongs under a status filter: "Sudah dinilai" is any status Memotic knows was graded. */
 export function matchesStatus(item: Pick<TaskItem, 'status' | 'graded'>, status: TaskStatusFilter): boolean {
   return status === 'all' || (status === 'graded' ? item.graded : item.status === status);
 }

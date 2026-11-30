@@ -2,7 +2,7 @@
 // injected (tests/neosia-sources.test.ts). All of it runs from the user's
 // click: Chrome's permission prompt, turning the module on, then opening
 // the NEOSIA home page in a new active tab so its data comes in. A refused
-// permission opens nothing. Miouk never closes or touches that tab.
+// permission opens nothing. Memotic never closes or touches that tab.
 
 import { NEOSIA_HOME } from '../links';
 

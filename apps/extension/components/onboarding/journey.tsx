@@ -4,7 +4,7 @@
 //   right = the mascot, then the title, line, actions and the status or dots,
 //           left aligned, centred on the same axis as the scene
 // Narrower, one column: mascot 120, title, line, the scene (at most three
-// pieces), actions. The top bar holds the small brand mark and "Miouk" on the
+// pieces), actions. The top bar holds the small brand mark and "Memotic" on the
 // left; "Lewati" during the intro, the progress bar on the setup steps.
 //
 // One mascot for the whole journey, always at the same place and size (its
@@ -18,13 +18,13 @@
 // the scene shows in its final arrangement and the blocks fade in 120 ms.
 
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { extOnboardingWords } from '@miouk/core/i18n/ext-onboarding';
-import { moodFor } from '@miouk/core/dashboard/mascot-mood';
-import type { MascotState } from '@miouk/core/view/popup-view';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronLeftIcon } from '@miouk/ui/icons';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Button } from '@miouk/ui/ui/button';
+import { extOnboardingWords } from '@memotic/core/i18n/ext-onboarding';
+import { moodFor } from '@memotic/core/dashboard/mascot-mood';
+import type { MascotState } from '@memotic/core/view/popup-view';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronLeftIcon } from '@memotic/ui/icons';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Button } from '@memotic/ui/ui/button';
 import { BrandMark } from '../BrandMark';
 
 /** Story motion × this; the phone's approved default. */
@@ -175,7 +175,7 @@ export function Journey({ stepKey, progress, onSkip, scene, sceneInteractive = f
         <header className="obj-top">
           <span className="flex items-center gap-2">
             <BrandMark size={20} />
-            <span className="font-heading text-[16px]">Miouk</span>
+            <span className="font-heading text-[16px]">Memotic</span>
           </span>
           {onSkip ? (
             <Button variant="ghost" onClick={onSkip}>
@@ -195,7 +195,7 @@ export function Journey({ stepKey, progress, onSkip, scene, sceneInteractive = f
           )}
           <section className="obj-side">
             <div data-onb-mascot="" className="obj-mascot" aria-hidden="true">
-              <MioukMascot mood={moodFor(mascot.state)} size={size} reaction={spec.celebrate ? { name: 'celebrate', key: spec.celebrate } : null} lookX={mascot.look?.x} lookY={mascot.look?.y} followCursor />
+              <MemoticMascot mood={moodFor(mascot.state)} size={size} reaction={spec.celebrate ? { name: 'celebrate', key: spec.celebrate } : null} lookX={mascot.look?.x} lookY={mascot.look?.y} followCursor />
             </div>
             <div key={shown.key} className={`obj-text ${swap}`}>
               {shown.children}

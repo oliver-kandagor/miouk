@@ -1,4 +1,4 @@
-// Attendance pages Miouk may read (mod_attendance, student view). Read-only:
+// Attendance pages Memotic may read (mod_attendance, student view). Read-only:
 // never the "take" page, sessions.php, a status or remarks form, or anything
 // with a sesskey. Pure.
 

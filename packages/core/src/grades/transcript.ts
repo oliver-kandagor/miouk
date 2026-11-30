@@ -153,7 +153,7 @@ export interface TranscriptDiagnostics {
   stored: number;
   counted: number;
   mapped: number;
-  /** Why rows do not count toward Miouk's GPA (a row can have several reasons). */
+  /** Why rows do not count toward Memotic's GPA (a row can have several reasons). */
   notUsed: number;
   noLetter: number;
   noCredits: number;
@@ -184,7 +184,7 @@ export function simulateIpk(rows: readonly TranscriptRow[], changes: Readonly<Re
   return computeIpk(rows.map((r) => (r.key in changes ? { ...r, letter: changes[r.key]! } : r)));
 }
 
-/** Miouk's count against NEOSIA's official GPA: true when they differ by more than 0.01. */
+/** Memotic's count against NEOSIA's official GPA: true when they differ by more than 0.01. */
 export function differsFromNeosia(computed: number | null, official: number | null): boolean {
   return computed !== null && official !== null && Math.abs(computed - official) > 0.01;
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildTree, firstLine, textOf } from '@miouk/core/html/tree';
-import { parseClaim, parseConversions, parseCourses, parseHistory, parseRunning, readNumber } from '@miouk/core/sipakamase/parse';
+import { buildTree, firstLine, textOf } from '@memotic/core/html/tree';
+import { parseClaim, parseConversions, parseCourses, parseHistory, parseRunning, readNumber } from '@memotic/core/sipakamase/parse';
 
 const fx = (name: string) => readFileSync(new URL(`../fixtures/synthetic/sipakamase/${name}.html`, import.meta.url), 'utf8');
 

@@ -4,8 +4,8 @@
 // "EXPIRED" can never ask for a sign-in while the vault still holds a session
 // (20 Nov 2026: core had marked EXPIRED from a page redirect, the vault was fine).
 
-import { readSession, writeSession } from '@miouk/core/moodle/session';
-import type { Platform } from '@miouk/core/platform';
+import { readSession, writeSession } from '@memotic/core/moodle/session';
+import type { Platform } from '@memotic/core/platform';
 import type { SessionStatus } from './session';
 
 /** What changed in core's state, for the session history; null when nothing did. */

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { CAPTURE_TYPE, MAX_RESPONSE_CHARS } from '@miouk/core/neosia/allowlist';
-import { installCapture, type CaptureMessage, type CaptureWindow } from '@miouk/core/neosia/capture';
-import { keyShape, observation } from '@miouk/core/neosia/observe';
-import { matchUrl } from '@miouk/core/neosia/match';
+import { CAPTURE_TYPE, MAX_RESPONSE_CHARS } from '@memotic/core/neosia/allowlist';
+import { installCapture, type CaptureMessage, type CaptureWindow } from '@memotic/core/neosia/capture';
+import { keyShape, observation } from '@memotic/core/neosia/observe';
+import { matchUrl } from '@memotic/core/neosia/match';
 import { PLACEHOLDER, SYNTHETIC } from './neosia-synthetic';
 
 const API = 'https://api.neosia.unhas.ac.id/api/mahasiswa';

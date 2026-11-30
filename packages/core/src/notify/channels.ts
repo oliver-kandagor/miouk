@@ -38,20 +38,20 @@ const SOUNDED: readonly ChannelKind[] = ['due', 'news'];
 const RESERVED: readonly ChannelKind[] = ['release'];
 
 /** The part of a channel's id that names its kind. */
-const ID_OF: Record<ChannelKind, string> = { due: 'miouk_tenggat', news: 'miouk_kabar', morning: 'miouk_pagi', session: 'miouk_sesi', paused: 'miouk_jeda', release: 'miouk_versi' };
+const ID_OF: Record<ChannelKind, string> = { due: 'memotic_tenggat', news: 'memotic_kabar', morning: 'memotic_pagi', session: 'memotic_sesi', paused: 'memotic_jeda', release: 'memotic_versi' };
 /** The part that names the sound, and the file in res/raw it plays ("default": the phone's own sound; null: none). */
 const SOUND_OF: Record<NotifySound, { tag: string; raw: string | null }> = {
-  sound1: { tag: 'suara1', raw: 'miouk_notif_1' },
-  sound2: { tag: 'suara2', raw: 'miouk_notif_2' },
-  sound3: { tag: 'suara3', raw: 'miouk_notif_3' },
-  sound4: { tag: 'suara4', raw: 'miouk_notif_4' },
+  sound1: { tag: 'suara1', raw: 'memotic_notif_1' },
+  sound2: { tag: 'suara2', raw: 'memotic_notif_2' },
+  sound3: { tag: 'suara3', raw: 'memotic_notif_3' },
+  sound4: { tag: 'suara4', raw: 'memotic_notif_4' },
   device: { tag: 'bawaan', raw: 'default' },
   silent: { tag: 'senyap', raw: null },
 };
 
-/** Every id that begins like this is Miouk's own, and goes when the plan no longer names it. */
-export const CHANNEL_PREFIX = 'miouk_';
-/** Channels of earlier versions that are not Miouk's by prefix: the local notifications plugin's catch-all. */
+/** Every id that begins like this is Memotic's own, and goes when the plan no longer names it. */
+export const CHANNEL_PREFIX = 'memotic_';
+/** Channels of earlier versions that are not Memotic's by prefix: the local notifications plugin's catch-all. */
 export const LEGACY_CHANNELS: readonly string[] = ['default'];
 
 export interface ChannelSpec {
@@ -69,7 +69,7 @@ export interface ChannelPlan {
   version: 1;
   /** The choice the plan was built from. */
   sound: NotifySound;
-  /** The channels that exist on the phone under this plan. Anything else of Miouk's is removed. */
+  /** The channels that exist on the phone under this plan. Anything else of Memotic's is removed. */
   channels: ChannelSpec[];
   /** The channel each kind of notification goes to. */
   byKind: Record<ChannelKind, string>;
@@ -125,7 +125,7 @@ export interface ChannelChanges {
 
 /**
  * What to do on a phone that has `existing` channels: make the plan's
- * channels that are missing, and remove every other channel of Miouk's (the
+ * channels that are missing, and remove every other channel of Memotic's (the
  * previous sound's, and those of earlier versions). A channel that already
  * exists is left alone, whatever the user has since set for it in the
  * phone's settings.

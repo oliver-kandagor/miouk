@@ -1,4 +1,4 @@
-// "Yang baru di Miouk". Someone who finished onboarding never repeats it. When a
+// "Yang baru di Memotic". Someone who finished onboarding never repeats it. When a
 // big feature arrives, the notice version is bumped and they see one short
 // screen with the entries newer than the version they last read (stored under
 // NOTICE_KEY). At most three entries per release, one sentence each and at
@@ -18,7 +18,7 @@ export interface WhatsNewEntry {
   platforms?: readonly WhatsNewPlatform[];
 }
 
-/** The surfaces Miouk runs on: the iPhone joins in 1.1.0 (B3). */
+/** The surfaces Memotic runs on: the iPhone joins in 1.1.0 (B3). */
 export type WhatsNewPlatform = 'extension' | 'android' | 'ios';
 
 /**
@@ -31,10 +31,10 @@ export const WHATS_NEW: readonly WhatsNewEntry[] = [
   {
     noticeVersion: 2,
     id: 'sipakamase',
-    title: { id: 'Miouk terhubung ke Sipakamase', en: 'Miouk connects to Sipakamase' },
+    title: { id: 'Memotic terhubung ke Sipakamase', en: 'Memotic connects to Sipakamase' },
     body: {
-      id: 'Kegiatan MKPK yang belum dikonversi, nilai yang belum masuk NEOSIA, dan pengingat sebelum batas nilai. Miouk hanya membaca.',
-      en: 'MKPK activities not yet converted, grades not yet in NEOSIA, and reminders before the grade deadline. Miouk only reads.',
+      id: 'Kegiatan MKPK yang belum dikonversi, nilai yang belum masuk NEOSIA, dan pengingat sebelum batas nilai. Memotic hanya membaca.',
+      en: 'MKPK activities not yet converted, grades not yet in NEOSIA, and reminders before the grade deadline. Memotic only reads.',
     },
     action: 'sipakamase',
   },
@@ -52,8 +52,8 @@ export const WHATS_NEW: readonly WhatsNewEntry[] = [
     id: 'tugas-sendiri',
     title: { id: 'Tambah tugas sendiri', en: 'Add your own tasks' },
     body: {
-      id: 'Tugas dari dosen yang tidak ada di SOMAS, misalnya presentasi, bisa kamu catat, dan Miouk ikut mengingatkan tenggatnya.',
-      en: 'Note down work your lecturer gave outside SOMAS, such as a presentation, and Miouk reminds you of it too.',
+      id: 'Tugas dari dosen yang tidak ada di SOMAS, misalnya presentasi, bisa kamu catat, dan Memotic ikut mengingatkan tenggatnya.',
+      en: 'Note down work your lecturer gave outside SOMAS, such as a presentation, and Memotic reminds you of it too.',
     },
     // The extension has "Tambah tugas" in its dashboard's header; its third place goes to the watch switch.
     platforms: ['android', 'ios'],
@@ -63,8 +63,8 @@ export const WHATS_NEW: readonly WhatsNewEntry[] = [
     id: 'watch',
     title: { id: 'Kabar SOMAS lebih cepat', en: 'SOMAS news arrives faster' },
     body: {
-      id: 'Nyalakan Pantau tugas baru supaya Miouk mengecek SOMAS tiap 15 menit dan tiap kali kamu membuka Miouk.',
-      en: 'Turn on Watch for new tasks so Miouk checks SOMAS every 15 minutes and each time you open Miouk.',
+      id: 'Nyalakan Pantau tugas baru supaya Memotic mengecek SOMAS tiap 15 menit dan tiap kali kamu membuka Memotic.',
+      en: 'Turn on Watch for new tasks so Memotic checks SOMAS every 15 minutes and each time you open Memotic.',
     },
     action: 'watch',
     // The phone already had it; its 1.1.0 change (a light check on opening) needs no entry.

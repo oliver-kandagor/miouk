@@ -2,15 +2,15 @@
 // real task cards (three, four at 1440x900), or one calm card when there is
 // none; the mascot celebrates in its usual place.
 
-import type { TaskRow } from '@miouk/core/view/popup-view';
-import { extOnboardingWords } from '@miouk/core/i18n/ext-onboarding';
-import { useI18n } from '@miouk/ui/i18n';
-import { CheckIcon } from '@miouk/ui/icons';
-import { Chip } from '@miouk/ui/mobile/cards';
-import { TaskCardView } from '@miouk/ui/mobile/task-card';
-import { courseTint } from '@miouk/ui/mobile/tint';
-import { Button } from '@miouk/ui/ui/button';
-import { URGENCY_TEXT } from '@miouk/ui/urgency';
+import type { TaskRow } from '@memotic/core/view/popup-view';
+import { extOnboardingWords } from '@memotic/core/i18n/ext-onboarding';
+import { useI18n } from '@memotic/ui/i18n';
+import { CheckIcon } from '@memotic/ui/icons';
+import { Chip } from '@memotic/ui/mobile/cards';
+import { TaskCardView } from '@memotic/ui/mobile/task-card';
+import { courseTint } from '@memotic/ui/mobile/tint';
+import { Button } from '@memotic/ui/ui/button';
+import { URGENCY_TEXT } from '@memotic/ui/urgency';
 import { In } from './journey-intro';
 import { JActions, JAfter, JLine, JTitle, sceneLevel, useMascot, useRoomy } from './journey';
 import { WatchSwitch } from '../WatchSwitch';

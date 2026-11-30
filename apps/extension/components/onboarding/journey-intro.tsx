@@ -11,17 +11,17 @@
 //      closing on its top edge, three short badges on its bottom edge
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { formatCountdown } from '@miouk/core/format/countdown';
-import { extOnboardingWords } from '@miouk/core/i18n/ext-onboarding';
-import { useI18n } from '@miouk/ui/i18n';
-import { BrowserIcon, CalendarIcon, CloudOffIcon, EyeIcon } from '@miouk/ui/dashboard-icons';
-import { BellIcon, CheckIcon, KeyIcon } from '@miouk/ui/icons';
-import { Chip } from '@miouk/ui/mobile/cards';
-import { ProgressRing } from '@miouk/ui/mobile/ring';
-import { TaskCardView } from '@miouk/ui/mobile/task-card';
-import { courseTint } from '@miouk/ui/mobile/tint';
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@miouk/ui/ui/alert-dialog';
-import { Button } from '@miouk/ui/ui/button';
+import { formatCountdown } from '@memotic/core/format/countdown';
+import { extOnboardingWords } from '@memotic/core/i18n/ext-onboarding';
+import { useI18n } from '@memotic/ui/i18n';
+import { BrowserIcon, CalendarIcon, CloudOffIcon, EyeIcon } from '@memotic/ui/dashboard-icons';
+import { BellIcon, CheckIcon, KeyIcon } from '@memotic/ui/icons';
+import { Chip } from '@memotic/ui/mobile/cards';
+import { ProgressRing } from '@memotic/ui/mobile/ring';
+import { TaskCardView } from '@memotic/ui/mobile/task-card';
+import { courseTint } from '@memotic/ui/mobile/tint';
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@memotic/ui/ui/alert-dialog';
+import { Button } from '@memotic/ui/ui/button';
 import { BackCircle, JActions, JAfter, JLine, JLink, JTitle, sceneLevel, story, useMascot, useRoomy } from './journey';
 
 const words = (locale: 'id' | 'en') => extOnboardingWords(locale);

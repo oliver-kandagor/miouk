@@ -8,10 +8,10 @@ export const SIKOLA_HOME = 'https://somas.ouk.ac.ke/my/';
 export const SIKOLA_LOGIN = 'https://somas.ouk.ac.ke/login/index.php';
 /** NEOSIA's home: every "Buka NEOSIA" (NEOSIA itself asks for a login when needed). */
 export const NEOSIA_HOME = 'https://neosia.unhas.ac.id/';
-/** NEOSIA's login page. Not used in the extension (Miouk cannot know NEOSIA's login state); kept for the mobile version. */
+/** NEOSIA's login page. Not used in the extension (Memotic cannot know NEOSIA's login state); kept for the mobile version. */
 export const NEOSIA_LOGIN = 'https://neosia.unhas.ac.id/login';
 
-/** What Miouk knows about the SOMAS account. */
+/** What Memotic knows about the SOMAS account. */
 export type SikolaAccountState = 'connected' | 'expired' | 'mismatch' | 'none';
 
 /** "Buka SOMAS": the login page only for an expired session or no account yet; otherwise SOMAS's dashboard. */
@@ -19,7 +19,7 @@ export function sikolaUrl(state: SikolaAccountState): string {
   return state === 'expired' || state === 'none' ? SIKOLA_LOGIN : SIKOLA_HOME;
 }
 
-/** "Buka NEOSIA": always NEOSIA's home. Miouk sends no request to NEOSIA, so it never knows whether you are signed in. */
+/** "Buka NEOSIA": always NEOSIA's home. Memotic sends no request to NEOSIA, so it never knows whether you are signed in. */
 export function neosiaUrl(): string {
   return NEOSIA_HOME;
 }
@@ -36,7 +36,7 @@ export const TRAKTEER_URL = KOFI_URL;
  * The privacy policy the app and the store listing point at: one public page, always the current text.
  * Play asks for a reachable policy on the listing and from inside the app, and this is both.
  */
-export const PRIVACY_URL = 'https://miouk.vercel.app/privacy/';
+export const PRIVACY_URL = 'https://memotic.vercel.app/privacy/';
 
 /** Unhas's own page on MKPK (load per cluster, rules, rubric): a plain link that opens a new tab. */
 export const MKPK_INFO_URL = 'https://www.unhas.ac.id/mkpk/?lang=id';
@@ -66,15 +66,15 @@ export const NEOSIA_KRS = 'https://neosia.unhas.ac.id/kartu-rencana-studi';
 export const NEOSIA_KHS = 'https://neosia.unhas.ac.id/kartu-hasil-studi';
 export const NEOSIA_MATAKULIAH = 'https://neosia.unhas.ac.id/matakuliah';
 
-/** Miouk's own site (the landing page and its guides). */
-export const MIOUK_SITE = 'https://miouk.ikrar.dev';
+/** Memotic's own site (the landing page and its guides). */
+export const MEMOTIC_SITE = 'https://memotic.ikrar.dev';
 
-/** "Yang baru di Miouk" on the site: what each version brought (1.1.0), in the app's language. */
+/** "Yang baru di Memotic" on the site: what each version brought (1.1.0), in the app's language. */
 export function whatsNewPage(locale: 'id' | 'en'): string {
-  return `${MIOUK_SITE}${locale === 'en' ? '/en' : ''}/yang-baru/`;
+  return `${MEMOTIC_SITE}${locale === 'en' ? '/en' : ''}/yang-baru/`;
 }
 
-/** The iPhone guide's "Memperbarui Miouk" part, in the app's language (owner's decision of 26 Nov 2026, C3). */
+/** The iPhone guide's "Memperbarui Memotic" part, in the app's language (owner's decision of 26 Nov 2026, C3). */
 export function iosUpdateGuide(locale: 'id' | 'en'): string {
-  return `${MIOUK_SITE}${locale === 'en' ? '/en' : ''}/pasang/iphone#perbarui`;
+  return `${MEMOTIC_SITE}${locale === 'en' ? '/en' : ''}/pasang/iphone#perbarui`;
 }

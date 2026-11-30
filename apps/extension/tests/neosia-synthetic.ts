@@ -5,7 +5,7 @@
 // survey link. Every sensitive value is a distinctive made-up marker (or the
 // leak scanner's placeholder), so the tests can prove it never survives.
 
-import type { EndpointId } from '@miouk/core/neosia/allowlist';
+import type { EndpointId } from '@memotic/core/neosia/allowlist';
 
 export const PLACEHOLDER = {
   nim: 'D000000001',

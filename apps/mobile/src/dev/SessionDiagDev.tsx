@@ -4,15 +4,15 @@
 // untuk memperbarui"), with core's latest requests (function names and
 // outcome kinds). Times and codes only.
 import { useEffect, useState } from 'react';
-import { readSession } from '@miouk/core/moodle/session';
-import { readBudget } from '@miouk/core/moodle/budget';
-import { readTechLog, type TechLogEntry } from '@miouk/core/net/tech-log';
+import { readSession } from '@memotic/core/moodle/session';
+import { readBudget } from '@memotic/core/moodle/budget';
+import { readTechLog, type TechLogEntry } from '@memotic/core/net/tech-log';
 import { TEST_BUDGET_EXTRA, TEST_BUDGET_FLAG, testBudgetUsed } from './test-budget';
-import type { Platform } from '@miouk/core/platform';
-import type { SessionInfo } from '@miouk/core/types';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { MioukSession } from '../session';
+import type { Platform } from '@memotic/core/platform';
+import type { SessionInfo } from '@memotic/core/types';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { MemoticSession } from '../session';
 
 const time = (at: number) => new Date(at * 1000).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'medium' });
 
@@ -34,7 +34,7 @@ export function SessionDiagDev({ platform }: { platform: Platform }) {
   const [headerNames, setHeaderNames] = useState('');
   const [testUsed, setTestUsed] = useState<number | null>(null);
   const load = () => {
-    void MioukSession.diagLog()
+    void MemoticSession.diagLog()
       .then((r) => {
         setEvents([...r.events].reverse());
         setCookies(r.cookies ?? {});

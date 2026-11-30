@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No unencrypted traffic, ever (M8e E2): every host Miouk reaches is HTTPS
+<!-- No unencrypted traffic, ever (M8e E2): every host Memotic reaches is HTTPS
      (somas.ouk.ac.ke, NEOSIA's pages, sipakamase.unhas.ac.id, ikrar06.github.io, the GitHub
      release link opened in the browser). Only the system's certificate
      authorities are trusted, never one a user added. The hosts themselves

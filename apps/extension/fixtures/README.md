@@ -11,7 +11,7 @@ Kasus yang sengaja ada di fixture sintetis:
 
 - course dengan label tanpa `url` (`cm.url` opsional)
 - bagian dengan `current: true` (ditandai dosen sebagai yang sedang berjalan)
-- event kalender `quiz/close` (Miouk hanya membaca tenggat quiz, tidak pernah isinya)
+- event kalender `quiz/close` (Memotic hanya membaca tenggat quiz, tidak pernah isinya)
 - notifikasi dari `mod_assign`, `gradingform`, dan `mod_forum`, selain `moodle/newlogin`. Nilai `component` dan `eventtype` untuk nilai, feedback, dan forum masih perkiraan sampai ada contoh nyata
 
 Penamaan: `{fungsi-atau-halaman}.{kasus}.json` atau `.html`, misalnya `calendar-action-events.normal.json`, `courseformat-state.hidden-item.json`, `login-page.html`.
@@ -24,7 +24,7 @@ Pengelola menyimpan rekaman tersanitasi dari akun penguji secara lokal, di luar 
 
 Perekam hanya untuk memperbarui bentuk acuan. Hasilnya tidak di-commit. Satu rekaman memakai 2 request dari anggaran harian.
 
-1. `pnpm build:dev`, lalu di `chrome://extensions` muat `.output/chrome-mv3-dev` lewat "Load unpacked" di profil Chrome yang sudah login ke SOMAS. Matikan dulu build produksi kalau terpasang, supaya tidak ada dua Miouk. (`pnpm dev` tidak cocok untuk ini karena membuka profil Chrome baru yang belum login.)
+1. `pnpm build:dev`, lalu di `chrome://extensions` muat `.output/chrome-mv3-dev` lewat "Load unpacked" di profil Chrome yang sudah login ke SOMAS. Matikan dulu build produksi kalau terpasang, supaya tidak ada dua Memotic. (`pnpm dev` tidak cocok untuk ini karena membuka profil Chrome baru yang belum login.)
 2. Buka satu halaman SOMAS supaya sesskey terdeteksi.
 3. Buka `chrome-extension://<id>/recorder.html` (id terlihat di kartu ekstensi), tekan "Rekam fixture".
 4. Simpan berkas `*.recorded.json` di tempat lokal yang diabaikan git, lalu jalankan `pnpm fixtures:compare`.

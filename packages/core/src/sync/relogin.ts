@@ -1,4 +1,4 @@
-// Sync after signing in to SOMAS again (M7.2). Miouk never keeps a session
+// Sync after signing in to SOMAS again (M7.2). Memotic never keeps a session
 // alive by itself (no periodic ping, no extra request). Instead it reacts:
 // when the session had expired and the user signs in again, one ordinary
 // sync runs (runSync: cooldown, lock, budget), so the data catches up
@@ -61,7 +61,7 @@ export function reloginStep(input: { event: ReloginEvent; session: SessionState;
 }
 
 /**
- * "Miouk sudah diperbarui": a quiet notification, only for a sync that
+ * "Memotic sudah diperbarui": a quiet notification, only for a sync that
  * actually brought data, and never in quiet hours.
  */
 export function announceRelogin(input: { status: string; inQuietHours: boolean }): boolean {

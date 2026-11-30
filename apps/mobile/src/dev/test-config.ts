@@ -1,22 +1,22 @@
-// Debug build only (the debug screen): a test config from Miouk's public
+// Debug build only (the debug screen): a test config from Memotic's public
 // data repository, to try the remote switches without publishing to main.
-// Only raw.githubusercontent.com/Ikrar06/miouk-data/ URLs are taken; the
+// Only raw.githubusercontent.com/Ikrar06/memotic-data/ URLs are taken; the
 // file is validated like the official config (remoteConfigSchema, Zod), and
 // a broken one changes nothing. Kept in the app's Preferences, which an
 // uninstall removes (Android backup is off). "Kembali ke config resmi"
 // forgets it and reads the official file again.
 // scripts/check-no-dev-code.mjs fails a release build that carries this.
 
-import type { Platform } from '@miouk/core/platform';
-import { DEFAULT_REMOTE_CONFIG, REMOTE_CONFIG_FILE_KEY, REMOTE_CONFIG_KEY, remoteConfigSchema } from '@miouk/core/remote/remote-config';
-import type { RemoteConfig } from '@miouk/core/types';
+import type { Platform } from '@memotic/core/platform';
+import { DEFAULT_REMOTE_CONFIG, REMOTE_CONFIG_FILE_KEY, REMOTE_CONFIG_KEY, remoteConfigSchema } from '@memotic/core/remote/remote-config';
+import type { RemoteConfig } from '@memotic/core/types';
 
-export const TEST_CONFIG_PREFIX = 'https://raw.githubusercontent.com/Ikrar06/miouk-data/';
+export const TEST_CONFIG_PREFIX = 'https://raw.githubusercontent.com/Ikrar06/memotic-data/';
 export const TEST_CONFIG_KEY = 'mobile:dev:testConfig';
 
 export type TestConfigResult = { ok: true } | { ok: false; reason: 'prefix' | 'fetch' | 'json' | 'schema' };
 
-/** Only Miouk's own data repository, over https, nothing else. */
+/** Only Memotic's own data repository, over https, nothing else. */
 export function testConfigUrlOk(url: string): boolean {
   if (!url.startsWith(TEST_CONFIG_PREFIX)) return false;
   try {
@@ -74,12 +74,12 @@ export async function applyFakeRelease(platform: Platform, kind: 'available' | '
   const release = {
     versionCode: 90100,
     versionName: '9.1.0',
-    url: 'https://github.com/Ikrar06/miouk/releases/download/v9.1.0/miouk-9.1.0-android.apk',
+    url: 'https://github.com/Ikrar06/memotic/releases/download/v9.1.0/memotic-9.1.0-android.apk',
     sha256: '3f1c9a0e5b7d24c86e19af03b25d7c4e8a96f10d2bc35e47a8f9061d2c4b7e5a',
     minVersionCode: kind === 'required' ? 90100 : 0,
     notes: { id: 'Rilis palsu untuk uji pembaruan.', en: 'A made-up release for the update test.' },
   };
-  const ios = { ...release, url: 'https://github.com/Ikrar06/miouk/releases/download/v9.1.0/miouk-9.1.0-ios.ipa', size: 1_300_000 };
+  const ios = { ...release, url: 'https://github.com/Ikrar06/memotic/releases/download/v9.1.0/memotic-9.1.0-ios.ipa', size: 1_300_000 };
   await platform.store.set(REMOTE_CONFIG_KEY, { ...current, mobile: { ...mobile, release, ios: { release: ios } }, fetchedAt: now });
   await platform.store.set(TEST_CONFIG_KEY, { url: FAKE_RELEASE_URL(kind), at: now });
 }

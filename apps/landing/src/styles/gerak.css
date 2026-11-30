@@ -202,10 +202,10 @@
   }
 }
 
-/* ---------- Where the data comes from: it keeps flowing into Miouk (owner, 24 Nov 2026) ---------- */
+/* ---------- Where the data comes from: it keeps flowing into Memotic (owner, 24 Nov 2026) ---------- */
 
 /* While the diagram is in view (data-hidup, set by hidup/gerak.ts) on a full-motion page: a short stroke runs
-   each line into Miouk, one after another; a light goes slowly round the card's hairline; its warmth breathes with
+   each line into Memotic, one after another; a light goes slowly round the card's hairline; its warmth breathes with
    the strokes arriving. Nothing runs off screen, under reduced motion or on a weak device. */
 @keyframes arus {
   to {
@@ -333,7 +333,7 @@
 
 /* ---------- Three more moments tied to the scroll itself (full motion, where the browser can) ---------- */
 
-/* A day with Miouk: each phone travels up its tile as its row crosses the screen, showing more of its screen.
+/* A day with Memotic: each phone travels up its tile as its row crosses the screen, showing more of its screen.
    The closing block: the torch's light opens as the block arrives. The bento's tilted phone drifts up a little.
    Transform and opacity only, on the compositor; nothing is hijacked, and without support all of it stands still. */
 @keyframes hp-lewat {
@@ -463,7 +463,7 @@
 /* ---------- Notifications pile up, then the app takes the screen (the owner's ask, 30 Nov 2026) ---------- */
 
 /* The pile (bagian/Tumpuk.astro): each notification arrives as the phone crosses the screen, the whole pile
-   lifts away as Miouk's own task list takes the screen, and then one line. Everything hangs off the phone's
+   lifts away as Memotic's own task list takes the screen, and then one line. Everything hangs off the phone's
    own view timeline (bagian/tumpuk.css sets it), so nothing is hijacked, no frame is written by script, and
    the pace is the phone's travel through the viewport. Transform and opacity only. */
 @keyframes tumpuk-masuk {

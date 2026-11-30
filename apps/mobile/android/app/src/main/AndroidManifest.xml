@@ -50,8 +50,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Background watching waits for a connection (WorkManager's network constraint). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- WorkManager declares it for long-running work; Miouk runs no foreground service
-         (MioukRequestService was removed on 20 Nov 2026: the session loss it guarded
+    <!-- WorkManager declares it for long-running work; Memotic runs no foreground service
+         (MemoticRequestService was removed on 20 Nov 2026: the session loss it guarded
          against came from Capacitor's CookieHandler, not from cut-off requests). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
     <!-- The optional app lock (off by default): the phone's own biometrics or screen lock. -->

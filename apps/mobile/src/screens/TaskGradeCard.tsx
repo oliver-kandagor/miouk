@@ -1,19 +1,19 @@
 // "Nilai" in a task's details (1.1.0, from a user's suggestion): hidden until "Lihat nilai" is tapped, then
 // one read on SOMAS (its course's grade report, sync.ts taskGrade, core tasks/grade-service.ts). Leaving the
 // task hides it again. Masked in privacy mode like every grade, and the screen is kept out of screenshots while
-// the number is on it. A first grade marks the task done (core), and the card says so. When Miouk cannot read
+// the number is on it. A first grade marks the task done (core), and the card says so. When Memotic cannot read
 // it, the card says so and offers SOMAS's own page.
 
-import { formatAgo } from '@miouk/core/format/time';
-import { mobileDash } from '@miouk/core/i18n/mobile';
-import { gradeLine } from '@miouk/core/tasks/grade-view';
-import type { Task } from '@miouk/core/types';
-import { useTaskGrade } from '@miouk/ui/dashboard/task-grade';
-import { useI18n } from '@miouk/ui/i18n';
-import { ExternalIcon } from '@miouk/ui/icons';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { Private } from '@miouk/ui/private';
+import { formatAgo } from '@memotic/core/format/time';
+import { mobileDash } from '@memotic/core/i18n/mobile';
+import { gradeLine } from '@memotic/core/tasks/grade-view';
+import type { Task } from '@memotic/core/types';
+import { useTaskGrade } from '@memotic/ui/dashboard/task-grade';
+import { useI18n } from '@memotic/ui/i18n';
+import { ExternalIcon } from '@memotic/ui/icons';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { Private } from '@memotic/ui/private';
 import { useMobileData } from '../shell/data';
 import { useSecureScreen } from '../platform/secure-screen';
 import { taskGrade } from '../sync';
@@ -33,7 +33,7 @@ export function TaskGradeCard({ task }: { task: Task & { cmId: number } }) {
       : { none: t.gradeNone, not_shown: t.gradeNotShown, unknown: t.gradeUnknown, failed: t.gradeFailed, expired: t.gradeExpired, wait: t.gradeWait }[line.kind];
   useSecureScreen(line?.kind === 'value' && !data!.prefs.privacyMode);
   const markedDone = s.phase === 'shown' && s.outcome.status === 'ok' && s.outcome.markedDone;
-  // Where Miouk could not give the answer, SOMAS's own page can.
+  // Where Memotic could not give the answer, SOMAS's own page can.
   const offerSikola = line !== null && (line.kind === 'unknown' || line.kind === 'failed' || line.kind === 'not_shown');
 
   return (

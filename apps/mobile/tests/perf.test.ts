@@ -4,7 +4,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 let reply: unknown = {};
-vi.mock('../src/session', () => ({ MioukSession: { deviceInfo: async () => reply } }));
+vi.mock('../src/session', () => ({ MemoticSession: { deviceInfo: async () => reply } }));
 
 const stored = new Map<string, unknown>();
 const store = {

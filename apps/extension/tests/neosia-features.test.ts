@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_GROUP_FILTER, calendarEvents } from '@miouk/core/calendar/groups';
-import { bundledCalendar } from '@miouk/core/calendar/remote';
-import { DEFAULT_CALENDAR_NOTIFY } from '@miouk/core/calendar/notify-settings';
+import { DEFAULT_GROUP_FILTER, calendarEvents } from '@memotic/core/calendar/groups';
+import { bundledCalendar } from '@memotic/core/calendar/remote';
+import { DEFAULT_CALENDAR_NOTIFY } from '@memotic/core/calendar/notify-settings';
 
 const BUNDLED_CALENDAR = bundledCalendar();
-import { CAPTURE_SCHEMA_VERSION, ENDPOINTS, type EndpointId } from '@miouk/core/neosia/allowlist';
-import { linkCourse } from '@miouk/core/neosia/course-map';
-import { gradeChanges } from '@miouk/core/neosia/grades';
-import { linkedMeetings } from '@miouk/core/neosia/linked';
-import { projectResponse, type Projected } from '@miouk/core/neosia/project';
-import { holidayRanges, mondayOf, occurrences, scheduleIcs, semesterRange } from '@miouk/core/neosia/schedule';
-import type { NeosiaSnapshot, Snapshots } from '@miouk/core/neosia/store';
-import { advisorName, classMeetings, krsStatus, krsWindow, krsWindows, newGrades, paymentPaid, pickWindow, profile, readiness, showKrsCard, surveyFilled, weekdayOf, type KrsWindow } from '@miouk/core/neosia/view';
-import { planReminders } from '@miouk/core/reminders/plan';
-import { DEFAULT_REMINDERS } from '@miouk/core/reminders/settings';
-import { noticeView } from '@miouk/core/reminders/text';
-import { messagesFor } from '@miouk/core/i18n';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
-import type { CourseRecord } from '@miouk/core/types';
+import { CAPTURE_SCHEMA_VERSION, ENDPOINTS, type EndpointId } from '@memotic/core/neosia/allowlist';
+import { linkCourse } from '@memotic/core/neosia/course-map';
+import { gradeChanges } from '@memotic/core/neosia/grades';
+import { linkedMeetings } from '@memotic/core/neosia/linked';
+import { projectResponse, type Projected } from '@memotic/core/neosia/project';
+import { holidayRanges, mondayOf, occurrences, scheduleIcs, semesterRange } from '@memotic/core/neosia/schedule';
+import type { NeosiaSnapshot, Snapshots } from '@memotic/core/neosia/store';
+import { advisorName, classMeetings, krsStatus, krsWindow, krsWindows, newGrades, paymentPaid, pickWindow, profile, readiness, showKrsCard, surveyFilled, weekdayOf, type KrsWindow } from '@memotic/core/neosia/view';
+import { planReminders } from '@memotic/core/reminders/plan';
+import { DEFAULT_REMINDERS } from '@memotic/core/reminders/settings';
+import { noticeView } from '@memotic/core/reminders/text';
+import { messagesFor } from '@memotic/core/i18n';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
+import type { CourseRecord } from '@memotic/core/types';
 import { SYNTHETIC } from './neosia-synthetic';
 
 const TZ = 'Asia/Makassar';
@@ -148,7 +148,7 @@ describe('schedule', () => {
     expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(2);
     expect(ics).toContain('DTSTART;TZID=Africa/Nairobi');
     expect(ics).toContain('RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=');
-    expect(ics).toContain('UID:jadwal-23d12100001-a-2026-2027-awal-0@miouk');
+    expect(ics).toContain('UID:jadwal-23d12100001-a-2026-2027-awal-0@memotic');
     expect(ics).not.toMatch(/nilai|ipk|ips/i);
     expect(scheduleIcs(classMeetings(all), BUNDLED_CALENDAR, null, { tahunAjaran: null, jenis: null }, '20261118T000000Z')).toBeNull();
   });
@@ -279,7 +279,7 @@ describe('KRS closing reminders', () => {
 
 describe('credits to graduate (Settings > NEOSIA)', () => {
   it('is 144 by default and only 100 to 200 are kept', async () => {
-    const { readPrefs } = await import('@miouk/core/prefs');
+    const { readPrefs } = await import('@memotic/core/prefs');
     const { memoryStore } = await import('./helpers');
     expect((await readPrefs(memoryStore())).sksTarget).toBe(144);
     expect((await readPrefs(memoryStore({ 'global:prefs': { sksTarget: 160 } }))).sksTarget).toBe(160);

@@ -2,13 +2,13 @@
 // ini" lists today's classes by name and start time, only when the schedule
 // is there and today has classes, never on a holiday, never a grade.
 import { describe, expect, it } from 'vitest';
-import { en } from '@miouk/core/i18n/en';
-import { id } from '@miouk/core/i18n/id';
-import { morningCounts, morningFullView } from '@miouk/core/reminders/morning';
-import { planReminders } from '@miouk/core/reminders/plan';
-import { DEFAULT_REMINDERS } from '@miouk/core/reminders/settings';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
-import type { Task } from '@miouk/core/types';
+import { en } from '@memotic/core/i18n/en';
+import { id } from '@memotic/core/i18n/id';
+import { morningCounts, morningFullView } from '@memotic/core/reminders/morning';
+import { planReminders } from '@memotic/core/reminders/plan';
+import { DEFAULT_REMINDERS } from '@memotic/core/reminders/settings';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
+import type { Task } from '@memotic/core/types';
 
 const TZ = 'Asia/Makassar';
 const NOW = zonedToUnix('2026-11-19', 7 * 60, TZ); // Thursday (weekday 4) 07.00

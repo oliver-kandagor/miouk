@@ -1,7 +1,7 @@
 // Cases for the worker's own config reading (core watch/remote.ts and the
 // Kotlin WatchRemote), stored in the shared vectors.json by
 // watch-vectors.test.ts. `want` is written by hand: what the rule says.
-import type { ConfigRead, RemoteDecision, RemoteState, WorkerConfig } from '@miouk/core/watch/remote';
+import type { ConfigRead, RemoteDecision, RemoteState, WorkerConfig } from '@memotic/core/watch/remote';
 
 const ON: WorkerConfig['keepAlive'] = { enabled: true, dayIntervalMinutes: 20, nightIntervalMinutes: 110, radarEvery: 3 };
 const ok = (keepAlive: Partial<WorkerConfig['keepAlive']> = {}, globalEnabled = true): ConfigRead => ({ kind: 'ok', config: { globalEnabled, keepAlive: { ...ON, ...keepAlive } } });
@@ -9,7 +9,7 @@ const failed: ConfigRead = { kind: 'failed' };
 const base = { enabled: true, minIntervalMinutes: 30, message: '' };
 const body = (v: unknown) => JSON.stringify(v);
 const ka = (k: unknown) => body({ ...base, mobile: { backgroundKeepAlive: k } });
-const REL = { versionCode: 906, versionName: '0.9.6', url: 'https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk', sha256: 'a'.repeat(64), minVersionCode: 905, notes: { id: 'Perbaikan keamanan.', en: 'A security fix.' } };
+const REL = { versionCode: 906, versionName: '0.9.6', url: 'https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk', sha256: 'a'.repeat(64), minVersionCode: 905, notes: { id: 'Perbaikan keamanan.', en: 'A security fix.' } };
 
 export const remoteParseCases: { name: string; status: number; body: string | null; want: ConfigRead }[] = [
   { name: 'no-mobile-section', status: 200, body: body(base), want: ok() },
@@ -61,10 +61,10 @@ export const remoteParseCases: { name: string; status: number; body: string | nu
   { name: 'release-required-from-not-integer', status: 200, body: body({ ...base, mobile: { release: { ...REL, requiredFrom: '2026-12-01' } } }), want: ok() },
   { name: 'release-without-min', status: 200, body: body({ ...base, mobile: { release: { ...REL, minVersionCode: undefined } } }), want: ok() },
   { name: 'release-min-zero', status: 200, body: body({ ...base, mobile: { release: { ...REL, minVersionCode: 0 } } }), want: ok() },
-  { name: 'release-url-elsewhere-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, url: 'https://example.com/miouk.apk' } } }), want: ok() },
-  { name: 'release-url-other-owner-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, url: 'https://github.com/someone/miouk/releases/download/v0.9.6/miouk.apk' } } }), want: ok() },
-  { name: 'release-url-dot-segment-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, url: 'https://github.com/Ikrar06/../releases/download/v0.9.6/miouk.apk' } } }), want: ok() },
-  { name: 'release-url-not-an-asset-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, url: 'https://github.com/Ikrar06/miouk/releases/tag/v0.9.6' } } }), want: ok() },
+  { name: 'release-url-elsewhere-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, url: 'https://example.com/memotic.apk' } } }), want: ok() },
+  { name: 'release-url-other-owner-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, url: 'https://github.com/someone/memotic/releases/download/v0.9.6/memotic.apk' } } }), want: ok() },
+  { name: 'release-url-dot-segment-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, url: 'https://github.com/Ikrar06/../releases/download/v0.9.6/memotic.apk' } } }), want: ok() },
+  { name: 'release-url-not-an-asset-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, url: 'https://github.com/Ikrar06/memotic/releases/tag/v0.9.6' } } }), want: ok() },
   { name: 'release-min-above-version-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, minVersionCode: 907 } } }), want: ok() },
   { name: 'release-bad-sha-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, sha256: 'abc' } } }), want: ok() },
   { name: 'release-name-with-suffix-ignored', status: 200, body: body({ ...base, mobile: { release: { ...REL, versionName: '0.9.6-beta' } } }), want: ok() },

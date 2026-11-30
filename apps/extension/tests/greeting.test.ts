@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { dayPart, greetingText } from '@miouk/core/dashboard/greeting';
-import { dashFor } from '@miouk/core/i18n/dashboard';
-import { normalizeNickname, NICKNAME_MAX } from '@miouk/core/prefs';
+import { dayPart, greetingText } from '@memotic/core/dashboard/greeting';
+import { dashFor } from '@memotic/core/i18n/dashboard';
+import { normalizeNickname, NICKNAME_MAX } from '@memotic/core/prefs';
 
 describe('greetingText', () => {
   it('adds the nickname after a comma when one is set, in every time slot and both languages', () => {

@@ -1,5 +1,5 @@
 // "Tambah ke Google Calendar": a Google Calendar event template link, opened
-// in a new tab by the user's click. Miouk sends nothing: the browser opens a
+// in a new tab by the user's click. Memotic sends nothing: the browser opens a
 // URL, and the user decides in Google Calendar whether to save the event.
 // No permission, no login.
 

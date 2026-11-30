@@ -1,7 +1,7 @@
 // What the download buttons say and where they lead, read from src/data/rilis.json alone: the hero, the
 // install section, the closing block and the guide all show the same thing.
 //
-// Miouk is an Android app: one button, the APK, and one way on to the install guide. The extension and the
+// Memotic is an Android app: one button, the APK, and one way on to the install guide. The extension and the
 // iPhone build are not offered here any more (29 Nov 2026).
 //
 // Before a release's file is out, the button says so and cannot be pressed, never a dead link.

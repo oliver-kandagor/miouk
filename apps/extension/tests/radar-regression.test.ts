@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { MoodleCall } from '@miouk/core/moodle/calls';
-import type { MoodleClient } from '@miouk/core/moodle/client';
-import { readUser } from '@miouk/core/storage';
-import { ACCOUNT_PENDING_KEY } from '@miouk/core/account/pending';
-import { runSync } from '@miouk/core/sync/run-sync';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { pickCoursesToCheck } from '@miouk/core/radar/schedule';
-import { RADAR_AUTO_MAX } from '@miouk/core/moodle/limits';
+import type { MoodleCall } from '@memotic/core/moodle/calls';
+import type { MoodleClient } from '@memotic/core/moodle/client';
+import { readUser } from '@memotic/core/storage';
+import { ACCOUNT_PENDING_KEY } from '@memotic/core/account/pending';
+import { runSync } from '@memotic/core/sync/run-sync';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { pickCoursesToCheck } from '@memotic/core/radar/schedule';
+import { RADAR_AUTO_MAX } from '@memotic/core/moodle/limits';
 import { fixedClock, memoryStore } from './helpers';
 
 const fx = (name: string) => JSON.parse(readFileSync(new URL(`../fixtures/synthetic/${name}.json`, import.meta.url), 'utf8'));
@@ -115,8 +115,8 @@ describe('radar regression (M7.3 fix)', () => {
       const store = memoryStore();
       const k = client(() => fx('courseformat-state.normal'));
       await runSync({ client: k, store, clock: fixedClock('2026-09-22', 10, NOW), trigger: 'onboarding' });
-      const { useNewAccount } = await import('@miouk/core/account/actions');
-      const { ACCOUNT_PENDING_KEY, newPending } = await import('@miouk/core/account/pending');
+      const { useNewAccount } = await import('@memotic/core/account/actions');
+      const { ACCOUNT_PENDING_KEY, newPending } = await import('@memotic/core/account/pending');
       await store.set(ACCOUNT_PENDING_KEY, newPending(2, NOW + 60));
       await useNewAccount({ store, clearNotifications: async () => undefined, openSetup: async () => undefined });
       const other = client(() => fx('courseformat-state.normal'));
@@ -136,7 +136,7 @@ describe('radar regression (M7.3 fix)', () => {
       const store = memoryStore();
       const k = client(() => fx('courseformat-state.normal'));
       await runSync({ client: k, store, clock: fixedClock('2026-09-22', 10, NOW), trigger: 'onboarding' });
-      const { writeUser } = await import('@miouk/core/storage');
+      const { writeUser } = await import('@memotic/core/storage');
       await writeUser(store, 1, 'snapshots', {});
       await writeUser(store, 1, 'radar', { stateCheckedAt: {}, notificationsLastId: null, calendarBaseline: true });
       await runSync({ client: k, store, clock: fixedClock('2026-09-22', 14, NOW + 4 * 3600), trigger: 'background', idleState: 'active' });
@@ -149,7 +149,7 @@ describe('radar regression (M7.3 fix)', () => {
       const k = client(() => fx('courseformat-state.normal'));
       await runSync({ client: k, store, clock: fixedClock('2026-09-22', 10, NOW), trigger: 'onboarding' });
       await store.set('u:99:snapshots', { '1': {} });
-      const { pruneOrphanUserKeys } = await import('@miouk/core/storage');
+      const { pruneOrphanUserKeys } = await import('@memotic/core/storage');
       expect(await pruneOrphanUserKeys(store)).toEqual(['u:99:snapshots']);
       expect(Object.keys(await readUser(store, 1, 'snapshots')).length).toBeGreaterThan(0);
     });

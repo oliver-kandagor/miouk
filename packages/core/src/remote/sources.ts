@@ -54,7 +54,7 @@ export function parseSources(raw: unknown): SourcesConfig {
 
 /**
  * The settings in force. The global switch (`enabled: false`) stops every
- * source too: Miouk as a whole is paused.
+ * source too: Memotic as a whole is paused.
  */
 export function sourcesFrom(config: RemoteConfig | null): SourcesConfig {
   const parsed = parseSources(config?.sources);

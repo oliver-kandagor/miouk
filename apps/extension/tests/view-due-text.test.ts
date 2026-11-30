@@ -2,7 +2,7 @@
 // view/popup-view.ts dueText): only the countdown ticks, and only before
 // the deadline; a far deadline shows its date alone.
 import { describe, expect, it } from 'vitest';
-import { dueText, type TaskRow } from '@miouk/core/view/popup-view';
+import { dueText, type TaskRow } from '@memotic/core/view/popup-view';
 
 const NOW = 1_795_000_000;
 const row = (p: Partial<TaskRow>): TaskRow => ({ dueAt: NOW + 7200, remaining: '2 jam lagi', clock: 'Kam 14.00', left: '2 jam lagi', far: false, ...p }) as TaskRow;

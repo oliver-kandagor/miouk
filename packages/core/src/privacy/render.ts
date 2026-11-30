@@ -53,7 +53,7 @@ export function renderPrivacyHtml(lang: Lang): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miouk: ${escapeHtml(PRIVACY_TITLE[lang])}</title>
+<title>Memotic: ${escapeHtml(PRIVACY_TITLE[lang])}</title>
 <style>
 :root { color-scheme: light dark; --bg: #fafafb; --text: #111114; --muted: #5f5f6b; --link: #111114; }
 @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0e; --text: #f2f2f5; --muted: #8a8a96; --link: #f2f2f5; } }
@@ -69,7 +69,7 @@ ul, ol { padding-left: 24px; }
 <body>
 <main>
 <nav><a href="${PUBLIC_PRIVACY_URL[other].split('/').pop()}" hreflang="${other}">${otherLabel}</a></nav>
-<h1>Miouk: ${escapeHtml(PRIVACY_TITLE[lang])}</h1>
+<h1>Memotic: ${escapeHtml(PRIVACY_TITLE[lang])}</h1>
 <p class="meta">${LAST_UPDATED[lang]}: ${escapeHtml(PRIVACY_UPDATED[lang])}</p>
 ${PRIVACY_INTRO.map((b) => blockToHtml(b, lang)).join('\n')}
 ${sections}
@@ -88,15 +88,15 @@ const PUBLIC_INTRO: Block[] = [
   {
     kind: 'p',
     text: {
-      id: 'Miouk adalah pendamping akademik tidak resmi untuk mahasiswa The Open University of Kenya, berupa ekstensi browser (Chrome dan Edge), aplikasi Android, dan aplikasi iPhone. Miouk bukan an official Open University of Kenya app, tidak berafiliasi dengan, dan tidak didukung oleh The Open University of Kenya.',
-      en: 'Miouk is an unofficial academic companion for The Open University of Kenya students, as a browser extension (Chrome and Edge), an Android app and an iPhone app. Miouk is not an official Open University of Kenya app, and is not affiliated with or endorsed by The Open University of Kenya.',
+      id: 'Memotic adalah pendamping akademik tidak resmi untuk mahasiswa The Open University of Kenya, berupa ekstensi browser (Chrome dan Edge), aplikasi Android, dan aplikasi iPhone. Memotic bukan an official Open University of Kenya app, tidak berafiliasi dengan, dan tidak didukung oleh The Open University of Kenya.',
+      en: 'Memotic is an unofficial academic companion for The Open University of Kenya students, as a browser extension (Chrome and Edge), an Android app and an iPhone app. Memotic is not an official Open University of Kenya app, and is not affiliated with or endorsed by The Open University of Kenya.',
     },
   },
   {
     kind: 'p',
     text: {
-      id: 'Singkatnya: datamu tetap di perangkatmu sendiri (browser atau HP), tidak ada server Miouk, tidak ada analitik, iklan, atau pelacakan, dan tidak ada yang dikirim ke pengembang atau pihak ketiga. Miouk hanya membaca SOMAS, tidak pernah mengubah apa pun di sana, dan tidak pernah meminta password.',
-      en: 'In short: your data stays on your own device (browser or phone), there is no Miouk server, no analytics, ads or tracking, and nothing is sent to the developer or to third parties. Miouk only reads SOMAS, never changes anything there, and never asks for your password.',
+      id: 'Singkatnya: datamu tetap di perangkatmu sendiri (browser atau HP), tidak ada server Memotic, tidak ada analitik, iklan, atau pelacakan, dan tidak ada yang dikirim ke pengembang atau pihak ketiga. Memotic hanya membaca SOMAS, tidak pernah mengubah apa pun di sana, dan tidak pernah meminta password.',
+      en: 'In short: your data stays on your own device (browser or phone), there is no Memotic server, no analytics, ads or tracking, and nothing is sent to the developer or to third parties. Memotic only reads SOMAS, never changes anything there, and never asks for your password.',
     },
   },
 ];
@@ -131,7 +131,7 @@ export function renderPublicPrivacyHtml(lang: Lang): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miouk: ${escapeHtml(PRIVACY_TITLE[lang])}</title>
+<title>Memotic: ${escapeHtml(PRIVACY_TITLE[lang])}</title>
 <style>
 :root { color-scheme: light dark; --bg: #fafafb; --text: #111114; --muted: #5f5f6b; --link: #111114; }
 @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0e; --text: #f2f2f5; --muted: #8a8a96; --link: #f2f2f5; } }
@@ -148,7 +148,7 @@ ul, ol { padding-left: 24px; }
 <body>
 <main>
 <nav><a href="${PUBLIC_PRIVACY_URL[other].split('/').pop()}" hreflang="${other}">${otherLabel}</a></nav>
-<h1>Miouk: ${escapeHtml(PRIVACY_TITLE[lang])}</h1>
+<h1>Memotic: ${escapeHtml(PRIVACY_TITLE[lang])}</h1>
 <p class="meta">${LAST_UPDATED[lang]}: ${escapeHtml(PUBLIC_PRIVACY_UPDATED[lang])}</p>
 ${PUBLIC_INTRO.map((b) => blockToHtml(b, lang)).join('\n')}
 <nav aria-label="${contents}"><a href="#ekstensi">${escapeHtml(PART.extension[lang])}</a> · <a href="#android">${escapeHtml(PART.android[lang])}</a> · <a href="#iphone">${escapeHtml(PART.iphone[lang])}</a></nav>

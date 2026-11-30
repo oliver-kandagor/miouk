@@ -1,10 +1,10 @@
 import { useCallback, useReducer, useRef, useState } from 'react';
 import { useToast, type ToastOptions } from '../ui/toast';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
-import { bumpUsage } from '@miouk/core/stats/usage';
-import { COLLAPSE_MS, EMPTY_UNDO, markDone, UNDO_MS, undoDone, undoReducer } from '@miouk/core/tasks/done-undo';
-import type { UserData } from '@miouk/core/storage';
-import type { KeyValueStore } from '@miouk/core/types';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
+import { bumpUsage } from '@memotic/core/stats/usage';
+import { COLLAPSE_MS, EMPTY_UNDO, markDone, UNDO_MS, undoDone, undoReducer } from '@memotic/core/tasks/done-undo';
+import type { UserData } from '@memotic/core/storage';
+import type { KeyValueStore } from '@memotic/core/types';
 
 /** What marking a task needs from the app: a compare-and-set write to the current account. */
 export interface UpdateUser {

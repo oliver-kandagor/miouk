@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PRIVACY_INTRO, PRIVACY_SECTIONS } from '@miouk/core/privacy/content';
-import { renderPrivacyMarkdown } from '@miouk/core/privacy/render';
+import { PRIVACY_INTRO, PRIVACY_SECTIONS } from '@memotic/core/privacy/content';
+import { renderPrivacyMarkdown } from '@memotic/core/privacy/render';
 
 describe('privacy policy single source', () => {
   it('PRIVACY.md matches lib/privacy/content.ts (run node scripts/build-privacy.ts)', () => {

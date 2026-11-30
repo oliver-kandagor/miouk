@@ -1,7 +1,7 @@
 // Plain text pages (Bantuan, Privasi): paragraphs and lists from core
 // content, at a comfortable reading size.
 
-import type { Block, Lang } from '@miouk/core/privacy/content';
+import type { Block, Lang } from '@memotic/core/privacy/content';
 
 export function DocBlocks({ blocks, lang }: { blocks: readonly Block[]; lang: Lang }) {
   return (

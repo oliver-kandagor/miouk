@@ -1,5 +1,5 @@
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
 import { Lead, Title } from './Shell';
 
 /** The setup page while another SOMAS account is detected: same choices as the popup. */

@@ -5,11 +5,11 @@
 // (no hover) never taps an invisible button; there the action stays in the
 // task's details. A link opened by the user's click: nothing is sent.
 
-import { taskCalendarUrl } from '@miouk/core/format/gcal';
-import { useI18n } from '@miouk/ui/i18n';
-import { CalendarPlusIcon } from '@miouk/ui/icons';
-import { FADES_FOR_ACTIONS, ROW_ACTION, ROW_ACTION_SHOWN } from '@miouk/ui/row-actions';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@miouk/ui/ui/tooltip';
+import { taskCalendarUrl } from '@memotic/core/format/gcal';
+import { useI18n } from '@memotic/ui/i18n';
+import { CalendarPlusIcon } from '@memotic/ui/icons';
+import { FADES_FOR_ACTIONS, ROW_ACTION, ROW_ACTION_SHOWN } from '@memotic/ui/row-actions';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@memotic/ui/ui/tooltip';
 
 /** The due time's classes: it fades out (120 ms) while the button shows. */
 export const FADES_FOR_CALENDAR = FADES_FOR_ACTIONS;

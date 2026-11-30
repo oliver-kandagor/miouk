@@ -23,8 +23,8 @@ async function shot(name, { time, lang, demo = 'aman', nick = '', scheme = 'ligh
   await page.goto(`http://localhost:5180/?demo=${demo}&lang=${lang}${nick ? `&nick=${encodeURIComponent(nick)}` : ''}`);
   await page.waitForTimeout(600);
   // Past the onboarding (its own screens: scripts/onboarding-shots.mjs): the demo account, signed in.
-  await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-  await page.evaluate(() => window.__mioukEnterDemo());
+  await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+  await page.evaluate(() => window.__memoticEnterDemo());
   await page.waitForTimeout(600);
   const later = page.getByRole('button', { name: lang === 'en' ? 'Later' : 'Nanti' });
   if (await later.isVisible()) await later.click();

@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { BellIcon } from '@miouk/ui/icons';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Popover, PopoverContent, PopoverTrigger } from '@miouk/ui/ui/popover';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@miouk/ui/ui/select';
-import { UpdateSettingsChecks, UpdatesPanel } from '@miouk/ui/updates/UpdatesPanel';
-import { markAllSeen } from '@miouk/core/radar/log';
-import { categoryOf, UPDATE_CATEGORIES, type UpdateCategory } from '@miouk/core/radar/settings';
+import { useI18n } from '@memotic/ui/i18n';
+import { BellIcon } from '@memotic/ui/icons';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Popover, PopoverContent, PopoverTrigger } from '@memotic/ui/ui/popover';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@memotic/ui/ui/select';
+import { UpdateSettingsChecks, UpdatesPanel } from '@memotic/ui/updates/UpdatesPanel';
+import { markAllSeen } from '@memotic/core/radar/log';
+import { categoryOf, UPDATE_CATEGORIES, type UpdateCategory } from '@memotic/core/radar/settings';
 import { timeZone } from '../data';
 import type { PageProps } from '../types';
 
@@ -85,7 +85,7 @@ export function KabarPage({ d, data, actions, route }: PageProps) {
           showSettings={false}
           empty={
             <div className="flex flex-col items-center gap-3 px-5 py-8 text-center">
-              <MioukMascot mood="happy" size={40} />
+              <MemoticMascot mood="happy" size={40} />
               <p className="text-[14px] text-muted-foreground">{m.popup.updates.empty}</p>
             </div>
           }

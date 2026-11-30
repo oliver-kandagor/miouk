@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { en } from '@miouk/core/i18n/en';
-import { id } from '@miouk/core/i18n/id';
-import { dueShift } from '@miouk/core/radar/describe';
-import { appendChanges } from '@miouk/core/radar/log';
-import { DEFAULT_UPDATES } from '@miouk/core/radar/settings';
-import { changeKey, planReminders, type PlanInput } from '@miouk/core/reminders/plan';
-import { DEFAULT_REMINDERS } from '@miouk/core/reminders/settings';
-import { noticeView } from '@miouk/core/reminders/text';
-import type { Change, ChangeLogEntry } from '@miouk/core/types';
+import { en } from '@memotic/core/i18n/en';
+import { id } from '@memotic/core/i18n/id';
+import { dueShift } from '@memotic/core/radar/describe';
+import { appendChanges } from '@memotic/core/radar/log';
+import { DEFAULT_UPDATES } from '@memotic/core/radar/settings';
+import { changeKey, planReminders, type PlanInput } from '@memotic/core/reminders/plan';
+import { DEFAULT_REMINDERS } from '@memotic/core/reminders/settings';
+import { noticeView } from '@memotic/core/reminders/text';
+import type { Change, ChangeLogEntry } from '@memotic/core/types';
 
 const TZ = 'Asia/Makassar';
 const H = 3600;

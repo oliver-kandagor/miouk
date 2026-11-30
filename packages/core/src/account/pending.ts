@@ -1,7 +1,7 @@
-// Another SOMAS account signed in on this browser. Miouk does not wipe the
+// Another SOMAS account signed in on this browser. Memotic does not wipe the
 // previous account at once: it hides that account's data, stops syncing and
 // reminders, and asks. Data is deleted only when the user confirms ("Pakai
-// akun ini") or uses "Hapus semua data" (one of Miouk's hard rules: data is locked to its account). Pure.
+// akun ini") or uses "Hapus semua data" (one of Memotic's hard rules: data is locked to its account). Pure.
 
 import { MISMATCH_CHECK_GAP_MIN } from '../moodle/limits';
 import type { KeyValueStore, UnixSeconds, UserId } from '../types';

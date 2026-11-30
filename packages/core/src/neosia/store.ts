@@ -17,7 +17,7 @@ export interface NeosiaSnapshot {
   endpoint: EndpointId;
   /** Capture schema version; a different one is a new baseline. */
   v: number;
-  /** Last data in the known shape; kept when NEOSIA later answers in a shape Miouk does not know. */
+  /** Last data in the known shape; kept when NEOSIA later answers in a shape Memotic does not know. */
   data: Projected | null;
   /** When this data was first received. */
   changedAt: UnixSeconds;

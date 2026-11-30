@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { planReminders, snoozeKey, stageKey, type PlanInput, type SentKeys } from '@miouk/core/reminders/plan';
-import { DEFAULT_REMINDERS, type ReminderSettings } from '@miouk/core/reminders/settings';
-import { localParts, nextLocalTime, zonedToUnix } from '@miouk/core/reminders/zoned';
-import { setDone, setSnooze } from '@miouk/core/tasks/local-state';
-import type { Task } from '@miouk/core/types';
+import { planReminders, snoozeKey, stageKey, type PlanInput, type SentKeys } from '@memotic/core/reminders/plan';
+import { DEFAULT_REMINDERS, type ReminderSettings } from '@memotic/core/reminders/settings';
+import { localParts, nextLocalTime, zonedToUnix } from '@memotic/core/reminders/zoned';
+import { setDone, setSnooze } from '@memotic/core/tasks/local-state';
+import type { Task } from '@memotic/core/types';
 
 const TZ = 'Asia/Makassar';
 const H = 3600;

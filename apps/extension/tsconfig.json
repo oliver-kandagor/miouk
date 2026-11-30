@@ -12,10 +12,10 @@
       "@/*": [
         "./*"
       ],
-      "@miouk/core/*": [
+      "@memotic/core/*": [
         "../../packages/core/src/*"
       ],
-      "@miouk/ui/*": [
+      "@memotic/ui/*": [
         "../../packages/ui/src/*"
       ]
     }

@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import { defineUnlistedScript } from 'wxt/utils/define-unlisted-script';
-import { readPage } from '@miouk/core/sipakamase/reader';
-import type { FragmentId } from '@miouk/core/sipakamase/store';
+import { readPage } from '@memotic/core/sipakamase/reader';
+import type { FragmentId } from '@memotic/core/sipakamase/store';
 
 // Isolated-world reader for Sipakamase (1.1.0), registered at runtime only
 // while the module is on (core sipakamase/module.ts), on the activity,

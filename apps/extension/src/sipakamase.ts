@@ -4,13 +4,13 @@
 // storage, the queue only orders the work.
 
 import { browser } from 'wxt/browser';
-import { readRemoteConfig } from '@miouk/core/remote/remote-config';
-import { sourcesFrom } from '@miouk/core/remote/sources';
-import type { Scheduler } from '@miouk/core/net/scheduler';
-import { disableSipakamase, enableSipakamase, readSipakamaseModule, reconcileSipakamase } from '@miouk/core/sipakamase/module';
-import { idlePause, keep, passive, refresh, type SipakamaseDeps } from '@miouk/core/sipakamase/run';
-import { parsePassive } from '@miouk/core/sipakamase/schema';
-import type { KeyValueStore, UnixSeconds } from '@miouk/core/types';
+import { readRemoteConfig } from '@memotic/core/remote/remote-config';
+import { sourcesFrom } from '@memotic/core/remote/sources';
+import type { Scheduler } from '@memotic/core/net/scheduler';
+import { disableSipakamase, enableSipakamase, readSipakamaseModule, reconcileSipakamase } from '@memotic/core/sipakamase/module';
+import { idlePause, keep, passive, refresh, type SipakamaseDeps } from '@memotic/core/sipakamase/run';
+import { parsePassive } from '@memotic/core/sipakamase/schema';
+import type { KeyValueStore, UnixSeconds } from '@memotic/core/types';
 import { browserSipakamaseDeps } from './platform/sipakamase';
 
 export const SIPAKAMASE_ALARM = 'sipakamase-keep';

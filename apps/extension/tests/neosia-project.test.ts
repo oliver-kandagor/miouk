@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DROPPED_FIELDS, ENDPOINTS, isSumSpec, NEVER_READ_PATHS, type FieldSpec } from '@miouk/core/neosia/allowlist';
-import { matchUrl, scrubPath } from '@miouk/core/neosia/match';
-import { projectResponse, projectValue, sumAt } from '@miouk/core/neosia/project';
+import { DROPPED_FIELDS, ENDPOINTS, isSumSpec, NEVER_READ_PATHS, type FieldSpec } from '@memotic/core/neosia/allowlist';
+import { matchUrl, scrubPath } from '@memotic/core/neosia/match';
+import { projectResponse, projectValue, sumAt } from '@memotic/core/neosia/project';
 import { PLACEHOLDER, SECRET, SYNTHETIC } from './neosia-synthetic';
 
 const DROPPED = new Set<string>(DROPPED_FIELDS);

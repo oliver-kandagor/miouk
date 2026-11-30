@@ -7,9 +7,9 @@
 // gate cannot be skipped by starting from a different screen. Once accepted for
 // the current version of the notice (privacy/consent.ts), no sheet appears.
 
-import { readPrefs, writePrefs } from '@miouk/core/prefs';
-import { accepted, hasConsent } from '@miouk/core/privacy/consent';
-import type { Platform } from '@miouk/core/platform';
+import { readPrefs, writePrefs } from '@memotic/core/prefs';
+import { accepted, hasConsent } from '@memotic/core/privacy/consent';
+import type { Platform } from '@memotic/core/platform';
 
 /** The answer to the open sheet, if one is open. */
 let pending: ((ok: boolean) => void) | null = null;

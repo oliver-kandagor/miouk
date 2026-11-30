@@ -1,5 +1,5 @@
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -7,7 +7,7 @@ import {
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogTitle,
-} from '@miouk/ui/ui/alert-dialog';
+} from '@memotic/ui/ui/alert-dialog';
 
 /**
  * "Hapus semua data": says in plain words what goes and that SOMAS is not

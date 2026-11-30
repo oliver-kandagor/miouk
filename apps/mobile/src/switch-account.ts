@@ -14,15 +14,15 @@
 //   "Batal": the session just signed in is thrown away (cookies, sesskey);
 //   the previous account's data is untouched and shows with "Masuk lagi".
 
-import { currentUser } from '@miouk/core/storage';
-import { ACCOUNT_PENDING_KEY, readPending } from '@miouk/core/account/pending';
-import type { Platform } from '@miouk/core/platform';
-import { writePrefs } from '@miouk/core/prefs';
-import { switchUser } from '@miouk/core/storage';
-import type { SyncOutcome } from '@miouk/core/types';
+import { currentUser } from '@memotic/core/storage';
+import { ACCOUNT_PENDING_KEY, readPending } from '@memotic/core/account/pending';
+import type { Platform } from '@memotic/core/platform';
+import { writePrefs } from '@memotic/core/prefs';
+import { switchUser } from '@memotic/core/storage';
+import type { SyncOutcome } from '@memotic/core/types';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { clearScheduledReminders } from './reminders';
-import { MioukSession } from './session';
+import { MemoticSession } from './session';
 
 /** The confirmation is due: the sync saw another account, or one is still waiting from before the app was closed. */
 export async function switchPending(platform: Platform, outcome?: SyncOutcome): Promise<boolean> {
@@ -32,7 +32,7 @@ export async function switchPending(platform: Platform, outcome?: SyncOutcome): 
 
 /** While the question is open: no background check for anyone (the plan is written disabled). */
 export async function holdWatching(): Promise<void> {
-  await MioukSession.watchApply({ plan: JSON.stringify({ enabled: false }) }).catch(() => undefined);
+  await MemoticSession.watchApply({ plan: JSON.stringify({ enabled: false }) }).catch(() => undefined);
 }
 
 /** "Pakai akun ini". Returns false when there was nothing waiting (the screen then just closes). */
@@ -43,10 +43,10 @@ export async function useOtherAccount(platform: Platform): Promise<boolean> {
   await clearScheduledReminders(platform).catch(() => undefined);
   const { notifications } = await LocalNotifications.getPending().catch(() => ({ notifications: [] as { id: number }[] }));
   if (notifications.length > 0) await LocalNotifications.cancel({ notifications: notifications.map((n) => ({ id: n.id })) }).catch(() => undefined);
-  await MioukSession.watchReset().catch(() => undefined);
+  await MemoticSession.watchReset().catch(() => undefined);
   // The previous account's NEOSIA data goes too (encrypted, its own file; M8d B2).
   const previous = await currentUser(platform.store);
-  if (previous !== null) await MioukSession.endSession({ reason: 'switch' }).catch(() => undefined);
+  if (previous !== null) await MemoticSession.endSession({ reason: 'switch' }).catch(() => undefined);
   // Every u:{previous}:* key goes; the other account becomes current, empty.
   await switchUser(platform.store, pending.userId);
   await writePrefs(platform.store, { nickname: '' });
@@ -56,6 +56,6 @@ export async function useOtherAccount(platform: Platform): Promise<boolean> {
 
 /** "Batal": the new session is dropped; the previous account's data stays and shows with "Masuk lagi". */
 export async function keepPreviousAccount(platform: Platform): Promise<void> {
-  await MioukSession.discardSession().catch(() => undefined);
+  await MemoticSession.discardSession().catch(() => undefined);
   await platform.store.remove(ACCOUNT_PENDING_KEY);
 }

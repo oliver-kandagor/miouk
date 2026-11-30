@@ -1,4 +1,4 @@
-// Redraws the Android launcher layers from the official Miouk logo
+// Redraws the Android launcher layers from the official Memotic logo
 // (Downloads/Chocolate Brown Checkmark Badge.png, 1254 px, transparent):
 // the adaptive foreground and its monochrome twin at five densities, plus the
 // white notification icon. Deterministic: the badge is trimmed to its own
@@ -66,7 +66,7 @@ white.putalpha(mark.split()[3])
 out = Image.new('RGBA', (px, px), (0, 0, 0, 0))
 out.paste(white, ((px - mark.width) // 2, (px - mark.height) // 2), white)
 out.save(sys.argv[3])
-`, LOGO, String(stat), join(dir, 'ic_stat_miouk.png')]);
+`, LOGO, String(stat), join(dir, 'ic_stat_memotic.png')]);
   console.log(`${density}: foreground ${px}px, notification ${stat}px`);
 }
 console.log(`source: ${LOGO} (alpha bounds ${trim(LOGO)})`);

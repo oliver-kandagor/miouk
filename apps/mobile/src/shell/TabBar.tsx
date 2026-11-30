@@ -8,7 +8,7 @@
 // corner, never on the drawing.
 
 import { useRef, useState, type ComponentType, type SVGProps } from 'react';
-import { AttendanceIcon, AttendanceSolidIcon, CalendarIcon, CalendarSolidIcon, HomeIcon, HomeSolidIcon, MoreIcon, TasksIcon, TasksSolidIcon } from '@miouk/ui/dashboard-icons';
+import { AttendanceIcon, AttendanceSolidIcon, CalendarIcon, CalendarSolidIcon, HomeIcon, HomeSolidIcon, MoreIcon, TasksIcon, TasksSolidIcon } from '@memotic/ui/dashboard-icons';
 import { TABS, type Tab } from './nav';
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;

@@ -5,17 +5,17 @@
 // status line carries its icon and text (docs/UI.md).
 
 import { useState } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { SwitchRow } from '@miouk/ui/ui/switch-row';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@miouk/ui/ui/alert-dialog';
-import { AlertCircleIcon, CheckCircleIcon, InfoCircleIcon } from '@miouk/ui/dashboard-icons';
-import { formatAgo, formatClock } from '@miouk/core/format/time';
-import { sipakamaseWords } from '@miouk/core/i18n/sipakamase';
-import { SIPAKAMASE_PAGES } from '@miouk/core/sipakamase/allowlist';
-import type { ConnState } from '@miouk/core/sipakamase/connection';
-import type { RefreshResult } from '@miouk/core/sipakamase/run';
-import { lastReadAt } from '@miouk/core/sipakamase/store';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { SwitchRow } from '@memotic/ui/ui/switch-row';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@memotic/ui/ui/alert-dialog';
+import { AlertCircleIcon, CheckCircleIcon, InfoCircleIcon } from '@memotic/ui/dashboard-icons';
+import { formatAgo, formatClock } from '@memotic/core/format/time';
+import { sipakamaseWords } from '@memotic/core/i18n/sipakamase';
+import { SIPAKAMASE_PAGES } from '@memotic/core/sipakamase/allowlist';
+import type { ConnState } from '@memotic/core/sipakamase/connection';
+import type { RefreshResult } from '@memotic/core/sipakamase/run';
+import { lastReadAt } from '@memotic/core/sipakamase/store';
 import type { DashboardActions, DashboardData } from './data';
 import { timeZone } from './data';
 import { useSipakamaseConnect } from './sipakamase-connect';

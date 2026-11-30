@@ -3,7 +3,7 @@
 // device (core perf/tier.ts). This keeps the two the same.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { LITE_MAX_CORES, LITE_MAX_RAM_MB } from '@miouk/core/perf/tier';
+import { LITE_MAX_CORES, LITE_MAX_RAM_MB } from '@memotic/core/perf/tier';
 
 const dasar = readFileSync(new URL('../src/tata/Dasar.astro', import.meta.url), 'utf8');
 

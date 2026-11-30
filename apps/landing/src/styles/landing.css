@@ -1,7 +1,7 @@
-/* Miouk's landing page. The apps' own stylesheet first (tokens, fonts, the
+/* Memotic's landing page. The apps' own stylesheet first (tokens, fonts, the
    phone's classes, for the UI pieces drawn from the app's parts), then the
    page's own styles. Colours are the apps' tokens; the only new colours are
-   the sky's (hero, "Sehari bareng Miouk", the closing block). */
+   the sky's (hero, "Sehari bareng Memotic", the closing block). */
 @import "../../../mobile/src/styles.css";
 @import "./gerak.css";
 @source "../";
@@ -142,10 +142,12 @@ html[data-gulir] .nav-pil {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--tinta);
+  /* The name, set in the wordmark's own face and the badge's brown. */
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  color: var(--merek);
   text-decoration: none;
   /* With the word hidden (very large text), the flame alone keeps a full touch target. */
   min-width: 44px;
@@ -644,7 +646,7 @@ html[data-perangkat="ios"] p[data-untuk~="ios"] {
 /* The devices: the MacBook with the iPhone over its lower right corner (the README hero's arrangement). */
 .panggung {
   position: relative;
-  /* Miouk is an Android app: one phone, centred, no laptop under it (29 Nov 2026). */
+  /* Memotic is an Android app: one phone, centred, no laptop under it (29 Nov 2026). */
   max-width: 320px;
   margin: 40px auto 0;
   padding-bottom: 24px;

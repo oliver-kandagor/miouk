@@ -1,6 +1,6 @@
-// Attendance rules Miouk knows. The campus minimum attendance is not
+// Attendance rules Memotic knows. The campus minimum attendance is not
 // verified yet (docs/ATURAN-AKADEMIK.md, "batas kehadiran minimal"): while
-// it is null, Miouk shows numbers only, with no color, label or
+// it is null, Memotic shows numbers only, with no color, label or
 // notification about a limit.
 export const MIN_ATTENDANCE_PERCENT: number | null = null;
 

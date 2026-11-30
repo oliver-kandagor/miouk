@@ -5,8 +5,8 @@
 
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { EMPTY_SESSION_AGE, medianSessionHours, SESSION_AGE_KEY, SESSION_AGE_MAX, sessionAgeStats, type SessionAgeState } from '@miouk/core/net/session-age';
-import { Card } from '@miouk/ui/card';
+import { EMPTY_SESSION_AGE, medianSessionHours, SESSION_AGE_KEY, SESSION_AGE_MAX, sessionAgeStats, type SessionAgeState } from '@memotic/core/net/session-age';
+import { Card } from '@memotic/ui/card';
 
 const time = (at: number | null) => (at === null ? '-' : new Date(at * 1000).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }));
 
@@ -24,7 +24,7 @@ export default function DevSession() {
     <div className="space-y-4">
       <Card title="Umur sesi SOMAS (build tester)">
         <p className="max-w-[68ch] text-[12px] leading-normal text-muted-foreground">
-          Hanya dari request yang memang dikirim Miouk; tanpa ping tambahan. Lokal, tidak masuk laporan bug, ikut terhapus oleh Hapus semua data. Maksimal {SESSION_AGE_MAX} entri.
+          Hanya dari request yang memang dikirim Memotic; tanpa ping tambahan. Lokal, tidak masuk laporan bug, ikut terhapus oleh Hapus semua data. Maksimal {SESSION_AGE_MAX} entri.
         </p>
         <dl className="mt-3 grid gap-x-6 gap-y-1 text-[14px] tabular-nums sm:grid-cols-[220px_minmax(0,1fr)]">
           <dt className="text-muted-foreground">Sukses terakhir</dt>

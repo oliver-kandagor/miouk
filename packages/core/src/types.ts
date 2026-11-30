@@ -1,4 +1,4 @@
-// Type contract for Miouk, moved from contracts/types.ts during M0.
+// Type contract for Memotic, moved from contracts/types.ts during M0.
 // Adjust field names once real, sanitized fixtures confirm the exact
 // Moodle response shapes (M1).
 
@@ -150,13 +150,13 @@ export interface Task {
   /** Set when the task disappeared from the calendar: probably submitted. */
   missingSince: UnixSeconds | null;
   /**
-   * With missingSince: it went because its due date left the calendar window before Miouk saw it handed in, so
-   * Miouk cannot tell whether it was ("past", not "probably submitted"). Kept for the semester (1.1.0).
+   * With missingSince: it went because its due date left the calendar window before Memotic saw it handed in, so
+   * Memotic cannot tell whether it was ("past", not "probably submitted"). Kept for the semester (1.1.0).
    */
   pastWindow?: true;
   /**
-   * Known only from its course's grade report (1.1.0, tasks/grade-service.ts): an assignment Miouk never saw in
-   * SOMAS's calendar (handed in before Miouk looked, or nothing to submit online). No due date; kept with
+   * Known only from its course's grade report (1.1.0, tasks/grade-service.ts): an assignment Memotic never saw in
+   * SOMAS's calendar (handed in before Memotic looked, or nothing to submit online). No due date; kept with
    * missingSince like a handed-in task; a calendar event for the same assignment replaces it.
    */
   fromReport?: true;
@@ -199,7 +199,7 @@ export interface CourseSnapshot {
   items: Record<string, SnapshotItem>; // keyed by cmId as string
 }
 
-/** A Moodle notification reduced to the fields Miouk may keep (docs/PRIVASI.md). */
+/** A Moodle notification reduced to the fields Memotic may keep (docs/PRIVASI.md). */
 export interface KeptNotification {
   id: number;
   subject: string;

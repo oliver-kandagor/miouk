@@ -10,32 +10,32 @@ vi.mock('@capacitor/preferences', () => ({
     keys: async () => ({ keys: [...prefs.keys()] }),
   },
 }));
-const scheduled: { id: number; title: string; at: number; extra?: { mioukId?: string } }[] = [];
+const scheduled: { id: number; title: string; at: number; extra?: { memoticId?: string } }[] = [];
 const cancelled: number[] = [];
 vi.mock('@capacitor/local-notifications', () => ({
   LocalNotifications: {
     checkPermissions: async () => ({ display: 'granted' }),
-    schedule: async ({ notifications }: { notifications: { id: number; title: string; extra?: { mioukId?: string }; schedule?: { at: Date } }[] }) =>
+    schedule: async ({ notifications }: { notifications: { id: number; title: string; extra?: { memoticId?: string }; schedule?: { at: Date } }[] }) =>
       void scheduled.push(...notifications.map((n) => ({ id: n.id, title: n.title, extra: n.extra, at: n.schedule?.at.getTime() ?? 0 }))),
     cancel: async ({ notifications }: { notifications: { id: number }[] }) => void cancelled.push(...notifications.map((n) => n.id)),
     getPending: async () => ({ notifications: [] }),
     addListener: async () => ({ remove: async () => undefined }),
   },
 }));
-vi.mock('../src/session', () => ({ MioukSession: { request: async () => ({}), page: async () => ({}), status: async () => ({ status: 'connected' }) } }));
+vi.mock('../src/session', () => ({ MemoticSession: { request: async () => ({}), page: async () => ({}), status: async () => ({ status: 'connected' }) } }));
 
 const nav = await import('../src/shell/nav');
 const { screenForNotification } = await import('../src/shell/notify-route');
-const { doneToast } = await import('@miouk/ui/dashboard/done-undo');
-const { UNDO_MS } = await import('@miouk/core/tasks/done-undo');
-const { mobileDash, mobileWords } = await import('@miouk/core/i18n/mobile');
+const { doneToast } = await import('@memotic/ui/dashboard/done-undo');
+const { UNDO_MS } = await import('@memotic/core/tasks/done-undo');
+const { mobileDash, mobileWords } = await import('@memotic/core/i18n/mobile');
 const { createPreferencesStore } = await import('../src/platform/store');
 const { planReminders, scheduleReminders, clearScheduledReminders, HORIZON_DAYS, SCHEDULED_KEY } = await import('../src/reminders');
 const { outcomeNote } = await import('../src/App');
 const { syncNow, refreshPresensi } = await import('../src/sync');
 const { mountedCount, PAGE_ROWS } = await import('../src/screens/LongList');
 const { damp, PULL_THRESHOLD } = await import('../src/shell/PullToRefresh');
-const { systemClock } = await import('@miouk/core/clock');
+const { systemClock } = await import('@memotic/core/clock');
 
 describe('Android back button and tabs', () => {
   const { START, open, back, selectTab, current, parseScreen, tapTab } = nav;
@@ -153,7 +153,7 @@ describe('reminders scheduled on the phone', () => {
     const platform = { store, clock: { now: () => now, today: () => '2027-01-15' } } as never;
     const first = await scheduleReminders(platform);
     expect(first).toBeGreaterThan(0);
-    expect(scheduled.every((s) => typeof s.extra?.mioukId === 'string')).toBe(true);
+    expect(scheduled.every((s) => typeof s.extra?.memoticId === 'string')).toBe(true);
     const ids = (await store.get<number[]>(SCHEDULED_KEY)) ?? [];
     await scheduleReminders(platform);
     expect(cancelled).toEqual(ids);
@@ -208,7 +208,7 @@ describe('Perbarui without a connection', () => {
     expect(outcomeNote({ status: 'server_error' }, w)).toBe(w.connected.failed);
     // The daily limit: one calm line, no numbers or technical words; the loop guard says "sebentar".
     const day = outcomeNote({ status: 'skipped', reason: 'BUDGET_EXHAUSTED' }, w, 'day');
-    expect(day).toBe('Miouk istirahat dulu sampai besok. Data terakhir tetap bisa dibuka.');
+    expect(day).toBe('Memotic istirahat dulu sampai besok. Data terakhir tetap bisa dibuka.');
     expect(day).not.toMatch(/\d|batas|anggaran|request|POST/i);
     expect(outcomeNote({ status: 'skipped', reason: 'BUDGET_EXHAUSTED' }, w, 'short')).toBe(w.app.restShort);
     expect(outcomeNote({ status: 'ok', at: 0, tasks: 0, courseListFetched: false }, w)).toBe('');

@@ -12,8 +12,8 @@
     "skipLibCheck": true,
     "types": [],
     "paths": {
-      "@miouk/core/*": ["../../packages/core/src/*"],
-      "@miouk/ui/*": ["../../packages/ui/src/*"],
+      "@memotic/core/*": ["../../packages/core/src/*"],
+      "@memotic/ui/*": ["../../packages/ui/src/*"],
       "@/*": ["../extension/*"],
       "wxt/browser": ["../extension/node_modules/wxt/dist/browser.d.mts"]
     }

@@ -7,8 +7,8 @@
 //   live     the simulator loading the UI from Vite on this Mac (localhost only, development only)
 //   live-device  the same on the iPhone over the Mac's Wi-Fi (same network; owner only, development only)
 //   device   owner only: sign with the Personal Team (ios/App/Local.xcconfig), install and open on the iPhone
-//   ipa      unsigned archive -> .output/miouk-<versi>-ios[-sintetis].ipa, then scripts/ios-verify.mjs
-//   test     Swift tests for the pure rules (ios/MioukTests), on the Mac
+//   ipa      unsigned archive -> .output/memotic-<versi>-ios[-sintetis].ipa, then scripts/ios-verify.mjs
+//   test     Swift tests for the pure rules (ios/MemoticTests), on the Mac
 //   log      the app's log from the simulator, or from the iPhone with --iphone
 //   doctor   Xcode, simulator, iPhone, signing team, disk
 //
@@ -27,7 +27,7 @@ const VERSION = JSON.parse(readFileSync(join(MOBILE, 'package.json'), 'utf8')).v
 const PROJECT = join(IOS_APP, 'App.xcodeproj');
 const DERIVED = join(MOBILE, 'ios', 'DerivedData');
 const LOCAL = join(IOS_APP, 'Local.xcconfig');
-const BUNDLE_ID = 'com.kanda.miouk';
+const BUNDLE_ID = 'com.kanda.memotic';
 const LIVE_PORT = 5174;
 
 const [command, ...rest] = process.argv.slice(2);
@@ -55,7 +55,7 @@ function sync() {
   if (data === 'rilis') run('node', ['scripts/check-no-dev-code.mjs', 'dist']);
   // The NEOSIA page script: the same rules as the extension's and the APK's (size, no request, no storage).
 
-  // Only the hosts Miouk uses, as for the APK (scripts/check-hosts.mjs).
+  // Only the hosts Memotic uses, as for the APK (scripts/check-hosts.mjs).
   run('node', ['scripts/check-hosts.mjs', 'dist', ...(data === 'sintetis' ? ['--sintetis'] : [])]);
   run('pnpm', ['exec', 'cap', 'sync', 'ios']);
   const { files } = syncProject();
@@ -87,7 +87,7 @@ function sim() {
   spawnSync('open', ['-a', 'Simulator']);
   run('xcrun', ['simctl', 'install', d.udid, join(DERIVED, 'Build/Products/Debug-iphonesimulator/App.app')]);
   run('xcrun', ['simctl', 'launch', d.udid, BUNDLE_ID]);
-  console.log(`Miouk jalan di ${d.name}.`);
+  console.log(`Memotic jalan di ${d.name}.`);
 }
 
 /**
@@ -117,7 +117,7 @@ function liveRun({ host, destination, products, extra = [], install, launch }) {
     buildFor(destination, 'Debug', extra);
     install(join(DERIVED, 'Build/Products', products, 'App.app'));
     launch();
-    console.log(`Miouk memuat tampilan dari ${url}. Simpan berkas untuk melihat perubahan. Ctrl+C untuk selesai.`);
+    console.log(`Memotic memuat tampilan dari ${url}. Simpan berkas untuk melihat perubahan. Ctrl+C untuk selesai.`);
   } catch (e) {
     restore();
     throw e;
@@ -140,7 +140,7 @@ function live() {
 
 function liveDevice() {
   // The iPhone reaches Vite over this Mac's Wi-Fi address (same network). While it runs, the UI's source
-  // is served to that network; Ctrl+C stops it. The first time, iOS asks to allow Miouk on the local network.
+  // is served to that network; Ctrl+C stops it. The first time, iOS asks to allow Memotic on the local network.
   const id = team();
   if (!id) fail(`Tim penanda tangan belum ada di ${LOCAL} (lihat docs/ios/XCODE-KAPAN.md bagian 2).`);
   const phone = iphone();
@@ -189,24 +189,24 @@ function device() {
   const app = join(DERIVED, 'Build/Products/Debug-iphoneos/App.app');
   run('xcrun', ['devicectl', 'device', 'install', 'app', '--device', phone.identifier, app]);
   run('xcrun', ['devicectl', 'device', 'process', 'launch', '--device', phone.identifier, BUNDLE_ID]);
-  console.log('Miouk terpasang dan terbuka di iPhone. Profil ini berlaku 7 hari; jalankan lagi sebelum habis.');
+  console.log('Memotic terpasang dan terbuka di iPhone. Profil ini berlaku 7 hari; jalankan lagi sebelum habis.');
 }
 
 /** The Fase 1 probe (Probe.swift) is in every test build, never in the release: a Swift flag for the Release configuration. */
-const probeFlag = (data) => (data === 'rilis' ? [] : ['SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) MIOUK_PROBE']);
+const probeFlag = (data) => (data === 'rilis' ? [] : ['SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) MEMOTIC_PROBE']);
 
 function ipa() {
   const data = sync();
-  const work = mkdtempSync(join(tmpdir(), 'miouk-ipa-'));
+  const work = mkdtempSync(join(tmpdir(), 'memotic-ipa-'));
   try {
-    const archive = join(work, 'Miouk.xcarchive');
+    const archive = join(work, 'Memotic.xcarchive');
     run('xcodebuild', ['-project', PROJECT, '-scheme', 'App', '-configuration', 'Release', '-destination', 'generic/platform=iOS', '-archivePath', archive, '-derivedDataPath', DERIVED, '-quiet', 'archive', 'CODE_SIGNING_ALLOWED=NO', 'CODE_SIGNING_REQUIRED=NO', 'CODE_SIGN_IDENTITY=', ...probeFlag(data)]);
     const payload = join(work, 'Payload');
     mkdirSync(payload);
     cpSync(join(archive, 'Products/Applications/App.app'), join(payload, 'App.app'), { recursive: true });
     mkdirSync(join(ROOT, '.output'), { recursive: true });
     // The release has the plain name; test builds say what they carry.
-    const name = `miouk-${VERSION}-ios${data === 'rilis' ? '' : `-${data}`}.ipa`;
+    const name = `memotic-${VERSION}-ios${data === 'rilis' ? '' : `-${data}`}.ipa`;
     const target = join(ROOT, '.output', name);
     rmSync(target, { force: true });
     run('zip', ['-qry', target, 'Payload'], { cwd: work });
@@ -220,21 +220,21 @@ function log() {
   if (has('iphone')) {
     const phone = iphone();
     if (!phone) fail('iPhone tidak terlihat.');
-    // Relaunches Miouk with its output attached.
+    // Relaunches Memotic with its output attached.
     run('xcrun', ['devicectl', 'device', 'process', 'launch', '--console', '--terminate-existing', '--device', phone.identifier, BUNDLE_ID]);
     return;
   }
   run('xcrun', ['simctl', 'spawn', 'booted', 'log', 'stream', '--level', 'info', '--predicate', 'process == "App"']);
 }
 
-/** The Swift files with no UIKit and no network, tested on the Mac (ios/MioukTests/main.swift). */
+/** The Swift files with no UIKit and no network, tested on the Mac (ios/MemoticTests/main.swift). */
 const PURE = ['SikolaRules.swift', 'FileStore.swift', 'NeosiaRules.swift', 'SipakamaseRules.swift', 'CalendarRules.swift'];
 
 function test() {
-  const work = mkdtempSync(join(tmpdir(), 'miouk-swift-test-'));
+  const work = mkdtempSync(join(tmpdir(), 'memotic-swift-test-'));
   try {
-    const bin = join(work, 'miouktests');
-    run('xcrun', ['swiftc', '-O', '-o', bin, ...PURE.map((f) => join(IOS_APP, 'App', 'Miouk', f)), join(MOBILE, 'ios', 'MioukTests', 'main.swift')]);
+    const bin = join(work, 'memotictests');
+    run('xcrun', ['swiftc', '-O', '-o', bin, ...PURE.map((f) => join(IOS_APP, 'App', 'Memotic', f)), join(MOBILE, 'ios', 'MemoticTests', 'main.swift')]);
     run(bin, []);
   } finally {
     rmSync(work, { recursive: true, force: true });

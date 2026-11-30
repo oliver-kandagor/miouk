@@ -3,9 +3,9 @@
 // dependency, and Android's own touch-feedback setting is respected. Light
 // for a choice, firm for a finish. Nothing in the browser.
 
-import { MioukSession } from '../session';
+import { MemoticSession } from '../session';
 
 export function haptic(kind: 'light' | 'firm'): void {
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') return;
-  void MioukSession.haptic({ kind }).catch(() => undefined);
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return;
+  void MemoticSession.haptic({ kind }).catch(() => undefined);
 }

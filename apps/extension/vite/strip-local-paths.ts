@@ -1,7 +1,7 @@
 // Keeps the developer's machine out of every build (dev, tester, production).
 // React's development JSX (dev and tester builds) records each component's
 // file as an absolute path, which carries the local user name. This plugin
-// rewrites the repository root to nothing, so "/Users/<name>/.../miouk/apps/
+// rewrites the repository root to nothing, so "/Users/<name>/.../memotic/apps/
 // extension/components/x.tsx" becomes "apps/extension/components/x.tsx", and
 // any other home-directory path to "~". scripts/check-leaks.mjs fails a build
 // or zip that still holds one.
@@ -21,7 +21,7 @@ export function stripLocalPaths(): { name: string; enforce: 'post'; renderChunk(
     return code.split(`${REPO_ROOT}/`).join('').split(REPO_ROOT).join('.').split(home).join('~');
   };
   return {
-    name: 'miouk:strip-local-paths',
+    name: 'memotic:strip-local-paths',
     enforce: 'post',
     // On the finished chunks only: module ids still need their absolute
     // paths while imports are resolved. Covers build, build:dev and zips;

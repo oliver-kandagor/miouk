@@ -1,4 +1,4 @@
-// "Salin info untuk laporan bug": what Miouk copies, shown in full before it
+// "Salin info untuk laporan bug": what Memotic copies, shown in full before it
 // is copied. Pure. Version, browser, sync status, the NEOSIA module's state
 // (on or off and when data last came, nothing else) and the last 20 lines
 // of the technical log (time, Moodle function names, status). Never a name,
@@ -33,7 +33,7 @@ export function buildBugReport(input: {
   neosia?: { enabled: boolean; lastSeenAt: UnixSeconds | null };
 }): string {
   const lines = [
-    `Miouk ${input.version}`,
+    `Memotic ${input.version}`,
     `Browser: ${browserName(input.userAgent)}`,
     `Last good update: ${iso(input.lastSyncAt)}`,
     `Last attempt: ${iso(input.lastAttemptAt)} (${outcomeOf(input.lastOutcome)})`,

@@ -24,7 +24,7 @@ export function applyTextZoom(doc: Document = document): number {
 
 /**
  * iPhone: WKWebView does not scale text with the phone's text size, so the native side reads it
- * (MioukSession.textScale, clamped like Android's textZoom) and the page applies it as the web preview does:
+ * (MemoticSession.textScale, clamped like Android's textZoom) and the page applies it as the web preview does:
  * --m-tz scales every text-m* size, --m-zoom the layout's thresholds (src/tokens.css). Again on each return.
  */
 export async function applyIosTextScale(read: () => Promise<{ scale: number }>, doc: Document = document): Promise<number> {

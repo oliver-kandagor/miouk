@@ -28,13 +28,13 @@ export interface MorningCounts {
   classes?: MorningClass[];
 }
 
-/** One class in the morning summary: the course's name as Miouk shows it, and its local start ("07:30"). */
+/** One class in the morning summary: the course's name as Memotic shows it, and its local start ("07:30"). */
 export interface MorningClass {
   name: string;
   start: string;
 }
 
-/** Pending tasks Miouk reminds about, overdue ones included. */
+/** Pending tasks Memotic reminds about, overdue ones included. */
 export function pendingForMorning(tasks: readonly Task[], taskState: TaskStateMap, active: ReadonlySet<CourseId>): Task[] {
   return tasks.filter((t) => t.dueAt !== null && t.missingSince === null && followsTask(active, t) && !getTaskState(taskState, t.eventId).doneManually);
 }

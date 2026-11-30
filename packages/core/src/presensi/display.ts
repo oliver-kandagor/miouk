@@ -1,4 +1,4 @@
-// How a session row reads on screen: SOMAS's time range in Miouk's clock
+// How a session row reads on screen: SOMAS's time range in Memotic's clock
 // format, and SOMAS's own system remarks in the interface language. Text
 // that is not recognized is shown as SOMAS wrote it.
 

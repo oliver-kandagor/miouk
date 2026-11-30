@@ -1,11 +1,11 @@
-// The browser side of @miouk/core neosia/module.ts: Chrome's permissions and
+// The browser side of @memotic/core neosia/module.ts: Chrome's permissions and
 // scripting APIs behind the injected interface. Used by the service worker
 // only; the dashboard calls chrome.permissions.request itself (it needs the
 // click on "Hubungkan").
 
 import { browser } from 'wxt/browser';
-import type { KeyValueStore, UnixSeconds } from '@miouk/core/types';
-import { NEOSIA_PERMISSIONS, type ModuleDeps, type ScriptingApi } from '@miouk/core/neosia/module';
+import type { KeyValueStore, UnixSeconds } from '@memotic/core/types';
+import { NEOSIA_PERMISSIONS, type ModuleDeps, type ScriptingApi } from '@memotic/core/neosia/module';
 import { sipakamaseNeedsScripting } from './sipakamase';
 
 /** A mutable copy, as the browser API types want. */

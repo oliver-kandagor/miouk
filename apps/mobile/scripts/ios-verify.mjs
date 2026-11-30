@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks an unsigned Miouk .ipa before it goes anywhere (pnpm ios:ipa, and the release workflow
+// Checks an unsigned Memotic .ipa before it goes anywhere (pnpm ios:ipa, and the release workflow
 // from Fase 5). Fails when:
 // - the version or the app id is not apps/mobile/package.json's (CFBundleVersion follows the
 //   Android versionCode rule), or the minimum iOS is not 16.4;
@@ -8,7 +8,7 @@
 // - the web view would load from a development server: server.url or cleartext in
 //   capacitor.config.json, or a dev-server address or Vite's client anywhere in the bundle
 //   (live reload exists only through pnpm ios:live, owner's rule 26 Nov 2026);
-// - a host outside Miouk's list appears in the web files (scripts/check-hosts.mjs).
+// - a host outside Memotic's list appears in the web files (scripts/check-hosts.mjs).
 // Prints the size and the SHA-256 for the release page.
 // Usage: node scripts/ios-verify.mjs <file.ipa> [--sintetis]
 import { createHash } from 'node:crypto';
@@ -42,13 +42,13 @@ function walk(dir, base = dir) {
 // Addresses that only exist on a development machine, and Vite's dev client.
 export const DEV_SERVER = [/\blocalhost:\d+/, /\b127\.0\.0\.1:\d+/, /\b0\.0\.0\.0:\d+/, /https?:\/\/192\.168\.\d+\.\d+/, /https?:\/\/10\.\d+\.\d+\.\d+/, /https?:\/\/172\.(1[6-9]|2\d|3[01])\.\d+\.\d+/, /\/@vite\/client/, /@react-refresh/, /\.local:\d+/];
 
-const work = mkdtempSync(join(tmpdir(), 'miouk-verify-'));
+const work = mkdtempSync(join(tmpdir(), 'memotic-verify-'));
 try {
   execFileSync('unzip', ['-q', file, '-d', work]);
   const app = join(work, 'Payload', 'App.app');
   check(existsSync(app), 'Payload/App.app tidak ada');
   const info = JSON.parse(execFileSync('plutil', ['-convert', 'json', '-o', '-', join(app, 'Info.plist')], { encoding: 'utf8' }));
-  check(info.CFBundleIdentifier === 'com.kanda.miouk', `CFBundleIdentifier ${info.CFBundleIdentifier}`);
+  check(info.CFBundleIdentifier === 'com.kanda.memotic', `CFBundleIdentifier ${info.CFBundleIdentifier}`);
   check(info.CFBundleShortVersionString === VERSION, `CFBundleShortVersionString ${info.CFBundleShortVersionString}, harus ${VERSION}`);
   check(info.CFBundleVersion === String(versionCode(VERSION)), `CFBundleVersion ${info.CFBundleVersion}, harus ${versionCode(VERSION)}`);
   check(info.MinimumOSVersion === MIN_IOS, `MinimumOSVersion ${info.MinimumOSVersion}, harus ${MIN_IOS}`);
@@ -73,11 +73,11 @@ try {
   } catch (e) {
     problems.push(`check-hosts: ${String(e.stdout ?? e.message).trim().split('\n').slice(-3).join(' ')}`);
   }
-  // The release (miouk-<version>-ios.ipa, no suffix): the Fase 1 probe is compiled out (MIOUK_PROBE off), so the app's
+  // The release (memotic-<version>-ios.ipa, no suffix): the Fase 1 probe is compiled out (MEMOTIC_PROBE off), so the app's
   // binary holds none of its marks. Test builds (-sintetis, -debug) keep it for the owner's 7-day test.
   if (/-ios\.ipa$/.test(file)) {
     const binary = readFileSync(join(app, 'App'));
-    for (const mark of ['com.kanda.miouk.probe', 'miouk.probe.', 'MioukProbePlugin']) check(!binary.includes(Buffer.from(mark)), `uji Fase 1 (${mark}) masih ada di build rilis`);
+    for (const mark of ['com.kanda.memotic.probe', 'memotic.probe.', 'MemoticProbePlugin']) check(!binary.includes(Buffer.from(mark)), `uji Fase 1 (${mark}) masih ada di build rilis`);
   }
 } finally {
   rmSync(work, { recursive: true, force: true });

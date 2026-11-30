@@ -2,7 +2,7 @@
 // assignments, the CATs and the exams of every course the student follows,
 // plus one overall gauge and one card per course.
 //
-// Pure. It reads only what Miouk already keeps — the course list, the calendar
+// Pure. It reads only what Memotic already keeps — the course list, the calendar
 // tasks, their local state and the attendance recap — so opening the screen
 // still contacts SOMAS for nothing.
 //
@@ -15,7 +15,7 @@
 //   name SOMAS gives them ("CONTINOUS ASSESSMENT TEST 1_2026/2027",
 //   "FINAL EXAMINATION_OCTOBER 2026"). Practice quizzes are neither.
 // A task counts as done when it is marked done here, when SOMAS stopped
-// listing it (handed in), or when Miouk read a grade for it.
+// listing it (handed in), or when Memotic read a grade for it.
 
 import type { CourseId, Task, UnixSeconds } from '../types';
 import { averagePercent } from '../presensi/service';
@@ -84,7 +84,7 @@ export interface CardsInput {
   /** Attendance percent at or above which a course counts as on track. */
   goal: number;
   now: UnixSeconds;
-  /** cmids Miouk knows were graded (tasks/grade-view.ts gradedCmIds); optional. */
+  /** cmids Memotic knows were graded (tasks/grade-view.ts gradedCmIds); optional. */
   graded?: ReadonlySet<number>;
 }
 

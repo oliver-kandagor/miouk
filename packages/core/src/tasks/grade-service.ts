@@ -2,7 +2,7 @@
 // else (allowlist, budget, queue, backoff), one page per tap, never in the background.
 // - A course: its grade report (tasks/course-grades.ts), one page for all its assignments (owner's decision,
 //   27 Nov 2026: no opening tasks one by one). The task's own "Lihat nilai" goes this way too.
-// - A task whose course report Miouk could not read: the assignment's own page (tasks/grade.ts), on the next tap.
+// - A task whose course report Memotic could not read: the assignment's own page (tasks/grade.ts), on the next tap.
 // Answers are kept per account while their task is (the "Sudah dinilai" filter, at most TASK_GRADES_MAX); a look
 // within 24 hours of the last read (HTML_ON_DEMAND_TTL_H) asks nothing, and asking again waits 2 minutes. A task
 // found graded for the first time is marked done (it is finished; the student can undo it in its details).
@@ -113,7 +113,7 @@ async function ownPage(deps: TaskGradeDeps, userId: UserId, path: string, now: U
 /**
  * The report's assignments no task of this account has (owner, 27 Nov 2026: all tasks, not only graded ones):
  * added as tasks known from the report, gone from SOMAS's list (no due date). A graded one is marked done by the
- * answers that follow; one not graded yet reads "Mungkin sudah dikumpulkan", which is what Miouk can say of it.
+ * answers that follow; one not graded yet reads "Mungkin sudah dikumpulkan", which is what Memotic can say of it.
  * Returns the added ones.
  */
 async function addFromReport(store: KeyValueStore, userId: UserId, courseId: number, items: ReadonlyMap<number, ReportItem>, now: UnixSeconds): Promise<Task[]> {
@@ -150,7 +150,7 @@ export async function courseGradesForCurrent(deps: TaskGradeDeps, courseId: numb
   const userId = await currentUser(deps.store);
   if (userId === null) return { status: 'failed', reason: 'NO_ACCOUNT' };
   const now = deps.clock.now();
-  // Only one of the student's own courses (its report lists assignments Miouk may not know yet).
+  // Only one of the student's own courses (its report lists assignments Memotic may not know yet).
   const courses = await readUser(deps.store, userId, 'courses');
   if (!Number.isSafeInteger(courseId) || courseId <= 0 || !courses.some((c) => c.id === courseId)) return { status: 'failed', reason: 'NOT_A_COURSE' };
   const ours = (await gradableTasks(deps.store, userId, now)).filter((t) => t.courseId === courseId && t.cmId !== null);
@@ -170,11 +170,11 @@ export async function courseGradesForCurrent(deps: TaskGradeDeps, courseId: numb
     if (!('html' in page)) return page;
     const report = parseCourseReport(page.html);
     if (report.kind !== 'ok') {
-      // Not a report Miouk knows (or one the course hides): its tasks read their own pages from now on.
+      // Not a report Memotic knows (or one the course hides): its tasks read their own pages from now on.
       await saveRead({ fetchedAt: null, requestAt: now, unreadable: true });
       return { status: 'failed', reason: 'REPORT_UNREADABLE' };
     }
-    // An assignment Miouk never saw in SOMAS's calendar joins the history (tasks/from-calendar.ts keeps it).
+    // An assignment Memotic never saw in SOMAS's calendar joins the history (tasks/from-calendar.ts keeps it).
     const added = await addFromReport(deps.store, userId, courseId, report.grades, now);
     const all = [...ours, ...added];
     // Every assignment of ours the report lists; one it leaves out keeps what was known.
@@ -213,7 +213,7 @@ export async function taskGradeForCurrent(deps: TaskGradeDeps, cmid: number, aga
   return assignmentPage(deps, userId, task, grades, now);
 }
 
-/** The assignment's own page (a course whose report Miouk could not read). */
+/** The assignment's own page (a course whose report Memotic could not read). */
 async function assignmentPage(deps: TaskGradeDeps, userId: UserId, task: Task, grades: TaskGrades, now: UnixSeconds): Promise<TaskGradeOutcome> {
   const cmid = task.cmId!;
   const entry = grades[String(cmid)];

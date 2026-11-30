@@ -3,7 +3,7 @@
 // opens a bottom sheet. Rows sit inside the card with inset hairlines.
 
 import type { ReactNode } from 'react';
-import { ChevronRightIcon } from '@miouk/ui/icons';
+import { ChevronRightIcon } from '@memotic/ui/icons';
 
 export function Group({ title, help, children }: { title: string; help?: string; children: ReactNode }) {
   return (

@@ -1,13 +1,13 @@
-// "Sehari bareng Miouk": the two lock-screen notifications of the day, worded
+// "Sehari bareng Memotic": the two lock-screen notifications of the day, worded
 // by the apps' own dictionary (packages/core/src/i18n notify) from the same
 // sample data as every screen: the morning summary at 06.30 and a deadline
 // reminder at 21.00 on Wednesday 25 November 2026 (WITA).
-import { buildTaskItems } from '@miouk/core/dashboard/tasks';
-import { formatClock, formatLeft } from '@miouk/core/format/time';
-import { messagesFor } from '@miouk/core/i18n';
-import { morningCounts, morningFullView } from '@miouk/core/reminders/morning';
-import { localParts } from '@miouk/core/reminders/zoned';
-import type { DashboardData } from '@miouk/core/view/dashboard-data';
+import { buildTaskItems } from '@memotic/core/dashboard/tasks';
+import { formatClock, formatLeft } from '@memotic/core/format/time';
+import { messagesFor } from '@memotic/core/i18n';
+import { morningCounts, morningFullView } from '@memotic/core/reminders/morning';
+import { localParts } from '@memotic/core/reminders/zoned';
+import type { DashboardData } from '@memotic/core/view/dashboard-data';
 import { ZONA } from './contoh';
 import type { Bahasa } from '../teks';
 

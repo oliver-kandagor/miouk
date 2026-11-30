@@ -1,31 +1,31 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import './list-fade.css';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronRightIcon, RefreshIcon } from '@miouk/ui/icons';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Button } from '@miouk/ui/ui/button';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@miouk/ui/ui/tooltip';
-import type { CopyScope } from '@miouk/core/format/copy-list';
-import { formatAgo, formatClock } from '@miouk/core/format/time';
-import type { ReminderSettings } from '@miouk/core/reminders/settings';
-import { addDays, localParts, zonedToUnix } from '@miouk/core/reminders/zoned';
-import type { Locale } from '@miouk/core/i18n';
-import type { DueFormat } from '@miouk/core/prefs';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronRightIcon, RefreshIcon } from '@memotic/ui/icons';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Button } from '@memotic/ui/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@memotic/ui/ui/tooltip';
+import type { CopyScope } from '@memotic/core/format/copy-list';
+import { formatAgo, formatClock } from '@memotic/core/format/time';
+import type { ReminderSettings } from '@memotic/core/reminders/settings';
+import { addDays, localParts, zonedToUnix } from '@memotic/core/reminders/zoned';
+import type { Locale } from '@memotic/core/i18n';
+import type { DueFormat } from '@memotic/core/prefs';
 import { useQuietRefresh } from '@/components/quiet-refresh';
 import { BrandMark } from '@/components/BrandMark';
-import { COLLAPSE_MS, UNDO_MS } from '@miouk/core/tasks/done-undo';
-import { GROUP_ORDER } from '@miouk/core/tasks/group';
-import type { RequestLogEntry } from '@miouk/core/net/scheduler';
-import type { UnixSeconds } from '@miouk/core/types';
-import type { MascotState, PopupView as View, TaskRow } from '@miouk/core/view/popup-view';
+import { COLLAPSE_MS, UNDO_MS } from '@memotic/core/tasks/done-undo';
+import { GROUP_ORDER } from '@memotic/core/tasks/group';
+import type { RequestLogEntry } from '@memotic/core/net/scheduler';
+import type { UnixSeconds } from '@memotic/core/types';
+import type { MascotState, PopupView as View, TaskRow } from '@memotic/core/view/popup-view';
 import { useCountdownTicker } from '@/components/countdown-ticker';
-import { formatDateKey, type Countdown } from '@miouk/core/calendar/countdown';
+import { formatDateKey, type Countdown } from '@memotic/core/calendar/countdown';
 import { CopyMenu, SettingsMenu, type SnoozeOption } from './Menus';
 // Rarely opened panels load on demand, so opening the popup stays light.
-const RemindersPanel = lazy(() => import('@miouk/ui/reminders/RemindersPanel').then((mod) => ({ default: mod.RemindersPanel })));
-const UpdatesPanel = lazy(() => import('@miouk/ui/updates/UpdatesPanel').then((mod) => ({ default: mod.UpdatesPanel })));
-import type { UpdateSettings } from '@miouk/core/radar/settings';
-import { StatusLine } from '@miouk/ui/status-line';
+const RemindersPanel = lazy(() => import('@memotic/ui/reminders/RemindersPanel').then((mod) => ({ default: mod.RemindersPanel })));
+const UpdatesPanel = lazy(() => import('@memotic/ui/updates/UpdatesPanel').then((mod) => ({ default: mod.UpdatesPanel })));
+import type { UpdateSettings } from '@memotic/core/radar/settings';
+import { StatusLine } from '@memotic/ui/status-line';
 import { MismatchScreen } from './AccountScreens';
 import { useFlip } from '@/lib/ui/flip';
 import { Group, type DoneLinger } from './TaskRows';
@@ -165,7 +165,7 @@ function EmptyState({ celebrate, still }: { celebrate: number; still?: boolean }
   const t = useI18n().m.popup;
   return (
     <div className="flex flex-col items-center px-6 pt-6 pb-8 text-center">
-      <MioukMascot mood="happy" size={132} reaction={celebrate > 0 ? { name: 'allClear', key: celebrate } : null} motion={still ? 'off' : undefined} grounded />
+      <MemoticMascot mood="happy" size={132} reaction={celebrate > 0 ? { name: 'allClear', key: celebrate } : null} motion={still ? 'off' : undefined} grounded />
       <p className="mt-3 font-heading text-[17px]">{t.emptyTitle}</p>
       <p className="mt-0.5 text-[13px] text-muted-foreground">{t.emptyBody}</p>
     </div>
@@ -329,7 +329,7 @@ export function PopupView(props: PopupViewProps) {
             <MismatchScreen deferred={view.mismatchDeferred} still={props.mascotStill} onUseNew={props.onUseNewAccount} onDefer={props.onDeferAccount} />
           ) : !view.onboarded ? (
             <div className="flex flex-col items-center px-8 pt-4 pb-8 text-center">
-              <MioukMascot mood="neutral" size={116} motion={props.mascotStill ? 'off' : undefined} />
+              <MemoticMascot mood="neutral" size={116} motion={props.mascotStill ? 'off' : undefined} />
               <p className="mt-3 font-heading text-[17px]">{t.notOnboardedTitle}</p>
               <p className="mt-1 text-[13px] text-muted-foreground">{t.notOnboardedBody}</p>
               <Button className="mt-4" onClick={() => props.onOpenOnboarding()}>

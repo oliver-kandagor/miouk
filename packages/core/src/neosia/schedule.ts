@@ -94,6 +94,6 @@ export function scheduleIcs(meetings: readonly ClassMeeting[], file: CalendarFil
   });
   if (events.length === 0) return null;
   // Event lines come folded from buildRecurringEvent; only the frame is folded here.
-  const head = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:${ICS_PRODID}`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Jadwal kuliah (Miouk)', ...VTIMEZONE_NAIROBI].map(foldLine);
+  const head = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:${ICS_PRODID}`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Jadwal kuliah (Memotic)', ...VTIMEZONE_NAIROBI].map(foldLine);
   return `${[...head, ...events, 'END:VCALENDAR'].join('\r\n')}\r\n`;
 }

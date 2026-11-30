@@ -1,8 +1,8 @@
-// "Miouk perlu disegarkan besok" (iPhone, owner's decision of 26 Nov 2026, docs/ios/PENILAIAN-IOS.md C2):
+// "Memotic perlu disegarkan besok" (iPhone, owner's decision of 26 Nov 2026, docs/ios/PENILAIAN-IOS.md C2):
 // one silent notification a day before the app's 7-day profile ends, read from the app's own bundle
 // (native AppProfile). Never inside quiet hours; off with the "refreshReminder" switch. Pure apart from
 // the zone helpers.
-import { localParts, zonedToUnix } from '@miouk/core/reminders/zoned';
+import { localParts, zonedToUnix } from '@memotic/core/reminders/zoned';
 
 export const REFRESH_NOTICE_PREFIX = 'refresh|';
 const DAY = 86_400;

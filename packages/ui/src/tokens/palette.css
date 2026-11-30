@@ -1,4 +1,4 @@
-/* Miouk's colors: the one source for the extension and the Android app.
+/* Memotic's colors: the one source for the extension and the Android app.
    Imported by apps/extension/assets/tokens.css (and through it by
    apps/mobile/src/styles.css). Sizes, spacing and radii stay per platform
    (the extension's tokens.css, the phone's tokens.css).
@@ -29,6 +29,10 @@
   --ink: #0b0b10;
   /* Flame direction in the SVGs: top right (amber) to bottom left (crimson). */
   --brand-flame: linear-gradient(208deg, var(--brand-amber) 0%, var(--brand-orange) 50%, var(--brand-crimson) 100%);
+  /* The wordmark's colour, taken from the badge itself (its chocolate brown) and its lighter
+     companion for dark screens, where brown on near-black would not read. */
+  --merek: #502010;
+  --merek-lembut: #8a5a3c;
 }
 
 /* ---------- Course colors (both themes) ---------- */
@@ -49,6 +53,9 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
+  /* The wordmark, light enough to read on a near-black screen. */
+  --merek: #e0b28d;
+  --merek-lembut: #c08a63;
   /* Keyboard focus ring: 2px solid, at least 3:1 against bg and surface. */
   --focus: #ffb020;
   --bg: #0b0b0e;
@@ -110,6 +117,9 @@
     --status-broken: #6d28d9;
     --status-estimate: #52525b;
     --status-disabled: #52525b;
+    /* The wordmark: the badge's own brown. */
+    --merek: #502010;
+    --merek-lembut: #8a5a3c;
   }
   /* Layers, light: a very light gray screen so white cards stand off it, a hairline and the faintest shadow. */
   :root:not([data-theme="dark"]) {
@@ -144,6 +154,8 @@
   --status-broken: #6d28d9;
   --status-estimate: #52525b;
   --status-disabled: #52525b;
+  --merek: #502010;
+  --merek-lembut: #8a5a3c;
   --layer-screen: #f1f1f4;
   --layer-card: #ffffff;
   --layer-inset: #e7e7ec;

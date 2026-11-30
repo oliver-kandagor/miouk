@@ -10,19 +10,19 @@
 // more than one block grows instead of hiding one.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { addDays } from '@miouk/core/calendar/dates';
-import { boardCounts, nowFraction, weekBoard, weekOf, type BoardBlock, type BoardTask, type ClassSlot } from '@miouk/core/calendar/timetable';
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import { mobileDash } from '@miouk/core/i18n/mobile';
-import { localParts } from '@miouk/core/reminders/zoned';
-import { useI18n } from '@miouk/ui/i18n';
-import { Card, IconTile } from '@miouk/ui/mobile/cards';
-import { IconButton, PillButton } from '@miouk/ui/mobile/controls';
-import { ChevronLeftIcon, ChevronRightIcon } from '@miouk/ui/icons';
-import { BookIcon, CalendarIcon, ClockIcon, PlusIcon } from '@miouk/ui/dashboard-icons';
-import { courseTint, initials, tintBg, tintIcon } from '@miouk/ui/mobile/tint';
+import { addDays } from '@memotic/core/calendar/dates';
+import { boardCounts, nowFraction, weekBoard, weekOf, type BoardBlock, type BoardTask, type ClassSlot } from '@memotic/core/calendar/timetable';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import { mobileDash } from '@memotic/core/i18n/mobile';
+import { localParts } from '@memotic/core/reminders/zoned';
+import { useI18n } from '@memotic/ui/i18n';
+import { Card, IconTile } from '@memotic/ui/mobile/cards';
+import { IconButton, PillButton } from '@memotic/ui/mobile/controls';
+import { ChevronLeftIcon, ChevronRightIcon } from '@memotic/ui/icons';
+import { BookIcon, CalendarIcon, ClockIcon, PlusIcon } from '@memotic/ui/dashboard-icons';
+import { courseTint, initials, tintBg, tintIcon } from '@memotic/ui/mobile/tint';
 import { timeZone, useMobileData } from '../shell/data';
-import type { TaskForCalendar } from '@miouk/core/calendar/groups';
+import type { TaskForCalendar } from '@memotic/core/calendar/groups';
 
 /** The design's 48 px row, grown for a phone: two or three block lines fit. */
 const ROW = 68;

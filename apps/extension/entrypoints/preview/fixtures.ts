@@ -3,15 +3,15 @@
 
 import calendarFx from '@/fixtures/synthetic/calendar-action-events.normal.json';
 import enrolledFx from '@/fixtures/synthetic/enrolled-courses.normal.json';
-import { buildCourses } from '@miouk/core/courses/build';
-import { appendChanges } from '@miouk/core/radar/log';
-import { DAILY_BUDGET } from '@miouk/core/moodle/limits';
-import { parseCall } from '@miouk/core/moodle/schemas';
-import { DEFAULT_REMOTE_CONFIG } from '@miouk/core/remote/remote-config';
-import { DEFAULT_SYNC_STATUS, DEFAULTS, type UserData } from '@miouk/core/storage';
-import { mergeTasks, upcomingCourseIds } from '@miouk/core/tasks/from-calendar';
-import type { CourseRecord, Task } from '@miouk/core/types';
-import { buildPopupView, type PopupInput, type PopupView } from '@miouk/core/view/popup-view';
+import { buildCourses } from '@memotic/core/courses/build';
+import { appendChanges } from '@memotic/core/radar/log';
+import { DAILY_BUDGET } from '@memotic/core/moodle/limits';
+import { parseCall } from '@memotic/core/moodle/schemas';
+import { DEFAULT_REMOTE_CONFIG } from '@memotic/core/remote/remote-config';
+import { DEFAULT_SYNC_STATUS, DEFAULTS, type UserData } from '@memotic/core/storage';
+import { mergeTasks, upcomingCourseIds } from '@memotic/core/tasks/from-calendar';
+import type { CourseRecord, Task } from '@memotic/core/types';
+import { buildPopupView, type PopupInput, type PopupView } from '@memotic/core/view/popup-view';
 
 export const TZ = 'Asia/Makassar';
 // Fixed "now" so the preview is reproducible: Tue 22 Sep 2026, 12.00 WITA.
@@ -106,7 +106,7 @@ export const POPUP_STATES: { title: string; input: PopupInput; view: PopupView }
   { title: 'Sesi habis', ...withView(input({ session: 'EXPIRED' })) },
   { title: 'Parser rusak', ...withView(input({ syncStatus: { ...DEFAULT_SYNC_STATUS, lastOutcome: { status: 'parser_broken', where: 'core_calendar_get_action_events_by_timesort' } } })) },
   { title: 'Batas harian', ...withView(input({ budget: { date: '2026-09-22', used: DAILY_BUDGET } })) },
-  { title: 'Dimatikan dari jauh', ...withView(input({ remoteConfig: { ...DEFAULT_REMOTE_CONFIG, enabled: false, message: 'Miouk dijeda sementara atas permintaan pengelola.' } })) },
+  { title: 'Dimatikan dari jauh', ...withView(input({ remoteConfig: { ...DEFAULT_REMOTE_CONFIG, enabled: false, message: 'Memotic dijeda sementara atas permintaan pengelola.' } })) },
   { title: 'Offline', ...withView(input({ syncStatus: { ...DEFAULT_SYNC_STATUS, lastOutcome: { status: 'offline' } } })) },
   { title: 'Data basi', ...withView(input({ user: { ...baseUser(), sync: { lastSyncAt: NOW - 9 * HOUR, lastCourseListAt: null } } })) },
   {

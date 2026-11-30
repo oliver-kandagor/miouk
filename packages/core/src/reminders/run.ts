@@ -105,7 +105,7 @@ export async function runNotifyCycle(deps: CycleDeps): Promise<{ nextAt: UnixSec
   // NEOSIA's KRS windows (module on, KRS reminders on): closing reminders H-3 and H-1 for each.
   const snapshots = neosia.enabled ? await readSnapshots(store) : {};
   const windows = neosia.enabled && prefs.calendar.krs ? krsWindows(snapshots) : [];
-  // The phone's full summary: today's classes from NEOSIA's schedule, by the names Miouk shows (names and times only).
+  // The phone's full summary: today's classes from NEOSIA's schedule, by the names Memotic shows (names and times only).
   const meetings = neosia.enabled && deps.morningStyle === 'full' && deps.morningClasses === true ? linkedMeetings(classMeetings(snapshots), courses, await readCourseMap(store)) : [];
   const classes = meetings.length > 0 ? { meetings: meetings.map((m) => ({ name: m.displayName, weekday: m.weekday, start: m.start, end: m.end })), holidays: holidayRanges(calendar) } : undefined;
 

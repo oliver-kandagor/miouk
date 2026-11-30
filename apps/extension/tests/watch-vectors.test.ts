@@ -5,10 +5,10 @@
 // deliberate change, then check the diff by hand.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { afterFailure, buildBatch, detect, emptyOverlay, inQuiet, nextDelayMinutes, notices, numericId, pickRadar, radarDue, radarFits, reserve, watchStopped, type Detected } from '@miouk/core/watch/check';
-import { buildWatchPlan } from '@miouk/core/watch/plan';
-import { DEFAULT_KEEP_ALIVE } from '@miouk/core/remote/keep-alive';
-import { configReadDue, decideRemote, parseConfigResponse } from '@miouk/core/watch/remote';
+import { afterFailure, buildBatch, detect, emptyOverlay, inQuiet, nextDelayMinutes, notices, numericId, pickRadar, radarDue, radarFits, reserve, watchStopped, type Detected } from '@memotic/core/watch/check';
+import { buildWatchPlan } from '@memotic/core/watch/plan';
+import { DEFAULT_KEEP_ALIVE } from '@memotic/core/remote/keep-alive';
+import { configReadDue, decideRemote, parseConfigResponse } from '@memotic/core/watch/remote';
 import { remoteDecideCases, remoteParseCases, remoteReadDueCases } from './watch-remote-cases';
 
 const FILE = new URL('../../../packages/core/src/watch/vectors.json', import.meta.url);
@@ -41,10 +41,10 @@ const plan = buildWatchPlan({
     grade: { title: 'Nilai baru keluar untuk {course}', body: 'Buka untuk melihatnya di SOMAS.' },
     forum: { title: 'Kabar baru di forum {course}', body: '' },
     material: { title: 'Materi baru di {course}', body: '{name}' },
-    mixed: { title: '{n} hal baru di {course}', body: 'Buka Miouk untuk melihatnya.' },
-    summary: { title: '{n} kabar baru dari {courses} mata kuliah', body: 'Buka Miouk untuk melihat semuanya.' },
-    expired: { title: 'Miouk', body: 'Masuk lagi ke SOMAS supaya Miouk bisa memantau tugas baru.' },
-    paused: { title: 'Miouk', body: 'Pemantauan dijeda. Buka Miouk untuk melanjutkan.' },
+    mixed: { title: '{n} hal baru di {course}', body: 'Buka Memotic untuk melihatnya.' },
+    summary: { title: '{n} kabar baru dari {courses} mata kuliah', body: 'Buka Memotic untuk melihat semuanya.' },
+    expired: { title: 'Memotic', body: 'Masuk lagi ke SOMAS supaya Memotic bisa memantau tugas baru.' },
+    paused: { title: 'Memotic', body: 'Pemantauan dijeda. Buka Memotic untuk melanjutkan.' },
     otherCourse: 'Mata kuliah lain',
     channel: 'Kabar dari SOMAS',
   },

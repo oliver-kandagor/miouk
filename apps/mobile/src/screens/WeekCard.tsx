@@ -5,9 +5,9 @@
 // for an exam or an important date. Bars are neutral; today is the accent.
 // They grow once on mount (240 ms, 20 ms apart; none under reduced motion).
 
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import type { WeekBar } from '@miouk/core/dashboard/week-bars';
-import { Card, SectionHead } from '@miouk/ui/mobile/cards';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import type { WeekBar } from '@memotic/core/dashboard/week-bars';
+import { Card, SectionHead } from '@memotic/ui/mobile/cards';
 
 interface Words {
   title: string;

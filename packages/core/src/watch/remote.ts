@@ -5,7 +5,7 @@
 //
 //   - The worker reads config.json itself, at most once per 6 hours (the
 //     app's own reads count toward that gap), with If-None-Match. It is the
-//     only request besides SOMAS; it carries the Miouk user agent and
+//     only request besides SOMAS; it carries the Memotic user agent and
 //     nothing about the user.
 //   - A 200 is validated exactly like the app does (remoteConfigSchema,
 //     then mobile.backgroundKeepAlive field by field). Broken JSON, a schema
@@ -19,7 +19,7 @@
 //   - The app not opened for 7 days: the chain stops with one calm notice.
 //   - A required update (M8e E3: a valid mobile.release whose
 //     minVersionCode is above the installed versionCode): nothing goes to
-//     SOMAS until Miouk is updated; the chain keeps reading the config.
+//     SOMAS until Memotic is updated; the chain keeps reading the config.
 //   - Otherwise the intervals and the Radar rotation come from the config.
 
 import { parseKeepAlive } from '../remote/keep-alive';

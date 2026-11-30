@@ -2,11 +2,11 @@
 // prompt. Its text is SIPAKAMASE_CONSENT, the same object the privacy page
 // shows. Focus starts on "Nanti saja" (Radix AlertDialog).
 
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@miouk/ui/ui/alert-dialog';
-import { sipakamaseWords } from '@miouk/core/i18n/sipakamase';
-import { SIPAKAMASE_CONSENT as C } from '@miouk/core/privacy/content';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@memotic/ui/ui/alert-dialog';
+import { sipakamaseWords } from '@memotic/core/i18n/sipakamase';
+import { SIPAKAMASE_CONSENT as C } from '@memotic/core/privacy/content';
 
 export function SipakamaseConsent({ open, busy, onCancel, onConnect }: { open: boolean; busy: boolean; onCancel: () => void; onConnect: () => void }) {
   const { locale: l } = useI18n();

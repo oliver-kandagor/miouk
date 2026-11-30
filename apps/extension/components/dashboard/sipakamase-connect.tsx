@@ -5,8 +5,8 @@
 
 import { useState } from 'react';
 import { browser } from 'wxt/browser';
-import { SIPAKAMASE_PAGES } from '@miouk/core/sipakamase/allowlist';
-import type { EnableResult } from '@miouk/core/sipakamase/module';
+import { SIPAKAMASE_PAGES } from '@memotic/core/sipakamase/allowlist';
+import type { EnableResult } from '@memotic/core/sipakamase/module';
 import { sipakamasePermissionRequest } from '@/src/platform/sipakamase';
 import type { DashboardActions } from './data';
 import { SipakamaseConsent } from './SipakamaseConsent';

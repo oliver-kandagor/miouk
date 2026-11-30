@@ -39,7 +39,7 @@ export interface CaptureOptions {
   onSeen?: (match: UrlMatch, json: unknown) => void;
 }
 
-const INSTALLED = Symbol.for('miouk.neosia.capture');
+const INSTALLED = Symbol.for('memotic.neosia.capture');
 const noop = () => undefined;
 
 function urlOf(input: unknown): string {

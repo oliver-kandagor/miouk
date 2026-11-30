@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import type { Notifier } from '@miouk/core/platform';
+import type { Notifier } from '@memotic/core/platform';
 
 /** chrome.notifications, with the mascot icons in public/notify. */
 export function createNotifier(): Notifier {

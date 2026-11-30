@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { AllowedFunction } from '@miouk/core/moodle/calls';
-import { parseCall } from '@miouk/core/moodle/schemas';
+import type { AllowedFunction } from '@memotic/core/moodle/calls';
+import { parseCall } from '@memotic/core/moodle/schemas';
 
 const fixture = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../fixtures/synthetic/${name}.json`, import.meta.url), 'utf8'));

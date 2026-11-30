@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { facultyLetter, isK23Code, MKPK_COURSES, mkpkCourse, sksFromCode } from '@miouk/core/mkpk/codes';
-import { estimateLoad, parseLoadChoice } from '@miouk/core/mkpk/load';
-import { mkpkProgress } from '@miouk/core/mkpk/progress';
-import { MKPK_TRANSCRIPT_KEY, readMkpkTranscript, summarizeTranscript } from '@miouk/core/mkpk/transcript';
-import { CAPTURE_SCHEMA_VERSION } from '@miouk/core/neosia/allowlist';
-import { NEOSIA_MODULE_KEY } from '@miouk/core/neosia/module';
-import { ingestCapture, snapshotKey, type Snapshots } from '@miouk/core/neosia/store';
-import { DEFAULT_PREFS, readPrefs } from '@miouk/core/prefs';
+import { facultyLetter, isK23Code, MKPK_COURSES, mkpkCourse, sksFromCode } from '@memotic/core/mkpk/codes';
+import { estimateLoad, parseLoadChoice } from '@memotic/core/mkpk/load';
+import { mkpkProgress } from '@memotic/core/mkpk/progress';
+import { MKPK_TRANSCRIPT_KEY, readMkpkTranscript, summarizeTranscript } from '@memotic/core/mkpk/transcript';
+import { CAPTURE_SCHEMA_VERSION } from '@memotic/core/neosia/allowlist';
+import { NEOSIA_MODULE_KEY } from '@memotic/core/neosia/module';
+import { ingestCapture, snapshotKey, type Snapshots } from '@memotic/core/neosia/store';
+import { DEFAULT_PREFS, readPrefs } from '@memotic/core/prefs';
 import { memoryStore } from './helpers';
 
 // Synthetic transcript rows: invented courses of an invented engineering student.
@@ -88,7 +88,7 @@ describe('transcript summary', () => {
 
   it('is written when a transcript capture is stored, and made once from an older capture', async () => {
     const store = memoryStore({ [NEOSIA_MODULE_KEY]: { enabled: true, changedAt: 1 } });
-    const result = await ingestCapture(store, 500, { type: 'miouk:capture:v1', endpoint: 'getTranskripMahasiswa', status: 'ok', v: CAPTURE_SCHEMA_VERSION, data: TRANSCRIPT, at: 1 });
+    const result = await ingestCapture(store, 500, { type: 'memotic:capture:v1', endpoint: 'getTranskripMahasiswa', status: 'ok', v: CAPTURE_SCHEMA_VERSION, data: TRANSCRIPT, at: 1 });
     expect(result.kind).toBe('stored');
     expect(store.dump()[MKPK_TRANSCRIPT_KEY]).toMatchObject({ at: 500, passed: [{ code: '23U02130202' }, { code: '23U02131102' }] });
 

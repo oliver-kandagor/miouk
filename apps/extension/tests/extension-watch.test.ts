@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { MoodleCall } from '@miouk/core/moodle/calls';
-import { batchPath, createMoodleClient, type MoodleClient, type RequestOptions } from '@miouk/core/moodle/client';
-import { EXTENSION_WATCH, WATCH_STOP } from '@miouk/core/moodle/limits';
-import { DEFAULT_EXTENSION_WATCH, parseExtensionWatch } from '@miouk/core/remote/extension-watch';
-import { remoteConfigSchema } from '@miouk/core/remote/remote-config';
-import { runSync } from '@miouk/core/sync/run-sync';
-import { readExtensionWatch, setExtensionWatch, watchInForce } from '@miouk/core/watch/extension';
-import type { RemoteConfig } from '@miouk/core/types';
+import type { MoodleCall } from '@memotic/core/moodle/calls';
+import { batchPath, createMoodleClient, type MoodleClient, type RequestOptions } from '@memotic/core/moodle/client';
+import { EXTENSION_WATCH, WATCH_STOP } from '@memotic/core/moodle/limits';
+import { DEFAULT_EXTENSION_WATCH, parseExtensionWatch } from '@memotic/core/remote/extension-watch';
+import { remoteConfigSchema } from '@memotic/core/remote/remote-config';
+import { runSync } from '@memotic/core/sync/run-sync';
+import { readExtensionWatch, setExtensionWatch, watchInForce } from '@memotic/core/watch/extension';
+import type { RemoteConfig } from '@memotic/core/types';
 import { fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const fx = (name: string) => JSON.parse(readFileSync(new URL(`../fixtures/synthetic/${name}.json`, import.meta.url), 'utf8'));

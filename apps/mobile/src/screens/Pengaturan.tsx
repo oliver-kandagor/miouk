@@ -5,30 +5,30 @@
 // every value is the same prefs field the extension uses.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { PRIVACY_URL } from '@miouk/core/links';
-import { CALENDAR_NOTIFY_KINDS } from '@miouk/core/calendar/notify-settings';
-import { formatClock } from '@miouk/core/format/time';
-import { LANGUAGE_NAMES } from '@miouk/core/i18n';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { NOTIFY_SOUNDS, type NotifySound } from '@miouk/core/notify/channels';
-import { readTechLog } from '@miouk/core/net/tech-log';
-import { ANIMATION_PREFS, type AnimationPref } from '@miouk/core/perf/tier';
-import { DUE_FORMATS, NICKNAME_MAX, normalizeNickname, type DueFormat } from '@miouk/core/prefs';
-import { STAGE_OPTIONS, type StageMin } from '@miouk/core/reminders/settings';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
-import { readSyncStatus } from '@miouk/core/storage';
-import { buildBugReport } from '@miouk/core/support/bug-report';
-import { useI18n } from '@miouk/ui/i18n';
-import { PillButton, Toggle } from '@miouk/ui/mobile/controls';
-import { Sheet, SheetOptions, SheetTextForm, afterSheetClosed } from '@miouk/ui/mobile/sheet';
-import { stageAmount } from '@miouk/ui/reminders/RemindersPanel';
+import { PRIVACY_URL } from '@memotic/core/links';
+import { CALENDAR_NOTIFY_KINDS } from '@memotic/core/calendar/notify-settings';
+import { formatClock } from '@memotic/core/format/time';
+import { LANGUAGE_NAMES } from '@memotic/core/i18n';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { NOTIFY_SOUNDS, type NotifySound } from '@memotic/core/notify/channels';
+import { readTechLog } from '@memotic/core/net/tech-log';
+import { ANIMATION_PREFS, type AnimationPref } from '@memotic/core/perf/tier';
+import { DUE_FORMATS, NICKNAME_MAX, normalizeNickname, type DueFormat } from '@memotic/core/prefs';
+import { STAGE_OPTIONS, type StageMin } from '@memotic/core/reminders/settings';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
+import { readSyncStatus } from '@memotic/core/storage';
+import { buildBugReport } from '@memotic/core/support/bug-report';
+import { useI18n } from '@memotic/ui/i18n';
+import { PillButton, Toggle } from '@memotic/ui/mobile/controls';
+import { Sheet, SheetOptions, SheetTextForm, afterSheetClosed } from '@memotic/ui/mobile/sheet';
+import { stageAmount } from '@memotic/ui/reminders/RemindersPanel';
 import { changeNotifySound, previewFile, readNotifySound } from '../notify-sound';
 import { notificationsAllowed, scheduleOnChannels } from '../platform/notifications';
 import { scheduleReminders } from '../reminders';
 import { applyWatchPlan } from '../watch-native';
 import { LOCK_KEY, signOutEverything } from '../account';
 import { setAnimationPref } from '../perf';
-import { MioukSession } from '../session';
+import { MemoticSession } from '../session';
 import { timeZone, useMobileData } from '../shell/data';
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h * 60);
@@ -38,7 +38,7 @@ type Picker = 'quietStart' | 'quietEnd' | 'morning' | 'snooze' | 'due' | 'nickna
 import { SignOutSheet } from './SignOutSheet';
 import { Group, Row, ValueRow } from './settings-rows';
 import { WatchSettings } from './WatchSettings';
-import { mobileOs } from '@miouk/core/i18n/os';
+import { mobileOs } from '@memotic/core/i18n/os';
 export function PengaturanScreen({ onSignedOut, section = null }: { onSignedOut: () => void; section?: string | null }) {
   const { m, locale } = useI18n();
   const d = mobileDash(locale);
@@ -97,7 +97,7 @@ export function PengaturanScreen({ onSignedOut, section = null }: { onSignedOut:
   useEffect(() => {
     void readNotifySound(platform.store).then(setSound);
     void platform.store.get<boolean>(LOCK_KEY).then((v) => setLock(v === true));
-    void MioukSession.lockAvailable().then((x) => setLockAvailable(x.available));
+    void MemoticSession.lockAvailable().then((x) => setLockAvailable(x.available));
   }, [platform]);
 
   const hour = (min: number) => formatClock(zonedToUnix('2026-01-01', min, timeZone), timeZone, m);
@@ -111,13 +111,13 @@ export function PengaturanScreen({ onSignedOut, section = null }: { onSignedOut:
   };
   const toggleLock = async () => {
     // Turning it on asks for the phone's lock once, so nobody locks themselves out.
-    if (!lock && !(await MioukSession.unlock()).unlocked) return;
+    if (!lock && !(await MemoticSession.unlock()).unlocked) return;
     await platform.store.set(LOCK_KEY, !lock);
     setLock(!lock);
   };
   const openBug = async () => {
     const [log, status] = await Promise.all([readTechLog(platform.store), readSyncStatus(platform.store)]);
-    setBug(buildBugReport({ version: __MIOUK_VERSION__, userAgent: navigator.userAgent, lastSyncAt: data!.view.lastSyncAt, lastAttemptAt: status.lastAttemptAt, lastOutcome: status.lastOutcome, log }));
+    setBug(buildBugReport({ version: __MEMOTIC_VERSION__, userAgent: navigator.userAgent, lastSyncAt: data!.view.lastSyncAt, lastAttemptAt: status.lastAttemptAt, lastOutcome: status.lastOutcome, log }));
   };
   const lastStage = Math.min(...rem.stages) as StageMin;
 
@@ -146,7 +146,7 @@ export function PengaturanScreen({ onSignedOut, section = null }: { onSignedOut:
               // Without permission the test would make Android ask; that question is the onboarding's alone.
               if (!(await notificationsAllowed())) return setNote(w.notify.denied);
               // On the reminders' channel, so it sounds as a real reminder will.
-              await scheduleOnChannels(platform.store, [{ id: 1, title: m.notify.testTitle, body: m.notify.testBody, extra: { mioukId: 'test|1' }, isExactNotification: false }]);
+              await scheduleOnChannels(platform.store, [{ id: 1, title: m.notify.testTitle, body: m.notify.testBody, extra: { memoticId: 'test|1' }, isExactNotification: false }]);
               setNote(t.testSent);
             }}
           >

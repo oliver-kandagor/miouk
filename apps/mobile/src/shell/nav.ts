@@ -6,7 +6,7 @@
 // - tapping the current tab again goes back to its first screen.
 // Links use the dashboard's hashes (#tugas/123), so shared cards work as is.
 
-import { parseRoute, type Page } from '@miouk/core/dashboard/routes';
+import { parseRoute, type Page } from '@memotic/core/dashboard/routes';
 
 export const TABS = ['ringkasan', 'tugas', 'kalender', 'presensi', 'lainnya'] as const;
 export type Tab = (typeof TABS)[number];

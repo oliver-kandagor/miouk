@@ -3,15 +3,15 @@
 // functions the apps use. The next deadlines (a short list of pending tasks),
 // the phone's "7 hari ke depan" (WeekCard, weekBars) and the academic calendar
 // card (AcademicCard). Decorative: each tile says what it shows in words too.
-import { weekBars } from '@miouk/core/dashboard/week-bars';
-import { buildTaskItems } from '@miouk/core/dashboard/tasks';
-import { messagesFor } from '@miouk/core/i18n';
-import { dashFor } from '@miouk/core/i18n/dashboard';
-import { mobileWords } from '@miouk/core/i18n/mobile';
-import type { DashboardData } from '@miouk/core/view/dashboard-data';
-import { AcademicCard } from '@miouk/ui/dashboard/OverviewParts';
-import { I18nProvider } from '@miouk/ui/i18n';
-import { courseTint, tintVar } from '@miouk/ui/mobile/tint';
+import { weekBars } from '@memotic/core/dashboard/week-bars';
+import { buildTaskItems } from '@memotic/core/dashboard/tasks';
+import { messagesFor } from '@memotic/core/i18n';
+import { dashFor } from '@memotic/core/i18n/dashboard';
+import { mobileWords } from '@memotic/core/i18n/mobile';
+import type { DashboardData } from '@memotic/core/view/dashboard-data';
+import { AcademicCard } from '@memotic/ui/dashboard/OverviewParts';
+import { I18nProvider } from '@memotic/ui/i18n';
+import { courseTint, tintVar } from '@memotic/ui/mobile/tint';
 import { WeekCard } from '../../../mobile/src/screens/WeekCard';
 import { ZONA } from '../layar/contoh';
 import type { Bahasa } from '../teks';

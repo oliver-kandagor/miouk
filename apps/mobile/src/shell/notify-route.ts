@@ -2,7 +2,7 @@
 // the same kinds, entrypoints/background.ts). Ids come from the core
 // planner (reminders/run.ts parseNotificationId).
 
-import { parseNotificationId } from '@miouk/core/reminders/run';
+import { parseNotificationId } from '@memotic/core/reminders/run';
 import type { Screen } from './nav';
 
 export function screenForNotification(id: string): Screen {
@@ -15,7 +15,7 @@ export function screenForNotification(id: string): Screen {
   if (kind === 'morning') return { name: 'ringkasan', detail: null };
   if (kind === 'summary') return { name: 'tugas', detail: null };
   if (kind === 'calendar') return { name: 'kalender', detail: null };
-  // A change noticed while watching: Miouk has no news feed, so it lands on the course or the dashboard.
+  // A change noticed while watching: Memotic has no news feed, so it lands on the course or the dashboard.
   if (kind === 'changes' && courseId !== null && Number.isFinite(courseId)) return { name: 'mata-kuliah', detail: String(courseId) };
   if (kind === 'changes' || kind === 'changes_summary') return { name: 'ringkasan', detail: null };
   return { name: 'ringkasan', detail: null };

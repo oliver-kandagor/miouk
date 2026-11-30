@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { MoodleCall } from '@miouk/core/moodle/calls';
-import type { MoodleClient } from '@miouk/core/moodle/client';
-import { ACCOUNT_PENDING_KEY } from '@miouk/core/account/pending';
-import { readUser } from '@miouk/core/storage';
-import { runSync } from '@miouk/core/sync/run-sync';
-import { applyWatchAnswers, markChangesHandled } from '@miouk/core/watch/queue';
+import type { MoodleCall } from '@memotic/core/moodle/calls';
+import type { MoodleClient } from '@memotic/core/moodle/client';
+import { ACCOUNT_PENDING_KEY } from '@memotic/core/account/pending';
+import { readUser } from '@memotic/core/storage';
+import { runSync } from '@memotic/core/sync/run-sync';
+import { applyWatchAnswers, markChangesHandled } from '@memotic/core/watch/queue';
 import { fixedClock, memoryStore } from './helpers';
 
 const fx = (name: string) => JSON.parse(readFileSync(new URL(`../fixtures/synthetic/${name}.json`, import.meta.url), 'utf8'));

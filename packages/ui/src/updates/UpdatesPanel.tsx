@@ -2,14 +2,14 @@ import type { ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { BellIcon, ChevronLeftIcon } from '../icons';
 import { Button } from '../ui/button';
-import { formatClock } from '@miouk/core/format/time';
-import { changeUrl, describeChange } from '@miouk/core/radar/describe';
-import { UPDATE_CATEGORIES, type UpdateCategory, type UpdateSettings } from '@miouk/core/radar/settings';
-import { addDays, localParts } from '@miouk/core/reminders/zoned';
+import { formatClock } from '@memotic/core/format/time';
+import { changeUrl, describeChange } from '@memotic/core/radar/describe';
+import { UPDATE_CATEGORIES, type UpdateCategory, type UpdateSettings } from '@memotic/core/radar/settings';
+import { addDays, localParts } from '@memotic/core/reminders/zoned';
 import { Chip } from '../mobile/cards';
 import { SwitchRow } from '../ui/switch-row';
 import { courseTint } from '../mobile/tint';
-import type { ChangeLogEntry, UnixSeconds } from '@miouk/core/types';
+import type { ChangeLogEntry, UnixSeconds } from '@memotic/core/types';
 
 // "Kabar terbaru": the change log grouped by local day, newest first. Built
 // to move to the dashboard in M5a unchanged: no popup-specific state inside.

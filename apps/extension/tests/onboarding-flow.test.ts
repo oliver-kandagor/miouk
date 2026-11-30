@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type FlowContext, nextStep, previousStep, progressOf, skipStep, type StepDef, visibleSteps } from '@miouk/core/onboarding/flow';
-import { pendingWhatsNew, type WhatsNewEntry } from '@miouk/core/onboarding/whats-new';
+import { type FlowContext, nextStep, previousStep, progressOf, skipStep, type StepDef, visibleSteps } from '@memotic/core/onboarding/flow';
+import { pendingWhatsNew, type WhatsNewEntry } from '@memotic/core/onboarding/whats-new';
 
 const ctx: FlowContext = { completed: false };
 const steps: StepDef[] = [
@@ -57,8 +57,8 @@ describe("what's new", () => {
   });
 
   it('1.1.0 shows at most three entries on each platform, each in both languages, newer than notice version 1', async () => {
-    const { WHATS_NEW } = await import('@miouk/core/onboarding/whats-new');
-    const { NOTICE_VERSION } = await import('@miouk/core/storage');
+    const { WHATS_NEW } = await import('@memotic/core/onboarding/whats-new');
+    const { NOTICE_VERSION } = await import('@memotic/core/storage');
     const current = WHATS_NEW.filter((e) => e.noticeVersion === NOTICE_VERSION);
     expect(current.length).toBeGreaterThan(0);
     for (const platform of ['extension', 'android', 'ios'] as const) {

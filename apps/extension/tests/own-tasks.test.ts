@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildTaskItems } from '@miouk/core/dashboard/tasks';
-import { runNotifyCycle, type Notifier } from '@miouk/core/reminders/run';
-import { SESSION_KEY } from '@miouk/core/moodle/session';
-import { CURRENT_USER_KEY, readAllUser, readUser, userKey } from '@miouk/core/storage';
-import { addOwnTask, cleanTitle, followsTask, isOwnTask, nextOwnId, NO_COURSE, OWN_MODULE, OWN_TITLE_MAX, removeOwnTask, updateOwnTask, withOwnTasks, type OwnTask } from '@miouk/core/tasks/own';
-import type { CourseId, CourseRecord, Task } from '@miouk/core/types';
+import { buildTaskItems } from '@memotic/core/dashboard/tasks';
+import { runNotifyCycle, type Notifier } from '@memotic/core/reminders/run';
+import { SESSION_KEY } from '@memotic/core/moodle/session';
+import { CURRENT_USER_KEY, readAllUser, readUser, userKey } from '@memotic/core/storage';
+import { addOwnTask, cleanTitle, followsTask, isOwnTask, nextOwnId, NO_COURSE, OWN_MODULE, OWN_TITLE_MAX, removeOwnTask, updateOwnTask, withOwnTasks, type OwnTask } from '@memotic/core/tasks/own';
+import type { CourseId, CourseRecord, Task } from '@memotic/core/types';
 import { memoryStore } from './helpers';
 
 const H = 3600;

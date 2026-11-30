@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { messagesFor, type Locale, type Messages } from '@miouk/core/i18n';
+import { messagesFor, type Locale, type Messages } from '@memotic/core/i18n';
 
 // Active language for React components. Pages resolve the locale before the
 // first render (stored choice, else the browser language) and wrap the tree

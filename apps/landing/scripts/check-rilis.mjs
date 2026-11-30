@@ -10,7 +10,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-export const AWALAN = 'https://github.com/Ikrar06/miouk/releases/download/';
+export const AWALAN = 'https://github.com/Ikrar06/memotic/releases/download/';
 
 export function periksaRilis(r) {
   const masalah = [];

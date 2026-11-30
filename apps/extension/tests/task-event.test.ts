@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { taskCalendarUrl } from '@miouk/core/format/gcal';
-import { EVENT_MINUTES, taskEvent, taskIcs, taskIcsName } from '@miouk/core/format/task-event';
+import { taskCalendarUrl } from '@memotic/core/format/gcal';
+import { EVENT_MINUTES, taskEvent, taskIcs, taskIcsName } from '@memotic/core/format/task-event';
 
 const DUE = Date.UTC(2026, 11, 2, 15, 59) / 1000;
 const details = (course: string) => `Tugas ${course} di SOMAS.`;
@@ -25,9 +25,9 @@ describe('one task as a calendar event, the same on every device', () => {
     expect(link.searchParams.get('details')).not.toContain('sesskey');
   });
   it('an .ics file a calendar app opens: escaped text, CRLF, the same times', () => {
-    const ics = taskIcs(taskEvent(task, details), 'tugas-123@miouk', DUE - 86_400);
+    const ics = taskIcs(taskEvent(task, details), 'tugas-123@memotic', DUE - 86_400);
     expect(ics.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n')).toBe(true);
-    expect(ics).toContain('\r\nUID:tugas-123@miouk\r\n');
+    expect(ics).toContain('\r\nUID:tugas-123@memotic\r\n');
     expect(ics).toContain('\r\nDTSTART:20261202T152900Z\r\nDTEND:20261202T155900Z\r\n');
     expect(ics).toContain('SUMMARY:Laporan praktikum\\; aliran\\, pipa (Mekanika Fluida)');
     expect(ics).toContain('URL:https://somas.ouk.ac.ke/mod/assign/view.php?id=123');

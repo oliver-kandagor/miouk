@@ -1,4 +1,4 @@
-// When Miouk may read Sipakamase on its own (docs/mkpk/RENCANA.md 4b):
+// When Memotic may read Sipakamase on its own (docs/mkpk/RENCANA.md 4b):
 //
 // - The keeper: one GET every 3 hours (slower from the config), rotating over
 //   the five fragments, only while something is waited for (the connection

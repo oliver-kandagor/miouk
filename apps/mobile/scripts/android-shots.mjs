@@ -11,7 +11,7 @@
 // Guards, each checked before anything else and none of them optional:
 //   - the target must be an emulator (serial "emulator-NNNN"), named in every adb call;
 //   - airplane mode must be on and no network connected (turned on if it is not; never turned off);
-//   - a Miouk already on the emulator must be a debuggable build (a release build is never replaced or cleared);
+//   - a Memotic already on the emulator must be a debuggable build (a release build is never replaced or cleared);
 //   - nothing of the app's data is read or pulled; logcat is never stored.
 // The page is driven through the WebView's devtools socket (debug builds only), the frames are adb screencaps.
 //
@@ -36,7 +36,7 @@ const serial = arg('serial', 'emulator-5554');
 const themes = arg('themes', 'light,dark').split(',');
 const langs = arg('langs', 'id,en').split(',');
 const only = arg('only', null);
-const PKG = 'com.kanda.miouk';
+const PKG = 'com.kanda.memotic';
 const PORT = 9333;
 const ORIGIN = 'https://localhost';
 const THEME_DIR = { light: 'terang', dark: 'gelap' };
@@ -73,7 +73,7 @@ if (!offline()) {
   if (!offline()) fail('mode pesawat tidak bisa dinyalakan atau masih ada jaringan. Berhenti: tidak ada yang dipasang atau dibuka.');
 }
 const installed = quiet('pm', 'list', 'packages', PKG).includes(`package:${PKG}`);
-if (installed && !/DEBUGGABLE/.test(sh('dumpsys', 'package', PKG))) fail('Miouk yang terpasang di emulator adalah build rilis. Tidak diganti dan tidak dibuka. Copot dulu kalau memang boleh.');
+if (installed && !/DEBUGGABLE/.test(sh('dumpsys', 'package', PKG))) fail('Memotic yang terpasang di emulator adalah build rilis. Tidak diganti dan tidak dibuka. Copot dulu kalau memang boleh.');
 if (!process.argv.includes('--skip-install')) {
   log('memasang APK pengukur');
   adb('install', '-r', apk);
@@ -233,8 +233,8 @@ async function steps(label, list) {
   }
 }
 const enterDemo = async () => {
-  await until(() => typeof window.__mioukEnterDemo === 'function', [], 60000, 'pintu demo');
-  await run(() => window.__mioukEnterDemo());
+  await until(() => typeof window.__memoticEnterDemo === 'function', [], 60000, 'pintu demo');
+  await run(() => window.__memoticEnterDemo());
   await until(() => !!document.querySelector('[data-mascot-spot="hero"], [role="dialog"]'), [], 60000, 'Ringkasan');
   await sleep(900);
 };
@@ -387,7 +387,7 @@ async function combo(theme, lang, first) {
       await enterDemo();
       await clickText(LATER).catch(() => false);
       await sleep(800);
-      await run(() => window.dispatchEvent(new Event('miouk:dev')));
+      await run(() => window.dispatchEvent(new Event('memotic:dev')));
       await sleep(1200);
       if (!(await clickText('^Ringkasan pagi sekarang$'))) throw new Error('tombol uji ringkasan pagi tidak ada');
       await sleep(4000);

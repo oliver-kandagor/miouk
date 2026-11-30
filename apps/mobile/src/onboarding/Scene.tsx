@@ -14,7 +14,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 
 export const MIN_SCALE = 0.8;
 /** Sent when a scene's canvas moves or scales: the flying mascot looks for its spot again (FlyingMascot.tsx). */
-export const SCENE_MOVED = 'miouk:scene-moved';
+export const SCENE_MOVED = 'memotic:scene-moved';
 /** Rounds per stage size in which a scene's overhang may also shrink (Scene below). */
 const SETTLE_ROUNDS = 6;
 /**

@@ -1,7 +1,7 @@
 // Landing page icons: Phosphor Icons (https://phosphoricons.com, MIT License; see NOTICE), bold weight,
 // each path copied from @phosphor-icons/core 2.1.1 (assets/bold/<name>-bold.svg), the way packages/ui/src/icons.tsx does.
-// The apps' own icons come from @miouk/ui/icons; these are the ones only the landing page needs.
-import { IconBase, type IconProps } from '@miouk/ui/icons';
+// The apps' own icons come from @memotic/ui/icons; these are the ones only the landing page needs.
+import { IconBase, type IconProps } from '@memotic/ui/icons';
 
 /** Phosphor: sun. */
 export const MatahariIkon = (p: IconProps) => (

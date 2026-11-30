@@ -1,5 +1,5 @@
 // Which Android device the mobile scripts talk to: the phone over USB or the
-// emulator (AVD "miouk"). With more than one connected, --device=emu or
+// emulator (AVD "memotic"). With more than one connected, --device=emu or
 // --device=hp picks one; the chosen device is always printed.
 import { execFileSync } from 'node:child_process';
 import { adbPath } from './env.mjs';

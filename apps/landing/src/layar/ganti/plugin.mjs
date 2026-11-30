@@ -20,7 +20,7 @@ const STAND_INS = new Set(Object.values(SWAPS));
 
 export function gantiData() {
   return {
-    name: 'miouk-landing-ganti-data',
+    name: 'memotic-landing-ganti-data',
     enforce: 'pre',
     async resolveId(source, importer, options) {
       if (source === 'wxt/browser') return resolve(HERE, 'wxt-browser.ts');

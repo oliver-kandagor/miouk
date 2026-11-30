@@ -126,12 +126,12 @@ function siapkanPotongan(): void {
 
 /** One-shot motion as sections come into view (brief 7.1: one per bento tile, simple entrances elsewhere). */
 function siapkanSekali(): void {
-  // Where the data comes from: the three lines draw themselves into Miouk once, a sweep from the sources to Miouk
+  // Where the data comes from: the three lines draw themselves into Memotic once, a sweep from the sources to Memotic
   // (a clip on the drawing: its end is exactly the still drawing; a dash would stop short of the lines' real length).
   const garis = document.querySelector('.sumber-garis');
   if (garis) {
     // Watched through its parent: held at its first frame, the drawing is clipped to nothing and never "seen" itself.
-    // Miouk's card lights as the lines reach it.
+    // Memotic's card lights as the lines reach it.
     const nyala = document.querySelector('.sumber-nyala');
     sekaliSaatTerlihat(garis.parentElement ?? garis, () => [
       garis.animate([{ clipPath: 'inset(-4px 100% -4px -4px)' }, { clipPath: 'inset(-4px)' }], { duration: 700, easing: MASUK, fill: 'backwards' }),
@@ -165,7 +165,7 @@ function siapkanSekali(): void {
       }),
     );
   }
-  // A day with Miouk: as a row is reached its tile opens, the phone rises into it from below the tile's edge, and
+  // A day with Memotic: as a row is reached its tile opens, the phone rises into it from below the tile's edge, and
   // the words follow.
   for (const momen of document.querySelectorAll('.momen')) {
     const ubin = momen.querySelector('.momen-ubin');

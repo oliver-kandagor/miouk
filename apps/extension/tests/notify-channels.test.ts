@@ -6,9 +6,9 @@
 // the file after a deliberate change, then check the diff by hand.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CHANNEL_KINDS, channelChanges, channelFor, channelKindOf, channelPlan, DEFAULT_NOTIFY_SOUND, isNotifySound, NOTIFY_SOUNDS, type ChannelNames, type NotifySound } from '@miouk/core/notify/channels';
-import { mobileWords } from '@miouk/core/i18n/mobile';
-import { notificationId } from '@miouk/core/reminders/run';
+import { CHANNEL_KINDS, channelChanges, channelFor, channelKindOf, channelPlan, DEFAULT_NOTIFY_SOUND, isNotifySound, NOTIFY_SOUNDS, type ChannelNames, type NotifySound } from '@memotic/core/notify/channels';
+import { mobileWords } from '@memotic/core/i18n/mobile';
+import { notificationId } from '@memotic/core/reminders/run';
 
 const FILE = new URL('../../../packages/core/src/notify/channel-vectors.json', import.meta.url);
 const NAMES: ChannelNames = { due: 'Pengingat tenggat', news: 'Tugas dan kabar baru', morning: 'Ringkasan pagi', session: 'Masuk lagi ke SOMAS', paused: 'Pemantauan dijeda', release: 'Versi baru' };
@@ -18,16 +18,16 @@ const IDS = ['task|101|t:101:h1', 'summary|s:1795000000', 'calendar|c:uts:h7', '
 /** What a phone may hold before a change: nothing, an earlier version's channels, a previous choice, someone else's channels. */
 const EXISTING: { existing: string[]; sound: NotifySound }[] = [
   { existing: [], sound: 'sound1' },
-  { existing: ['default', 'miouk_kabar'], sound: 'sound1' },
-  { existing: ['default', 'miouk_tenggat_suara1', 'miouk_kabar_suara1', 'miouk_pagi', 'miouk_sesi', 'miouk_jeda'], sound: 'sound1' },
-  { existing: ['miouk_tenggat_suara1', 'miouk_kabar_suara1', 'miouk_pagi', 'miouk_sesi', 'miouk_jeda'], sound: 'sound3' },
-  { existing: ['miouk_tenggat_suara3', 'miouk_kabar_suara3', 'miouk_pagi', 'miouk_sesi', 'miouk_jeda'], sound: 'device' },
-  { existing: ['miouk_tenggat_bawaan', 'miouk_kabar_bawaan', 'miouk_pagi', 'miouk_sesi', 'miouk_jeda'], sound: 'silent' },
-  { existing: ['miouk_tenggat_senyap', 'miouk_kabar_senyap', 'miouk_pagi', 'miouk_sesi', 'miouk_jeda'], sound: 'sound2' },
+  { existing: ['default', 'memotic_kabar'], sound: 'sound1' },
+  { existing: ['default', 'memotic_tenggat_suara1', 'memotic_kabar_suara1', 'memotic_pagi', 'memotic_sesi', 'memotic_jeda'], sound: 'sound1' },
+  { existing: ['memotic_tenggat_suara1', 'memotic_kabar_suara1', 'memotic_pagi', 'memotic_sesi', 'memotic_jeda'], sound: 'sound3' },
+  { existing: ['memotic_tenggat_suara3', 'memotic_kabar_suara3', 'memotic_pagi', 'memotic_sesi', 'memotic_jeda'], sound: 'device' },
+  { existing: ['memotic_tenggat_bawaan', 'memotic_kabar_bawaan', 'memotic_pagi', 'memotic_sesi', 'memotic_jeda'], sound: 'silent' },
+  { existing: ['memotic_tenggat_senyap', 'memotic_kabar_senyap', 'memotic_pagi', 'memotic_sesi', 'memotic_jeda'], sound: 'sound2' },
   // A change that was cut short: both sounds' channels are there.
-  { existing: ['miouk_tenggat_suara1', 'miouk_kabar_suara2', 'miouk_tenggat_suara2', 'miouk_pagi'], sound: 'sound2' },
-  // Channels that are not Miouk's are never touched.
-  { existing: ['miscellaneous', 'sound_chime', 'miouk_tenggat_suara4', 'miouk_kabar_suara4', 'miouk_pagi', 'miouk_sesi', 'miouk_jeda', 'miouk_versi'], sound: 'sound4' },
+  { existing: ['memotic_tenggat_suara1', 'memotic_kabar_suara2', 'memotic_tenggat_suara2', 'memotic_pagi'], sound: 'sound2' },
+  // Channels that are not Memotic's are never touched.
+  { existing: ['miscellaneous', 'sound_chime', 'memotic_tenggat_suara4', 'memotic_kabar_suara4', 'memotic_pagi', 'memotic_sesi', 'memotic_jeda', 'memotic_versi'], sound: 'sound4' },
 ];
 
 const built = {
@@ -57,11 +57,11 @@ describe('the channel plan', () => {
 
   it('only reminders and news follow the chosen sound, and their channel ids carry it', () => {
     const p = plan('sound2');
-    expect(p.byKind.due).toBe('miouk_tenggat_suara2');
-    expect(p.byKind.news).toBe('miouk_kabar_suara2');
+    expect(p.byKind.due).toBe('memotic_tenggat_suara2');
+    expect(p.byKind.news).toBe('memotic_kabar_suara2');
     const by = Object.fromEntries(p.channels.map((c) => [c.kind, c]));
-    expect(by.due).toMatchObject({ sound: 'miouk_notif_2', importance: 'default', name: 'Pengingat tenggat' });
-    expect(by.news).toMatchObject({ sound: 'miouk_notif_2', importance: 'default', name: 'Tugas dan kabar baru' });
+    expect(by.due).toMatchObject({ sound: 'memotic_notif_2', importance: 'default', name: 'Pengingat tenggat' });
+    expect(by.news).toMatchObject({ sound: 'memotic_notif_2', importance: 'default', name: 'Tugas dan kabar baru' });
     // Every sound has ids of its own: no two choices share a channel.
     const ids = NOTIFY_SOUNDS.flatMap((s) => [plan(s).byKind.due, plan(s).byKind.news]);
     expect(new Set(ids).size).toBe(ids.length);
@@ -85,12 +85,12 @@ describe('the channel plan', () => {
     const silent = plan('silent').channels.filter((c) => c.kind === 'due' || c.kind === 'news');
     expect(silent.map((c) => c.sound)).toEqual([null, null]);
     expect(silent.map((c) => c.importance)).toEqual(['low', 'low']);
-    expect(silent.map((c) => c.id)).toEqual(['miouk_tenggat_senyap', 'miouk_kabar_senyap']);
+    expect(silent.map((c) => c.id)).toEqual(['memotic_tenggat_senyap', 'memotic_kabar_senyap']);
   });
 
   it('a kind with no notification yet has a channel id but no channel on the phone', () => {
     const p = plan('sound1');
-    expect(p.byKind.release).toBe('miouk_versi');
+    expect(p.byKind.release).toBe('memotic_versi');
     expect(p.channels.map((c) => c.kind)).toEqual(['due', 'news', 'morning', 'session', 'paused']);
     expect(Object.keys(p.byKind).sort()).toEqual([...CHANNEL_KINDS].sort());
   });
@@ -106,27 +106,27 @@ describe('which channel a notification goes to', () => {
     // The worker's own ids (WatchWorker.kt).
     expect(channelKindOf('session|watch:1795000000')).toBe('session');
     expect(channelKindOf('watch|paused:1795000000')).toBe('paused');
-    expect(channelFor(plan('sound4'), 'changes|task:101:added')).toBe('miouk_kabar_suara4');
-    expect(channelFor(plan('sound4'), 'task|101|t:101:h1')).toBe('miouk_tenggat_suara4');
-    expect(channelFor(plan('sound4'), 'morning|m:1')).toBe('miouk_pagi');
+    expect(channelFor(plan('sound4'), 'changes|task:101:added')).toBe('memotic_kabar_suara4');
+    expect(channelFor(plan('sound4'), 'task|101|t:101:h1')).toBe('memotic_tenggat_suara4');
+    expect(channelFor(plan('sound4'), 'morning|m:1')).toBe('memotic_pagi');
   });
 });
 
 describe('what changes on the phone', () => {
   it('a first run makes the five channels and removes nothing', () => {
     const c = channelChanges([], plan('sound1'));
-    expect(c.create.map((s) => s.id)).toEqual(['miouk_tenggat_suara1', 'miouk_kabar_suara1', 'miouk_pagi', 'miouk_sesi', 'miouk_jeda']);
+    expect(c.create.map((s) => s.id)).toEqual(['memotic_tenggat_suara1', 'memotic_kabar_suara1', 'memotic_pagi', 'memotic_sesi', 'memotic_jeda']);
     expect(c.remove).toEqual([]);
   });
 
   it('an earlier version\'s channels are moved over: the worker\'s single channel and the plugin\'s catch-all go', () => {
-    const c = channelChanges(['default', 'miouk_kabar'], plan('sound1'));
-    expect(c.remove).toEqual(['default', 'miouk_kabar']);
+    const c = channelChanges(['default', 'memotic_kabar'], plan('sound1'));
+    expect(c.remove).toEqual(['default', 'memotic_kabar']);
     expect(c.create).toHaveLength(5);
   });
 
   it('another sound makes two new channels and removes the two old ones: one channel per kind, always', () => {
-    let have = ['miouk_tenggat_suara1', 'miouk_kabar_suara1', 'miouk_pagi', 'miouk_sesi', 'miouk_jeda'];
+    let have = ['memotic_tenggat_suara1', 'memotic_kabar_suara1', 'memotic_pagi', 'memotic_sesi', 'memotic_jeda'];
     for (const sound of ['sound3', 'device', 'silent', 'sound2', 'sound1'] as const) {
       const p = plan(sound);
       const c = channelChanges(have, p);
@@ -137,7 +137,7 @@ describe('what changes on the phone', () => {
     }
   });
 
-  it('the same choice again changes nothing, and channels that are not Miouk\'s are never touched', () => {
+  it('the same choice again changes nothing, and channels that are not Memotic\'s are never touched', () => {
     const p = plan('sound4');
     expect(channelChanges(p.channels.map((c) => c.id), p)).toEqual({ create: [], remove: [] });
     expect(channelChanges(['miscellaneous', 'sound_chime', ...p.channels.map((c) => c.id)], p)).toEqual({ create: [], remove: [] });

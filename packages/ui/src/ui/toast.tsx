@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 
-// Miouk's toast: one at a time, bottom centre, polite live region. A new toast
+// Memotic's toast: one at a time, bottom centre, polite live region. A new toast
 // replaces the old one. Hovering or focusing it pauses its timer; Esc
 // closes it. Plain card (border and surface), no colored edge. Closing fades
 // it out in 120 ms (opacity only; at once under reduced motion), on the
@@ -103,7 +103,7 @@ function ToastCard({ toast, leaving, onClose }: { toast: Shown; leaving: boolean
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       style={{ opacity: leaving ? 0 : 1, transition: `opacity ${TOAST_EXIT_MS}ms ease-in` }}
-      className={`miouk-toast flex min-h-12 ${leaving ? "pointer-events-none" : "pointer-events-auto"} items-center gap-4 rounded-xl border border-border bg-surface py-2 pr-2 pl-4 text-[14px] text-foreground shadow-sm`}
+      className={`memotic-toast flex min-h-12 ${leaving ? "pointer-events-none" : "pointer-events-auto"} items-center gap-4 rounded-xl border border-border bg-surface py-2 pr-2 pl-4 text-[14px] text-foreground shadow-sm`}
     >
       <span>{toast.message}</span>
       {toast.action && (

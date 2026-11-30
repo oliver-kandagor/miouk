@@ -1,4 +1,4 @@
-import { formatDateKey } from '@miouk/core/calendar/countdown';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
 import { useI18n } from '../../i18n';
 
 /** A small date block: the day large, the month small. */

@@ -6,13 +6,13 @@
 // tilted once it has settled, and nothing connects them with lines.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { formatCountdown } from '@miouk/core/format/countdown';
-import type { OnboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import { CheckIcon } from '@miouk/ui/icons';
-import { Card } from '@miouk/ui/mobile/cards';
-import { ProgressRing } from '@miouk/ui/mobile/ring';
-import { TaskCardView } from '@miouk/ui/mobile/task-card';
-import { courseTint } from '@miouk/ui/mobile/tint';
+import { formatCountdown } from '@memotic/core/format/countdown';
+import type { OnboardingWords } from '@memotic/core/i18n/mobile-onboarding';
+import { CheckIcon } from '@memotic/ui/icons';
+import { Card } from '@memotic/ui/mobile/cards';
+import { ProgressRing } from '@memotic/ui/mobile/ring';
+import { TaskCardView } from '@memotic/ui/mobile/task-card';
+import { courseTint } from '@memotic/ui/mobile/tint';
 import { act, NotifyBanner, schedule, useCountUp } from './bits';
 import { useMascot } from './FlyingMascot';
 import { EASE_IN, EASE_OUT, EASE_SPRING, EASE_STORY } from './motion';

@@ -1,27 +1,27 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { readPrefs } from '@miouk/core/prefs';
-import { setMobileOs } from '@miouk/core/i18n/os';
+import { readPrefs } from '@memotic/core/prefs';
+import { setMobileOs } from '@memotic/core/i18n/os';
 import { initPerf } from './perf';
 import { createMobilePlatform } from './platform';
 import { applyIosTextScale, applyTextZoom } from './text-zoom';
 import { Capacitor } from '@capacitor/core';
-import { MioukSession } from './session';
+import { MemoticSession } from './session';
 import './styles.css';
 
 declare global {
   interface Window {
-    __mioukWebViewTooOld?: boolean;
+    __memoticWebViewTooOld?: boolean;
   }
 }
 
 // index.html's WebView guard already sent this page to the update page; if the
 // bundle still starts, it does nothing (no storage, no request, no render).
-if (window.__mioukWebViewTooOld) throw new Error('webview-too-old');
+if (window.__memoticWebViewTooOld) throw new Error('webview-too-old');
 
 // pnpm mobile:web and the layout check (--ios): ?os=ios shows the iPhone's words on the synthetic account.
-if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web' && new URLSearchParams(location.search).get('os') === 'ios') {
+if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web' && new URLSearchParams(location.search).get('os') === 'ios') {
   setMobileOs('ios');
   document.documentElement.dataset.os = 'ios';
 }
@@ -34,9 +34,9 @@ if (Capacitor.getPlatform() === 'ios') {
   setMobileOs('ios');
   // iPhone-only layout rules (styles.css: the tab bar's place).
   document.documentElement.dataset.os = 'ios';
-  await applyIosTextScale(() => MioukSession.textScale());
+  await applyIosTextScale(() => MemoticSession.textScale());
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') void applyIosTextScale(() => MioukSession.textScale());
+    if (document.visibilityState === 'visible') void applyIosTextScale(() => MemoticSession.textScale());
   });
 }
 

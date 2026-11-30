@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isValidSesskey, pickSesskey } from '@miouk/core/sesskey';
+import { isValidSesskey, pickSesskey } from '@memotic/core/sesskey';
 
 const BASE = 'https://somas.ouk.ac.ke';
 

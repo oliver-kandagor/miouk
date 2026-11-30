@@ -4,9 +4,9 @@
 // phone (debug builds read it at start); a release always uses the default.
 
 import { useEffect, useState } from 'react';
-import type { Platform } from '@miouk/core/platform';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
+import type { Platform } from '@memotic/core/platform';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 import { REPLAY_ONBOARDING_EVENT } from '../events';
 import { SCENE_TEMPO_DEFAULT, SCENE_TEMPO_KEY, sceneTempo, setSceneTempo } from '../onboarding/motion';
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Button } from '@miouk/ui/ui/button';
-import { useI18n } from '@miouk/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { useI18n } from '@memotic/ui/i18n';
 import './onboarding.css';
 
 

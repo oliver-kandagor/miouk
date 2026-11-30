@@ -11,9 +11,9 @@
 // Expressions are core's MASCOT_EXPRESSIONS.
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { MASCOT_EXPRESSIONS, type MascotExpression, type MascotExpressionSpec } from '@miouk/core/dashboard/mascot-mood';
-import type { ReactionName } from '@miouk/ui/mascot/motion';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
+import { MASCOT_EXPRESSIONS, type MascotExpression, type MascotExpressionSpec } from '@memotic/core/dashboard/mascot-mood';
+import type { ReactionName } from '@memotic/ui/mascot/motion';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
 import { dur } from '../perf';
 import { EASE_OUT, flip, MS, reducedMotion, type Box } from './motion';
 
@@ -121,8 +121,8 @@ export function FlyingMascotLayer({ spotKey, selector = '[data-mascot-spot="onbo
   );
   // pnpm mobile:web only: the layout check drives every expression through this.
   useEffect(() => {
-    if (!(__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web')) return;
-    (window as unknown as { __mioukMascot?: MascotDirector }).__mioukMascot = director;
+    if (!(__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web')) return;
+    (window as unknown as { __memoticMascot?: MascotDirector }).__memoticMascot = director;
   }, [director]);
   useEffect(() => {
     const t = timers.current;
@@ -226,7 +226,7 @@ export function FlyingMascotLayer({ spotKey, selector = '[data-mascot-spot="onbo
     watch();
     window.addEventListener('resize', soon);
     // A scene's canvas moved or scaled by itself (Scene.tsx): the spot moved, the window did not.
-    window.addEventListener('miouk:scene-moved', soon);
+    window.addEventListener('memotic:scene-moved', soon);
     document.addEventListener('scroll', soon, { capture: true, passive: true });
     window.visualViewport?.addEventListener('resize', soon);
     return () => {
@@ -235,7 +235,7 @@ export function FlyingMascotLayer({ spotKey, selector = '[data-mascot-spot="onbo
       ro?.disconnect();
       watchSpot.current = () => undefined;
       window.removeEventListener('resize', soon);
-      window.removeEventListener('miouk:scene-moved', soon);
+      window.removeEventListener('memotic:scene-moved', soon);
       document.removeEventListener('scroll', soon, { capture: true });
       window.visualViewport?.removeEventListener('resize', soon);
     };
@@ -260,7 +260,7 @@ export function FlyingMascotLayer({ spotKey, selector = '[data-mascot-spot="onbo
         }}
       >
         {/* Room for the celebration's jumps: Safari clips them at the drawing's box otherwise. */}
-        <MioukMascot mood={spec.mood} lookX={look?.x} lookY={look?.y} size={MASCOT_BASE} reaction={reaction} effects={false} headroom={0.25} />
+        <MemoticMascot mood={spec.mood} lookX={look?.x} lookY={look?.y} size={MASCOT_BASE} reaction={reaction} effects={false} headroom={0.25} />
       </div>
     </DirectorContext.Provider>
   );

@@ -2,10 +2,10 @@
 // whole or not at all, only the owner's GitHub release assets, the card
 // back after 3 days, a required update below minVersionCode.
 import { describe, expect, it } from 'vitest';
-import { parseRelease, readDismissal, releaseNotice, RELEASE_RESHOW_SEC, versionCodeOf } from '@miouk/core/remote/release';
+import { parseRelease, readDismissal, releaseNotice, RELEASE_RESHOW_SEC, versionCodeOf } from '@memotic/core/remote/release';
 import { versionCode as scriptVersionCode } from '../../mobile/scripts/version-code.mjs';
 
-const REL = { versionCode: 906, versionName: '0.9.6', url: 'https://github.com/Ikrar06/miouk/releases/download/v0.9.6/miouk-0.9.6-android.apk', sha256: 'A'.repeat(64), minVersionCode: 0, notes: { id: ' Perbaikan pengingat. ', en: 'Reminder fixes.' } };
+const REL = { versionCode: 906, versionName: '0.9.6', url: 'https://github.com/Ikrar06/memotic/releases/download/v0.9.6/memotic-0.9.6-android.apk', sha256: 'A'.repeat(64), minVersionCode: 0, notes: { id: ' Perbaikan pengingat. ', en: 'Reminder fixes.' } };
 const NOW = 1_800_000_000;
 
 describe('parseRelease', () => {
@@ -24,13 +24,13 @@ describe('parseRelease', () => {
   });
   it('ignores the whole section for any bad field', () => {
     const bad: Record<string, unknown>[] = [
-      { url: 'https://github.com/Ikrar06/miouk/releases/tag/v0.9.6' },
-      { url: 'https://github.com/other/miouk/releases/download/v0.9.6/x.apk' },
-      { url: 'http://github.com/Ikrar06/miouk/releases/download/v0.9.6/x.apk' },
-      { url: 'https://github.com.evil.io/Ikrar06/miouk/releases/download/v0.9.6/x.apk' },
-      { url: 'https://github.com/Ikrar06/miouk/releases/download/v0.9.6/../x.apk?y=1' },
+      { url: 'https://github.com/Ikrar06/memotic/releases/tag/v0.9.6' },
+      { url: 'https://github.com/other/memotic/releases/download/v0.9.6/x.apk' },
+      { url: 'http://github.com/Ikrar06/memotic/releases/download/v0.9.6/x.apk' },
+      { url: 'https://github.com.evil.io/Ikrar06/memotic/releases/download/v0.9.6/x.apk' },
+      { url: 'https://github.com/Ikrar06/memotic/releases/download/v0.9.6/../x.apk?y=1' },
       { url: 'https://github.com/Ikrar06/../releases/download/v0.9.6/x.apk' },
-      { url: 'https://github.com/Ikrar06/miouk/releases/download/../x.apk' },
+      { url: 'https://github.com/Ikrar06/memotic/releases/download/../x.apk' },
       { versionName: '0.9.6-beta' },
       { versionCode: 0 },
       { versionCode: '906' },

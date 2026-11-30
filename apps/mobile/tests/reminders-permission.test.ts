@@ -37,7 +37,7 @@ vi.mock('@capacitor/local-notifications', () => ({
 const { createMobilePlatform } = await import('../src/platform');
 const { createAlarmScheduler, createNotifier, notificationsAllowed } = await import('../src/platform/notifications');
 const { planReminders, scheduleIfNoneScheduled, scheduleReminders, SCHEDULED_KEY } = await import('../src/reminders');
-const { switchUser, writeUser } = await import('@miouk/core/storage');
+const { switchUser, writeUser } = await import('@memotic/core/storage');
 
 /** A signed-in phone whose data is two days old with watching off: the plan holds at least the "sign in again" notice. */
 async function phoneWithAPlan() {

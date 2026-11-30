@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { calendarEvents, DEFAULT_GROUP_FILTER, eventsOnDay, GROUP_OF_KATEGORI, upcomingEvents, type CalEvent } from '@miouk/core/calendar/groups';
-import { KATEGORI } from '@miouk/core/calendar/schema';
-import { layoutWeek, periodAt } from '@miouk/core/calendar/week-layout';
-import { bundledCalendar } from '@miouk/core/calendar/remote';
+import { calendarEvents, DEFAULT_GROUP_FILTER, eventsOnDay, GROUP_OF_KATEGORI, upcomingEvents, type CalEvent } from '@memotic/core/calendar/groups';
+import { KATEGORI } from '@memotic/core/calendar/schema';
+import { layoutWeek, periodAt } from '@memotic/core/calendar/week-layout';
+import { bundledCalendar } from '@memotic/core/calendar/remote';
 
 const ev = (id: string, start: string, end: string, period = false): CalEvent => ({
   id,

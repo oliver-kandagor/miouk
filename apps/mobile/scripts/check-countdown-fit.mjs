@@ -33,8 +33,8 @@ async function check(lang, width, zoom) {
   await page.goto(`http://localhost:${PORT}/?lang=${lang}`);
   await page.waitForTimeout(600);
   // Past the onboarding (its own screens: scripts/onboarding-shots.mjs): the demo account, signed in.
-  await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-  await page.evaluate(() => window.__mioukEnterDemo());
+  await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+  await page.evaluate(() => window.__memoticEnterDemo());
   await page.waitForTimeout(600);
   const later = page.getByRole('button', { name: lang === 'en' ? 'Later' : 'Nanti', exact: true });
   if (await later.isVisible()) await later.click();
@@ -44,7 +44,7 @@ async function check(lang, width, zoom) {
   const att = await page.evaluate(() => {
     const el = document.querySelector('[data-fit-attendance]');
     if (!el) return { error: 'kartu presensi tidak ditemukan' };
-    const names = window.__mioukCourseNames ?? [];
+    const names = window.__memoticCourseNames ?? [];
     const longest = [...names].sort((a, b) => b.length - a.length)[0] ?? '';
     const copy = el.cloneNode(false);
     copy.textContent = longest;
@@ -71,7 +71,7 @@ async function check(lang, width, zoom) {
   const ev = await page.evaluate(() => {
     const el = document.querySelector('[data-fit-event]');
     if (!el) return { error: 'kartu acara tidak ditemukan' };
-    const longest = [...(window.__mioukEventTitles ?? [])].sort((a, b) => b.length - a.length)[0] ?? '';
+    const longest = [...(window.__memoticEventTitles ?? [])].sort((a, b) => b.length - a.length)[0] ?? '';
     const row = el.nextElementSibling;
     const before = el.textContent;
     const copy = el.cloneNode(false);
@@ -91,16 +91,16 @@ async function check(lang, width, zoom) {
   const g = await page.evaluate(
     async ({ lang }) => {
       // Core's lists as the app holds them (GreetingLines exposes them in the web build).
-      const w = window.__mioukGreetPhrases.find((x) => x.lang === lang);
+      const w = window.__memoticGreetPhrases.find((x) => x.lang === lang);
       w.greet = { line1: w.line1, phrases: w.phrases };
       const rows = [];
       for (const [slot, list] of Object.entries(w.greet.phrases)) {
         const line1 = w.greet.line1[slot];
-        for (const p of list) rows.push({ line1, text: p.text, ...window.__mioukFitGreeting(line1, p.text) });
+        for (const p of list) rows.push({ line1, text: p.text, ...window.__memoticFitGreeting(line1, p.text) });
       }
       // The longest nickname allowed (24 characters), then its period.
       const nick = 'Muh. Rizky Akbar Pratama';
-      rows.push({ line1: w.greet.line1.pagi, text: `${nick}.`, ...window.__mioukFitGreeting(w.greet.line1.pagi, `${nick}.`) });
+      rows.push({ line1: w.greet.line1.pagi, text: `${nick}.`, ...window.__memoticFitGreeting(w.greet.line1.pagi, `${nick}.`) });
       return rows;
     },
     { lang },

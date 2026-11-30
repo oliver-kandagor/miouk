@@ -1,15 +1,15 @@
 // Signing out of the app, and the optional app lock's setting.
-import type { Platform } from '@miouk/core/platform';
+import type { Platform } from '@memotic/core/platform';
 import { clearScheduledReminders } from './reminders';
 import { ONBOARDING_KEY } from './onboarding/data';
-import { MioukSession } from './session';
+import { MemoticSession } from './session';
 
 /** The app lock is off by default; this key holds the user's choice. */
 export const LOCK_KEY = 'mobile:lockEnabled';
 
-/** "Keluar dan hapus data": the native session and its Keystore key, every Miouk key here, every scheduled reminder. */
+/** "Keluar dan hapus data": the native session and its Keystore key, every Memotic key here, every scheduled reminder. */
 export async function signOutEverything(platform: Platform): Promise<void> {
-  await MioukSession.logout();
+  await MemoticSession.logout();
   await clearScheduledReminders(platform).catch(() => undefined);
   await platform.store.remove(await platform.store.keys(''));
   // Only the mark that this phone has seen the intro (no personal data): signing in again starts at sign-in.

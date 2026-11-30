@@ -1,15 +1,15 @@
 // The extension's implementation of the platform adaptors in
-// @miouk/core/platform, on chrome.* (WXT's browser). packages/core receives
+// @memotic/core/platform, on chrome.* (WXT's browser). packages/core receives
 // these through injection and never imports this folder.
 //
 // The service worker still builds most of its pieces directly (the same
 // calls, M8a changed no behavior); new shared code takes a Platform.
 
 import { browser } from 'wxt/browser';
-import type { Platform } from '@miouk/core/platform';
-import { systemClock } from '@miouk/core/clock';
-import { resolveLocale } from '@miouk/core/i18n';
-import { readPrefs } from '@miouk/core/prefs';
+import type { Platform } from '@memotic/core/platform';
+import { systemClock } from '@memotic/core/clock';
+import { resolveLocale } from '@memotic/core/i18n';
+import { readPrefs } from '@memotic/core/prefs';
 import { createAlarmScheduler } from './alarms';
 import { createNotifier } from './notifier';
 import { createSessionSecrets } from './secrets';

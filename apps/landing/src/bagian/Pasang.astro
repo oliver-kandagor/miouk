@@ -1,9 +1,9 @@
 ---
-// Install (brief 6.8): Miouk is an Android app, so this section is one card, the
+// Install (brief 6.8): Memotic is an Android app, so this section is one card, the
 // phone, with the download on it (from src/data/rilis.json, like every button)
 // and a QR code to the Android guide. The picture is the moment it leads to:
-// Android asking whether to install Miouk (29 Nov 2026).
-import flame from '../assets/brand/miouk-logo.png?url';
+// Android asking whether to install Memotic (29 Nov 2026).
+import flame from '../assets/brand/memotic-logo.png?url';
 import { berkas } from '../data/unduhan';
 import { pathPasang, pathYangBaru } from '../data/alamat';
 import { version as VERSI } from '../../../mobile/package.json';
@@ -39,7 +39,7 @@ const mulai = teks[bahasa].unduhMulai;
           <div class="pasang-gambar-hp" aria-hidden="true">
             <Hp layar="redup" atas>
               <div class="il-dialog">
-                <p class="il-aplikasi"><img src={flame} alt="" width="24" height="24" />Miouk</p>
+                <p class="il-aplikasi"><img src={flame} alt="" width="24" height="24" />Memotic</p>
                 <p class="il-teks">{os.android.tanya}</p>
                 <p class="il-aksi"><span>{os.android.batal}</span><span class="il-aksi-utama">{os.android.instal}</span></p>
               </div>

@@ -1,4 +1,4 @@
-// The student's own weekly timetable (28 Nov 2026): the classes Miouk cannot
+// The student's own weekly timetable (28 Nov 2026): the classes Memotic cannot
 // read anywhere — SOMAS has no timetable service and OUK publishes none —
 // entered once on the phone, plus what SOMAS does know: assignment deadlines
 // with their times. Pure, so the board is tested without a phone.

@@ -1,6 +1,6 @@
-import { useI18n } from '@miouk/ui/i18n';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Button } from '@miouk/ui/ui/button';
+import { useI18n } from '@memotic/ui/i18n';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Button } from '@memotic/ui/ui/button';
 import { Lead, Title } from './Shell';
 
 /** Action bar of "Mata kuliahmu": refresh the list (24-hour TTL skipped once) and save. */
@@ -44,12 +44,12 @@ export function ManageSaved({ onBack, onClose, note }: { onBack: () => void; onC
   const t = useI18n().m.onboarding.manage;
   return (
     <div className="space-y-6">
-      <MioukMascot mood="happy" size={96} grounded />
+      <MemoticMascot mood="happy" size={96} grounded />
       <Title>{t.savedTitle}</Title>
       <Lead>{t.savedBody}</Lead>
       <div className="flex flex-wrap gap-3">
         <Button size="lg" className="ob-cta" onClick={onBack}>
-          {t.backToMiouk}
+          {t.backToMemotic}
         </Button>
         <Button size="lg" variant="outline" className="ob-cta" onClick={onClose}>
           {t.close}
@@ -65,7 +65,7 @@ export function ManageNoChanges() {
   const t = useI18n().m.onboarding.manage;
   return (
     <div role="status" className="space-y-6">
-      <MioukMascot mood="neutral" size={96} grounded />
+      <MemoticMascot mood="neutral" size={96} grounded />
       <Title>{t.noChanges}</Title>
     </div>
   );

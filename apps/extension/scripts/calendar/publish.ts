@@ -1,8 +1,8 @@
-// Writes the public files into a checkout of Ikrar06/miouk-data:
+// Writes the public files into a checkout of Ikrar06/memotic-data:
 //   calendar/<year>.json, calendar/latest.json, the three ICS feeds,
 //   schema/calendar.schema.json (generated from the Zod schema), and the
 //   ICS vs data report (calendar/selisih-<year>.md).
-// Usage: node scripts/calendar/publish.ts ../miouk-data
+// Usage: node scripts/calendar/publish.ts ../memotic-data
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
@@ -14,7 +14,7 @@ import { calendarFileSchema } from '../../../../packages/core/src/calendar/schem
 // read from where the command was typed (INIT_CWD).
 const target = process.argv[2] ? resolve(process.env.INIT_CWD ?? process.cwd(), process.argv[2]) : undefined;
 if (!target) {
-  console.error('Pakai: node scripts/calendar/publish.ts <folder miouk-data>');
+  console.error('Pakai: node scripts/calendar/publish.ts <folder memotic-data>');
   process.exit(2);
 }
 const YEAR = '2026-2027';
@@ -27,5 +27,5 @@ writeFileSync(join(target, 'calendar', 'latest.json'), json);
 writeFileSync(join(target, 'calendar', `selisih-${YEAR}.md`), readFileSync(new URL(`../../data/calendar/selisih-${YEAR}.md`, import.meta.url), 'utf8'));
 for (const feed of Object.keys(FEEDS) as FeedId[]) writeFileSync(join(target, 'calendar', FEEDS[feed].file), buildFeed(feed, [file]));
 const schema = z.toJSONSchema(calendarFileSchema, { io: 'input', unrepresentable: 'any' });
-writeFileSync(join(target, 'schema', 'calendar.schema.json'), `${JSON.stringify({ ...schema, title: 'Miouk academic calendar', $id: 'https://ikrar06.github.io/sulo-data/schema/calendar.schema.json' }, null, 2)}\n`);
+writeFileSync(join(target, 'schema', 'calendar.schema.json'), `${JSON.stringify({ ...schema, title: 'Memotic academic calendar', $id: 'https://ikrar06.github.io/sulo-data/schema/calendar.schema.json' }, null, 2)}\n`);
 console.log(`Ditulis ke ${target}: calendar/${YEAR}.json, calendar/latest.json, ${Object.values(FEEDS).map((f) => `calendar/${f.file}`).join(', ')}, schema/calendar.schema.json`);

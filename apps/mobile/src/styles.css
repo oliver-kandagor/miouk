@@ -18,7 +18,7 @@ html, body, #root { height: 100%; }
    data-os is set at start (main.tsx). */
 :root { --m-bar-h: 64px; --m-bar-side: 16px; --m-bar-inset: env(safe-area-inset-bottom); }
 :root[data-os="ios"] { --m-bar-h: 62px; --m-bar-side: 21px; --m-bar-inset: max(0px, calc(env(safe-area-inset-bottom) - 25px)); }
-/* iPhone: the page itself never scrolls (MioukBridgeViewController: the keyboard must not lift it), so the root
+/* iPhone: the page itself never scrolls (MemoticBridgeViewController: the keyboard must not lift it), so the root
    scrolls the screens that are taller than the phone and do not scroll inside (the debug and Diagnostik screens,
    the lock and update screens at large text sizes). */
 :root[data-os="ios"] #root { overflow-y: auto; overscroll-behavior: contain; }
@@ -132,7 +132,7 @@ html body[data-scroll-locked] {
 @media (prefers-reduced-motion: reduce) { .m-data-in { animation: none; } }
 @keyframes m-fade-out { to { opacity: 0; } }
 /* The snackbar: in over 150 ms. */
-.miouk-toast {
+.memotic-toast {
   animation: m-snack 150ms ease-out;
 }
 @keyframes m-snack {
@@ -150,7 +150,7 @@ html body[data-scroll-locked] {
 .m-carousel > * { scroll-snap-align: start; }
 .m-carousel::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .m-push, .m-pop, .miouk-toast { animation: none !important; }
+  .m-push, .m-pop, .memotic-toast { animation: none !important; }
   /* Sheets: no sliding, opacity only, 120 ms (beats the global 0.01 ms). */
   .m-sheet[data-state], .m-scrim[data-state] { transform: none !important; }
   .m-sheet[data-state="open"], .m-scrim[data-state="open"] { animation: m-fade-in 120ms linear !important; animation-duration: 120ms !important; }
@@ -242,7 +242,7 @@ html body[data-scroll-locked] {
 
 /* Onboarding (M8c.2, onboarding/). Transform and opacity only; nothing
    starts from scale(0); no blur. */
-.onb-name { font-size: calc(32px * var(--m-tz)); line-height: calc(38px * var(--m-tz)); font-weight: 700; } /* the splash's name (screen 0) */
+.onb-name { font-family: var(--font-brand); color: var(--merek); font-size: calc(34px * var(--m-tz)); line-height: calc(40px * var(--m-tz)); font-weight: 600; } /* the splash's name (screen 0) */
 .onb-title { font-size: calc(28px * var(--m-tz)); line-height: calc(34px * var(--m-tz)); font-weight: 700; text-wrap-style: balance; }
 @media (max-width: 379px) { .onb-title { font-size: calc(26px * var(--m-tz)); line-height: calc(32px * var(--m-tz)); } }
 .onb-greeting { font-size: calc(18px * var(--m-tz)); line-height: calc(24px * var(--m-tz)); font-weight: 500; transition: color 160ms ease-out; }
@@ -330,7 +330,7 @@ html body[data-scroll-locked] {
 :root[data-perf="lite"] .m-push, :root[data-perf="lite"] .m-pop { animation-duration: 176ms; }
 :root[data-perf="lite"] .m-sheet[data-state="open"], :root[data-perf="lite"] .m-scrim[data-state="open"] { animation-duration: 192ms; }
 :root[data-perf="lite"] .m-sheet[data-state="closed"], :root[data-perf="lite"] .m-scrim[data-state="closed"] { animation-duration: calc(var(--m-sheet-dur, 200ms) * 0.8); }
-:root[data-perf="lite"] .miouk-toast { animation-duration: 120ms; }
+:root[data-perf="lite"] .memotic-toast { animation-duration: 120ms; }
 :root[data-perf="lite"] .m-mascot-enter { animation-duration: 256ms; }
 :root[data-perf="lite"] .m-bar-grow, :root[data-perf="lite"] .m-fill-grow { animation-duration: 192ms; }
 :root[data-perf="lite"] .m-check-pop { animation-duration: 256ms; }

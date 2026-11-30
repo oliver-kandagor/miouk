@@ -5,7 +5,7 @@
 const plural = (n: number, word: string) => `${n} ${word}`;
 
 export const dashId = {
-  pageTitle: 'Dashboard Miouk',
+  pageTitle: 'Dashboard Memotic',
   nav: {
     label: 'Halaman dashboard',
     ringkasan: 'Ringkasan',
@@ -23,7 +23,7 @@ export const dashId = {
   notice: {
     sessionExpired: (since: string | null) => (since ? `SOMAS memintamu masuk lagi. Data di bawah dari ${since}.` : 'SOMAS memintamu masuk lagi.'),
     signIn: 'Masuk lagi',
-    stale: (since: string) => `Miouk belum bisa memperbarui sejak ${since}. Coba Perbarui nanti.`,
+    stale: (since: string) => `Memotic belum bisa memperbarui sejak ${since}. Coba Perbarui nanti.`,
   },
   common: {
     refresh: 'Perbarui',
@@ -36,11 +36,11 @@ export const dashId = {
     none: 'Tidak ada',
     openInSikola: 'Buka di SOMAS',
     loading: 'Memuat…',
-    notConnectedTitle: 'Miouk belum terhubung',
+    notConnectedTitle: 'Memotic belum terhubung',
     notConnectedBody: 'Selesaikan pengaturan dulu supaya tugasmu muncul di sini.',
     continueSetup: 'Lanjutkan pengaturan',
     mismatchTitle: 'Akun SOMAS berganti',
-    mismatchBody: 'Tugas akun sebelumnya disembunyikan. Buka popup Miouk untuk memilih akun.',
+    mismatchBody: 'Tugas akun sebelumnya disembunyikan. Buka popup Memotic untuk memilih akun.',
   },
   ringkasan: {
     greeting: { pagi: 'Selamat pagi', siang: 'Selamat siang', sore: 'Selamat sore', malam: 'Selamat malam' },
@@ -124,12 +124,12 @@ export const dashId = {
     ownCourse: 'Mata kuliah',
     ownNoCourse: 'Tanpa mata kuliah',
     ownDue: 'Tenggat',
-    ownDueHelp: 'Kosongkan kalau belum ada. Miouk mengingatkan sebelum tenggat, seperti tugas dari SOMAS.',
+    ownDueHelp: 'Kosongkan kalau belum ada. Memotic mengingatkan sebelum tenggat, seperti tugas dari SOMAS.',
     ownSave: 'Simpan',
     ownAdded: 'Tugas ditambahkan',
     grade: 'Nilai',
     gradeSee: 'Lihat nilai',
-    gradeHelp: 'Dari halaman nilai mata kuliah di SOMAS. Miouk mengeceknya saat Tugas dibuka dan saat memperbarui.',
+    gradeHelp: 'Dari halaman nilai mata kuliah di SOMAS. Memotic mengeceknya saat Tugas dibuka dan saat memperbarui.',
     gradeLoading: 'Membuka halaman nilai…',
     gradeNone: 'Belum dinilai.',
     gradeNotShown: 'Sudah dinilai, tapi nilainya belum ditampilkan di SOMAS.',
@@ -173,9 +173,9 @@ export const dashId = {
     noModule: 'Tidak ada presensi di SOMAS',
     noneMonitored: 'Belum ada mata kuliah yang dipantau.',
     cooldown: 'Baru saja diperbarui. Coba lagi sebentar lagi.',
-    unknownShape: 'Miouk belum bisa membaca halaman presensi SOMAS. Data terakhir tetap tampil.',
+    unknownShape: 'Memotic belum bisa membaca halaman presensi SOMAS. Data terakhir tetap tampil.',
     failed: 'Presensi belum bisa diambil. Coba lagi nanti.',
-    noAttendanceYet: 'Miouk belum menemukan presensi di SOMAS. Buka halaman presensi salah satu mata kuliah di SOMAS sekali, lalu klik Perbarui.',
+    noAttendanceYet: 'Memotic belum menemukan presensi di SOMAS. Buka halaman presensi salah satu mata kuliah di SOMAS sekali, lalu klik Perbarui.',
     notFetched: 'Belum diperbarui',
     back: 'Semua mata kuliah',
     sessionsTitle: 'Sesi',
@@ -221,7 +221,7 @@ export const dashId = {
     original: (name: string) => `Nama di SOMAS: ${name}`,
     accessTitle: 'Tidak bisa dibuka di SOMAS',
     accessBody: (n: number) =>
-      `Ditolak SOMAS ${plural(n, 'kali')} berturut-turut, biasanya karena belum terdaftar, mata kuliahnya ditutup, atau aksesnya dibatasi dosen. Miouk mencoba lagi ${n >= 3 ? 'seminggu sekali' : 'besok'}. Tugas dari kalender tetap muncul. Kalau tidak perlu, berhenti memantaunya.`,
+      `Ditolak SOMAS ${plural(n, 'kali')} berturut-turut, biasanya karena belum terdaftar, mata kuliahnya ditutup, atau aksesnya dibatasi dosen. Memotic mencoba lagi ${n >= 3 ? 'seminggu sekali' : 'besok'}. Tugas dari kalender tetap muncul. Kalau tidak perlu, berhenti memantaunya.`,
     empty: 'Mata kuliahmu akan muncul di sini setelah pengaturan selesai.',
   },
   kabar: {
@@ -322,7 +322,7 @@ export const dashId = {
     angkatanMatch: (y: number) => `Menyebut angkatan ${y}`,
     source: (sk: string, revisi: number, verified: string) => `Sumber: ${sk.replace(/^Keputusan Rektor\b/, 'SK Rektor')}, revisi ${revisi}, dicek ${verified}`,
     officialPdf: 'PDF resmi',
-    refer: 'Miouk tidak resmi, cek dokumen resmi untuk hal penting.',
+    refer: 'Memotic tidak resmi, cek dokumen resmi untuk hal penting.',
     taskDue: (course: string) => `Tenggat tugas, ${course}`,
     empty: 'Tidak ada acara yang cocok di bulan ini.',
     emptyList: 'Tidak ada acara yang cocok.',
@@ -347,7 +347,7 @@ export const dashId = {
       noteIphone: 'Kalender iPhone menanyakan dulu sebelum berlangganan, lalu memperbaruinya sendiri. Google Kalender juga meminta konfirmasi, dan langganannya hanya bisa ditambahkan dari versi webnya.',
     },
     expiredTitle: 'Data kalender akademik sudah lewat',
-    expiredBody: (date: string) => `Kalender OUK yang Miouk punya berlaku sampai ${date}, dan kalender tahun ajaran berikutnya belum ada. Tanggal di bawah adalah tanggal lama. Cek situs OUK sampai Miouk diperbarui.`,
+    expiredBody: (date: string) => `Kalender OUK yang Memotic punya berlaku sampai ${date}, dan kalender tahun ajaran berikutnya belum ada. Tanggal di bawah adalah tanggal lama. Cek situs OUK sampai Memotic diperbarui.`,
     week: {
       n: (n: number, total: number) => `Minggu ke-${n} dari ${total}`,
       uts: 'minggu UTS',
@@ -371,7 +371,7 @@ export const dashId = {
     notifySettings: 'Atur notifikasi kalender',
   },
   bantuan: {
-    howTitle: 'Cara kerja Miouk',
+    howTitle: 'Cara kerja Memotic',
     faqTitle: 'Pertanyaan yang sering muncul',
     onThisPage: 'Di halaman ini',
     stuckTitle: 'Masih bingung?',
@@ -380,28 +380,28 @@ export const dashId = {
   },
   tentang: {
     tagline: 'Pendamping akademik mahasiswa OUK',
-    aboutTitle: 'Tentang Miouk',
+    aboutTitle: 'Tentang Memotic',
     intro: 'Tugas dan perubahan dari SOMAS, plus kalender akademik, di satu tempat dengan pengingat.',
     /** The extension only: one short line on the optional NEOSIA module. */
     neosia: 'Jadwal kuliah dan kesiapan KRS dari NEOSIA bisa ikut lewat Pengaturan.',
-    points: ['Data tersimpan di browser ini', 'Tanpa server Miouk dan tanpa pelacakan', 'Bukan aplikasi resmi OUK'],
+    points: ['Data tersimpan di browser ini', 'Tanpa server Memotic dan tanpa pelacakan', 'Bukan aplikasi resmi OUK'],
     version: (v: string) => `Versi ${v}`,
-    license: 'Kode Miouk berlisensi MIT.',
+    license: 'Kode Memotic berlisensi MIT.',
     links: { instagram: 'Instagram', linkedin: 'LinkedIn', github: 'GitHub', web: 'Portofolio' },
     privacy: 'Kebijakan privasi',
-    support: 'Dukung Miouk lewat Ko-fi',
-    behindTitle: 'Di balik Miouk',
-    behindBody: 'Miouk dibuat di sela kuliah oleh seorang mahasiswa OUK yang capek bolak-balik membuka SOMAS hanya untuk mengecek tenggat.',
+    support: 'Dukung Memotic lewat Ko-fi',
+    behindTitle: 'Di balik Memotic',
+    behindBody: 'Memotic dibuat di sela kuliah oleh seorang mahasiswa OUK yang capek bolak-balik membuka SOMAS hanya untuk mengecek tenggat.',
     /** The maker's name appears only here, at 13 and muted, never as a title. */
     signature: (name: string) => `${name} · Open University of Kenya`,
     versionTitle: 'Info versi',
-    supportTitle: 'Dukung Miouk',
-    supportNote: 'Miouk gratis. Kalau terbantu, traktiran kecil bikin aku semangat lanjut.',
+    supportTitle: 'Dukung Memotic',
+    supportNote: 'Memotic gratis. Kalau terbantu, traktiran kecil bikin aku semangat lanjut.',
     coffee: 'Traktir kopi',
     coffeeHint: '(lewat Trakteer, membuka tab baru)',
     feedback: 'Kirim masukan',
     feedbackNote: 'Jangan kirim NIM, password, atau nilai.',
-    externalNote: 'Semua tautan di halaman ini membuka situs lain di tab baru hanya saat kamu mengekliknya. Miouk tidak mengirim data apa pun ke sana.',
+    externalNote: 'Semua tautan di halaman ini membuka situs lain di tab baru hanya saat kamu mengekliknya. Memotic tidak mengirim data apa pun ke sana.',
   },
   pengaturan: {
     bugReport: {
@@ -436,8 +436,8 @@ export const dashId = {
     angkatanHelp: 'Opsional. Untuk menyorot evaluasi studi angkatanmu. Tidak dibaca dari NIM.',
     manageCourses: 'Atur mata kuliah',
     openPrivacy: 'Kebijakan privasi',
-    wipeHelp: 'Menghapus semua yang Miouk simpan di browser ini. Data di SOMAS tidak tersentuh.',
-    calendarHelp: 'Miouk mengingatkan sehari sebelumnya, dan seminggu sebelumnya untuk KRS, UKT, dan UAS. Jam tenang tetap berlaku.',
+    wipeHelp: 'Menghapus semua yang Memotic simpan di browser ini. Data di SOMAS tidak tersentuh.',
+    calendarHelp: 'Memotic mengingatkan sehari sebelumnya, dan seminggu sebelumnya untuk KRS, UKT, dan UAS. Jam tenang tetap berlaku.',
     calendarKinds: {
       krs: 'Pengisian KRS',
       ukt: 'Pembayaran UKT',

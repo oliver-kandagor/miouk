@@ -1,5 +1,5 @@
 // NEOSIA meetings with their SOMAS course (M7 part E4): the linked course
-// gives the display name and dot color the rest of Miouk uses. Pure.
+// gives the display name and dot color the rest of Memotic uses. Pure.
 
 import { activeCourseIds } from '../courses/active-score';
 import { assignCourseColors } from '../courses/colors';
@@ -13,7 +13,7 @@ export interface LinkedMeeting extends ClassMeeting {
   key: string;
   course: CourseRecord | null;
   how: 'code' | 'manual' | null;
-  /** The course's display name in Miouk, else NEOSIA's short (or official) name in display case. */
+  /** The course's display name in Memotic, else NEOSIA's short (or official) name in display case. */
   displayName: string;
   /** What the NEOSIA class name adds to the course name ("B", "Kls. Informatika"), or null. */
   classLabel: string | null;

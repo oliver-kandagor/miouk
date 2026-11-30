@@ -1,14 +1,14 @@
 import { useState, type ComponentType, type ReactNode, type SVGProps } from 'react';
 import { browser } from 'wxt/browser';
-import { useI18n } from '@miouk/ui/i18n';
-import { RefreshIcon } from '@miouk/ui/icons';
+import { useI18n } from '@memotic/ui/i18n';
+import { RefreshIcon } from '@memotic/ui/icons';
 import { BrandMark } from '@/components/BrandMark';
-import { Button } from '@miouk/ui/ui/button';
+import { Button } from '@memotic/ui/ui/button';
 import { useQuietRefresh } from '@/components/quiet-refresh';
 import { HeaderToolsSlot } from './header-tools';
-import { formatAgo } from '@miouk/core/format/time';
-import { PAGES, routeHash, type Page } from '@miouk/core/dashboard/routes';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import { formatAgo } from '@memotic/core/format/time';
+import { PAGES, routeHash, type Page } from '@memotic/core/dashboard/routes';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 import {
   AttendanceIcon,
   AttendanceSolidIcon,
@@ -34,9 +34,9 @@ import {
   NewsSolidIcon,
   TasksIcon,
   TasksSolidIcon,
-} from '@miouk/ui/dashboard-icons';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@miouk/ui/ui/tooltip';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
+} from '@memotic/ui/dashboard-icons';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@memotic/ui/ui/tooltip';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
 import './dashboard.css';
 
 // One plain background for the whole page, like onboarding: no panels with
@@ -92,7 +92,7 @@ export function DashboardShell({ page, d, unseen, lastSyncAt, now, syncing, onRe
       <aside className="db-side">
         <a href={routeHash('ringkasan')} className="db-brand rounded-lg outline-none focus-ring:ring-2 focus-ring:ring-focus">
           <BrandMark size={28} />
-          <span className="font-heading text-[20px]">Miouk</span>
+          <span className="font-heading text-[20px]">Memotic</span>
         </a>
         <nav aria-label={d.nav.label} className="db-nav">
           {PAGES.filter((p) => !hiddenPages?.has(p)).map((p) => {

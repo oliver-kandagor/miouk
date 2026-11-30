@@ -4,7 +4,7 @@
 
 import { createContext, useContext, type ReactNode } from 'react';
 import { useI18n } from './i18n';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
 
 const PrivacyContext = createContext(false);
 

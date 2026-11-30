@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assignViewPath, isReadOnlyAssignUrl, parseAssignGrade } from '@miouk/core/tasks/grade';
+import { assignViewPath, isReadOnlyAssignUrl, parseAssignGrade } from '@memotic/core/tasks/grade';
 
 // Synthetic pages in Moodle 4.x's student view markup (mod_assign renderer): the submission status table,
 // then the feedback box. Names and comments are made up and must never come out of the parser.
@@ -86,9 +86,9 @@ describe('the assignment page address', () => {
 
 describe('what the "Nilai" part shows', () => {
   const NOW = 1_800_000_000;
-  const base = { eventId: 7, cmId: 70, courseId: 1 as import('@miouk/core/types').CourseId, name: 'Laporan', module: 'assign', dueAt: NOW - 60, url: '', overdue: false, firstSeenAt: 0, lastSeenAt: 0, missingSince: null };
+  const base = { eventId: 7, cmId: 70, courseId: 1 as import('@memotic/core/types').CourseId, name: 'Laporan', module: 'assign', dueAt: NOW - 60, url: '', overdue: false, firstSeenAt: 0, lastSeenAt: 0, missingSince: null };
   it('"Lihat nilai" on every SOMAS assignment past due, gone from SOMAS\'s list or marked done', async () => {
-    const { showsGradeCard } = await import('@miouk/core/tasks/grade-view');
+    const { showsGradeCard } = await import('@memotic/core/tasks/grade-view');
     expect(showsGradeCard(base, false, NOW)).toBe(true);
     expect(showsGradeCard({ ...base, dueAt: NOW + 3600 }, false, NOW)).toBe(false);
     expect(showsGradeCard({ ...base, dueAt: NOW + 3600 }, true, NOW)).toBe(true);
@@ -99,7 +99,7 @@ describe('what the "Nilai" part shows', () => {
     expect(showsGradeCard({ ...base, dueAt: null }, false, NOW)).toBe(false);
   });
   it('knows a task was graded from SOMAS\'s notification or a grade "Lihat nilai" found', async () => {
-    const { gradedCmIds, isGraded } = await import('@miouk/core/tasks/grade-view');
+    const { gradedCmIds, isGraded } = await import('@memotic/core/tasks/grade-view');
     const news = (kind: 'grade_feedback' | 'forum', contexturl: string | null) => ({
       id: 'x', at: NOW, notify: true, seen: false, opens: 0,
       change: { kind, courseId: null, notification: { id: 1, subject: 'x', component: 'mod_assign', eventtype: 'assign_notification', timecreated: NOW, read: false, contexturl } },
@@ -122,7 +122,7 @@ describe('what the "Nilai" part shows', () => {
     expect(isGraded({ ...base, cmId: 70, module: 'quiz' }, graded)).toBe(false);
   });
   it('writes points in the reader\'s number format', async () => {
-    const { gradeLine } = await import('@miouk/core/tasks/grade-view');
+    const { gradeLine } = await import('@memotic/core/tasks/grade-view');
     const ok = { status: 'ok' as const, grade: { kind: 'graded' as const, text: '85,50 / 100,00', got: 85.5, max: 100, letter: null }, fetchedAt: NOW, cached: false, markedDone: false };
     expect(gradeLine(ok, 'id-ID')).toEqual({ kind: 'value', text: '85,5 / 100', fetchedAt: NOW });
     expect(gradeLine(ok, 'en-US')).toEqual({ kind: 'value', text: '85.5 / 100', fetchedAt: NOW });
@@ -130,7 +130,7 @@ describe('what the "Nilai" part shows', () => {
     expect(gradeLine({ ...ok, grade: { kind: 'graded', text: 'Sangat baik', got: null, max: null, letter: null } }, 'id-ID')).toMatchObject({ text: 'Sangat baik' });
   });
   it('names an ended session, a wait, and everything else as a failure with SOMAS\'s page', async () => {
-    const { gradeLine } = await import('@miouk/core/tasks/grade-view');
+    const { gradeLine } = await import('@memotic/core/tasks/grade-view');
     expect(gradeLine({ status: 'failed', reason: 'SESSION_EXPIRED' }, 'id-ID')).toEqual({ kind: 'expired' });
     expect(gradeLine({ status: 'failed', reason: 'login_required' }, 'id-ID')).toEqual({ kind: 'expired' });
     expect(gradeLine({ status: 'cooldown', retryAt: NOW }, 'id-ID')).toEqual({ kind: 'wait' });

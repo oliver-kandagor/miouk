@@ -4,13 +4,13 @@
 // docs/ios/PENJAGA-SESI.md), and the SOMAS limit test. Times and numbers only;
 // nothing leaves the phone.
 import { useEffect, useState } from 'react';
-import { readSessionAge, type SessionAgeState } from '@miouk/core/net/session-age';
-import { sourcesFrom } from '@miouk/core/remote/sources';
-import { readRemoteConfig } from '@miouk/core/remote/remote-config';
-import type { MobileWords } from '@miouk/core/i18n/mobile';
-import type { Platform } from '@miouk/core/platform';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
+import { readSessionAge, type SessionAgeState } from '@memotic/core/net/session-age';
+import { sourcesFrom } from '@memotic/core/remote/sources';
+import { readRemoteConfig } from '@memotic/core/remote/remote-config';
+import type { MobileWords } from '@memotic/core/i18n/mobile';
+import type { Platform } from '@memotic/core/platform';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 import { readWatchStatus } from '../watch-native';
 import { finishLimitTest, LIMIT_TEST_KEY, LIMIT_TEST_WAIT_SEC, longestGapMin, pingCounted, startLimitTest, type LimitTestState } from '../diag/limit-test';
 

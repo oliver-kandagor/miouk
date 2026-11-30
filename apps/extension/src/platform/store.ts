@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
-import type { KeyValueStore as PlatformStore, StorageChange } from '@miouk/core/platform';
-import type { KeyValueStore } from '@miouk/core/types';
+import type { KeyValueStore as PlatformStore, StorageChange } from '@memotic/core/platform';
+import type { KeyValueStore } from '@memotic/core/types';
 
 type StorageArea = typeof browser.storage.local;
 

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// On the phone, writes go to MioukStore (commit, on disk before done). On Android reads stay
-// with Preferences; on iOS they go to MioukStore too, whose files are kept out of backups.
+// On the phone, writes go to MemoticStore (commit, on disk before done). On Android reads stay
+// with Preferences; on iOS they go to MemoticStore too, whose files are kept out of backups.
 const written: string[] = [];
 const memory = new Map<string, string>();
 const platform = { name: 'android' };
@@ -40,24 +40,24 @@ beforeEach(() => {
   memory.clear();
 });
 
-describe('the store on the phone writes through MioukStore', () => {
+describe('the store on the phone writes through MemoticStore', () => {
   it('Android: set and remove go native; reads stay with Preferences, same file', async () => {
     platform.name = 'android';
     const store = createPreferencesStore();
     await store.set('global:session', { state: 'OK' });
     expect(await store.get('global:session')).toEqual({ state: 'OK' });
     await store.remove('global:session');
-    expect(written).toEqual(['set miouk:global:session', 'remove miouk:global:session']);
+    expect(written).toEqual(['set memotic:global:session', 'remove memotic:global:session']);
     expect(await store.get('global:session')).toBeUndefined();
   });
 
-  it('iOS: reads and key listings go through MioukStore as well', async () => {
+  it('iOS: reads and key listings go through MemoticStore as well', async () => {
     platform.name = 'ios';
     const store = createPreferencesStore();
     await store.set('global:session', { state: 'OK' });
     expect(await store.get('global:session')).toEqual({ state: 'OK' });
     expect(await store.keys('global:')).toEqual(['global:session']);
-    expect(written).toContain('get miouk:global:session');
+    expect(written).toContain('get memotic:global:session');
     expect(written).toContain('keys');
   });
 });

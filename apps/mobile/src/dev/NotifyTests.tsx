@@ -7,27 +7,27 @@
 
 import { useEffect, useState } from 'react';
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { messagesFor, resolveLocale } from '@miouk/core/i18n';
-import { readBudget } from '@miouk/core/moodle/budget';
-import { DAILY_BUDGET, DAILY_CALL_BUDGET, SOFT_DAILY_POSTS, WATCH_STOP } from '@miouk/core/moodle/limits';
-import type { Platform } from '@miouk/core/platform';
-import { readPrefs } from '@miouk/core/prefs';
-import { keepAliveFrom } from '@miouk/core/remote/keep-alive';
-import { readRemoteConfig } from '@miouk/core/remote/remote-config';
-import { previewMorning } from '@miouk/core/reminders/morning';
-import { parseNotificationId } from '@miouk/core/reminders/run';
-import { noticeView } from '@miouk/core/reminders/text';
-import { nextLocalTime } from '@miouk/core/reminders/zoned';
-import { currentUser, readUser } from '@miouk/core/storage';
-import type { Task } from '@miouk/core/types';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { messagesFor, resolveLocale } from '@memotic/core/i18n';
+import { readBudget } from '@memotic/core/moodle/budget';
+import { DAILY_BUDGET, DAILY_CALL_BUDGET, SOFT_DAILY_POSTS, WATCH_STOP } from '@memotic/core/moodle/limits';
+import type { Platform } from '@memotic/core/platform';
+import { readPrefs } from '@memotic/core/prefs';
+import { keepAliveFrom } from '@memotic/core/remote/keep-alive';
+import { readRemoteConfig } from '@memotic/core/remote/remote-config';
+import { previewMorning } from '@memotic/core/reminders/morning';
+import { parseNotificationId } from '@memotic/core/reminders/run';
+import { noticeView } from '@memotic/core/reminders/text';
+import { nextLocalTime } from '@memotic/core/reminders/zoned';
+import { currentUser, readUser } from '@memotic/core/storage';
+import type { Task } from '@memotic/core/types';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 import { numericId, scheduleOnChannels } from '../platform/notifications';
 import { createPreferencesStore } from '../platform/store';
 import { scheduleReminders, SCHEDULED_KEY } from '../reminders';
-import { MioukSession } from '../session';
+import { MemoticSession } from '../session';
 import { readWatch } from '../watch';
 import { readWatchStatus, type WatchTiming } from '../watch-native';
 
@@ -37,7 +37,7 @@ const time = (at: number) => new Date(at * 1000).toLocaleString('id-ID', { dateS
 
 /** One local notification through the same scheduling path as the real reminders (reminders.ts). */
 async function schedule(id: string, title: string, body: string, inSec: number) {
-  await scheduleOnChannels(createPreferencesStore(), [{ id: numericId(id), title: PREFIX + title, body, extra: { mioukId: id }, schedule: { at: new Date(Date.now() + inSec * 1000), allowWhileIdle: true }, isExactNotification: false }]);
+  await scheduleOnChannels(createPreferencesStore(), [{ id: numericId(id), title: PREFIX + title, body, extra: { memoticId: id }, schedule: { at: new Date(Date.now() + inSec * 1000), allowWhileIdle: true }, isExactNotification: false }]);
 }
 
 const KIND_NAME: Record<string, string> = { task: 'pengingat tenggat', calendar: 'kalender', morning: 'ringkasan pagi', krs: 'KRS', nudge: 'NEOSIA', summary: 'ringkasan tugas' };
@@ -88,7 +88,7 @@ export function NotifyTests({ platform }: { platform: Platform }) {
 
   const runNow = async () => {
     const before = (await readWatchStatus()).timings.length;
-    await MioukSession.watchRunNow();
+    await MemoticSession.watchRunNow();
     setLine('Cek latar belakang dijalankan; hasil muncul di status dalam beberapa detik.');
     for (let i = 0; i < 20; i++) {
       await new Promise((r) => setTimeout(r, 1500));
@@ -103,11 +103,11 @@ export function NotifyTests({ platform }: { platform: Platform }) {
   };
 
   const simulate = async (kind: 'task' | 'due' | 'three' | 'quiet' | 'expired') => {
-    const r = await MioukSession.watchSimulate({ kind, prefix: PREFIX }).catch(() => ({ status: 'error', changes: 0, notices: 0 }));
+    const r = await MemoticSession.watchSimulate({ kind, prefix: PREFIX }).catch(() => ({ status: 'error', changes: 0, notices: 0 }));
     const say: Record<string, string> = {
       sent: `${r.changes} perubahan, ${r.notices} notifikasi dikirim.`,
       held: `${r.changes} perubahan ditahan (jam tenang 2 menit); satu ringkasan dikirim sesudahnya.`,
-      expired: 'Sesi ditandai habis (data Miouk tetap). Kembali ke aplikasi untuk melihat baris "Masuk lagi".',
+      expired: 'Sesi ditandai habis (data Memotic tetap). Kembali ke aplikasi untuk melihat baris "Masuk lagi".',
       no_answer: 'Belum ada respons tersimpan: jalankan satu cek latar belakang dulu.',
       no_plan: 'Belum ada paket rencana: nyalakan "Pantau tugas baru" dulu.',
     };
@@ -117,7 +117,7 @@ export function NotifyTests({ platform }: { platform: Platform }) {
   const showPending = async () => {
     const { notifications } = await LocalNotifications.getPending();
     const rows = notifications
-      .map((n) => ({ at: new Date((n.schedule?.at as unknown as string) ?? 0).getTime() / 1000, kind: parseNotificationId(String(n.extra?.mioukId ?? '')).kind }))
+      .map((n) => ({ at: new Date((n.schedule?.at as unknown as string) ?? 0).getTime() / 1000, kind: parseNotificationId(String(n.extra?.memoticId ?? '')).kind }))
       .sort((a, b) => a.at - b.at);
     setPending([`${rows.length} terjadwal`, ...rows.slice(0, 10).map((r) => `${time(r.at)} · ${KIND_NAME[r.kind] ?? r.kind}`)]);
   };

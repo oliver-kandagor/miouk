@@ -3,12 +3,12 @@
 // number or email) with the mockups' coursework titles (scripts/lib/mockup-data.mjs,
 // the README hero's), at one fixed moment, so every build shows the same.
 // Built once at build time; the browser never computes it again.
-import { loadDashboardData, type DashboardData } from '@miouk/core/view/dashboard-data';
+import { loadDashboardData, type DashboardData } from '@memotic/core/view/dashboard-data';
 import { seedDemo } from '../../../mobile/src/fake/demo';
-import { setDone, type TaskStateMap } from '@miouk/core/tasks/local-state';
-import type { TaskGrades } from '@miouk/core/tasks/grade-service';
-import type { OwnTask } from '@miouk/core/tasks/own';
-import type { CourseRecord, Task } from '@miouk/core/types';
+import { setDone, type TaskStateMap } from '@memotic/core/tasks/local-state';
+import type { TaskGrades } from '@memotic/core/tasks/grade-service';
+import type { OwnTask } from '@memotic/core/tasks/own';
+import type { CourseRecord, Task } from '@memotic/core/types';
 import { livelyTasks } from '../../../../scripts/lib/mockup-data.mjs';
 import { memoryStore } from './ganti/memory-store';
 import type { Bahasa } from '../teks';
@@ -36,7 +36,7 @@ const NILAI = ['88,00 (A)', '91,00 (A)', '84,00 (A-)'];
 
 /**
  * The graded sample tasks a few guide pages show: three earlier assignments read from their courses'
- * grades pages, graded and so marked done (as Miouk does), and one task the student added.
+ * grades pages, graded and so marked done (as Memotic does), and one task the student added.
  */
 async function tambahBaru(store: ReturnType<typeof memoryStore>, bahasa: Bahasa): Promise<void> {
   const courses = (await store.get<CourseRecord[]>('u:1:courses')) ?? [];

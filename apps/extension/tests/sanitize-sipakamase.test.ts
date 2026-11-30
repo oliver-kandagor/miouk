@@ -2,10 +2,10 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { tokenizeHtml } from '@miouk/core/html/tokens';
-import { findLeaks } from '@miouk/core/sanitize/leak-rules.mjs';
-import { summarizeHar } from '@miouk/core/sanitize/sipakamase-har';
-import { SipakamaseSanitizer, SYNTHETIC } from '@miouk/core/sanitize/sipakamase';
+import { tokenizeHtml } from '@memotic/core/html/tokens';
+import { findLeaks } from '@memotic/core/sanitize/leak-rules.mjs';
+import { summarizeHar } from '@memotic/core/sanitize/sipakamase-har';
+import { SipakamaseSanitizer, SYNTHETIC } from '@memotic/core/sanitize/sipakamase';
 import { outputName, runSipakamase } from '../scripts/sanitize-sipakamase';
 
 // Invented people and identifiers, assembled at runtime so the repository
@@ -387,7 +387,7 @@ describe('the command', () => {
   afterEach(() => vi.restoreAllMocks());
 
   function folders(files: Record<string, string>) {
-    const root = mkdtempSync(join(tmpdir(), 'miouk-sipakamase-'));
+    const root = mkdtempSync(join(tmpdir(), 'memotic-sipakamase-'));
     const paths = { input: join(root, 'raw'), output: join(root, 'out'), extraWords: join(root, 'kata-aman.txt') };
     mkdirSync(join(paths.input, 'Home_files'), { recursive: true });
     for (const [name, text] of Object.entries(files)) writeFileSync(join(paths.input, name), text);

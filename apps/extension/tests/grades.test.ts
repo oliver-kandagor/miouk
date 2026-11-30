@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Projected } from '@miouk/core/neosia/project';
-import { GRADE_SCALE, gradeWeight } from '@miouk/core/grades/scale';
-import { bySemester, computeIpk, differsFromNeosia, improvable, passedSks, readSemesters, readTranscript, semesterLabeler, simulateIpk, transcriptDiagnostics, type TranscriptRow } from '@miouk/core/grades/transcript';
+import type { Projected } from '@memotic/core/neosia/project';
+import { GRADE_SCALE, gradeWeight } from '@memotic/core/grades/scale';
+import { bySemester, computeIpk, differsFromNeosia, improvable, passedSks, readSemesters, readTranscript, semesterLabeler, simulateIpk, transcriptDiagnostics, type TranscriptRow } from '@memotic/core/grades/transcript';
 
 const row = (key: string, letter: string | null, sks: number, extra: Partial<TranscriptRow> = {}): TranscriptRow => ({ key, code: key, name: key, sks, letter, semester: '20251', used: true, transfer: false, manual: false, ...extra });
 

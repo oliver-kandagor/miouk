@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_REMOTE_CONFIG } from '@miouk/core/remote/remote-config';
-import { DEFAULT_SYNC_STATUS, DEFAULTS, type UserData } from '@miouk/core/storage';
-import type { CourseRecord, Task } from '@miouk/core/types';
-import { buildPopupView, type PopupInput } from '@miouk/core/view/popup-view';
+import { DEFAULT_REMOTE_CONFIG } from '@memotic/core/remote/remote-config';
+import { DEFAULT_SYNC_STATUS, DEFAULTS, type UserData } from '@memotic/core/storage';
+import type { CourseRecord, Task } from '@memotic/core/types';
+import { buildPopupView, type PopupInput } from '@memotic/core/view/popup-view';
 
 const NOW = Date.UTC(2026, 8, 22, 4, 0) / 1000; // 12.00 WITA
 const HOUR = 3600;

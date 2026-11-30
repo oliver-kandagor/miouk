@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildSummary, groupOverview, groupTaskList, heroMood, limitGroups, withNext } from '@miouk/core/dashboard/overview';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
+import { buildSummary, groupOverview, groupTaskList, heroMood, limitGroups, withNext } from '@memotic/core/dashboard/overview';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
 
 const TZ = 'Asia/Makassar';
 // Monday 16 Nov 2026, 15.00 local.

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { planReminders, type PlanInput } from '@miouk/core/reminders/plan';
-import { DEFAULT_REMINDERS } from '@miouk/core/reminders/settings';
-import { EMPTY_UNDO, markDone, undoDone, undoReducer } from '@miouk/core/tasks/done-undo';
-import { getTaskState } from '@miouk/core/tasks/local-state';
-import type { Task } from '@miouk/core/types';
+import { planReminders, type PlanInput } from '@memotic/core/reminders/plan';
+import { DEFAULT_REMINDERS } from '@memotic/core/reminders/settings';
+import { EMPTY_UNDO, markDone, undoDone, undoReducer } from '@memotic/core/tasks/done-undo';
+import { getTaskState } from '@memotic/core/tasks/local-state';
+import type { Task } from '@memotic/core/types';
 
 const TZ = 'Asia/Makassar';
 const H = 3600;

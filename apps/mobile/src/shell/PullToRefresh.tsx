@@ -2,7 +2,7 @@
 // let go. Touch only, no dependency. Reduced motion skips the easing.
 
 import { useRef, useState, type ReactNode, type RefObject } from 'react';
-import { RefreshIcon } from '@miouk/ui/icons';
+import { RefreshIcon } from '@memotic/ui/icons';
 
 /** How far to pull (px, after damping) before letting go updates. */
 export const PULL_THRESHOLD = 64;

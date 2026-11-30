@@ -6,21 +6,21 @@ import { useState, type ComponentType, type ReactNode, type SVGProps } from 'rea
 import { useI18n } from '../i18n';
 import { Private, usePrivacy } from '../private';
 import { Button } from '../ui/button';
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import { formatAgo } from '@miouk/core/format/time';
-import { neosiaWords, type NeosiaWords } from '@miouk/core/i18n/neosia';
-import { sipakamaseWords } from '@miouk/core/i18n/sipakamase';
-import { neosiaUrl } from '@miouk/core/links';
-import { advisorName, profile, type ItemState, type KrsWindow, type ReadinessItem } from '@miouk/core/neosia/view';
-import type { Snapshots } from '@miouk/core/neosia/store';
-import type { Messages } from '@miouk/core/i18n';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import { formatAgo } from '@memotic/core/format/time';
+import { neosiaWords, type NeosiaWords } from '@memotic/core/i18n/neosia';
+import { sipakamaseWords } from '@memotic/core/i18n/sipakamase';
+import { neosiaUrl } from '@memotic/core/links';
+import { advisorName, profile, type ItemState, type KrsWindow, type ReadinessItem } from '@memotic/core/neosia/view';
+import type { Snapshots } from '@memotic/core/neosia/store';
+import type { Messages } from '@memotic/core/i18n';
 import { AlertCircleIcon, CheckCircleIcon, DashCircleIcon, InfoCircleIcon, XIcon } from '../dashboard-icons';
 import { Card, CardLink } from '../card';
-import { routeHash } from '@miouk/core/dashboard/routes';
-import { dashFor } from '@miouk/core/i18n/dashboard';
-import type { LinkedMeeting } from '@miouk/core/neosia/linked';
-import { completion, sourceStatuses } from '@miouk/core/neosia/sources';
-import { NEOSIA_KHS, NEOSIA_KRS } from '@miouk/core/links';
+import { routeHash } from '@memotic/core/dashboard/routes';
+import { dashFor } from '@memotic/core/i18n/dashboard';
+import type { LinkedMeeting } from '@memotic/core/neosia/linked';
+import { completion, sourceStatuses } from '@memotic/core/neosia/sources';
+import { NEOSIA_KHS, NEOSIA_KRS } from '@memotic/core/links';
 
 export const STATE_ICON: Record<ItemState, ComponentType<SVGProps<SVGSVGElement>>> = {
   ok: CheckCircleIcon,

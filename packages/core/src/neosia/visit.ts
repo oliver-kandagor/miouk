@@ -1,7 +1,7 @@
 // When the phone's "Perbarui NEOSIA otomatis" visit is due (1.1.0): only
 // when the app is opened, only with the user's consent and while the config
 // allows it (sources.neosia.scheduledVisit). Once a day while NEOSIA's data
-// actually changes (the KRS window and the grade-entry period of Miouk's
+// actually changes (the KRS window and the grade-entry period of Memotic's
 // academic calendar), once a week otherwise. Pure.
 
 import type { Kegiatan } from '../calendar/schema';

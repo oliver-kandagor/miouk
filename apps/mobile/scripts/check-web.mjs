@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Local check of the Miouk calendar front end: serves miouk-web/, screenshots it
+// Local check of the Memotic calendar front end: serves memotic-web/, screenshots it
 // at desktop and phone sizes, and prints console errors plus a few measurements.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -7,7 +7,7 @@ import { extname, join } from 'node:path';
 import { chromium } from 'playwright';
 import { ROOT } from './env.mjs';
 
-const DIR = join(ROOT, 'miouk-web');
+const DIR = join(ROOT, 'memotic-web');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
 const server = createServer(async (req, res) => {
   const path = join(DIR, decodeURIComponent(new URL(req.url, 'http://x').pathname.replace(/\/$/, '/index.html')));

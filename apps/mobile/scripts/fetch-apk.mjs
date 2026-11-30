@@ -27,9 +27,9 @@ if (!green) {
   console.error(`fetch-apk: belum ada run CI hijau untuk ${commit.slice(0, 7)} (${state}).`);
   process.exit(1);
 }
-const dir = mkdtempSync(join(tmpdir(), 'miouk-apk-'));
+const dir = mkdtempSync(join(tmpdir(), 'memotic-apk-'));
 try {
-  gh('run', 'download', String(green.databaseId), '-n', 'miouk-android-debug', '-D', dir);
+  gh('run', 'download', String(green.databaseId), '-n', 'memotic-android-debug', '-D', dir);
   const apk = readdirSync(dir).find((f) => f.endsWith('-android-debug.apk'));
   if (!apk) throw new Error('artefak tanpa APK debug');
   const file = join(dir, apk);

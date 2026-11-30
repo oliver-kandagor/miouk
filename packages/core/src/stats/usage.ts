@@ -40,5 +40,5 @@ export async function bumpUsage(store: KeyValueStore, today: string, counter: Us
 
 /** The exported file: counts, the version and the dates. Nothing else. */
 export function exportUsage(usage: Usage, version: string, exportedOn: string): string {
-  return `${JSON.stringify({ miouk: version, since: usage.since, exportedOn, counters: usage.counters }, null, 2)}\n`;
+  return `${JSON.stringify({ memotic: version, since: usage.since, exportedOn, counters: usage.counters }, null, 2)}\n`;
 }

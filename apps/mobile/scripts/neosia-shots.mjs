@@ -33,8 +33,8 @@ async function open(size, scheme, lang, query) {
   const context = await browser.newContext({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: scheme, locale: lang === 'id' ? 'id-ID' : 'en-US' });
   const page = await context.newPage();
   await page.goto(`http://localhost:${PORT}/?lang=${lang}&${query}`);
-  await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-  await page.evaluate(() => window.__mioukEnterDemo());
+  await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+  await page.evaluate(() => window.__memoticEnterDemo());
   await sleep(2600);
   for (const name of ['Nanti', 'Later', 'Not now']) {
     const b = page.getByRole('button', { name, exact: true });

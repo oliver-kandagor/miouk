@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { BUDGET_KEY, readBudget, remainingQuota, reserveRequest, restKind } from '@miouk/core/moodle/budget';
-import { ACTIVE_RESERVE, DAILY_BUDGET, DAILY_CALL_BUDGET, LOOP_GUARD, QUOTA_LOW, QUOTA_LOWER, QUOTA_LOWEST, SOFT_DAILY_POSTS, WATCH_STOP } from '@miouk/core/moodle/limits';
-import { partsToDrop } from '@miouk/core/sync/plan-batch';
-import { reserve, watchStopped } from '@miouk/core/watch/check';
-import type { BudgetState, Clock } from '@miouk/core/types';
+import { BUDGET_KEY, readBudget, remainingQuota, reserveRequest, restKind } from '@memotic/core/moodle/budget';
+import { ACTIVE_RESERVE, DAILY_BUDGET, DAILY_CALL_BUDGET, LOOP_GUARD, QUOTA_LOW, QUOTA_LOWER, QUOTA_LOWEST, SOFT_DAILY_POSTS, WATCH_STOP } from '@memotic/core/moodle/limits';
+import { partsToDrop } from '@memotic/core/sync/plan-batch';
+import { reserve, watchStopped } from '@memotic/core/watch/check';
+import type { BudgetState, Clock } from '@memotic/core/types';
 import { fixedClock, memoryStore } from './helpers';
 
 const plan = {

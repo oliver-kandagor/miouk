@@ -1,9 +1,9 @@
 import React, { useEffect, useState, type ReactNode } from 'react';
-import { WHATS_NEW } from '@miouk/core/onboarding/whats-new';
-import { NOTICE_VERSION } from '@miouk/core/storage';
+import { WHATS_NEW } from '@memotic/core/onboarding/whats-new';
+import { NOTICE_VERSION } from '@memotic/core/storage';
 import ReactDOM from 'react-dom/client';
-import { MOODS, type Mood } from '@miouk/ui/mascot/moods';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
+import { MOODS, type Mood } from '@memotic/ui/mascot/moods';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
 import { CoursesFooter, StepCourses } from '@/components/onboarding/CourseStep';
 import { OnboardingShell } from '@/components/onboarding/Shell';
 import { Journey } from '@/components/onboarding/journey';
@@ -13,23 +13,23 @@ import { CoursesText, SceneCourses } from '@/components/onboarding/journey-cours
 import { DoneText, doneTasks, SceneDone } from '@/components/onboarding/journey-done';
 import { ScenePreparing } from '@/components/onboarding/journey-preparing';
 import { StepWhatsNew, type ConnectStatus } from '@/components/onboarding/Steps';
-import { ONBOARDING_STEPS, progressOf, type M2StepId } from '@miouk/core/onboarding/flow';
-import { I18nProvider } from '@miouk/ui/i18n';
+import { ONBOARDING_STEPS, progressOf, type M2StepId } from '@memotic/core/onboarding/flow';
+import { I18nProvider } from '@memotic/ui/i18n';
 import { NO_ACTIONS, PopupView } from '@/components/popup/PopupView';
-import { messagesFor, type Locale } from '@miouk/core/i18n';
-import type { DueFormat } from '@miouk/core/prefs';
-import { DEFAULT_REMINDERS } from '@miouk/core/reminders/settings';
-import { DEFAULT_UPDATES } from '@miouk/core/radar/settings';
-import { buildPopupView } from '@miouk/core/view/popup-view';
-import { Button } from '@miouk/ui/ui/button';
-import { isCourseActive } from '@miouk/core/courses/active-score';
-import { id } from '@miouk/core/i18n/id';
-import type { CourseId, CourseRecord } from '@miouk/core/types';
-import type { MascotState } from '@miouk/core/view/popup-view';
+import { messagesFor, type Locale } from '@memotic/core/i18n';
+import type { DueFormat } from '@memotic/core/prefs';
+import { DEFAULT_REMINDERS } from '@memotic/core/reminders/settings';
+import { DEFAULT_UPDATES } from '@memotic/core/radar/settings';
+import { buildPopupView } from '@memotic/core/view/popup-view';
+import { Button } from '@memotic/ui/ui/button';
+import { isCourseActive } from '@memotic/core/courses/active-score';
+import { id } from '@memotic/core/i18n/id';
+import type { CourseId, CourseRecord } from '@memotic/core/types';
+import type { MascotState } from '@memotic/core/view/popup-view';
 import { NotificationMock, RemindersSim } from './RemindersSim';
 import { RadarSim } from './RadarSim';
-import { noticeView } from '@miouk/core/reminders/text';
-import { courseAlias } from '@miouk/core/courses/display-name';
+import { noticeView } from '@memotic/core/reminders/text';
+import { courseAlias } from '@memotic/core/courses/display-name';
 import { manyCourses, NOW, POPUP_STATES, PREVIEW_COURSES, TZ } from './fixtures';
 import '@/assets/tailwind.css';
 import { installInputModality } from '@/lib/ui/input-modality';
@@ -89,7 +89,7 @@ function MascotPlayground() {
     <Themes>
       {() => (
         <div className="flex w-[620px] flex-col items-center gap-4 p-5">
-          <MioukMascot mood={state} size={240} reaction={celebrate > 0 ? { name: 'celebrate', key: celebrate } : null} followCursor={follow} effects grounded />
+          <MemoticMascot mood={state} size={240} reaction={celebrate > 0 ? { name: 'celebrate', key: celebrate } : null} followCursor={follow} effects grounded />
           <div className="flex flex-wrap justify-center gap-1.5">
             {MOODS.map((s) => (
               <Button key={s} size="sm" variant={s === state ? 'default' : 'outline'} onClick={() => setState(s)}>
@@ -150,7 +150,7 @@ function Overview() {
   return (
     <main className="mx-auto max-w-[1400px] space-y-10 p-6 text-foreground">
       <header className="space-y-1">
-        <h1 className="text-xl">Pratinjau Miouk (build dev)</h1>
+        <h1 className="text-xl">Pratinjau Memotic (build dev)</h1>
         <p className="text-sm text-muted-foreground">Data sintetis. Waktu dikunci ke Selasa, 22 September 2026, 12.00 WITA.</p>
       </header>
       <Section title="Maskot">
@@ -160,7 +160,7 @@ function Overview() {
             <div className="flex flex-wrap gap-4 p-4">
               {MOODS.map((s) => (
                 <figure key={s} className="flex flex-col items-center gap-1 text-xs">
-                  <MioukMascot mood={s} size={72} />
+                  <MemoticMascot mood={s} size={72} />
                   <figcaption>{s}</figcaption>
                 </figure>
               ))}
@@ -208,7 +208,7 @@ const STEP_IDS: M2StepId[] = ['intro', 'connect', 'courses', 'done'];
 /** The onboarding journey (Tahap 2), one step at a time, synthetic data:
  *  ?onboarding=1&page=0..2[&why]   the intro's pages ("Kenapa aman?" open with &why)
  *  ?onboarding=2&connect=checking|waiting|need_login|connected|failed[&why]
- *  ?onboarding=2&prep=0..3[&fail]   "Menyiapkan Miouk" with that many stages done (the next one failed)
+ *  ?onboarding=2&prep=0..3[&fail]   "Menyiapkan Memotic" with that many stages done (the next one failed)
  *  ?onboarding=3[&many|&none]       courses (many, or none chosen)
  *  ?onboarding=4[&notasks]          done (with no task) */
 function OnboardingPage({ step }: { step: number }) {
@@ -259,7 +259,7 @@ function MascotSheet() {
     <main className="grid grid-cols-3 gap-6 p-8 text-foreground">
       {MOODS.map((s) => (
         <figure key={s} className="flex flex-col items-center gap-2 rounded-xl bg-surface p-4 text-sm">
-          <MioukMascot mood={s} size={160} effects />
+          <MemoticMascot mood={s} size={160} effects />
           <figcaption>{s}</figcaption>
         </figure>
       ))}
@@ -296,7 +296,7 @@ function NotificationGallery() {
 
 function SinglePopup({ still, index = 0 }: { still: boolean; index?: number }) {
   useEffect(() => {
-    (window as unknown as { __mioukRenderMs?: number }).__mioukRenderMs = Math.round(performance.now());
+    (window as unknown as { __memoticRenderMs?: number }).__memoticRenderMs = Math.round(performance.now());
   }, []);
   return (
     <div className="w-[380px]">
@@ -320,7 +320,7 @@ function MascotStage() {
   }, []);
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
-      <MioukMascot mood={state} size={Number(params.get('size')) || 300} reaction={celebrate > 0 ? { name: 'celebrate', key: celebrate } : null} effects={!params.has('nofx')} grounded motion={params.has('still') ? 'off' : undefined} />
+      <MemoticMascot mood={state} size={Number(params.get('size')) || 300} reaction={celebrate > 0 ? { name: 'celebrate', key: celebrate } : null} effects={!params.has('nofx')} grounded motion={params.has('still') ? 'off' : undefined} />
     </main>
   );
 }

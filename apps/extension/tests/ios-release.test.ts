@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { parseIosRelease, parseRelease, releaseNotice } from '@miouk/core/remote/release';
+import { parseIosRelease, parseRelease, releaseNotice } from '@memotic/core/remote/release';
 
 const SHA = 'a'.repeat(64);
-const good = { versionCode: 10100, versionName: '1.1.0', url: 'https://github.com/Ikrar06/miouk/releases/download/v1.1.0/miouk-1.1.0-ios.ipa', sha256: SHA, size: 1_200_000 };
+const good = { versionCode: 10100, versionName: '1.1.0', url: 'https://github.com/Ikrar06/memotic/releases/download/v1.1.0/memotic-1.1.0-ios.ipa', sha256: SHA, size: 1_200_000 };
 
 describe('the iPhone release (mobile.ios.release)', () => {
   it('reads a whole, valid section; "Lihat data terakhir" allowed unless turned off', () => {
@@ -12,10 +12,10 @@ describe('the iPhone release (mobile.ios.release)', () => {
 
   it('refuses anything not the owner\'s .ipa, a missing size, or broken fields', () => {
     for (const bad of [
-      { ...good, url: 'https://github.com/Ikrar06/miouk/releases/download/v1.1.0/miouk.apk' },
-      { ...good, url: 'https://github.com/someone/miouk/releases/download/v1.1.0/miouk.ipa' },
-      { ...good, url: 'https://example.com/miouk.ipa' },
-      { ...good, url: 'https://github.com/Ikrar06/miouk/releases/download/../x.ipa' },
+      { ...good, url: 'https://github.com/Ikrar06/memotic/releases/download/v1.1.0/memotic.apk' },
+      { ...good, url: 'https://github.com/someone/memotic/releases/download/v1.1.0/memotic.ipa' },
+      { ...good, url: 'https://example.com/memotic.ipa' },
+      { ...good, url: 'https://github.com/Ikrar06/memotic/releases/download/../x.ipa' },
       { ...good, size: undefined },
       { ...good, size: -1 },
       { ...good, sha256: 'xyz' },

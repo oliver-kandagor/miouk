@@ -5,7 +5,7 @@
 // fills in once that button has scrolled away (hidup/nav.ts). The phone menu
 // is the browser's own popover: it opens without script and closes on a tap
 // outside it.
-import flame from '../assets/brand/miouk-logo.png?url';
+import flame from '../assets/brand/memotic-logo.png?url';
 import { pathPakai, pathRumah } from '../data/alamat';
 import { teks, type Bahasa } from '../teks';
 import { BulanIkon, MatahariIkon, MenuIkon, TutupIkon } from './ikon';
@@ -27,8 +27,8 @@ const tautan = [
 ];
 ---
 <header class="nav">
-  <nav class="nav-pil" aria-label="Miouk">
-    <a class="nav-merek" href={rumah}><img src={flame} alt="" width="28" height="28" /><span class="nav-merek-kata">Miouk</span></a>
+  <nav class="nav-pil" aria-label="Memotic">
+    <a class="nav-merek" href={rumah}><img src={flame} alt="" width="28" height="28" /><span class="nav-merek-kata">Memotic</span></a>
     <div class="nav-tautan">
       {tautan.map((l) => <a href={l.href}>{l.teks}</a>)}
     </div>
@@ -43,7 +43,7 @@ const tautan = [
   </nav>
   <div class="menu-hp" id="menu-hp" popover>
     <div class="menu-hp-kepala">
-      <span class="nav-merek"><img src={flame} alt="" width="28" height="28" />Miouk</span>
+      <span class="nav-merek"><img src={flame} alt="" width="28" height="28" />Memotic</span>
       <button class="nav-kecil" type="button" popovertarget="menu-hp" popovertargetaction="hide" aria-label={t.tutup}><TutupIkon /></button>
     </div>
     <nav aria-label={t.menu}>

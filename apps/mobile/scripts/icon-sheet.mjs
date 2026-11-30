@@ -25,7 +25,7 @@ const server = await createServer({ configFile: join(MOBILE, 'vite.config.ts'), 
 const icons = [];
 try {
   for (const file of FILES) {
-    const mod = await server.ssrLoadModule(`@miouk/ui/${file.replace(/\.tsx$/, '')}`);
+    const mod = await server.ssrLoadModule(`@memotic/ui/${file.replace(/\.tsx$/, '')}`);
     for (const [name, Comp] of Object.entries(mod)) {
       if (typeof Comp !== 'function' || !/Icon$/.test(name)) continue;
       const svg = renderToStaticMarkup(createElement(Comp, {}));

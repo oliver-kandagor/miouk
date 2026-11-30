@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { back, canAdvance, canSkip, reduce, resume, setupProgress, start, type FlowEvent, type FlowState } from '@miouk/core/onboarding/mobile-flow';
+import { back, canAdvance, canSkip, reduce, resume, setupProgress, start, type FlowEvent, type FlowState } from '@memotic/core/onboarding/mobile-flow';
 
 const run = (state: FlowState, ...events: FlowEvent[]) => events.reduce(reduce, state);
 const ok = (courseCount = 5, selected = 4): FlowEvent => ({ type: 'SYNC_DONE', result: 'ok', courseCount, selected });

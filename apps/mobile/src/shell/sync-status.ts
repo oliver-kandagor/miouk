@@ -2,7 +2,7 @@
 // running with the sync's real stage, then "Sudah terbaru" for 2 seconds, or
 // a failure line with a retry. Pure, so the timing rules are tested.
 
-import type { SyncStage } from '@miouk/core/sync/run-sync';
+import type { SyncStage } from '@memotic/core/sync/run-sync';
 
 export type SyncPhase = 'idle' | 'running' | 'done' | 'failed';
 

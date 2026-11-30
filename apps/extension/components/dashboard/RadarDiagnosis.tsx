@@ -4,7 +4,7 @@
 
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { TECH_LOG_KEY, type TechLogEntry } from '@miouk/core/net/tech-log';
+import { TECH_LOG_KEY, type TechLogEntry } from '@memotic/core/net/tech-log';
 import type { DashboardData } from './data';
 
 const time = (at: number | undefined) => (at ? new Date(at * 1000).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-');

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { RecordedFile } from './recorder';
-import { isValidSesskey } from '@miouk/core/sesskey';
+import { isValidSesskey } from '@memotic/core/sesskey';
 
 // Messages between content script, popup, recorder page and service worker.
 // Every incoming message is validated before use.
@@ -37,7 +37,7 @@ export const messageSchema = z.discriminatedUnion('type', [
   /** The Tugas page opened: the followed courses' grade reports not read in a day, a few at a time. */
   z.object({ type: z.literal('grades/sweep') }),
   /** The dashboard got the NEOSIA permissions in the consent dialog: register the scripts. */
-  /** "Pantau tugas baru" switched in the setup, the settings or "Yang baru di Miouk". */
+  /** "Pantau tugas baru" switched in the setup, the settings or "Yang baru di Memotic". */
   z.object({ type: z.literal('watch/set'), enabled: z.boolean() }),
   z.object({ type: z.literal('neosia/enable') }),
   /** "Putuskan dan hapus data": scripts off, permissions removed, NEOSIA data deleted. */
@@ -69,7 +69,7 @@ export const messageSchema = z.discriminatedUnion('type', [
 export type Message = z.infer<typeof messageSchema>;
 
 // Lives with the shared types (packages/core); re-exported for existing imports.
-export type { ConnectionTestResult } from '@miouk/core/types';
+export type { ConnectionTestResult } from '@memotic/core/types';
 
 export interface StatusResponse {
   hasSesskey: boolean;

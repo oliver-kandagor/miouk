@@ -4,19 +4,19 @@
 // a section that folds. Edits go through core (courses/row applyCourseEdit).
 
 import { useState } from 'react';
-import { isCourseActive } from '@miouk/core/courses/active-score';
-import { assignCourseColors } from '@miouk/core/courses/colors';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { ALIAS_MAX } from '@miouk/core/courses/edit';
-import { applyCourseEdit, partitionCourses, sikolaName, type CourseEdit } from '@miouk/core/courses/row';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import type { CourseRecord } from '@miouk/core/types';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronDownIcon } from '@miouk/ui/icons';
-import { Card, EmptyCard } from '@miouk/ui/mobile/cards';
-import { Toggle } from '@miouk/ui/mobile/controls';
-import { Sheet, SheetTextForm } from '@miouk/ui/mobile/sheet';
-import { initials, ON_SOLID, tintVar } from '@miouk/ui/mobile/tint';
+import { isCourseActive } from '@memotic/core/courses/active-score';
+import { assignCourseColors } from '@memotic/core/courses/colors';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { ALIAS_MAX } from '@memotic/core/courses/edit';
+import { applyCourseEdit, partitionCourses, sikolaName, type CourseEdit } from '@memotic/core/courses/row';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import type { CourseRecord } from '@memotic/core/types';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronDownIcon } from '@memotic/ui/icons';
+import { Card, EmptyCard } from '@memotic/ui/mobile/cards';
+import { Toggle } from '@memotic/ui/mobile/controls';
+import { Sheet, SheetTextForm } from '@memotic/ui/mobile/sheet';
+import { initials, ON_SOLID, tintVar } from '@memotic/ui/mobile/tint';
 import { useMobileData } from '../shell/data';
 
 const COLORS = [1, 2, 3, 4, 5, 6, 7, 8] as const;

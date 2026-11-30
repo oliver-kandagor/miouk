@@ -1,14 +1,14 @@
 // The new mascot engine's pure parts: the body's bend, the eyes' shapes, the
 // motion as a function of time, and the expression state machine. No DOM.
 import { describe, expect, it } from 'vitest';
-import { Clock } from '@miouk/ui/mascot/clock';
-import { EYE, eyeOutline, eyePaths, type EyeForm } from '@miouk/ui/mascot/eyes';
-import { CHECK_QUIET, initialState, reduce, REACTIONS, type MachineState } from '@miouk/ui/mascot/machine';
-import { eyeChange, MOOD, MOODS } from '@miouk/ui/mascot/moods';
-import { addExtra, busyFor, changeMood, frameAt, IDLE_EXTRA, REACTION_BODY, stanceAt, startMotion, type ReactionName } from '@miouk/ui/mascot/motion';
-import { BASE, BODY, BRAND_BODY, faceCorners, nearestOn, outlineToPath, parseOutline, VIEW_BOX, type Outline, type Pt } from '@miouk/ui/mascot/shape';
-import { SMALL_GAIN } from '@miouk/ui/mascot/tempo';
-import { backPath, bodyPaths, facePath, frontPath, REST, warpPoint, type Pose } from '@miouk/ui/mascot/warp';
+import { Clock } from '@memotic/ui/mascot/clock';
+import { EYE, eyeOutline, eyePaths, type EyeForm } from '@memotic/ui/mascot/eyes';
+import { CHECK_QUIET, initialState, reduce, REACTIONS, type MachineState } from '@memotic/ui/mascot/machine';
+import { eyeChange, MOOD, MOODS } from '@memotic/ui/mascot/moods';
+import { addExtra, busyFor, changeMood, frameAt, IDLE_EXTRA, REACTION_BODY, stanceAt, startMotion, type ReactionName } from '@memotic/ui/mascot/motion';
+import { BASE, BODY, BRAND_BODY, faceCorners, nearestOn, outlineToPath, parseOutline, VIEW_BOX, type Outline, type Pt } from '@memotic/ui/mascot/shape';
+import { SMALL_GAIN } from '@memotic/ui/mascot/tempo';
+import { backPath, bodyPaths, facePath, frontPath, REST, warpPoint, type Pose } from '@memotic/ui/mascot/warp';
 
 const pose = (p: Partial<Pose>): Pose => ({ ...REST, ...p });
 const TIP = { x: 334.217, y: 0 };

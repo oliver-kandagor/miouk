@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JavaScript module of the screenshot scripts
 import { demoSipakamase } from '../scripts/lib/demo-sipakamase.mjs';
-import { PASSIVE_MESSAGE_TYPE, parsePassive } from '@miouk/core/sipakamase/schema';
-import { FRAGMENTS } from '@miouk/core/sipakamase/store';
+import { PASSIVE_MESSAGE_TYPE, parsePassive } from '@memotic/core/sipakamase/schema';
+import { FRAGMENTS } from '@memotic/core/sipakamase/store';
 
 describe('demo Sipakamase data', () => {
   it('has every fragment, each valid as the passive reader would send it', () => {

@@ -12,7 +12,7 @@ import { onboardingWords, type OnboardingWords } from './mobile-onboarding';
 const id = {
   /** Sample content of the scenes (synthetic). */
   scene: {
-    steps: ['Klik Buka SOMAS', 'Masuk seperti biasa', 'Miouk langsung mengenalinya'],
+    steps: ['Klik Buka SOMAS', 'Masuk seperti biasa', 'Memotic langsung mengenalinya'],
     /** Intro 2's second banner: an academic calendar event. */
     calendarTitle: 'UTS mulai besok',
     calendarTag: 'Ujian',
@@ -28,9 +28,9 @@ const id = {
   /** "Kenapa aman?": four points, each with its icon. */
   whyPoints: {
     browser: 'Datamu tersimpan di browser ini.',
-    password: 'Tidak butuh password. Miouk memakai sesi SOMAS yang sudah terbuka.',
-    read: 'Miouk hanya membaca. Tidak pernah mengubah apa pun di SOMAS.',
-    server: 'Tanpa server Miouk, iklan, atau pelacakan. Bisa dihapus kapan saja.',
+    password: 'Tidak butuh password. Memotic memakai sesi SOMAS yang sudah terbuka.',
+    read: 'Memotic hanya membaca. Tidak pernah mengubah apa pun di SOMAS.',
+    server: 'Tanpa server Memotic, iklan, atau pelacakan. Bisa dihapus kapan saja.',
   },
   connect: {
     title: 'Hubungkan dengan SOMAS',
@@ -48,9 +48,9 @@ const id = {
   },
   /** The request limits stopped the setup before SOMAS answered (moodle/budget.ts): a pause, not a failure. */
   rest: {
-    line: 'Miouk berhenti sebentar supaya tidak membebani SOMAS.',
+    line: 'Memotic berhenti sebentar supaya tidak membebani SOMAS.',
     shortStatus: (time: string) => `Bisa dicoba lagi pukul ${time}.`,
-    dayLine: 'Batas harian Miouk sudah tercapai.',
+    dayLine: 'Batas harian Memotic sudah tercapai.',
     dayStatus: 'Lanjutkan besok. Tidak ada yang hilang.',
   },
   why: 'Kenapa aman?',
@@ -64,7 +64,7 @@ const id = {
   done: {
     body: 'Tugas dan pengingatmu sudah siap.',
     courses: (n: number) => `${n} mata kuliah`,
-    noTasks: 'Belum ada tugas. Miouk akan memberi tahu saat ada.',
+    noTasks: 'Belum ada tugas. Memotic akan memberi tahu saat ada.',
   },
 };
 
@@ -72,7 +72,7 @@ type ExtWords = typeof id;
 
 const en: ExtWords = {
   scene: {
-    steps: ['Click Open SOMAS', 'Log in as usual', 'Miouk recognizes it at once'],
+    steps: ['Click Open SOMAS', 'Log in as usual', 'Memotic recognizes it at once'],
     calendarTitle: 'Midterms start tomorrow',
     calendarTag: 'Exam',
     moreCards: [{ course: 'Basic Chemistry', title: 'Titration report', due: 'in 6 days', tone: 'later' }],
@@ -85,9 +85,9 @@ const en: ExtWords = {
   },
   whyPoints: {
     browser: 'Your data stays in this browser.',
-    password: 'No password needed. Miouk uses your open SOMAS session.',
-    read: 'Miouk only reads. It never changes anything on SOMAS.',
-    server: 'No Miouk server, ads, or tracking. Delete anytime.',
+    password: 'No password needed. Memotic uses your open SOMAS session.',
+    read: 'Memotic only reads. It never changes anything on SOMAS.',
+    server: 'No Memotic server, ads, or tracking. Delete anytime.',
   },
   connect: {
     title: 'Connect to SOMAS',
@@ -104,9 +104,9 @@ const en: ExtWords = {
     rows: { tasks: 'Tasks', courses: 'Courses', attendance: 'Attendance', attendanceDone: 'Attendance ready' },
   },
   rest: {
-    line: 'Miouk is pausing so it does not overload SOMAS.',
+    line: 'Memotic is pausing so it does not overload SOMAS.',
     shortStatus: (time: string) => `You can try again at ${time}.`,
-    dayLine: "Miouk has reached today's limit.",
+    dayLine: "Memotic has reached today's limit.",
     dayStatus: 'Continue tomorrow. Nothing is lost.',
   },
   why: 'Why is this safe?',
@@ -120,7 +120,7 @@ const en: ExtWords = {
   done: {
     body: 'Your tasks and reminders are ready.',
     courses: (n: number) => `${n} ${n === 1 ? 'course' : 'courses'}`,
-    noTasks: "No tasks yet. Miouk will tell you when there's one.",
+    noTasks: "No tasks yet. Memotic will tell you when there's one.",
   },
 };
 

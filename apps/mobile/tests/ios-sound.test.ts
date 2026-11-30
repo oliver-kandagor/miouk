@@ -4,13 +4,13 @@ vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: {} }));
 vi.mock('@capacitor/core', async (orig) => ({ ...(await orig<typeof import('@capacitor/core')>()), Capacitor: { getPlatform: () => 'ios', isNativePlatform: () => true } }));
 
 const { iosSound } = await import('../src/platform/notifications');
-const core = await import('@miouk/core/notify/channels');
-const { mobileWords } = await import('@miouk/core/i18n/mobile');
+const core = await import('@memotic/core/notify/channels');
+const { mobileWords } = await import('@memotic/core/i18n/mobile');
 const channelPlan = (sound: Parameters<typeof core.channelPlan>[0]) => core.channelPlan(sound, mobileWords('id').notifySound.channels);
 
 describe('iPhone: each notification carries its kind\'s sound', () => {
-  it('a reminder plays the chosen Miouk sound from the bundle', () => {
-    expect(iosSound(channelPlan('sound2'), 'task|101|t:101:180:1')).toEqual({ sound: 'miouk_notif_2.caf' });
+  it('a reminder plays the chosen Memotic sound from the bundle', () => {
+    expect(iosSound(channelPlan('sound2'), 'task|101|t:101:180:1')).toEqual({ sound: 'memotic_notif_2.caf' });
   });
 
   it('the phone\'s own sound, and silence', () => {

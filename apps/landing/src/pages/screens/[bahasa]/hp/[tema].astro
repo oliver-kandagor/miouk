@@ -26,7 +26,7 @@ const theme = tema === 'auto' ? undefined : tema === 'gelap' ? 'dark' : 'light';
     {tema === 'auto' && (
       <script is:inline>
       try {
-        var t = localStorage.getItem('miouk-landing:tema');
+        var t = localStorage.getItem('memotic-landing:tema');
         if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
       </script>

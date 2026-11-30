@@ -1,4 +1,4 @@
-// "Menyiapkan Miouk": each row's state comes from the real stages only.
+// "Menyiapkan Memotic": each row's state comes from the real stages only.
 import { describe, expect, it } from 'vitest';
 import { preparingRows } from '@/components/onboarding/journey-preparing';
 

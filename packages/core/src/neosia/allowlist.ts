@@ -13,13 +13,13 @@ export const NEOSIA_API_HOST = 'api.neosia.unhas.ac.id';
 /**
  * optional_host_permissions in the manifest; asked for together with
  * "scripting". Only the app's pages: the scripts read responses the app
- * requested itself, so the API host needs no permission (and Miouk never
+ * requested itself, so the API host needs no permission (and Memotic never
  * requests it).
  */
 export const NEOSIA_HOST_PERMISSIONS = [NEOSIA_APP_MATCH] as const;
 
 /** Message type from the page-world script to the bridge. A new version means a new baseline. */
-export const CAPTURE_TYPE = 'miouk:capture:v1';
+export const CAPTURE_TYPE = 'memotic:capture:v1';
 /**
  * Bumped whenever a projection changes. Snapshots of another version are
  * ignored until NEOSIA is opened again (M7.1 fix: transcripts captured with

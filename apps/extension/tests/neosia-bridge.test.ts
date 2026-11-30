@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { CAPTURE_SCHEMA_VERSION, CAPTURE_TYPE, ENDPOINTS, MAX_MESSAGE_CHARS } from '@miouk/core/neosia/allowlist';
-import { createBridge, DEDUP_MS, sha256Hex } from '@miouk/core/neosia/bridge';
-import { NEOSIA_MODULE_KEY } from '@miouk/core/neosia/module';
-import { projectResponse } from '@miouk/core/neosia/project';
-import { parseCapture } from '@miouk/core/neosia/schema';
-import { ingestCapture, readSnapshots, snapshotKey } from '@miouk/core/neosia/store';
+import { CAPTURE_SCHEMA_VERSION, CAPTURE_TYPE, ENDPOINTS, MAX_MESSAGE_CHARS } from '@memotic/core/neosia/allowlist';
+import { createBridge, DEDUP_MS, sha256Hex } from '@memotic/core/neosia/bridge';
+import { NEOSIA_MODULE_KEY } from '@memotic/core/neosia/module';
+import { projectResponse } from '@memotic/core/neosia/project';
+import { parseCapture } from '@memotic/core/neosia/schema';
+import { ingestCapture, readSnapshots, snapshotKey } from '@memotic/core/neosia/store';
 import { memoryStore } from './helpers';
 import { PLACEHOLDER, SECRET, SYNTHETIC } from './neosia-synthetic';
 
@@ -107,7 +107,7 @@ describe('the service worker stores snapshots', () => {
     expect(await store.keys('neosia:')).toEqual([]);
   });
 
-  it('stores nothing while Miouk is switched off remotely', async () => {
+  it('stores nothing while Memotic is switched off remotely', async () => {
     const store = memoryStore({ ...on, 'global:remoteConfig': { enabled: false, minIntervalMinutes: 180, message: '', fetchedAt: 1 } });
     expect((await ingestCapture(store, 100, capture())).kind).toBe('off');
     expect(await store.keys('neosia:snap')).toEqual([]);

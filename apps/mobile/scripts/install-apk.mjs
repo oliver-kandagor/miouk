@@ -36,9 +36,9 @@ try {
   const text = `${e.stdout ?? ''}${e.stderr ?? ''}`;
   process.stderr.write(text);
   if (/INSTALL_FAILED_UPDATE_INCOMPATIBLE/.test(text)) {
-    console.error('\nMiouk di HP ditandatangani dengan kunci debug lain (build lama atau dari laptop lain).');
-    console.error('Hapus dulu, lalu pasang lagi. Data Miouk di HP ikut terhapus (sesi SOMAS, pengaturan):');
-    console.error(`  ${adbPath()} -s ${device.serial} uninstall com.kanda.miouk && pnpm mobile:install --device=${device.kind}`);
+    console.error('\nMemotic di HP ditandatangani dengan kunci debug lain (build lama atau dari laptop lain).');
+    console.error('Hapus dulu, lalu pasang lagi. Data Memotic di HP ikut terhapus (sesi SOMAS, pengaturan):');
+    console.error(`  ${adbPath()} -s ${device.serial} uninstall com.kanda.memotic && pnpm mobile:install --device=${device.kind}`);
   }
   process.exit(1);
 }

@@ -1,6 +1,6 @@
-# Miouk writing glossary (English)
+# Memotic writing glossary (English)
 
-The English text in `lib/i18n/en.ts` follows the same standard as the Indonesian (`glossary.md`): Miouk's users are students, not programmers.
+The English text in `lib/i18n/en.ts` follows the same standard as the Indonesian (`glossary.md`): Memotic's users are students, not programmers.
 
 ## Style
 
@@ -19,22 +19,22 @@ The English text in `lib/i18n/en.ts` follows the same standard as the Indonesian
 |---|---|
 | sync, synchronization | update, updated |
 | Synced 2 mins ago | Updated 2 minutes ago |
-| session expired, token invalid | Sign in to SOMAS again so Miouk can update your tasks |
-| parser error, unrecognised response | Miouk can't read SOMAS properly yet. Try again later |
-| daily budget reached, request limit, backoff | Never shown (M5a.4). Data older than 12 hours: "Miouk hasn't been able to update since {time}. Try Update later." |
+| session expired, token invalid | Sign in to SOMAS again so Memotic can update your tasks |
+| parser error, unrecognised response | Memotic can't read SOMAS properly yet. Try again later |
+| daily budget reached, request limit, backoff | Never shown (M5a.4). Data older than 12 hours: "Memotic hasn't been able to update since {time}. Try Update later." |
 | stale data | Last updated 7 hours ago |
 | offline, no network connection | You're offline. Showing your last data |
 | toggle, enable, disable | pick, tick, untick |
-| Miouk's suggestion, manual pin, score | (never mention to users) |
+| Memotic's suggestion, manual pin, score | (never mention to users) |
 | class, module (for a course) | course |
 | sesskey, request, server, sync | (never mention to users) |
 | Unofficial, not affiliated with Unhas | Not an official Unhas app |
 | Privacy policy (in the footer) | Privacy |
-| remotely disabled | Miouk is taking a short break |
+| remotely disabled | Memotic is taking a short break |
 
 ## Unofficial statement
 
-- The full sentence "Miouk is not an official app and is not affiliated with Universitas Hasanuddin" appears in setup step 1 and on the privacy page.
+- The full sentence "Memotic is not an official app and is not affiliated with Universitas Hasanuddin" appears in setup step 1 and on the privacy page.
 - Footers and other pages use "Not an official Unhas app" with a "Privacy" link.
 - The statement appears once per screen, never repeated.
 
@@ -45,8 +45,8 @@ The English text in `lib/i18n/en.ts` follows the same standard as the Indonesian
 | Task | Laporan praktikum, 3 hours left | Fisika Dasar. Due Thursday 23:59. |
 | Summary | 3 tasks are almost due | Nearest: Laporan praktikum, 5 hours left. |
 | Morning summary | Your tasks today | 1 due today, 3 this week. Nearest: ... |
-| Session expired | Your tasks can't be updated | Sign in to SOMAS again so Miouk can update your tasks. |
-| Test | Test notification from Miouk | If you can see this, Miouk reminders will show up. |
+| Session expired | Your tasks can't be updated | Sign in to SOMAS again so Memotic can update your tasks. |
+| Test | Test notification from Memotic | If you can see this, Memotic reminders will show up. |
 
 - Buttons: "Snooze 1 hour", "Mark as done". In the popup: "Snooze reminder", "Tomorrow morning, 07:00", "Cancel snooze".
 - Settings use checkboxes and plain sentences ("Remind me before things are due", "Don't disturb me at certain hours"). Avoid "toggle", "switch", "enable".
@@ -73,8 +73,8 @@ The English text in `lib/i18n/en.ts` follows the same standard as the Indonesian
 |---|---|
 | Another account signs in to SOMAS | Title "A different SOMAS account was found". Buttons "Use this account" and "Later, I'll sign in with the previous account" |
 | After "Later" | "The previous account's tasks are hidden" + "Sign in to SOMAS with the previous account again, then click Update." |
-| Delete all data | Title "Delete all Miouk data?", buttons "Delete all data" and "Cancel" |
-| Choose courses | Title "Your courses", buttons "Refresh list" and "Save", then "No changes" or "Saved" with "Back to Miouk" |
+| Delete all data | Title "Delete all Memotic data?", buttons "Delete all data" and "Cancel" |
+| Choose courses | Title "Your courses", buttons "Refresh list" and "Save", then "No changes" or "Saved" with "Back to Memotic" |
 
 - Say what happens to the data in everyday words: "hidden", "deleted", "not touched". Never mention user ids, storage or an "active" account.
 - Every sentence about deleting says that nothing on SOMAS is touched.
@@ -91,7 +91,7 @@ The English text in `lib/i18n/en.ts` follows the same standard as the Indonesian
 
 | Thing | Term |
 |---|---|
-| courses Miouk follows | followed / not followed (not "active") |
+| courses Memotic follows | followed / not followed (not "active") |
 | checking SOMAS now | Update |
 | fetching the course list again | Reload list (not "Refresh list") |
 | change log | Latest updates |

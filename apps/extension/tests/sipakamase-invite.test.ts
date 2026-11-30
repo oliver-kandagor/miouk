@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dismissSipakamaseInvite, mkpkCardShown, readSipakamaseInvite, showSipakamaseInvite, SIPAKAMASE_INVITE_KEY } from '@miouk/core/sipakamase/invite';
+import { dismissSipakamaseInvite, mkpkCardShown, readSipakamaseInvite, showSipakamaseInvite, SIPAKAMASE_INVITE_KEY } from '@memotic/core/sipakamase/invite';
 import { memoryStore } from './helpers';
 
 const NOW = Date.UTC(2026, 10, 27, 4, 0) / 1000;

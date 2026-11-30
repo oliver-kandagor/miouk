@@ -1,6 +1,6 @@
-// The page's mascots come alive with the apps' own engine (@miouk/ui/mascot/rig):
+// The page's mascots come alive with the apps' own engine (@memotic/ui/mascot/rig):
 // breathing, blinking, the eyes following a pointer. The markup is the app
-// component's own render at build (MioukMascot); this only finds its parts and
+// component's own render at build (MemoticMascot); this only finds its parts and
 // hands them to the rig, under the component's own rules:
 // - it stops while the page is hidden or the mascot is off screen;
 // - under reduced motion, or on a weak device (core perf/tier.ts, the phone
@@ -9,11 +9,11 @@
 // - its size decides what it may do (under 72 px half the keys, no stars).
 // On a touch screen the eyes look at the main button instead of a pointer.
 // Nothing is stored or sent.
-import { detectTier } from '@miouk/core/perf/tier';
-import type { Mood } from '@miouk/ui/mascot/moods';
-import { MascotRig, type MotionMode, type RigParts, type SizeTier } from '@miouk/ui/mascot/rig';
+import { detectTier } from '@memotic/core/perf/tier';
+import type { Mood } from '@memotic/ui/mascot/moods';
+import { MascotRig, type MotionMode, type RigParts, type SizeTier } from '@memotic/ui/mascot/rig';
 
-/** The component's size tiers (MioukMascot.tsx tierFor), on the size it is drawn at. */
+/** The component's size tiers (MemoticMascot.tsx tierFor), on the size it is drawn at. */
 const tierFor = (px: number): SizeTier => (px < 32 ? 'tiny' : px < 72 ? 'small' : 'full');
 
 function perangkatRingan(): boolean {

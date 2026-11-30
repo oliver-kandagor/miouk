@@ -5,7 +5,7 @@ import { createAlarmScheduler } from '../src/platform/alarms';
 import { createSessionSecrets } from '../src/platform/secrets';
 import { createWatchedStore } from '../src/platform/store';
 
-// The extension's chrome.* adaptors for @miouk/core/platform (M8a).
+// The extension's chrome.* adaptors for @memotic/core/platform (M8a).
 describe('extension platform adaptors', () => {
   beforeEach(() => fakeBrowser.reset());
 

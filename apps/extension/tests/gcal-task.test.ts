@@ -4,8 +4,8 @@
 // sesskey, token, grade or student number). The popup, the dashboard and the
 // phone all build it here.
 import { describe, expect, it } from 'vitest';
-import { cleanTaskLink, GCAL_TEMPLATE_URL, taskCalendarUrl } from '@miouk/core/format/gcal';
-import { messagesFor } from '@miouk/core/i18n';
+import { cleanTaskLink, GCAL_TEMPLATE_URL, taskCalendarUrl } from '@memotic/core/format/gcal';
+import { messagesFor } from '@memotic/core/i18n';
 
 const HOST = 'https://somas.ouk.ac.ke';
 const task = { name: 'Kuis pekan 6', courseName: 'Kalkulus II', dueAt: Date.UTC(2026, 10, 14, 15, 59) / 1000, url: `${HOST}/mod/quiz/view.php?id=301` };

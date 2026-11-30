@@ -8,7 +8,7 @@
 // backdrop, as for every dark icon on the home screen; tinted is the mascot in grays on black, which the
 // system colours with the chosen tint (the flame lightened so it takes most of the tint, the face black like
 // the backdrop, the eyes white). Older iOS shows the light icon. The launch screen: the mascot on the app's screen colour, light and dark (Android
-// res/values*/colors.xml miouk_screen, its splash). Rendered with the Playwright Chromium the layout checks
+// res/values*/colors.xml memotic_screen, its splash). Rendered with the Playwright Chromium the layout checks
 // already use: nothing to install.
 //   node scripts/ios-icon.mjs
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -29,7 +29,7 @@ const VARIANTS = [
   { file: 'AppIcon-dark.png', appearance: 'dark', html: iconHtml('transparent'), transparent: true },
   { file: 'AppIcon-tinted.png', appearance: 'tinted', html: iconHtml('#000000', 'grayscale(1) brightness(1.6)'), transparent: false },
 ];
-const screen = (dir) => /<color name="miouk_screen">(#[0-9A-Fa-f]{6})<\/color>/.exec(readFileSync(join(MOBILE, `android/app/src/main/res/${dir}/colors.xml`), 'utf8'))[1];
+const screen = (dir) => /<color name="memotic_screen">(#[0-9A-Fa-f]{6})<\/color>/.exec(readFileSync(join(MOBILE, `android/app/src/main/res/${dir}/colors.xml`), 'utf8'))[1];
 const SPLASH = join(MOBILE, 'ios/App/App/Assets.xcassets/Splash.imageset');
 const splashHtml = (bg) => `<!doctype html><html><body style="margin:0"><div style="width:2732px;height:2732px;background:${bg};display:grid;place-items:center">
 <div style="width:420px;height:420px;display:grid;place-items:center">${svg.replace('<svg ', '<svg style="width:100%;height:100%" ')}</div></div></body></html>`;

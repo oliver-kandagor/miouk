@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { afterFailure, backoffDelaySeconds, isBackingOff, parseRetryAfter } from '@miouk/core/moodle/backoff';
+import { afterFailure, backoffDelaySeconds, isBackingOff, parseRetryAfter } from '@memotic/core/moodle/backoff';
 
 const H = 3600;
 const NOW = 1_794_000_000;

@@ -12,9 +12,9 @@
 //     (a deadline is now within a day), or a shake of the head (it failed)
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { moodFor, type Mood } from '@miouk/core/dashboard/mascot-mood';
-import type { ReactionName } from '@miouk/ui/mascot/motion';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
+import { moodFor, type Mood } from '@memotic/core/dashboard/mascot-mood';
+import type { ReactionName } from '@memotic/ui/mascot/motion';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
 import type { SyncPhase } from '../shell/sync-status';
 
 /** One tap reaction per this long. */
@@ -69,11 +69,11 @@ export function HeroMascot({ mood, cheer, celebrate, label, sync, pending }: { m
 
   // Web build and measuring APK only: the moment Ringkasan is on screen, for scripts/perf-measure.mjs (and logcat).
   useEffect(() => {
-    if (!__MIOUK_WEB_FAKE__) return;
+    if (!__MEMOTIC_WEB_FAKE__) return;
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        performance.mark('miouk:ringkasan');
-        console.info(`miouk-perf ringkasan ${Math.round(performance.now())}`);
+        performance.mark('memotic:ringkasan');
+        console.info(`memotic-perf ringkasan ${Math.round(performance.now())}`);
       }),
     );
   }, []);
@@ -94,7 +94,7 @@ export function HeroMascot({ mood, cheer, celebrate, label, sync, pending }: { m
     >
       <div className="m-mascot-pull">
         {/* Room for the all-clear jump: Safari clips it at the drawing's box otherwise. */}
-        <MioukMascot mood={moodFor(mood.state, mood.alert)} size={104} reaction={reaction} headroom={0.25} />
+        <MemoticMascot mood={moodFor(mood.state, mood.alert)} size={104} reaction={reaction} headroom={0.25} />
       </div>
     </div>
   );

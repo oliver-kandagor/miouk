@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { calls } from '@miouk/core/moodle/calls';
-import { interpretBatch } from '@miouk/core/moodle/client';
+import { calls } from '@memotic/core/moodle/calls';
+import { interpretBatch } from '@memotic/core/moodle/client';
 
 const batch = [calls.sessionTimeRemaining(), calls.calendarActionEvents(1_790_000_000), calls.courseformatState(401)];
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });

@@ -11,8 +11,8 @@ import pkg from './package.json' with { type: 'json' };
 // adaptors and fixtures, for checking layouts in DevTools' phone mode. It
 // sends no request. Other modes build the app that goes into the APK.
 const alias = {
-  '@miouk/core': fileURLToPath(new URL('../../packages/core/src', import.meta.url)),
-  '@miouk/ui': fileURLToPath(new URL('../../packages/ui/src', import.meta.url)),
+  '@memotic/core': fileURLToPath(new URL('../../packages/core/src', import.meta.url)),
+  '@memotic/ui': fileURLToPath(new URL('../../packages/ui/src', import.meta.url)),
   '@': fileURLToPath(new URL('./src', import.meta.url)),
 };
 
@@ -37,7 +37,7 @@ function buildCommit(): { commit: string; short: string; dirty: boolean } {
 
 function buildInfo(mode: string, info: ReturnType<typeof buildCommit>): Plugin {
   return {
-    name: 'miouk-build-info',
+    name: 'memotic-build-info',
     apply: 'build',
     writeBundle(options) {
       const dir = options.dir ?? 'dist';
@@ -53,29 +53,29 @@ const commit = buildCommit();
  * The version the screens show. The release's own (package.json) in every
  * build, with one exception: the web mode (pnpm mobile:web, the mockup and
  * audit screenshots; never a release, check-no-dev-code refuses its fakes)
- * may be told to show another with MIOUK_SHOT_VERSION, which only the mockup
+ * may be told to show another with MEMOTIC_SHOT_VERSION, which only the mockup
  * script sets: mockups picture the version that will be public.
  */
 const shownVersion = (mode: string): string => {
-  const asked = process.env.MIOUK_SHOT_VERSION;
+  const asked = process.env.MEMOTIC_SHOT_VERSION;
   if (mode !== 'web' || !asked) return pkg.version;
-  if (!/^\d+\.\d+\.\d+$/.test(asked)) throw new Error(`MIOUK_SHOT_VERSION harus x.y.z: ${asked}`);
+  if (!/^\d+\.\d+\.\d+$/.test(asked)) throw new Error(`MEMOTIC_SHOT_VERSION harus x.y.z: ${asked}`);
   return asked;
 };
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss(), ...(mode === 'web' ? [] : [buildInfo(mode, commit)])],
   resolve: { alias },
-  // __MIOUK_DEV__: the hidden session-age screen, in mobile:web and the debug APK (mode "debug") only.
-  define: { __MIOUK_VERSION__: JSON.stringify(shownVersion(mode)), __MIOUK_COMMIT__: JSON.stringify(commit.short), __MIOUK_WEB_FAKE__: JSON.stringify(mode === 'web'), __MIOUK_DEV__: JSON.stringify(mode === 'web' || mode === 'debug') },
+  // __MEMOTIC_DEV__: the hidden session-age screen, in mobile:web and the debug APK (mode "debug") only.
+  define: { __MEMOTIC_VERSION__: JSON.stringify(shownVersion(mode)), __MEMOTIC_COMMIT__: JSON.stringify(commit.short), __MEMOTIC_WEB_FAKE__: JSON.stringify(mode === 'web'), __MEMOTIC_DEV__: JSON.stringify(mode === 'web' || mode === 'debug') },
   server: { port: 5174, strictPort: true },
-  // MIOUK_LAB=1 with the measuring build (mode "web") also packs the mascot lab (lab/index.html), so one
+  // MEMOTIC_LAB=1 with the measuring build (mode "web") also packs the mascot lab (lab/index.html), so one
   // expression can be measured by itself in a device's WebView. Never in a release: check-no-dev-code refuses its marks.
   build: {
     outDir: 'dist',
     emptyOutDir: true,
     target: 'es2022',
-    ...(mode === 'web' && process.env.MIOUK_LAB === '1'
+    ...(mode === 'web' && process.env.MEMOTIC_LAB === '1'
       ? { rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), lab: fileURLToPath(new URL('./lab/index.html', import.meta.url)) } } }
       : {}),
   },

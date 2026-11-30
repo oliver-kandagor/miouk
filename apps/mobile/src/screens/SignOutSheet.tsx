@@ -1,11 +1,11 @@
-// "Keluar dari Miouk?" (Lainnya and Pengaturan): signing out deletes the
+// "Keluar dari Memotic?" (Lainnya and Pengaturan): signing out deletes the
 // session, all data and the scheduled reminders on this phone. Both buttons
 // full width, stacked, so the long label never wraps.
 
-import { mobileWords } from '@miouk/core/i18n/mobile';
-import { useI18n } from '@miouk/ui/i18n';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { Sheet, afterSheetClosed } from '@miouk/ui/mobile/sheet';
+import { mobileWords } from '@memotic/core/i18n/mobile';
+import { useI18n } from '@memotic/ui/i18n';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { Sheet, afterSheetClosed } from '@memotic/ui/mobile/sheet';
 import { signOutEverything } from '../account';
 import { useMobileData } from '../shell/data';
 

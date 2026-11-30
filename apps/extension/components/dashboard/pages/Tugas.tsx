@@ -1,36 +1,36 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { ChevronDownIcon, SearchIcon } from '@miouk/ui/icons';
-import { Input } from '@miouk/ui/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@miouk/ui/ui/select';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { buildTaskItems, countByStatus, DEFAULT_TASK_FILTER, filterTasks, isFinishedItem, isHistoryStatus, matchesStatus, type TaskFilter, type TaskItem, type TaskStatusFilter } from '@miouk/core/dashboard/tasks';
-import { countdownLabel } from '@miouk/core/format/countdown';
-import { formatShortDate, taskDueLines } from '@miouk/core/format/time';
-import { taskCalendarUrl } from '@miouk/core/format/gcal';
-import { taskEvent, taskIcs, taskIcsName } from '@miouk/core/format/task-event';
-import { addStep, removeStep, setCustomDue, setNote, setSnooze, toggleStep } from '@miouk/core/tasks/local-state';
-import { addOwnTask, isOwnTask, removeOwnTask, updateOwnTask, type OwnTask } from '@miouk/core/tasks/own';
-import { Button } from '@miouk/ui/ui/button';
-import { EyeIcon, EyeOffIcon, PlusIcon } from '@miouk/ui/dashboard-icons';
+import { useI18n } from '@memotic/ui/i18n';
+import { ChevronDownIcon, SearchIcon } from '@memotic/ui/icons';
+import { Input } from '@memotic/ui/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@memotic/ui/ui/select';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { buildTaskItems, countByStatus, DEFAULT_TASK_FILTER, filterTasks, isFinishedItem, isHistoryStatus, matchesStatus, type TaskFilter, type TaskItem, type TaskStatusFilter } from '@memotic/core/dashboard/tasks';
+import { countdownLabel } from '@memotic/core/format/countdown';
+import { formatShortDate, taskDueLines } from '@memotic/core/format/time';
+import { taskCalendarUrl } from '@memotic/core/format/gcal';
+import { taskEvent, taskIcs, taskIcsName } from '@memotic/core/format/task-event';
+import { addStep, removeStep, setCustomDue, setNote, setSnooze, toggleStep } from '@memotic/core/tasks/local-state';
+import { addOwnTask, isOwnTask, removeOwnTask, updateOwnTask, type OwnTask } from '@memotic/core/tasks/own';
+import { Button } from '@memotic/ui/ui/button';
+import { EyeIcon, EyeOffIcon, PlusIcon } from '@memotic/ui/dashboard-icons';
 import { OwnTaskDialog } from '../OwnTaskDialog';
 import { HeaderTools } from '../header-tools';
-import type { TaskGradeOutcome } from '@miouk/core/tasks/grade-service';
-import { gradeBadge, showsGradeCard, type GradeBadge } from '@miouk/core/tasks/grade-view';
-import type { SweepResult } from '@miouk/core/tasks/grade-sweep';
-import type { CourseGradeOutcome } from '@miouk/core/tasks/grade-service';
-import { urgencyOf } from '@miouk/core/tasks/group';
+import type { TaskGradeOutcome } from '@memotic/core/tasks/grade-service';
+import { gradeBadge, showsGradeCard, type GradeBadge } from '@memotic/core/tasks/grade-view';
+import type { SweepResult } from '@memotic/core/tasks/grade-sweep';
+import type { CourseGradeOutcome } from '@memotic/core/tasks/grade-service';
+import { urgencyOf } from '@memotic/core/tasks/group';
 import { local, timeZone } from '../data';
-import { useDoneUndo } from '@miouk/ui/dashboard/done-undo';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { TaskDetails } from '@miouk/ui/dashboard/TaskDetails';
-import { Chip } from '@miouk/ui/mobile/cards';
-import { courseTint } from '@miouk/ui/mobile/tint';
-import { URGENCY_TEXT } from '@miouk/ui/urgency';
+import { useDoneUndo } from '@memotic/ui/dashboard/done-undo';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { TaskDetails } from '@memotic/ui/dashboard/TaskDetails';
+import { Chip } from '@memotic/ui/mobile/cards';
+import { courseTint } from '@memotic/ui/mobile/tint';
+import { URGENCY_TEXT } from '@memotic/ui/urgency';
 import { CalendarHoverButton, FADES_FOR_CALENDAR } from '../CalendarHoverButton';
-import { CheckCircle } from '@miouk/ui/mobile/controls';
-import { FitLine } from '@miouk/ui/mobile/fit-line';
+import { CheckCircle } from '@memotic/ui/mobile/controls';
+import { FitLine } from '@memotic/ui/mobile/fit-line';
 import { useFlip } from '@/lib/ui/flip';
 import type { PageProps } from '../types';
 
@@ -71,7 +71,7 @@ export function TugasPage({ d, data, actions, route }: PageProps) {
   // the same event as Google's link (core task-event.ts). Made here and saved by the browser; nothing is sent.
   const downloadIcs = (i: TaskItem, dueAt: number) => {
     const input = { name: i.task.name, courseName: i.courseName, dueAt, url: i.task.url };
-    const ics = taskIcs(taskEvent(input, m.popup.row.calendarDetails), `tugas-${i.task.eventId}@miouk`, data.now);
+    const ics = taskIcs(taskEvent(input, m.popup.row.calendarDetails), `tugas-${i.task.eventId}@memotic`, data.now);
     const href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = href;
@@ -190,7 +190,7 @@ export function TugasPage({ d, data, actions, route }: PageProps) {
         allClear ? (
           // The list just emptied: celebrate once, then the happy idle mascot (the only one on this page).
           <div className="flex flex-col items-center gap-3 rounded-xl border border-border bg-surface px-5 py-8 text-center">
-            <MioukMascot mood="happy" size={56} reaction={done.justCleared ? { name: 'allClear', key: 1 } : null} />
+            <MemoticMascot mood="happy" size={56} reaction={done.justCleared ? { name: 'allClear', key: 1 } : null} />
             <p className="text-[14px] text-muted-foreground">{t.allClear}</p>
           </div>
         ) : (

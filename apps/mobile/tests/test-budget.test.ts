@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAILY_BUDGET } from '@miouk/core/moodle/limits';
+import { DAILY_BUDGET } from '@memotic/core/moodle/limits';
 import { TEST_BUDGET_EXTRA, testBudgetUsed, testCheckLimit } from '../src/dev/test-budget';
 
 describe("the owner's one-off test budget (20 Nov 2026)", () => {

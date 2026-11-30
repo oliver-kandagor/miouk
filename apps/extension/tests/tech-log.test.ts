@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendTechLog, statusOf, TECH_LOG_MAX, type TechLogEntry } from '@miouk/core/net/tech-log';
+import { appendTechLog, statusOf, TECH_LOG_MAX, type TechLogEntry } from '@memotic/core/net/tech-log';
 
 const e = (at: number): TechLogEntry => ({ at, fn: 'core_session_time_remaining', status: 'ok' });
 

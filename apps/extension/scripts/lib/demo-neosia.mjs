@@ -55,7 +55,7 @@ export function demoNeosia(now = Math.floor(Date.now() / 1000)) {
       current_sks: { total: 15, face_to_face: 11, non_face_to_face: 4, available: 9 },
       context: { student_level: 'S1', current_semester: 5, rules_applied: ['ips'] },
     },
-    // GPA and credits match the transcript below (Miouk's own count gives 3.06 and 31).
+    // GPA and credits match the transcript below (Memotic's own count gives 3.06 and 31).
     dashboard: { indeks_prestasi: { ipk: 3.06, jumlah_sks_dilulusi: 31 }, masa_studi: { maksimal: 14, sisa: 10 }, pembayaran: { sudah_bayar: true } },
     'prodi_semester/active': { activeProdiSemester: { is_active: true, semester: { kode: '20262', jenis: 'Genap', tahun: 2026, tahun_ajaran: '2026/2027', is_active: true } } },
     getTranskripMahasiswa: {

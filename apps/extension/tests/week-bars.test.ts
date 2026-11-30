@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { barHeight, dotOf, WEEK_BAR_MAX, WEEK_BAR_MIN, weekBars } from '@miouk/core/dashboard/week-bars';
-import type { Task } from '@miouk/core/types';
+import { barHeight, dotOf, WEEK_BAR_MAX, WEEK_BAR_MIN, weekBars } from '@memotic/core/dashboard/week-bars';
+import type { Task } from '@memotic/core/types';
 
 const NOW = Date.UTC(2026, 10, 16, 2, 0) / 1000; // Mon 16 Nov 2026, 10.00 WITA
 const TZ = 'Asia/Makassar';

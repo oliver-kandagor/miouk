@@ -1,5 +1,5 @@
 // A task's grade from its assignment page (1.1.0, "Lihat nilai"). mod_assign_get_assignments is not open to
-// Miouk (servicenotavailable, docs/API-MOODLE.md), so the grade comes from the student's own view of the
+// Memotic (servicenotavailable, docs/API-MOODLE.md), so the grade comes from the student's own view of the
 // assignment, /mod/assign/view.php?id={cmid}: one GET, only when the student taps "Lihat nilai".
 //
 // Read: the grading status cell (its class, submissiongraded or submissionnotgraded, does not depend on the
@@ -41,10 +41,10 @@ export type AssignGrade =
   | { kind: 'not_graded' }
   /** Graded, but the page shows no grade (hidden from students, or not released yet). */
   | { kind: 'not_shown' }
-  /** A page Miouk does not recognize, or another interface language: open SOMAS instead. */
+  /** A page Memotic does not recognize, or another interface language: open SOMAS instead. */
   | { kind: 'unknown' };
 
-/** The grade row's label in the interface languages Miouk knows (Moodle's gradenoun, and grade before 4.1). */
+/** The grade row's label in the interface languages Memotic knows (Moodle's gradenoun, and grade before 4.1). */
 const GRADE_LABELS = new Set(['grade', 'nilai']);
 const MAX_GRADE_TEXT = 60;
 
@@ -114,7 +114,7 @@ export function parseAssignGrade(html: string): AssignGrade {
     if (!row) {
       // Feedback without a grade on an ungraded task (a comment only): the status says so in any language.
       if (status?.[1]) return { kind: 'not_graded' };
-      // Otherwise the box may be in a language Miouk cannot read: never guess which row is the grade.
+      // Otherwise the box may be in a language Memotic cannot read: never guess which row is the grade.
       return { kind: 'unknown' };
     }
     const cell = row[1];

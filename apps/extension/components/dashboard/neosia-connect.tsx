@@ -6,8 +6,8 @@
 import { useState } from 'react';
 import { browser } from 'wxt/browser';
 import { neosiaPermissionRequest } from '@/src/platform/neosia';
-import type { EnableResult } from '@miouk/core/neosia/module';
-import { connectFlow } from '@miouk/core/neosia/connect-flow';
+import type { EnableResult } from '@memotic/core/neosia/module';
+import { connectFlow } from '@memotic/core/neosia/connect-flow';
 import type { DashboardActions } from './data';
 import { NeosiaConsent } from './NeosiaConsent';
 

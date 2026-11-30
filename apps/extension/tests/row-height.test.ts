@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gridRowHeight, lanesForRow } from '@miouk/core/calendar/row-height';
+import { gridRowHeight, lanesForRow } from '@memotic/core/calendar/row-height';
 
 describe('month grid row height', () => {
   it('shares the height left under the grid, minus lines and a 16 px gap', () => {

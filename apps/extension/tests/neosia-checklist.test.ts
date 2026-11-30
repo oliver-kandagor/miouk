@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextStep, sourcesDone } from '@miouk/core/neosia/checklist';
+import { nextStep, sourcesDone } from '@memotic/core/neosia/checklist';
 
 const next = (signedIn: boolean, lastResult: Parameters<typeof nextStep>[0]['lastResult'], captured: string[]) => nextStep({ signedIn, lastResult, done: sourcesDone(captured) });
 

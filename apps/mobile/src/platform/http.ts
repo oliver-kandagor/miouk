@@ -1,10 +1,10 @@
-import { FRESH_CONNECTION_HEADER } from '@miouk/core/moodle/client';
-import { SIKOLA_ORIGIN } from '@miouk/core/moodle/limits';
-import type { HttpClient } from '@miouk/core/platform';
-import { MioukSession } from '../session';
+import { FRESH_CONNECTION_HEADER } from '@memotic/core/moodle/client';
+import { SIKOLA_ORIGIN } from '@memotic/core/moodle/limits';
+import type { HttpClient } from '@memotic/core/platform';
+import { MemoticSession } from '../session';
 
-// Requests to SOMAS go through MioukSession: the native side adds the
-// session cookie, the real sesskey and the Miouk User-Agent, and decides
+// Requests to SOMAS go through MemoticSession: the native side adds the
+// session cookie, the real sesskey and the Memotic User-Agent, and decides
 // nosessionupdate from userInitiated. The core client still does
 // everything else (allowlist, budget, queue, backoff, parsing).
 
@@ -19,7 +19,7 @@ export const COURSE_PAGE_CLOSED = 403;
 
 /** An attendance page, natively fetched and stripped (no head, scripts, forms or sesskey). */
 async function page(path: string, userInitiated: boolean): Promise<Response> {
-  const reply = await MioukSession.page({ path, userInitiated });
+  const reply = await MemoticSession.page({ path, userInitiated });
   if (reply.deferred) return closing();
   if (reply.networkError) throw new TypeError('network');
   // No usable session: SOMAS's own answer would be a redirect to its login.
@@ -54,7 +54,7 @@ export function createSessionHttp(userInitiated: boolean, onBatch?: (body: strin
         return new Response('', { status: 404 });
       }
       const fresh = new Headers(init.headers).get(FRESH_CONNECTION_HEADER) === '1';
-      const reply = await MioukSession.request({ body: init.body, userInitiated, ...(fresh ? { fresh: true } : {}) });
+      const reply = await MemoticSession.request({ body: init.body, userInitiated, ...(fresh ? { fresh: true } : {}) });
       if (reply.deferred) return closing();
       if (reply.networkError) throw new TypeError('network');
       // No usable session: answer like Moodle does, so core marks it expired.

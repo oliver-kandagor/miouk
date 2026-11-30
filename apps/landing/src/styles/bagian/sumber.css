@@ -1,4 +1,4 @@
-/* "Where does it come from?": three sources on the left, thin lines meeting in Miouk on the right. The three
+/* "Where does it come from?": three sources on the left, thin lines meeting in Memotic on the right. The three
    rows are equal (1fr) and spaced by their own padding, so each card's middle sits at exactly 1/6, 3/6 and 5/6
    of the list, where the lines start, whatever the length of the text. */
 .sumber-diagram {
@@ -73,7 +73,7 @@
   stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
 }
-/* What flows along the lines into Miouk: one short stroke per line in the brand's orange, shown and moved only
+/* What flows along the lines into Memotic: one short stroke per line in the brand's orange, shown and moved only
    while the diagram is in view on a full-motion page (styles/gerak.css, hidup/gerak.ts). */
 .sumber-arus {
   opacity: 0;
@@ -85,23 +85,23 @@
   /* In screen pixels (the lines keep their stroke width in the stretched drawing): 26 on, 254 off. */
   stroke-dasharray: 26px 254px;
 }
-/* Miouk's card is lit (owner, 24 Nov 2026): where the three lines arrive, a hairline in the flame's own colours
+/* Memotic's card is lit (owner, 24 Nov 2026): where the three lines arrive, a hairline in the flame's own colours
    (the brand's one gradient), a soft warm shadow under it, and the faintest warmth inside its lower edge. While
    in view a light goes slowly round the hairline and the warmth breathes (gerak.css). One card on the page, no
    neon. Fainter on a light page. */
-.sumber-kartu--miouk {
+.sumber-kartu--memotic {
   --nyala-dalam: 0.07;
   --nyala-luar: 0.3;
   position: relative;
   isolation: isolate;
   padding: 26px;
 }
-[data-theme="dark"] .sumber-kartu--miouk {
+[data-theme="dark"] .sumber-kartu--memotic {
   --nyala-dalam: 0.13;
   --nyala-luar: 0.5;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .sumber-kartu--miouk {
+  :root:not([data-theme="light"]) .sumber-kartu--memotic {
     --nyala-dalam: 0.13;
     --nyala-luar: 0.5;
   }
@@ -146,22 +146,22 @@
   background: radial-gradient(80% 62% at 50% 108%, rgb(255 90 42 / var(--nyala-dalam)), transparent 72%);
   box-shadow: 0 16px 44px -18px rgb(255 90 42 / var(--nyala-luar));
 }
-.sumber-kartu--miouk .sumber-nama {
+.sumber-kartu--memotic .sumber-nama {
   font-size: 1.375rem;
 }
-.sumber-kartu--miouk .sumber-isi {
+.sumber-kartu--memotic .sumber-isi {
   color: var(--tinta);
 }
 
-/* Narrow: the sources in a column, joined by one thin rail on the left that runs down into Miouk, so every
+/* Narrow: the sources in a column, joined by one thin rail on the left that runs down into Memotic, so every
    source visibly feeds it (not only the last one). Built from each row's own pseudo-elements: a branch at the
-   card's name line, the rail through the row, and on Miouk the rail's last stretch and its branch in. */
+   card's name line, the rail through the row, and on Memotic the rail's last stretch and its branch in. */
 @media (max-width: 47.9375em) {
   .sumber-diagram {
     --rel-x: 8px;
     --rel-masuk: 32px;
     --rel-cabang: 40px; /* the row's 8 px padding, the card's 20 px, half the name line */
-    --rel-miouk: 40px; /* Miouk's 26 px padding + half its larger name line */
+    --rel-memotic: 40px; /* Memotic's 26 px padding + half its larger name line */
     --rel-celah: 32px;
     --rel-warna: color-mix(in srgb, var(--tinta) 34%, transparent);
     grid-template-columns: minmax(0, 1fr);
@@ -179,8 +179,8 @@
   }
   .sumber-baris::before,
   .sumber-baris::after,
-  .sumber-kartu--miouk::before,
-  .sumber-kartu--miouk::after {
+  .sumber-kartu--memotic::before,
+  .sumber-kartu--memotic::after {
     content: "";
     position: absolute;
     background: var(--rel-warna);
@@ -202,21 +202,21 @@
   .sumber-baris:first-child::after {
     top: var(--rel-cabang);
   }
-  .sumber-kartu--miouk {
+  .sumber-kartu--memotic {
     position: relative;
     margin-top: var(--rel-celah);
     margin-left: var(--rel-masuk);
   }
-  /* The rail's last stretch, across the gap down to Miouk's name line, and the branch into Miouk. */
-  .sumber-kartu--miouk::before {
+  /* The rail's last stretch, across the gap down to Memotic's name line, and the branch into Memotic. */
+  .sumber-kartu--memotic::before {
     left: calc(var(--rel-x) - var(--rel-masuk));
     top: calc(-1 * var(--rel-celah));
-    height: calc(var(--rel-celah) + var(--rel-miouk));
+    height: calc(var(--rel-celah) + var(--rel-memotic));
     width: 1.5px;
   }
-  .sumber-kartu--miouk::after {
+  .sumber-kartu--memotic::after {
     left: calc(var(--rel-x) - var(--rel-masuk));
-    top: var(--rel-miouk);
+    top: var(--rel-memotic);
     width: calc(var(--rel-masuk) - var(--rel-x));
     height: 1.5px;
   }

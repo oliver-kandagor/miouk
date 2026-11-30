@@ -1,13 +1,13 @@
 // A new Android version (M8e E3), told by config.json's mobile.release:
 // the file the app (and the watch worker) already reads, so no new request.
-// Miouk never downloads or installs anything itself: "Unduh" opens the
+// Memotic never downloads or installs anything itself: "Unduh" opens the
 // GitHub release asset in the browser, so there is no
 // REQUEST_INSTALL_PACKAGES. Pure.
 //
 // The section is read whole: any field missing, of the wrong type, or a
 // URL that is not one of the owner's GitHub release assets makes it absent,
 // so a broken file changes nothing. minVersionCode marks a required update
-// (security fixes only): below it the app shows one "Miouk perlu diperbarui"
+// (security fixes only): below it the app shows one "Memotic perlu diperbarui"
 // screen, makes no SOMAS request, and the worker holds; data stays.
 
 import type { UnixSeconds } from '../types';
@@ -97,7 +97,7 @@ export function parseIosRelease(mobile: unknown): IosReleaseInfo | null {
   if (!isCode(r.size)) return null;
   if (r.readOnlyAllowed !== undefined && typeof r.readOnlyAllowed !== 'boolean') return null;
   // The rest is Android's own rules, on a copy whose url passes them.
-  const base = parseRelease({ release: { ...r, url: 'https://github.com/Ikrar06/miouk/releases/download/v0.0.0/x.apk' } });
+  const base = parseRelease({ release: { ...r, url: 'https://github.com/Ikrar06/memotic/releases/download/v0.0.0/x.apk' } });
   if (base === null) return null;
   return { ...base, url: r.url, size: r.size as number, readOnlyAllowed: r.readOnlyAllowed !== false };
 }

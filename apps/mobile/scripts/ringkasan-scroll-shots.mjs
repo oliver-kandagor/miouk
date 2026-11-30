@@ -24,8 +24,8 @@ async function run(scheme) {
   await page.goto('http://localhost:5181/');
   await page.waitForTimeout(600);
   // Past the onboarding (its own screens: scripts/onboarding-shots.mjs): the demo account, signed in.
-  await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-  await page.evaluate(() => window.__mioukEnterDemo());
+  await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+  await page.evaluate(() => window.__memoticEnterDemo());
   await page.waitForTimeout(600);
   const later = page.getByRole('button', { name: 'Nanti' });
   if (await later.isVisible()) await later.click();

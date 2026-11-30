@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { defineUnlistedScript } from 'wxt/utils/define-unlisted-script';
-import { createBridge, sha256Hex, type BridgeDeps } from '@miouk/core/neosia/bridge';
+import { createBridge, sha256Hex, type BridgeDeps } from '@memotic/core/neosia/bridge';
 import type { Message } from '@/lib/messages';
 
 // Isolated-world bridge for NEOSIA (document_start), registered at runtime

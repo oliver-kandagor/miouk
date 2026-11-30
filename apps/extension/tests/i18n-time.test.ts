@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { googleCalendarUrl } from '@miouk/core/format/gcal';
-import { formatAgo, countdownOrLate, formatDueClock, formatLeft, formatRemaining } from '@miouk/core/format/time';
-import { localeFromUiLanguage, messagesFor, resolveLocale } from '@miouk/core/i18n';
-import { en } from '@miouk/core/i18n/en';
-import { id } from '@miouk/core/i18n/id';
-import { DEFAULT_PREFS, PREFS_KEY, readPrefs, writePrefs } from '@miouk/core/prefs';
+import { googleCalendarUrl } from '@memotic/core/format/gcal';
+import { formatAgo, countdownOrLate, formatDueClock, formatLeft, formatRemaining } from '@memotic/core/format/time';
+import { localeFromUiLanguage, messagesFor, resolveLocale } from '@memotic/core/i18n';
+import { en } from '@memotic/core/i18n/en';
+import { id } from '@memotic/core/i18n/id';
+import { DEFAULT_PREFS, PREFS_KEY, readPrefs, writePrefs } from '@memotic/core/prefs';
 import { memoryStore } from './helpers';
 
 const TZ = 'Asia/Makassar';

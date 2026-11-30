@@ -1,7 +1,7 @@
 // Which Moodle notifications mean what. Recognised by the component and
 // eventtype pair, never by the subject (translated text). One data table,
 // tested, easy to correct once real samples arrive (docs/ROADMAP.md M4).
-// Pairs not listed here are "other": logged, no Miouk notification.
+// Pairs not listed here are "other": logged, no Memotic notification.
 
 export type NotificationKind = 'grade_feedback' | 'forum' | 'other';
 

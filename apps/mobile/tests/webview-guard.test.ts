@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import config from '../capacitor.config';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const script = /<script id="miouk-webview-guard">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '';
+const script = /<script id="memotic-webview-guard">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '';
 
 const android = (chrome: string) => `Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 Build/OPR6; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 ${chrome} Mobile Safari/537.36`;
 
@@ -19,14 +19,14 @@ function guard(userAgent: string) {
     location: { replace: (url: string) => replaced.push(url) },
   };
   runInNewContext(script, { window, navigator: { userAgent }, String, parseInt });
-  return { replaced, stopped, flagged: window.__mioukWebViewTooOld === true };
+  return { replaced, stopped, flagged: window.__memoticWebViewTooOld === true };
 }
 
 describe('WebView guard in index.html', () => {
   it('is in the head, before the main bundle', () => {
     expect(script).not.toBe('');
-    expect(html.indexOf('miouk-webview-guard')).toBeLessThan(html.indexOf('src/main.tsx'));
-    expect(html.indexOf('miouk-webview-guard')).toBeLessThan(html.indexOf('</head>'));
+    expect(html.indexOf('memotic-webview-guard')).toBeLessThan(html.indexOf('src/main.tsx'));
+    expect(html.indexOf('memotic-webview-guard')).toBeLessThan(html.indexOf('</head>'));
   });
 
   it('uses the same minimum as capacitor.config.ts', () => {

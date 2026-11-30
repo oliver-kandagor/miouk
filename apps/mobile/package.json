@@ -1,13 +1,13 @@
 {
-  "name": "@miouk/mobile",
+  "name": "@memotic/mobile",
   "version": "0.0.2",
   "private": true,
-  "description": "Miouk for Android (Capacitor). Unofficial, not affiliated with Universitas Hasanuddin.",
+  "description": "Memotic for Android (Capacitor). Unofficial, not affiliated with Universitas Hasanuddin.",
   "license": "MIT",
   "author": "Ikrar Gempur Tirani",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ikrar06/miouk.git",
+    "url": "git+https://github.com/Ikrar06/memotic.git",
     "directory": "apps/mobile"
   },
   "type": "module",
@@ -57,8 +57,8 @@
     "@capacitor/ios": "8.6.2",
     "@capacitor/local-notifications": "8.3.1",
     "@capacitor/preferences": "8.0.1",
-    "@miouk/core": "workspace:*",
-    "@miouk/ui": "workspace:*",
+    "@memotic/core": "workspace:*",
+    "@memotic/ui": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "radix-ui": "^1.8.1",

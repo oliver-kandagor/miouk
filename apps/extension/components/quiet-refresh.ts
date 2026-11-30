@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { QUIET_SPIN_MS, UP_TO_DATE_MS } from '@miouk/core/view/refresh-feedback';
+import { QUIET_SPIN_MS, UP_TO_DATE_MS } from '@memotic/core/view/refresh-feedback';
 
 /**
  * "Perbarui": the icon turns once (300 ms, not with reduced motion) and,

@@ -17,7 +17,7 @@ if (!java21() || !sdkRoot()) {
   process.exit(1);
 }
 const outArg = process.argv.find((a) => a.startsWith('--out='))?.slice(6);
-const out = outArg ? resolve(process.env.INIT_CWD ?? process.cwd(), outArg) : join(ROOT, '.output', `miouk-${VERSION}-android-pengukur.apk`);
+const out = outArg ? resolve(process.env.INIT_CWD ?? process.cwd(), outArg) : join(ROOT, '.output', `memotic-${VERSION}-android-pengukur.apk`);
 const env = androidEnv();
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, env, stdio: 'inherit' });
 run('pnpm', ['exec', 'vite', 'build', '--mode', 'web'], MOBILE);

@@ -57,7 +57,7 @@ export interface SyncDeps {
   /** SOMAS origin, for filtering notification links; defaults to SIKOLA_ORIGIN. */
   origin?: string;
   /**
-   * The real stages as they finish (the phone's "Menyiapkan Miouk" list):
+   * The real stages as they finish (the phone's "Menyiapkan Memotic" list):
    * tasks when the calendar answer was read, courses after the course list,
    * attendance after the recap. Never called for a stage that did not run.
    */

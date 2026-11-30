@@ -1,9 +1,9 @@
 ---
-// "Yang baru di Miouk" (/yang-baru/, 1.1.0): what each version changed, newest first, from teks/yang-baru.ts.
+// "Yang baru di Memotic" (/yang-baru/, 1.1.0): what each version changed, newest first, from teks/yang-baru.ts.
 // The user guide's frame (breadcrumb, title, a list of the page's parts that stays in view, then the parts),
 // each feature with the devices that get it, its words, what you can do, and the apps' own screen with sample
 // data (pakai/Layar.astro) or, for the iPhone's own add-event sheet that no app screen shows, a drawing in the
-// guides' style. Then the smaller changes, what Miouk now reads, how to update, and the version before.
+// guides' style. Then the smaller changes, what Memotic now reads, how to update, and the version before.
 import { MASUKAN, PRIVASI_APLIKASI, pathPakai, pathPasang, pathRumah, pathYangBaru, rilisGithub } from '../data/alamat';
 import { yangBaru, type FiturBaru, type PerangkatBaru } from '../teks/yang-baru';
 import { pakai } from '../teks/pakai-semua';
@@ -13,7 +13,7 @@ import Kaki from '../bagian/Kaki.astro';
 import Nav from '../komponen/Nav.astro';
 import Layar from '../pakai/Layar.astro';
 import Hp from '../ilustrasi/Hp.astro';
-import { ChevronRightIcon } from '@miouk/ui/icons';
+import { ChevronRightIcon } from '@memotic/ui/icons';
 import { version as VERSI } from '../../../mobile/package.json';
 import '../styles/bagian/umum.css';
 import '../styles/panduan.css';
@@ -35,7 +35,7 @@ const daftar = [...[...t.fitur.filter((f) => f.sorot), ...t.fitur.filter((f) => 
 const k = t.kalender;
 const fitur = [...t.fitur.filter((f) => f.sorot), ...t.fitur.filter((f) => !f.sorot)];
 ---
-<Dasar bahasa={bahasa} judul={`${t.judul.replace(/\.$/, '')}, Miouk`} deskripsi={t.deskripsi} path={path}>
+<Dasar bahasa={bahasa} judul={`${t.judul.replace(/\.$/, '')}, Memotic`} deskripsi={t.deskripsi} path={path}>
   <Nav bahasa={bahasa} path={path} />
   <main class="panduan pakai baru" id="isi">
     <div class="isi pakai-isi">

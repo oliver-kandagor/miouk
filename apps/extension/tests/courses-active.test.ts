@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ACTIVE_THRESHOLD, activeCourseIds, isCourseActive, scoreCourse } from '@miouk/core/courses/active-score';
-import { buildCourses, newInProgressIds } from '@miouk/core/courses/build';
-import { parseCall } from '@miouk/core/moodle/schemas';
-import type { CourseRecord } from '@miouk/core/types';
+import { ACTIVE_THRESHOLD, activeCourseIds, isCourseActive, scoreCourse } from '@memotic/core/courses/active-score';
+import { buildCourses, newInProgressIds } from '@memotic/core/courses/build';
+import { parseCall } from '@memotic/core/moodle/schemas';
+import type { CourseRecord } from '@memotic/core/types';
 
 const DAY = 86_400;
 const NOW = 1_790_000_000;

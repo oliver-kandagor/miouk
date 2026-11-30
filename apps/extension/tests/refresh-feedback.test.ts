@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { refreshFeedback } from '@miouk/core/view/refresh-feedback';
+import { refreshFeedback } from '@memotic/core/view/refresh-feedback';
 
 const NOW = 1_794_000_000;
 const H = 3600;

@@ -21,10 +21,10 @@ export const SIPAKAMASE_PERMISSIONS = {
   origins: [SIPAKAMASE_HOST_PERMISSION],
 } as const;
 
-export const READER_SCRIPT_ID = 'miouk-sipakamase-reader';
+export const READER_SCRIPT_ID = 'memotic-sipakamase-reader';
 export const READER_SCRIPT_FILE = 'sipakamase-reader.js';
 
-/** The pages whose fragments Miouk reads; /home (personal data) and the login page are not among them. */
+/** The pages whose fragments Memotic reads; /home (personal data) and the login page are not among them. */
 export const READER_MATCHES = ['caktifitasmahasiswa', 'caktifitas', 'ckonversimhs', 'cklaim'].map((p) => `${SIPAKAMASE_ORIGIN}/${p}*`);
 
 export interface SipakamaseModuleState {

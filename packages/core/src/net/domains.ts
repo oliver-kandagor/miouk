@@ -1,12 +1,12 @@
-// The domains Miouk may talk to, and the fixed rules for each. Every request
+// The domains Memotic may talk to, and the fixed rules for each. Every request
 // goes through lib/net/scheduler.ts, which applies these. Pure data.
 //
 // - sikola: the Moodle client (lib/moodle/client.ts) adds the daily budget,
 //   sesskey, allowlist and session gates on top.
-// - miouk-data: the public data repository (remote config, academic
+// - memotic-data: the public data repository (remote config, academic
 //   calendar). No cookies, no extra headers; at most once a day per file
 //   (lib/remote/fetch-public.ts).
-// - neosia: refuses everything. Miouk never sends a request to NEOSIA
+// - neosia: refuses everything. Memotic never sends a request to NEOSIA
 //   (project rule 12); its data only comes from passive capture.
 // - sipakamase (1.1.0): GET only, to five exact read-only paths with no
 //   query (sipakamase/allowlist.ts), checked here as a second lock behind
@@ -16,7 +16,7 @@ import { BACKOFF_KEY } from '../moodle/backoff';
 import { REQUEST_TIMEOUT_MS, SIKOLA_ORIGIN } from '../moodle/limits';
 import { READ_PATHS, SIPAKAMASE_ORIGIN } from '../sipakamase/allowlist';
 
-export type DomainId = 'sikola' | 'miouk-data' | 'neosia' | 'sipakamase';
+export type DomainId = 'sikola' | 'memotic-data' | 'neosia' | 'sipakamase';
 
 export interface DomainPolicy {
   id: DomainId;
@@ -33,7 +33,7 @@ export interface DomainPolicy {
   timeoutMs: number;
 }
 
-export const MIOUK_DATA_ORIGIN = 'https://ikrar06.github.io';
+export const MEMOTIC_DATA_ORIGIN = 'https://ikrar06.github.io';
 
 export const DOMAINS: Readonly<Record<DomainId, DomainPolicy>> = {
   sikola: {
@@ -46,13 +46,13 @@ export const DOMAINS: Readonly<Record<DomainId, DomainPolicy>> = {
     init: { credentials: 'include', redirect: 'manual' },
     timeoutMs: REQUEST_TIMEOUT_MS,
   },
-  'miouk-data': {
-    id: 'miouk-data',
-    origins: [MIOUK_DATA_ORIGIN],
+  'memotic-data': {
+    id: 'memotic-data',
+    origins: [MEMOTIC_DATA_ORIGIN],
     allowRequests: true,
-    backoffKey: 'global:backoff:miouk-data',
+    backoffKey: 'global:backoff:memotic-data',
     // no-cache: the browser revalidates its own copy (it adds the conditional
-    // headers itself); Miouk adds no header of its own.
+    // headers itself); Memotic adds no header of its own.
     init: { credentials: 'omit', cache: 'no-cache' },
     timeoutMs: REQUEST_TIMEOUT_MS,
   },
@@ -76,7 +76,7 @@ export const DOMAINS: Readonly<Record<DomainId, DomainPolicy>> = {
   },
 };
 
-/** The domain a URL belongs to, or null when Miouk may not contact it at all. */
+/** The domain a URL belongs to, or null when Memotic may not contact it at all. */
 export function domainOf(url: string): DomainId | null {
   let origin: string;
   try {

@@ -1,4 +1,4 @@
-// What Miouk keeps from Sipakamase (docs/mkpk/RENCANA-RINCI.md C), one
+// What Memotic keeps from Sipakamase (docs/mkpk/RENCANA-RINCI.md C), one
 // fragment at a time: each read replaces only its own part, so the keeper's
 // one rotating GET never wipes what the others brought. Kept on the device
 // under `sipakamase:`; never in the debug bundle, an export, ICS or a copied
@@ -12,7 +12,7 @@ import type { Activity, CollectedCourse, Conversion, PassedCourse, Programmed } 
 export const SIPAKAMASE_DATA_PREFIX = 'sipakamase:';
 export const SIPAKAMASE_DATA_KEY = `${SIPAKAMASE_DATA_PREFIX}data`;
 /** The passive reader's message type (reader.ts sends it, schema.ts checks it). */
-export const PASSIVE_MESSAGE_TYPE = 'miouk:sipakamase:v1';
+export const PASSIVE_MESSAGE_TYPE = 'memotic:sipakamase:v1';
 
 export type FragmentId = 'running' | 'history' | 'courses' | 'claim' | 'conversions';
 
@@ -83,7 +83,7 @@ export function activities(data: SipakamaseData): ActivityView[] {
 }
 
 /**
- * Something Miouk waits for, which only changes without the student: an
+ * Something Memotic waits for, which only changes without the student: an
  * activity in progress not finished yet (an unknown status counts), or a
  * passed course not in NEOSIA yet. Unknown before the first reads of both
  * fragments, so the keeper keeps going until it knows.

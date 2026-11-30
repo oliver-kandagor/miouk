@@ -15,7 +15,7 @@ const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, env, stdio: 'inhe
 run('pnpm', ['exec', 'vite', 'build', '--mode', 'debug'], MOBILE);
 // The NEOSIA page script (M8d): the same rules as the extension's (size, no request, no storage).
 
-// Only the hosts Miouk uses (scripts/check-hosts.mjs).
+// Only the hosts Memotic uses (scripts/check-hosts.mjs).
 run('node', ['scripts/check-hosts.mjs', 'dist'], MOBILE);
 run('pnpm', ['exec', 'cap', 'sync', 'android'], MOBILE);
 run(join(ANDROID, 'gradlew'), ['--no-daemon', 'testDebugUnitTest', 'assembleDebug'], ANDROID);

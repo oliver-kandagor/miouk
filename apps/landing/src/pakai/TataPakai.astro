@@ -9,7 +9,7 @@ import type { Bahasa } from '../teks';
 import Dasar from '../tata/Dasar.astro';
 import Kaki from '../bagian/Kaki.astro';
 import Nav from '../komponen/Nav.astro';
-import { ChevronRightIcon } from '@miouk/ui/icons';
+import { ChevronRightIcon } from '@memotic/ui/icons';
 import '../styles/bagian/umum.css';
 import '../styles/panduan.css';
 import '../styles/pakai.css';
@@ -27,11 +27,11 @@ interface Props {
 const { bahasa, aplikasi, judul, kenapa, deskripsi, daftar } = Astro.props;
 const t = pakai[bahasa];
 const path = pathPakai(bahasa, aplikasi ?? undefined);
-// Miouk is an Android app: the only other guide page is the index above this one.
+// Memotic is an Android app: the only other guide page is the index above this one.
 const lain = ([null] as const).filter((a) => a !== aplikasi);
 const nama = (a: Aplikasi | null) => (a === null ? t.indeks.judul.replace(/\.$/, '') : t.indeks.pilih.android.nama);
 ---
-<Dasar bahasa={bahasa} judul={`${judul.replace(/\.$/, '')}, Miouk`} deskripsi={deskripsi} path={path}>
+<Dasar bahasa={bahasa} judul={`${judul.replace(/\.$/, '')}, Memotic`} deskripsi={deskripsi} path={path}>
   <Nav bahasa={bahasa} path={path} />
   <main class="panduan pakai" id="isi">
     <div class="isi pakai-isi">

@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from 'react';
-import { countdownLabel } from '@miouk/core/format/countdown';
-import { countdownOrLate, localeOf } from '@miouk/core/format/time';
-import type { Messages } from '@miouk/core/i18n';
+import { countdownLabel } from '@memotic/core/format/countdown';
+import { countdownOrLate, localeOf } from '@memotic/core/format/time';
+import type { Messages } from '@memotic/core/i18n';
 
 /**
  * One timer for the whole page (popup or dashboard) for "Hitung mundur".

@@ -2,12 +2,12 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { browser } from 'wxt/browser';
 import { createBrowserStore } from '@/src/platform/store';
-import { messagesFor, resolveLocale, type Locale } from '@miouk/core/i18n';
-import { readPrefs } from '@miouk/core/prefs';
-import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_TITLE, PRIVACY_UPDATED, type Block } from '@miouk/core/privacy/content';
-import { PUBLIC_PRIVACY_URL } from '@miouk/core/privacy/render';
+import { messagesFor, resolveLocale, type Locale } from '@memotic/core/i18n';
+import { readPrefs } from '@memotic/core/prefs';
+import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_TITLE, PRIVACY_UPDATED, type Block } from '@memotic/core/privacy/content';
+import { PUBLIC_PRIVACY_URL } from '@memotic/core/privacy/render';
 import '@/assets/tailwind.css';
-import { DocLayout } from '@miouk/ui/ui/doc-layout';
+import { DocLayout } from '@memotic/ui/ui/doc-layout';
 import { installInputModality } from '@/lib/ui/input-modality';
 import { applyTheme } from '@/lib/ui/theme';
 

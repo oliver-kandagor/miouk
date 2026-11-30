@@ -4,8 +4,8 @@
 // ten minutes later "Lanjutkan" reads it again, sends one ping (the same
 // call with the session updated) and reads once more. Four single-call
 // batches in all, through core's client: gates, daily budget and queue.
-import { calls } from '@miouk/core/moodle/calls';
-import type { Platform } from '@miouk/core/platform';
+import { calls } from '@memotic/core/moodle/calls';
+import type { Platform } from '@memotic/core/platform';
 import { sikolaClient } from '../sync';
 
 export const LIMIT_TEST_KEY = 'mobile:diag:limitTest';

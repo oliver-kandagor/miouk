@@ -1,4 +1,4 @@
-// SUPERSEDED for Miouk's app (28 Nov 2026): the shipped calendar is the Open
+// SUPERSEDED for Memotic's app (28 Nov 2026): the shipped calendar is the Open
 // University of Kenya's, built by apps/mobile/scripts/calendar-ouk.ts from OUK's
 // own feed and published schedules. This script still builds the old Unhas
 // pipeline for the extension's archives; never run it over the current data file.

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { calls } from '@miouk/core/moodle/calls';
-import { createMoodleClient, FRESH_CONNECTION_HEADER, interpretBatch, type MoodleClientDeps } from '@miouk/core/moodle/client';
-import { SESSION_KEY } from '@miouk/core/moodle/session';
-import { TECH_LOG_KEY } from '@miouk/core/net/tech-log';
+import { calls } from '@memotic/core/moodle/calls';
+import { createMoodleClient, FRESH_CONNECTION_HEADER, interpretBatch, type MoodleClientDeps } from '@memotic/core/moodle/client';
+import { SESSION_KEY } from '@memotic/core/moodle/session';
+import { TECH_LOG_KEY } from '@memotic/core/net/tech-log';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const BASE = 'https://somas.ouk.ac.ke';

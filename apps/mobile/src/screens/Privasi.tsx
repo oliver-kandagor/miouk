@@ -2,11 +2,11 @@
 // summary in icon cards, then each section as a card (title 15 semibold,
 // body 15/22). The servers section is a card of rows, one per server.
 
-import { mobilePrivacy } from '@miouk/core/privacy/iphone';
-import { EyeIcon, GlobeIcon, ShieldIcon } from '@miouk/ui/dashboard-icons';
-import { KeyIcon } from '@miouk/ui/icons';
-import { useI18n } from '@miouk/ui/i18n';
-import { Card, IconTile } from '@miouk/ui/mobile/cards';
+import { mobilePrivacy } from '@memotic/core/privacy/iphone';
+import { EyeIcon, GlobeIcon, ShieldIcon } from '@memotic/ui/dashboard-icons';
+import { KeyIcon } from '@memotic/ui/icons';
+import { useI18n } from '@memotic/ui/i18n';
+import { Card, IconTile } from '@memotic/ui/mobile/cards';
 import { DocBlocks } from './Doc';
 
 const ICONS = { key: KeyIcon, shield: ShieldIcon, eye: EyeIcon } as const;

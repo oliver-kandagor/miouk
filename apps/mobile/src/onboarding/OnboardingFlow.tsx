@@ -9,18 +9,18 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import { askConsent } from '../consent-gate';
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { messagesFor, type Locale } from '@miouk/core/i18n';
-import { mobileWords } from '@miouk/core/i18n/mobile';
-import { onboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import { back as backOf, INTRO, reduce, setupProgress, STEPS, type FlowState } from '@miouk/core/onboarding/mobile-flow';
-import type { Platform } from '@miouk/core/platform';
-import { readPrefs, writePrefs } from '@miouk/core/prefs';
-import { greeting } from '@miouk/core/dashboard/mobile-greeting';
-import type { SyncOutcome } from '@miouk/core/types';
-import { closeTopSheet } from '@miouk/ui/mobile/sheet-motion';
+import { messagesFor, type Locale } from '@memotic/core/i18n';
+import { mobileWords } from '@memotic/core/i18n/mobile';
+import { onboardingWords } from '@memotic/core/i18n/mobile-onboarding';
+import { back as backOf, INTRO, reduce, setupProgress, STEPS, type FlowState } from '@memotic/core/onboarding/mobile-flow';
+import type { Platform } from '@memotic/core/platform';
+import { readPrefs, writePrefs } from '@memotic/core/prefs';
+import { greeting } from '@memotic/core/dashboard/mobile-greeting';
+import type { SyncOutcome } from '@memotic/core/types';
+import { closeTopSheet } from '@memotic/ui/mobile/sheet-motion';
 import { refreshPublicData, readKeepAlive } from '../public-data';
 import { scheduleReminders } from '../reminders';
-import { MioukSession } from '../session';
+import { MemoticSession } from '../session';
 import { syncAfterLogin } from '../sync';
 import { updateWatch } from '../watch';
 import { applyWatchPlan } from '../watch-native';
@@ -42,15 +42,15 @@ export interface FlowProps {
   platform: Platform;
   locale: Locale;
   initial: FlowState;
-  /** The maintainer paused Miouk: no sign-in offered, the message shows. */
+  /** The maintainer paused Memotic: no sign-in offered, the message shows. */
   paused: string | null;
   /** A sync finished (the app refreshes its own state). */
   onSynced: (o: SyncOutcome) => void;
-  /** The last setup screen is showing: the app can get Ringkasan ready underneath, so "Buka Miouk" has nothing heavy left to do. */
+  /** The last setup screen is showing: the app can get Ringkasan ready underneath, so "Buka Memotic" has nothing heavy left to do. */
   onNearlyDone?: () => void;
   /** The done screen's celebration is over: Ringkasan may be mounted now, in idle time. */
   onCelebrated?: () => void;
-  /** "Buka Miouk": the app mounts Ringkasan underneath; the mascot flies to its hero. */
+  /** "Buka Memotic": the app mounts Ringkasan underneath; the mascot flies to its hero. */
   onFinish: () => void;
   /** Ringkasan is mounted under this layer: the screen fades, the mascot lands on the hero. */
   landing?: boolean;
@@ -120,7 +120,7 @@ export function OnboardingFlow({ platform, locale, initial, paused, onSynced, on
       setStages(await readOfferedStages(platform));
       const keep = await readKeepAlive(platform).catch(() => null);
       // pnpm mobile:web: ?watch=off shows the screen as when the config does not allow watching.
-      const demoOff = __MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web' && new URLSearchParams(location.search).get('watch') === 'off';
+      const demoOff = __MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web' && new URLSearchParams(location.search).get('watch') === 'off';
       setWatchAllowed(paused === null && !demoOff && (keep?.enabled ?? true));
       setWatchOff(keep?.message?.[locale] ?? app.watch.remoteOff);
     })();
@@ -131,9 +131,9 @@ export function OnboardingFlow({ platform, locale, initial, paused, onSynced, on
     // The privacy notice before the login page opens (consent-gate.ts). No: nothing is read, and the screen stays as it was.
     if (!(await askConsent(platform))) return;
     // Already signed in (a replay from the debug screen): straight on to the sync.
-    if ((await MioukSession.status().catch(() => ({ status: 'none' as const }))).status === 'connected') return dispatch({ type: 'SIGNIN_OK' });
+    if ((await MemoticSession.status().catch(() => ({ status: 'none' as const }))).status === 'connected') return dispatch({ type: 'SIGNIN_OK' });
     setBusy(true);
-    const r = await MioukSession.login({ close: w.signin.close, offline: w.signin.offline, retry: w.signin.retry }).catch(() => ({ status: 'cancelled' as const }));
+    const r = await MemoticSession.login({ close: w.signin.close, offline: w.signin.offline, retry: w.signin.retry }).catch(() => ({ status: 'cancelled' as const }));
     setBusy(false);
     dispatch({ type: r.status === 'connected' ? 'SIGNIN_OK' : r.status === 'offline' ? 'SIGNIN_OFFLINE' : 'SIGNIN_CANCELLED' });
   };
@@ -151,7 +151,7 @@ export function OnboardingFlow({ platform, locale, initial, paused, onSynced, on
     const calendar = refreshPublicData(platform, true)
       .then(() => push({ row: 'calendar', result: 'ok', at: performance.now() }))
       .catch(() => push({ row: 'calendar', result: 'failed', at: performance.now() }));
-    const outcome = await syncAfterLogin(platform, __MIOUK_DEV__, (stage, result) => push({ row: stage, result, at: performance.now() })).catch((): SyncOutcome => ({ status: 'server_error' }));
+    const outcome = await syncAfterLogin(platform, __MEMOTIC_DEV__, (stage, result) => push({ row: stage, result, at: performance.now() })).catch((): SyncOutcome => ({ status: 'server_error' }));
     await calendar;
     // A stage that never ran (no follow-up, no recap) is shown as "nanti dicoba lagi".
     for (const row of PREP_ROWS) if (!seen.some((e) => e.row === row)) push({ row, result: 'failed', at: performance.now() });
@@ -220,7 +220,7 @@ export function OnboardingFlow({ platform, locale, initial, paused, onSynced, on
   nearlyDone.current = onNearlyDone;
   useEffect(() => {
     if (state.step !== 'reminders' && state.step !== 'done') return;
-    // Already on the reminders screen, once it has arrived: by "Buka Miouk" the work is long done.
+    // Already on the reminders screen, once it has arrived: by "Buka Memotic" the work is long done.
     const id = window.setTimeout(() => nearlyDone.current?.(), 900);
     return () => window.clearTimeout(id);
   }, [state.step]);

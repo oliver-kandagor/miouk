@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { calls } from '@miouk/core/moodle/calls';
-import { callBatchOnceMore, createMoodleClient, interpretBatch, NOT_RUN_CODE } from '@miouk/core/moodle/client';
-import { ACCESS_FLAG_AFTER, pickCoursesToCheck } from '@miouk/core/radar/schedule';
+import { calls } from '@memotic/core/moodle/calls';
+import { callBatchOnceMore, createMoodleClient, interpretBatch, NOT_RUN_CODE } from '@memotic/core/moodle/client';
+import { ACCESS_FLAG_AFTER, pickCoursesToCheck } from '@memotic/core/radar/schedule';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const BASE = 'https://somas.ouk.ac.ke';

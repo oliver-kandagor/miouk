@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { afterFailure, BACKOFF_KEY, jitteredDelaySeconds } from '@miouk/core/moodle/backoff';
-import { DOMAINS, domainOf } from '@miouk/core/net/domains';
-import { KNOWN_MUTATING_PATHS, READ_PATHS, SIPAKAMASE_ORIGIN } from '@miouk/core/sipakamase/allowlist';
-import { appendRequestLog, REQUEST_LOG_MAX } from '@miouk/core/net/request-log';
-import { createScheduler, type RequestLogEntry } from '@miouk/core/net/scheduler';
+import { afterFailure, BACKOFF_KEY, jitteredDelaySeconds } from '@memotic/core/moodle/backoff';
+import { DOMAINS, domainOf } from '@memotic/core/net/domains';
+import { KNOWN_MUTATING_PATHS, READ_PATHS, SIPAKAMASE_ORIGIN } from '@memotic/core/sipakamase/allowlist';
+import { appendRequestLog, REQUEST_LOG_MAX } from '@memotic/core/net/request-log';
+import { createScheduler, type RequestLogEntry } from '@memotic/core/net/scheduler';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const NOW = 1_794_000_000;
@@ -22,7 +22,7 @@ function setup(respond: () => Response = () => jsonResponse({}), random?: () => 
 describe('domains', () => {
   it('knows exactly four domains and matches origins exactly', () => {
     expect(domainOf(SOMAS)).toBe('sikola');
-    expect(domainOf(DATA)).toBe('miouk-data');
+    expect(domainOf(DATA)).toBe('memotic-data');
     expect(domainOf('https://api.neosia.unhas.ac.id/x')).toBe('neosia');
     expect(domainOf('https://sipakamase.unhas.ac.id/cklaim/content')).toBe('sipakamase');
     expect(domainOf('https://sipakamase.unhas.ac.id.evil.test/')).toBeNull();
@@ -50,7 +50,7 @@ describe('scheduler gates', () => {
 
   it('refuses a URL that is not on the named domain', async () => {
     const { scheduler, fetch } = setup();
-    expect(await scheduler.request('miouk-data', 'https://example.test/config.json', { method: 'GET' }, { trigger: 'test' })).toEqual({
+    expect(await scheduler.request('memotic-data', 'https://example.test/config.json', { method: 'GET' }, { trigger: 'test' })).toEqual({
       kind: 'refused',
       reason: 'NOT_ALLOWLISTED',
     });
@@ -58,10 +58,10 @@ describe('scheduler gates', () => {
     expect(fetch.calls).toHaveLength(0);
   });
 
-  it('applies each domain its fixed options: SOMAS with cookies, miouk-data without cookies or headers', async () => {
+  it('applies each domain its fixed options: SOMAS with cookies, memotic-data without cookies or headers', async () => {
     const { scheduler, fetch } = setup();
     await scheduler.request('sikola', SOMAS, { method: 'POST', credentials: 'omit' }, { trigger: 'test' });
-    await scheduler.request('miouk-data', DATA, { method: 'GET' }, { trigger: 'test' });
+    await scheduler.request('memotic-data', DATA, { method: 'GET' }, { trigger: 'test' });
     expect(fetch.calls[0]?.init).toMatchObject({ credentials: 'include', redirect: 'manual' });
     expect(fetch.calls[1]?.init).toMatchObject({ credentials: 'omit', cache: 'no-cache' });
     expect(fetch.calls[1]?.init?.headers).toBeUndefined();
@@ -75,14 +75,14 @@ describe('scheduler gates', () => {
 });
 
 describe('backoff per domain', () => {
-  it('a miouk-data failure never blocks SOMAS, and the reverse', async () => {
+  it('a memotic-data failure never blocks SOMAS, and the reverse', async () => {
     const { scheduler, store, fetch } = setup(() => new Response('', { status: 503 }));
-    await scheduler.request('miouk-data', DATA, {}, { trigger: 'test' });
-    expect(store.dump()['global:backoff:miouk-data']).toMatchObject({ failures: 1 });
+    await scheduler.request('memotic-data', DATA, {}, { trigger: 'test' });
+    expect(store.dump()['global:backoff:memotic-data']).toMatchObject({ failures: 1 });
     expect(store.dump()[BACKOFF_KEY]).toBeUndefined();
     await scheduler.request('sikola', SOMAS, {}, { trigger: 'test' });
     expect(fetch.calls).toHaveLength(2);
-    expect(await scheduler.request('miouk-data', DATA, {}, { trigger: 'test' })).toMatchObject({ reason: 'BACKING_OFF' });
+    expect(await scheduler.request('memotic-data', DATA, {}, { trigger: 'test' })).toMatchObject({ reason: 'BACKING_OFF' });
     expect(fetch.calls).toHaveLength(2);
   });
 

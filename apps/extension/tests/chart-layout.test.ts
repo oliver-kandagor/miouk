@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { columnAt, columns, labelPlacements, tooltipPosition } from '@miouk/core/grades/chart-layout';
+import { columnAt, columns, labelPlacements, tooltipPosition } from '@memotic/core/grades/chart-layout';
 
 describe('GPA chart: hover columns', () => {
   const xs = [100, 200, 300];

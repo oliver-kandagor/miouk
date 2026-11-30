@@ -1,19 +1,19 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
-import type { KeyValueStore, StorageChange } from '@miouk/core/platform';
+import type { KeyValueStore, StorageChange } from '@memotic/core/platform';
 
 // Local data in @capacitor/preferences (Android SharedPreferences, app
 // private, excluded from backups). Values are JSON. No secret is stored
-// here: the SOMAS session stays in MioukSession's Keystore vault.
+// here: the SOMAS session stays in MemoticSession's Keystore vault.
 
 /**
- * On the phone, writes go through MioukStore (native, commit(): on disk before
+ * On the phone, writes go through MemoticStore (native, commit(): on disk before
  * they count as done, whole or not at all), same file as Preferences. The
  * web build keeps Preferences.
  *
- * iOS reads through MioukStore too: there Preferences is UserDefaults, a
- * plain plist that goes into iCloud backups, so MioukStore keeps the whole
- * store in its own files, excluded from backups (ios/App/App/Miouk/FileStore.swift).
+ * iOS reads through MemoticStore too: there Preferences is UserDefaults, a
+ * plain plist that goes into iCloud backups, so MemoticStore keeps the whole
+ * store in its own files, excluded from backups (ios/App/App/Memotic/FileStore.swift).
  */
 interface Writer {
   set(o: { key: string; value: string }): Promise<void>;
@@ -23,13 +23,13 @@ interface Reader {
   get(o: { key: string }): Promise<{ value: string | null }>;
   keys(): Promise<{ keys: string[] }>;
 }
-const MioukStore = registerPlugin<Writer & Reader>('MioukStore');
-const writer = (): Writer => (Capacitor.isNativePlatform() ? MioukStore : Preferences);
-const reader = (): Reader => (Capacitor.getPlatform() === 'ios' ? MioukStore : Preferences);
+const MemoticStore = registerPlugin<Writer & Reader>('MemoticStore');
+const writer = (): Writer => (Capacitor.isNativePlatform() ? MemoticStore : Preferences);
+const reader = (): Reader => (Capacitor.getPlatform() === 'ios' ? MemoticStore : Preferences);
 
 type Listener = (changes: Record<string, StorageChange>) => void;
 
-export function createPreferencesStore(prefix = 'miouk:'): KeyValueStore {
+export function createPreferencesStore(prefix = 'memotic:'): KeyValueStore {
   const listeners = new Set<Listener>();
   const emit = (changes: Record<string, StorageChange>) => listeners.forEach((l) => l(changes));
   const read = async <T>(key: string): Promise<T | undefined> => {

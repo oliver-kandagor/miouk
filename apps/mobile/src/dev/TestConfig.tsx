@@ -1,10 +1,10 @@
-// Debug build only: load a test config from Miouk's data repository, or write a made-up release for the
+// Debug build only: load a test config from Memotic's data repository, or write a made-up release for the
 // update screens (dev/test-config.ts).
 import { useEffect, useState } from 'react';
-import type { Platform } from '@miouk/core/platform';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { Input } from '@miouk/ui/ui/input';
+import type { Platform } from '@memotic/core/platform';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { Input } from '@memotic/ui/ui/input';
 import { refreshPublicData } from '../public-data';
 import { applyWatchPlan } from '../watch-native';
 import { applyFakeRelease, applyTestConfig, clearTestConfig, FAKE_RELEASE_URL, readTestConfig, TEST_CONFIG_PREFIX } from './test-config';
@@ -32,7 +32,7 @@ export function TestConfig({ platform }: { platform: Platform }) {
   const fake = async (kind: 'available' | 'required') => {
     await applyFakeRelease(platform, kind);
     setActive(FAKE_RELEASE_URL(kind));
-    setLine('Rilis palsu 9.1.0 ditulis. Tutup Miouk lalu buka lagi untuk melihat layarnya.');
+    setLine('Rilis palsu 9.1.0 ditulis. Tutup Memotic lalu buka lagi untuk melihat layarnya.');
   };
   const reset = async () => {
     await clearTestConfig(platform);

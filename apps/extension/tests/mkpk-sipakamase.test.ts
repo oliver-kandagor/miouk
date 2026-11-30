@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { mkpkReminders } from '@miouk/core/mkpk/reminders';
-import { summarizeSipakamase } from '@miouk/core/mkpk/sipakamase-summary';
-import { EMPTY_DATA, type SipakamaseData } from '@miouk/core/sipakamase/store';
+import { mkpkReminders } from '@memotic/core/mkpk/reminders';
+import { summarizeSipakamase } from '@memotic/core/mkpk/sipakamase-summary';
+import { EMPTY_DATA, type SipakamaseData } from '@memotic/core/sipakamase/store';
 
 const act = (name: string, extra: Record<string, unknown> = {}) => ({ semester: 'Awal 2026/2027', basis: 'kompetisi' as const, kind: 'Lomba', name, status: 'done' as const, statusText: 'Terlaksana', hasCompanion: true, hasScore: false, ...extra });
 const data = (parts: SipakamaseData['parts']): SipakamaseData => ({ ...EMPTY_DATA, readAt: { claim: 500 }, parts });

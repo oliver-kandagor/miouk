@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Miouk does not work as expected.
+description: Something in Memotic does not work as expected.
 labels: ["bug"]
 body:
   - type: markdown
@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for reporting. **Do not include personal data.** No passwords, cookies, session keys (sesskey), tokens, grades, student numbers (NIM), names or screenshots that show any of them. Describe what you saw with placeholders instead.
 
-        Security problems go through [SECURITY.md](https://github.com/Ikrar06/miouk/blob/main/SECURITY.md), not here.
+        Security problems go through [SECURITY.md](https://github.com/Ikrar06/memotic/blob/main/SECURITY.md), not here.
   - type: textarea
     id: what-happened
     attributes:
@@ -21,7 +21,7 @@ body:
       label: Steps to reproduce
       placeholder: |
         1. Open SOMAS and log in
-        2. Open the Miouk popup
+        2. Open the Memotic popup
         3. ...
     validations:
       required: true
@@ -45,7 +45,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Miouk version or commit
+      label: Memotic version or commit
       description: Shown on the extension card in chrome://extensions, or under Lainnya, Tentang (More, About) in the Android app.
       placeholder: 1.0.0
   - type: input
@@ -64,8 +64,8 @@ body:
   - type: textarea
     id: status
     attributes:
-      label: Status shown by Miouk
-      description: The status line Miouk shows, word for word, for example "SOMAS memintamu masuk lagi" or "Miouk belum bisa membaca SOMAS dengan benar". In English if that is what you see.
+      label: Status shown by Memotic
+      description: The status line Memotic shows, word for word, for example "SOMAS memintamu masuk lagi" or "Memotic belum bisa membaca SOMAS dengan benar". In English if that is what you see.
   - type: textarea
     id: debug-bundle
     attributes:

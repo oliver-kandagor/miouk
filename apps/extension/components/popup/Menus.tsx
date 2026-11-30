@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { ROW_ACTION, ROW_ACTION_SHOWN } from '@miouk/ui/row-actions';
-import { useI18n } from '@miouk/ui/i18n';
-import { CalendarPlusIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, CopyIcon, GearIcon, MoreIcon } from '@miouk/ui/icons';
-import { Button } from '@miouk/ui/ui/button';
+import { ROW_ACTION, ROW_ACTION_SHOWN } from '@memotic/ui/row-actions';
+import { useI18n } from '@memotic/ui/i18n';
+import { CalendarPlusIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, CopyIcon, GearIcon, MoreIcon } from '@memotic/ui/icons';
+import { Button } from '@memotic/ui/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,13 +12,13 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@miouk/ui/ui/dropdown-menu';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@miouk/ui/ui/tooltip';
-import type { CopyScope } from '@miouk/core/format/copy-list';
-import { LANGUAGE_NAMES, LOCALES, type Locale } from '@miouk/core/i18n';
-import { DUE_FORMATS, type DueFormat } from '@miouk/core/prefs';
-import type { UnixSeconds } from '@miouk/core/types';
-import type { TaskRow } from '@miouk/core/view/popup-view';
+} from '@memotic/ui/ui/dropdown-menu';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@memotic/ui/ui/tooltip';
+import type { CopyScope } from '@memotic/core/format/copy-list';
+import { LANGUAGE_NAMES, LOCALES, type Locale } from '@memotic/core/i18n';
+import { DUE_FORMATS, type DueFormat } from '@memotic/core/prefs';
+import type { UnixSeconds } from '@memotic/core/types';
+import type { TaskRow } from '@memotic/core/view/popup-view';
 import { rowMenuNav, type RowMenuEvent, type RowMenuView } from './row-menu-nav';
 
 export interface SnoozeOption {

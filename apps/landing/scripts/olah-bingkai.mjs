@@ -33,7 +33,7 @@
 //   each pixel.
 //
 // Also: the straight iPhone frames without the status bar (the Dynamic Island
-// stays) for "Sehari bareng Miouk", which draws its own. The tilted frames carry
+// stays) for "Sehari bareng Memotic", which draws its own. The tilted frames carry
 // no status bar at all (owner, 24 Nov 2026): Figma's export blurred it, so the
 // screen under them draws a sharp one, the same as the straight frame's
 // (scripts/layar-miring.mjs); where it was is see-through and part of the

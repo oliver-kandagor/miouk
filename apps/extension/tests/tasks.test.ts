@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parseCall } from '@miouk/core/moodle/schemas';
-import { KEEP_MAX_DAYS, keepUntil, mergeTasks, SEMESTER_FALLBACK_DAYS, SEMESTER_GRACE_DAYS, taskFromEvent, upcomingCourseIds } from '@miouk/core/tasks/from-calendar';
-import { badgeCount, groupTasks, pendingTasks, urgencyOf } from '@miouk/core/tasks/group';
-import { getTaskState, pruneTaskState, setDone, setSnooze } from '@miouk/core/tasks/local-state';
-import type { Task } from '@miouk/core/types';
+import { parseCall } from '@memotic/core/moodle/schemas';
+import { KEEP_MAX_DAYS, keepUntil, mergeTasks, SEMESTER_FALLBACK_DAYS, SEMESTER_GRACE_DAYS, taskFromEvent, upcomingCourseIds } from '@memotic/core/tasks/from-calendar';
+import { badgeCount, groupTasks, pendingTasks, urgencyOf } from '@memotic/core/tasks/group';
+import { getTaskState, pruneTaskState, setDone, setSnooze } from '@memotic/core/tasks/local-state';
+import type { Task } from '@memotic/core/types';
 
 const DAY = 86_400;
 const HOUR = 3600;

@@ -1,4 +1,4 @@
-// Miouk's landing page: static pages, built from the apps' own code. Deployed
+// Memotic's landing page: static pages, built from the apps' own code. Deployed
 // on Vercel (vercel.json: the install and build commands, the headers).
 // Cloudflare Pages stays possible: scripts/keamanan.mjs --headers writes its
 // dist/_headers. SITE_URL sets the address; nothing is written in for it.
@@ -24,7 +24,7 @@ export default defineConfig({
     plugins: [tailwindcss(), gantiData()],
     resolve: { alias: [extensionAlias] },
     // The apps' build-time constants; the screens show the apps' own version.
-    define: { __MIOUK_VERSION__: JSON.stringify(VERSI), __MIOUK_COMMIT__: JSON.stringify(''), __MIOUK_WEB_FAKE__: 'false', __MIOUK_DEV__: 'false' },
-    ssr: { noExternal: [/^@miouk\//, /^@capacitor\//, /^wxt/, 'radix-ui'] },
+    define: { __MEMOTIC_VERSION__: JSON.stringify(VERSI), __MEMOTIC_COMMIT__: JSON.stringify(''), __MEMOTIC_WEB_FAKE__: 'false', __MEMOTIC_DEV__: 'false' },
+    ssr: { noExternal: [/^@memotic\//, /^@capacitor\//, /^wxt/, 'radix-ui'] },
   },
 });

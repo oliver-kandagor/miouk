@@ -1,7 +1,7 @@
 // Every address the landing page links to, in one place: its own pages in
 // both languages, and the few outside ones (the code, the app's privacy page,
 // the release notes, the tip jar). Links only: nothing is loaded from them.
-import { CREATOR_LINKS, CREATOR_NAME, FEEDBACK_FORM_URL } from '@miouk/core/links';
+import { CREATOR_LINKS, CREATOR_NAME, FEEDBACK_FORM_URL } from '@memotic/core/links';
 import type { Bahasa } from '../teks';
 
 /** The public repository the releases come from (brief 9.2; the page goes live with 1.0.0, once it is public). */
@@ -18,10 +18,10 @@ export const KOFI = 'https://ko-fi.com/its_kanda';
 export const TRAKTEER = KOFI;
 /** "Lapor masalah": the app's own feedback form (no account needed); GitHub issues are named in the FAQ. */
 export const MASUKAN = FEEDBACK_FORM_URL;
-/** The apps' privacy page, kept where it has always been (miouk-data). */
+/** The apps' privacy page, kept where it has always been (memotic-data). */
 export const PRIVASI_APLIKASI: Record<Bahasa, string> = {
-  id: 'https://oliver-kandagor.github.io/miouk/privasi.html',
-  en: 'https://oliver-kandagor.github.io/miouk/privacy.html',
+  id: 'https://oliver-kandagor.github.io/memotic/privasi.html',
+  en: 'https://oliver-kandagor.github.io/memotic/privacy.html',
 };
 
 export type Perangkat = 'android';

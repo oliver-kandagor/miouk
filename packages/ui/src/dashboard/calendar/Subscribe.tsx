@@ -1,9 +1,9 @@
 import { useToast } from '../../ui/toast';
 import { MoreIcon } from '../../icons';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../ui/dropdown-menu';
-import { FEED_IDS, feedUrl } from '@miouk/core/calendar/feeds';
-import { appleUrl, googleSubscribeUrl, outlookSubscribeUrl } from '@miouk/core/calendar/subscribe-links';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
+import { FEED_IDS, feedUrl } from '@memotic/core/calendar/feeds';
+import { appleUrl, googleSubscribeUrl, outlookSubscribeUrl } from '@memotic/core/calendar/subscribe-links';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
 
 /**
  * One-click subscriptions as three small cards. Every option is a plain link
@@ -52,7 +52,7 @@ export function Subscribe({ d }: { d: DashMessages }) {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start">
                     <DropdownMenuItem asChild>
-                      <a href={outlookSubscribeUrl(url, `Miouk ${feed.name}`)} {...external}>
+                      <a href={outlookSubscribeUrl(url, `Memotic ${feed.name}`)} {...external}>
                         {s.outlook}
                       </a>
                     </DropdownMenuItem>

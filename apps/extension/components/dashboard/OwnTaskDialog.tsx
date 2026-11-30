@@ -4,16 +4,16 @@
 // the page saves through core (tasks/own.ts).
 
 import { useEffect, useId, useMemo, useState } from 'react';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import type { DashMessages } from '@miouk/core/i18n/dashboard';
-import { localParts, zonedToUnix } from '@miouk/core/reminders/zoned';
-import { cleanTitle, OWN_TITLE_MAX, type OwnTask, type OwnTaskInput } from '@miouk/core/tasks/own';
-import type { CourseRecord, UnixSeconds } from '@miouk/core/types';
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@miouk/ui/ui/alert-dialog';
-import { Button } from '@miouk/ui/ui/button';
-import { Input } from '@miouk/ui/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@miouk/ui/ui/select';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import type { DashMessages } from '@memotic/core/i18n/dashboard';
+import { localParts, zonedToUnix } from '@memotic/core/reminders/zoned';
+import { cleanTitle, OWN_TITLE_MAX, type OwnTask, type OwnTaskInput } from '@memotic/core/tasks/own';
+import type { CourseRecord, UnixSeconds } from '@memotic/core/types';
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@memotic/ui/ui/alert-dialog';
+import { Button } from '@memotic/ui/ui/button';
+import { Input } from '@memotic/ui/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@memotic/ui/ui/select';
 import { timeZone } from './data';
 
 const NONE = 'none';

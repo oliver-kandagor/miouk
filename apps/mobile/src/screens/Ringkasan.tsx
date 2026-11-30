@@ -4,30 +4,30 @@
 // task that matters most now (the oldest overdue one, else the nearest).
 // Then three small numbers, "Berikutnya" (upcoming tasks only) as a
 // carousel, "Akademik" (calendar and attendance) and the next 7 days. All
-// numbers come from @miouk/core; classes and GPA come with NEOSIA in M8d.
+// numbers come from @memotic/core; classes and GPA come with NEOSIA in M8d.
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { countdownOf } from '@miouk/core/calendar/countdown';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { nextImportant, SHORT_LABEL_KATEGORI } from '@miouk/core/calendar/upcoming';
-import { weekBars } from '@miouk/core/dashboard/week-bars';
-import { mascotMood } from '@miouk/core/dashboard/mascot-mood';
-import { greeting, greetingState } from '@miouk/core/dashboard/mobile-greeting';
-import { groupOverview } from '@miouk/core/dashboard/overview';
-import { buildTaskItems, type TaskItem } from '@miouk/core/dashboard/tasks';
-import { countdownOrLate, formatLeft, taskDueLines } from '@miouk/core/format/time';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { attendanceSpread, attendanceSummary } from '@miouk/core/presensi/service';
-import { localParts } from '@miouk/core/reminders/zoned';
-import { urgencyOf } from '@miouk/core/tasks/group';
-import { useDoneUndo } from '@miouk/ui/dashboard/done-undo';
-import { useWeekText, WeekBar } from '@miouk/ui/dashboard/CalendarParts';
-import { useI18n } from '@miouk/ui/i18n';
-import { Card, Chip, SectionHead, StatCard } from '@miouk/ui/mobile/cards';
-import { CheckCircle } from '@miouk/ui/mobile/controls';
-import { FitLine } from '@miouk/ui/mobile/fit-line';
-import { courseTint } from '@miouk/ui/mobile/tint';
-import { Private } from '@miouk/ui/private';
+import { countdownOf } from '@memotic/core/calendar/countdown';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { nextImportant, SHORT_LABEL_KATEGORI } from '@memotic/core/calendar/upcoming';
+import { weekBars } from '@memotic/core/dashboard/week-bars';
+import { mascotMood } from '@memotic/core/dashboard/mascot-mood';
+import { greeting, greetingState } from '@memotic/core/dashboard/mobile-greeting';
+import { groupOverview } from '@memotic/core/dashboard/overview';
+import { buildTaskItems, type TaskItem } from '@memotic/core/dashboard/tasks';
+import { countdownOrLate, formatLeft, taskDueLines } from '@memotic/core/format/time';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { attendanceSpread, attendanceSummary } from '@memotic/core/presensi/service';
+import { localParts } from '@memotic/core/reminders/zoned';
+import { urgencyOf } from '@memotic/core/tasks/group';
+import { useDoneUndo } from '@memotic/ui/dashboard/done-undo';
+import { useWeekText, WeekBar } from '@memotic/ui/dashboard/CalendarParts';
+import { useI18n } from '@memotic/ui/i18n';
+import { Card, Chip, SectionHead, StatCard } from '@memotic/ui/mobile/cards';
+import { CheckCircle } from '@memotic/ui/mobile/controls';
+import { FitLine } from '@memotic/ui/mobile/fit-line';
+import { courseTint } from '@memotic/ui/mobile/tint';
+import { Private } from '@memotic/ui/private';
 import { timeZone, useMobileData } from '../shell/data';
 import type { Screen } from '../shell/nav';
 import { useTaskDate } from '../shell/task-date';
@@ -96,7 +96,7 @@ export function RingkasanScreen({ go }: { go: (s: Screen) => void }) {
 
   // pnpm check:fit (web build only): every course's display name, to try in the attendance card.
   useEffect(() => {
-    if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') (window as unknown as { __mioukCourseNames?: string[] }).__mioukCourseNames = user.courses.map(courseAlias);
+    if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') (window as unknown as { __memoticCourseNames?: string[] }).__memoticCourseNames = user.courses.map(courseAlias);
   }, [user.courses]);
 
   const markDone = (i: TaskItem) => {

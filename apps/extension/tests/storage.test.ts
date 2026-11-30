@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CURRENT_USER_KEY, DEFAULTS, currentUser, readAllUser, readUser, switchUser, userKey, writeUser } from '@miouk/core/storage';
+import { CURRENT_USER_KEY, DEFAULTS, currentUser, readAllUser, readUser, switchUser, userKey, writeUser } from '@memotic/core/storage';
 import { memoryStore } from './helpers';
 
 describe('per-user storage', () => {

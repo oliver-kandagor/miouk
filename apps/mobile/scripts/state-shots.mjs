@@ -24,8 +24,8 @@ async function start(context, demo) {
   await page.goto(`http://localhost:5178/${demo ? `?demo=${demo}` : ''}`);
   await page.waitForTimeout(600);
   // Past the onboarding (its own screens: scripts/onboarding-shots.mjs): the demo account, signed in.
-  await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-  await page.evaluate(() => window.__mioukEnterDemo());
+  await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+  await page.evaluate(() => window.__memoticEnterDemo());
   await page.waitForTimeout(600);
   if (await page.getByRole('button', { name: 'Nanti' }).isVisible()) await page.getByRole('button', { name: 'Nanti' }).click();
   await page.waitForTimeout(900);
@@ -91,8 +91,8 @@ try {
     await page.goto('http://localhost:5178/?demo=satu');
     await page.waitForTimeout(500);
     // Past the onboarding (its own screens: scripts/onboarding-shots.mjs): the demo account, signed in.
-    await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-    await page.evaluate(() => window.__mioukEnterDemo());
+    await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+    await page.evaluate(() => window.__memoticEnterDemo());
     await page.waitForTimeout(400);
     if (await page.getByRole('button', { name: 'Nanti' }).isVisible()) await page.getByRole('button', { name: 'Nanti' }).click();
     await page.waitForTimeout(2200);

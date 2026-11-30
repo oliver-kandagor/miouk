@@ -1,67 +1,67 @@
 import { browser } from 'wxt/browser';
-import { sikolaUrl } from '@miouk/core/links';
-import { nudgeTarget } from '@miouk/core/neosia/nudges';
+import { sikolaUrl } from '@memotic/core/links';
+import { nudgeTarget } from '@memotic/core/neosia/nudges';
 import { defineBackground } from 'wxt/utils/define-background';
 import { BADGE_COLORS } from '@/lib/brand';
 import { createBrowserStore } from '@/src/platform/store';
-import { systemClock } from '@miouk/core/clock';
+import { systemClock } from '@memotic/core/clock';
 import {
   messageSchema,
   type Message,
   type StatusResponse,
 } from '@/lib/messages';
-import { readBudget } from '@miouk/core/moodle/budget';
-import { createMoodleClient } from '@miouk/core/moodle/client';
-import { readCalendar, refreshCalendar } from '@miouk/core/calendar/remote';
-import { CALENDAR_HIGHLIGHT_KEY, calendarHighlight, type CalendarHighlight } from '@miouk/core/calendar/highlight';
-import { inWindow, localParts } from '@miouk/core/reminders/zoned';
-import { dashboardPath } from '@miouk/core/dashboard/routes';
-import { CALENDAR_URL, CATCHUP_DELAY_MAX_MIN, DAILY_BUDGET, IDLE_THRESHOLD_SEC, REMOTE_CONFIG_URL, SIKOLA_ORIGIN } from '@miouk/core/moodle/limits';
-import { createRequestLogger } from '@miouk/core/net/request-log';
-import { createSessionAgeLogger } from '@miouk/core/net/session-age';
-import { createScheduler } from '@miouk/core/net/scheduler';
-import { fetchSlotHour } from '@miouk/core/remote/fetch-public';
-import { onSesskeyReceived, readSession, writeSession } from '@miouk/core/moodle/session';
-import { trySesskeyFallbackFromPopup as trySesskeyFallback } from '@miouk/core/moodle/sesskey-fallback';
-import { pendingWhatsNew, WHATS_NEW } from '@miouk/core/onboarding/whats-new';
-import { effectiveIntervalMinutes, readRemoteConfig, refreshRemoteConfig } from '@miouk/core/remote/remote-config';
-import { BADGE_ALARM, BADGE_REFRESH_MIN, ensureJitter, SYNC_ALARM, type IdleState } from '@miouk/core/schedule';
+import { readBudget } from '@memotic/core/moodle/budget';
+import { createMoodleClient } from '@memotic/core/moodle/client';
+import { readCalendar, refreshCalendar } from '@memotic/core/calendar/remote';
+import { CALENDAR_HIGHLIGHT_KEY, calendarHighlight, type CalendarHighlight } from '@memotic/core/calendar/highlight';
+import { inWindow, localParts } from '@memotic/core/reminders/zoned';
+import { dashboardPath } from '@memotic/core/dashboard/routes';
+import { CALENDAR_URL, CATCHUP_DELAY_MAX_MIN, DAILY_BUDGET, IDLE_THRESHOLD_SEC, REMOTE_CONFIG_URL, SIKOLA_ORIGIN } from '@memotic/core/moodle/limits';
+import { createRequestLogger } from '@memotic/core/net/request-log';
+import { createSessionAgeLogger } from '@memotic/core/net/session-age';
+import { createScheduler } from '@memotic/core/net/scheduler';
+import { fetchSlotHour } from '@memotic/core/remote/fetch-public';
+import { onSesskeyReceived, readSession, writeSession } from '@memotic/core/moodle/session';
+import { trySesskeyFallbackFromPopup as trySesskeyFallback } from '@memotic/core/moodle/sesskey-fallback';
+import { pendingWhatsNew, WHATS_NEW } from '@memotic/core/onboarding/whats-new';
+import { effectiveIntervalMinutes, readRemoteConfig, refreshRemoteConfig } from '@memotic/core/remote/remote-config';
+import { BADGE_ALARM, BADGE_REFRESH_MIN, ensureJitter, SYNC_ALARM, type IdleState } from '@memotic/core/schedule';
 import { isContentScriptOn, isExtensionPageSender } from '@/lib/sender';
-import { isValidSesskey } from '@miouk/core/sesskey';
-import { CURRENT_USER_KEY, currentUser, NOTICE_KEY, NOTICE_VERSION, pruneOrphanUserKeys, readUser, writeUser } from '@miouk/core/storage';
-import { readPrefs } from '@miouk/core/prefs';
-import { changeUrl } from '@miouk/core/radar/describe';
-import { countPopupOpen } from '@miouk/core/radar/log';
-import { parseNotificationId, runNotifyCycle, type Notifier } from '@miouk/core/reminders/run';
-import { createSingleFlight, isSyncRunning } from '@miouk/core/sync/lock';
-import { bumpUsage } from '@miouk/core/stats/usage';
-import { ACCOUNT_PENDING_KEY, readPending, type AccountPending } from '@miouk/core/account/pending';
-import { useNewAccount, wipeAllData } from '@miouk/core/account/actions';
-import { runSync, type SyncStage } from '@miouk/core/sync/run-sync';
-import { runMkpkNotices } from '@miouk/core/mkpk/notices-run';
-import { ONBOARDING_STAGES_KEY, type OnboardingStages } from '@miouk/core/onboarding/stages';
-import { recordSeenCmid, refreshPresensiForCurrent, type PresensiOutcome } from '@miouk/core/presensi/service';
-import { courseGradesForCurrent, taskGradeForCurrent } from '@miouk/core/tasks/grade-service';
-import { gradeSweep, SWEEP_OPEN } from '@miouk/core/tasks/grade-sweep';
-import { announceRelogin, isSignedInSikolaPage, reloginStep, type ReloginEvent, type ReloginMarker } from '@miouk/core/sync/relogin';
-import { setDone, setSnooze } from '@miouk/core/tasks/local-state';
-import { messagesFor, resolveLocale } from '@miouk/core/i18n';
-import type { SyncOutcome, SyncTrigger } from '@miouk/core/types';
-import { loadPopupInput } from '@miouk/core/view/load';
+import { isValidSesskey } from '@memotic/core/sesskey';
+import { CURRENT_USER_KEY, currentUser, NOTICE_KEY, NOTICE_VERSION, pruneOrphanUserKeys, readUser, writeUser } from '@memotic/core/storage';
+import { readPrefs } from '@memotic/core/prefs';
+import { changeUrl } from '@memotic/core/radar/describe';
+import { countPopupOpen } from '@memotic/core/radar/log';
+import { parseNotificationId, runNotifyCycle, type Notifier } from '@memotic/core/reminders/run';
+import { createSingleFlight, isSyncRunning } from '@memotic/core/sync/lock';
+import { bumpUsage } from '@memotic/core/stats/usage';
+import { ACCOUNT_PENDING_KEY, readPending, type AccountPending } from '@memotic/core/account/pending';
+import { useNewAccount, wipeAllData } from '@memotic/core/account/actions';
+import { runSync, type SyncStage } from '@memotic/core/sync/run-sync';
+import { runMkpkNotices } from '@memotic/core/mkpk/notices-run';
+import { ONBOARDING_STAGES_KEY, type OnboardingStages } from '@memotic/core/onboarding/stages';
+import { recordSeenCmid, refreshPresensiForCurrent, type PresensiOutcome } from '@memotic/core/presensi/service';
+import { courseGradesForCurrent, taskGradeForCurrent } from '@memotic/core/tasks/grade-service';
+import { gradeSweep, SWEEP_OPEN } from '@memotic/core/tasks/grade-sweep';
+import { announceRelogin, isSignedInSikolaPage, reloginStep, type ReloginEvent, type ReloginMarker } from '@memotic/core/sync/relogin';
+import { setDone, setSnooze } from '@memotic/core/tasks/local-state';
+import { messagesFor, resolveLocale } from '@memotic/core/i18n';
+import type { SyncOutcome, SyncTrigger } from '@memotic/core/types';
+import { loadPopupInput } from '@memotic/core/view/load';
 import { browserModuleDeps } from '@/src/platform/neosia';
 import { createSipakamaseService, SIPAKAMASE_ALARM } from '@/src/sipakamase';
-import { SIPAKAMASE_ORIGIN } from '@miouk/core/sipakamase/allowlist';
-import { SIPAKAMASE_NEWS_KEY } from '@miouk/core/sipakamase/store';
-import { disableModule, enableModule, reconcileModule } from '@miouk/core/neosia/module';
-import { NEOSIA_APP_ORIGIN } from '@miouk/core/neosia/allowlist';
-import { ingestCapture, pruneUnlistedSnapshots } from '@miouk/core/neosia/store';
-import { captureFrom, REFRESH_SETTLE_MS, startRefresh } from '@miouk/core/neosia/refresh-tab';
-import { NEOSIA_HOME, NEOSIA_KHS, NEOSIA_KRS } from '@miouk/core/links';
-import { recordGrades } from '@miouk/core/neosia/grades';
-import { buildPopupView } from '@miouk/core/view/popup-view';
-import { EXTENSION_WATCH_KEY, readExtensionWatch, setExtensionWatch, watchInForce } from '@miouk/core/watch/extension';
-import { IDLE_PAUSE_KEY, markOpened, pauseIfIdle, readIdlePause } from '@miouk/core/watch/idle';
-import { watchWords } from '@miouk/core/i18n/watch';
+import { SIPAKAMASE_ORIGIN } from '@memotic/core/sipakamase/allowlist';
+import { SIPAKAMASE_NEWS_KEY } from '@memotic/core/sipakamase/store';
+import { disableModule, enableModule, reconcileModule } from '@memotic/core/neosia/module';
+import { NEOSIA_APP_ORIGIN } from '@memotic/core/neosia/allowlist';
+import { ingestCapture, pruneUnlistedSnapshots } from '@memotic/core/neosia/store';
+import { captureFrom, REFRESH_SETTLE_MS, startRefresh } from '@memotic/core/neosia/refresh-tab';
+import { NEOSIA_HOME, NEOSIA_KHS, NEOSIA_KRS } from '@memotic/core/links';
+import { recordGrades } from '@memotic/core/neosia/grades';
+import { buildPopupView } from '@memotic/core/view/popup-view';
+import { EXTENSION_WATCH_KEY, readExtensionWatch, setExtensionWatch, watchInForce } from '@memotic/core/watch/extension';
+import { IDLE_PAUSE_KEY, markOpened, pauseIfIdle, readIdlePause } from '@memotic/core/watch/idle';
+import { watchWords } from '@memotic/core/i18n/watch';
 
 const SESSKEY_KEY = 'sesskey';
 /** The one rolling alarm for every notification (docs/ARCHITECTURE.md section 9). */
@@ -193,7 +193,7 @@ export default defineBackground(() => {
     // locked are decided when it fires (sync/run-sync.ts). Off or stopped remotely: no alarm.
     const watch = watchInForce(await readExtensionWatch(local), config);
     const watchAlarm = await browser.alarms.get(WATCH_ALARM);
-    // Not opened for 7 days: the watch rests until Miouk is opened again (watch/idle.ts).
+    // Not opened for 7 days: the watch rests until Memotic is opened again (watch/idle.ts).
     if (!watch.on || (await readIdlePause(local)) !== null) {
       if (watchAlarm) await browser.alarms.clear(WATCH_ALARM);
     } else if (!watchAlarm || watchAlarm.periodInMinutes !== watch.config.activeIntervalMinutes) {
@@ -208,8 +208,8 @@ export default defineBackground(() => {
   };
 
   /**
-   * Seven days without Miouk opened (popup or dashboard): SOMAS's watch and
-   * Sipakamase's keeper stop, with one notification. Opening Miouk starts the
+   * Seven days without Memotic opened (popup or dashboard): SOMAS's watch and
+   * Sipakamase's keeper stop, with one notification. Opening Memotic starts the
    * watch again; Sipakamase asks to connect again.
    */
   const checkIdle = async () => {
@@ -307,7 +307,7 @@ export default defineBackground(() => {
         await browser.tabs.create({ url: `${SIKOLA_ORIGIN}/calendar/view.php?view=upcoming` });
       }
     } else if (kind === 'nudge') {
-      // The user clicked the notification: open the NEOSIA page it names. Miouk never touches that tab.
+      // The user clicked the notification: open the NEOSIA page it names. Memotic never touches that tab.
       await browser.tabs.create({ url: nudgeTarget(id) });
     } else if (kind === 'krs' || kind === 'mkpk' || kind === 'idle') {
       // MKPK notices (1.1.0) open the overview, where the MKPK card is.
@@ -374,7 +374,7 @@ export default defineBackground(() => {
     const unattended = trigger === 'background' || trigger === 'watch' || CATCHUP_TRIGGERS.has(trigger);
     const idleState: IdleState | undefined = unattended ? ((await browser.idle.queryState(IDLE_THRESHOLD_SEC)) as IdleState) : undefined;
     await recoverSesskeyIfAllowed(trigger);
-    // The onboarding's "Menyiapkan Miouk" follows the real stages as they finish (Tahap 2): each
+    // The onboarding's "Menyiapkan Memotic" follows the real stages as they finish (Tahap 2): each
     // one is put in session storage for the setup page to read. Nothing else, no request of its own.
     const seen: OnboardingStages['stages'] = [];
     const onStage =
@@ -405,7 +405,7 @@ export default defineBackground(() => {
   const sync = (trigger: SyncTrigger, forceCourseList = false) => syncFlight({ trigger, forceCourseList });
 
   // ---------- Signing in to SOMAS again (M7.2) ----------
-  // Miouk never keeps the session alive. When it had expired and the user
+  // Memotic never keeps the session alive. When it had expired and the user
   // signs in again (a signed-in SOMAS page loads and its sesskey arrives,
   // in either order), one ordinary sync runs: cooldown, lock and budget
   // apply (lib/sync/relogin.ts). The marker lives in session storage.
@@ -588,7 +588,7 @@ export default defineBackground(() => {
   /**
    * After an update, someone who finished onboarding never repeats it. Only
    * when there is something new (or the privacy notice changed) do they see
-   * one short "Yang baru di Miouk" screen.
+   * one short "Yang baru di Memotic" screen.
    */
   async function openWhatsNewIfNeeded(): Promise<void> {
     const userId = await currentUser(local);
@@ -712,7 +712,7 @@ export default defineBackground(() => {
       // Only the bridge on a NEOSIA page; anything else is dropped unread.
       if (!isContentScriptOn(sender, extensionId, NEOSIA_APP_ORIGIN)) return false;
       onNeosiaCapture(message.capture);
-      // The refresh tab Miouk opened from the user's click closes once its data came in.
+      // The refresh tab Memotic opened from the user's click closes once its data came in.
       const tabId = sender.tab?.id;
       void captureFrom(session, tabId, clock.now()).then((close) => {
         if (close && tabId !== undefined) setTimeout(() => void browser.tabs.remove(tabId).catch(() => undefined), REFRESH_SETTLE_MS);

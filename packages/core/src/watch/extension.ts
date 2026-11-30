@@ -5,7 +5,7 @@
 //
 // New installs turn it on in the setup (with one sentence on what it does);
 // installs from before 1.1.0 stay off until the user turns it on, because
-// they installed Miouk when it promised not to keep the session alive.
+// they installed Memotic when it promised not to keep the session alive.
 
 import type { KeyValueStore, RemoteConfig, UnixSeconds } from '../types';
 import { extensionWatchFrom, type ExtensionWatchConfig } from '../remote/extension-watch';

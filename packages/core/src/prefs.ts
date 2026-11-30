@@ -1,6 +1,6 @@
 // Device preferences: language, due-time format, theme, reminders and the
 // optional nickname and intake year. Global (not per user):
-// they describe how this browser shows Miouk, not anyone's data. Validated
+// they describe how this browser shows Memotic, not anyone's data. Validated
 // with Zod; anything unreadable falls back to the defaults.
 
 import type { AnimationPref } from './perf/tier';
@@ -63,14 +63,14 @@ export interface Prefs {
   /**
    * The study program's MKPK load as the student confirmed or chose it: 20 or
    * 10 credits, or 'none' (no MKPK in their curriculum: the card is hidden).
-   * Null until then; Miouk's estimate is never stored here unconfirmed.
+   * Null until then; Memotic's estimate is never stored here unconfirmed.
    */
   mkpkLoad: 20 | 10 | 'none' | null;
   /** "Pengingat MKPK" (1.1.0): notifications for MKPK courses near the grade deadline and in the KRS window, and Sipakamase news. */
   mkpkReminders: boolean;
   /** Android (1.1.0): "Perbarui NEOSIA otomatis", the hidden Beranda visit on opening the app; off until the user agrees. */
   neosiaAutoVisit: boolean;
-  /** iPhone: one silent notification the day before the app's 7-day profile ends ("Miouk perlu disegarkan besok"); on by default. */
+  /** iPhone: one silent notification the day before the app's 7-day profile ends ("Memotic perlu disegarkan besok"); on by default. */
   refreshReminder: boolean;
   /** Android (M8d): grades and GPA are shown only once turned on in Pengaturan; hidden by default. */
   gradesShown: boolean;

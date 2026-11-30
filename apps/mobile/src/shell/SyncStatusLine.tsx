@@ -3,7 +3,7 @@
 // "Sudah terbaru" for 2 seconds, or the failure with a retry. Old data stays
 // on screen under it; nothing jumps (the same 36 px pill as the other lines).
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { MobileWords } from '@miouk/core/i18n/mobile';
+import type { MobileWords } from '@memotic/core/i18n/mobile';
 import { statusLine, type SyncUi, IDLE } from './sync-status';
 
 /** The current updating state, for screens that react to it (the mascot on Ringkasan). */

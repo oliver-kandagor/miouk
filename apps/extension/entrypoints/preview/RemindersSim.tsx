@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { useI18n } from '@miouk/ui/i18n';
-import { Button } from '@miouk/ui/ui/button';
-import { activeCourseIds } from '@miouk/core/courses/active-score';
-import { courseAlias } from '@miouk/core/courses/display-name';
+import { useI18n } from '@memotic/ui/i18n';
+import { Button } from '@memotic/ui/ui/button';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
+import { courseAlias } from '@memotic/core/courses/display-name';
 import type { DevMessage } from '@/lib/dev/messages';
-import { formatDue, localeOf } from '@miouk/core/format/time';
-import { planReminders, type SentKeys } from '@miouk/core/reminders/plan';
-import { DEFAULT_REMINDERS, type ReminderSettings } from '@miouk/core/reminders/settings';
-import { noticeView, type NotificationView } from '@miouk/core/reminders/text';
-import type { PopupInput } from '@miouk/core/view/popup-view';
+import { formatDue, localeOf } from '@memotic/core/format/time';
+import { planReminders, type SentKeys } from '@memotic/core/reminders/plan';
+import { DEFAULT_REMINDERS, type ReminderSettings } from '@memotic/core/reminders/settings';
+import { noticeView, type NotificationView } from '@memotic/core/reminders/text';
+import type { PopupInput } from '@memotic/core/view/popup-view';
 
 // Dev-only "jam palsu": runs the real planner on the preview fixtures at any
 // time you choose, steps to the next reminder, and shows each notification as
@@ -24,7 +24,7 @@ export function NotificationMock({ view }: { view: NotificationView }) {
     <div className="flex w-[360px] gap-3 rounded-xl border border-border bg-surface p-3 text-left">
       <img src={`/notify/${view.icon}.png`} alt="" className="size-10 shrink-0" />
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] text-muted-foreground">Miouk</p>
+        <p className="text-[11px] text-muted-foreground">Memotic</p>
         <p className="text-[13px] leading-[18px] font-semibold">{view.title}</p>
         <p className="text-[13px] leading-[18px] text-foreground/85">{view.message}</p>
         {view.buttons.length > 0 && (

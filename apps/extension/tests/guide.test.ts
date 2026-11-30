@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { GUIDE_STEPS, GUIDE_TIP } from '@miouk/core/help/guide';
+import { GUIDE_STEPS, GUIDE_TIP } from '@memotic/core/help/guide';
 
 describe('"Mulai pakai" guide', () => {
   it('has eight steps (the last two need NEOSIA), each with a clip; pinning is a tip, not a step', () => {

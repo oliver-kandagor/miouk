@@ -1,8 +1,8 @@
-# Contributing to Miouk
+# Contributing to Memotic
 
-Thank you for your interest in Miouk. This document explains how to set up the project, what a good change looks like, and which changes cannot be accepted.
+Thank you for your interest in Memotic. This document explains how to set up the project, what a good change looks like, and which changes cannot be accepted.
 
-Miouk is currently maintained by one person in their spare time, so replies to issues and pull requests may take a while. Opening an issue to discuss an idea before writing code saves everyone time.
+Memotic is currently maintained by one person in their spare time, so replies to issues and pull requests may take a while. Opening an issue to discuss an idea before writing code saves everyone time.
 
 By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -56,9 +56,9 @@ These rules hold for every change, however small.
 2. **One gateway.** Every request to SOMAS goes through `packages/core/src/moodle/client.ts`, which enforces the allowlist, the daily budget, the serial queue and backoff. No other TypeScript code calls `fetch` against SOMAS. The one native path is the Android watch worker (`WatchWorker.kt`), which only follows a plan written by `packages/core/src/watch/plan.ts`: the same calls, budget and backoff.
 3. **Never parallel.** Requests to SOMAS run one at a time.
 4. **No background scraping.** HTML is fetched only when the user opens a view that needs it, and is then cached. The one exception is the attendance recap: one page, at most once a day, as part of an update, and never in the phone's background checks.
-5. **No disguise.** Requests never pretend to be something else: no borrowed user agent, no randomized patterns to avoid detection, no hidden requests. The Android app's user agent names Miouk and its version.
+5. **No disguise.** Requests never pretend to be something else: no borrowed user agent, no randomized patterns to avoid detection, no hidden requests. The Android app's user agent names Memotic and its version.
 6. **No credentials.** Never ask for, read or store usernames or passwords.
-7. **No data leaves the device.** No telemetry or analytics. The only non-SOMAS requests go to the public data repository [Ikrar06/miouk-data](https://github.com/Ikrar06/miouk-data): data only, validated, at most once a day per file (the Android app also re-reads them when it is opened and the last read is over 6 hours old, and its background watching re-reads the settings file every 6 hours), carrying nothing that identifies the user.
+7. **No data leaves the device.** No telemetry or analytics. The only non-SOMAS requests go to the public data repository [Ikrar06/memotic-data](https://github.com/Ikrar06/memotic-data): data only, validated, at most once a day per file (the Android app also re-reads them when it is opened and the last read is over 6 hours old, and its background watching re-reads the settings file every 6 hours), carrying nothing that identifies the user.
 8. **Minimal permissions.** Adding a permission needs an issue and the maintainer's approval first.
 9. **Zero requests to NEOSIA.** The optional NEOSIA module only reads responses the NEOSIA app itself already requested, is off by default, and discards identity and payment details before anything leaves the page.
 10. **Sensitive academic data is hidden by default** and never included in exports.
@@ -73,7 +73,7 @@ These rules hold for every change, however small.
 - Times are stored as Unix seconds (UTC) and converted to local time only for display, through `Intl`. Functions that compute "today" take an injected `Clock`.
 - Parsers and diff functions are pure and tested.
 - No color values in components. Use the tokens in `apps/extension/assets/tokens.css` (the phone: `apps/mobile/src/tokens.css`).
-- The product is "Miouk". SOMAS and NEOSIA are named only as data sources.
+- The product is "Memotic". SOMAS and NEOSIA are named only as data sources.
 - Ask before adding a dependency, and say why and how large it is.
 
 ## Commit messages
@@ -119,7 +119,7 @@ Tests use synthetic fixtures only:
 
 ## Request rules
 
-Miouk runs without official permission from the university for now, so its footprint must stay small and explainable. A change that adds requests to SOMAS, or changes any limit in `packages/core/src/moodle/limits.ts`, needs to be discussed in an issue first. The same applies to any new manifest permission.
+Memotic runs without official permission from the university for now, so its footprint must stay small and explainable. A change that adds requests to SOMAS, or changes any limit in `packages/core/src/moodle/limits.ts`, needs to be discussed in an issue first. The same applies to any new manifest permission.
 
 ## Changes that will not be accepted
 

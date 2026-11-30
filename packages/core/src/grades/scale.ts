@@ -1,7 +1,7 @@
 // Letter grade weights (M7.1, the Nilai page's own count and simulation).
 // Status: NEEDS VERIFICATION against an official Unhas source
 // (docs/ATURAN-AKADEMIK.md). The official GPA always comes from NEOSIA;
-// Miouk's count is labelled "perkiraan" in the UI.
+// Memotic's count is labelled "perkiraan" in the UI.
 
 export const GRADE_SCALE_STATUS = 'perlu verifikasi' as const;
 

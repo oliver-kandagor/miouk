@@ -1,11 +1,11 @@
-/* Miouk tokens, variants and base styles. Imported by every Tailwind entry
+/* Memotic tokens, variants and base styles. Imported by every Tailwind entry
    (assets/tailwind.css for full pages, assets/popup.css for the popup). */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "../../../packages/ui/src/tokens/palette.css";
 
 /*
- * Miouk design tokens: type and radius for the extension. Colors come from
+ * Memotic design tokens: type and radius for the extension. Colors come from
  * packages/ui/src/tokens/palette.css, the one source shared with the phone.
  * Components use these through Tailwind utilities and shadcn/ui variables;
  * no color literals in components. Urgency tokens are kept off brand hues
@@ -16,6 +16,17 @@
  */
 
 /* ---------- Fonts (bundled, Latin subset, OFL; see assets/fonts) ---------- */
+
+/* DynaPuff, the wordmark's face: a rounded display font, used for the name and nothing else
+   (it is a variable font over width and weight; SIL Open Font License, see fonts/dynapuff/OFL.txt). */
+@font-face {
+  font-family: "DynaPuff";
+  font-style: normal;
+  font-weight: 200 900;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("./fonts/dynapuff/DynaPuff-Variable.ttf") format("truetype");
+}
 
 @font-face {
   font-family: "Inter";
@@ -73,7 +84,7 @@
   --radius: 0.625rem;
 }
 
-/* ---------- shadcn/ui variables, mapped onto Miouk tokens ---------- */
+/* ---------- shadcn/ui variables, mapped onto Memotic tokens ---------- */
 
 :root,
 [data-theme] {
@@ -102,6 +113,8 @@
 @theme inline {
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* The wordmark on its own: DynaPuff, in the badge's chocolate brown (--merek). */
+  --font-brand: "DynaPuff", "Plus Jakarta Sans", system-ui, sans-serif;
 
   /* Type scale sized for the 380 px popup. */
   --text-2xs: 11px;
@@ -242,16 +255,16 @@
 /* Checkbox: a short pop and the tick drawing itself when checked (M6).
    The tick path has pathLength=1, so one dash covers it. Still with reduced motion. */
 [data-slot="checkbox"][data-state="checked"] {
-  animation: miouk-check-pop 150ms ease-out;
+  animation: memotic-check-pop 150ms ease-out;
 }
 [data-slot="checkbox-indicator"] svg path {
   stroke-dasharray: 1;
-  animation: miouk-check-draw 180ms ease-out;
+  animation: memotic-check-draw 180ms ease-out;
 }
-@keyframes miouk-check-pop {
+@keyframes memotic-check-pop {
   50% { transform: scale(1.15); }
 }
-@keyframes miouk-check-draw {
+@keyframes memotic-check-draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }

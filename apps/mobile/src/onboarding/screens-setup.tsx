@@ -5,13 +5,13 @@
 // centered in the stage when it is short and scrolls when it is long.
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { OnboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import { NICKNAME_MAX } from '@miouk/core/prefs';
-import { ChevronDownIcon } from '@miouk/ui/icons';
-import { Card } from '@miouk/ui/mobile/cards';
-import { Toggle } from '@miouk/ui/mobile/controls';
-import { Sheet } from '@miouk/ui/mobile/sheet';
-import { initials, ON_SOLID, tintBg, tintVar } from '@miouk/ui/mobile/tint';
+import type { OnboardingWords } from '@memotic/core/i18n/mobile-onboarding';
+import { NICKNAME_MAX } from '@memotic/core/prefs';
+import { ChevronDownIcon } from '@memotic/ui/icons';
+import { Card } from '@memotic/ui/mobile/cards';
+import { Toggle } from '@memotic/ui/mobile/controls';
+import { Sheet } from '@memotic/ui/mobile/sheet';
+import { initials, ON_SOLID, tintBg, tintVar } from '@memotic/ui/mobile/tint';
 import { act, burstSparks, NotifyBanner } from './bits';
 import { MascotSpot, useExpression, useMascot } from './FlyingMascot';
 import { BackButton, Frame, ProgressBar, TextLink, useTitleFocus, type FrameAction } from './Frame';

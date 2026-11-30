@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { MoodleCall } from '@miouk/core/moodle/calls';
-import type { BatchOutcome, MoodleClient } from '@miouk/core/moodle/client';
+import type { MoodleCall } from '@memotic/core/moodle/calls';
+import type { BatchOutcome, MoodleClient } from '@memotic/core/moodle/client';
 import { recordFixtures } from '../lib/recorder';
 import { fixedClock } from './helpers';
 

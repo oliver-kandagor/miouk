@@ -2,8 +2,8 @@
 // most 28 characters, supporting lines at most 60, no paragraph (one sentence
 // or one line, no line break), in both languages.
 import { describe, expect, it } from 'vitest';
-import { extBudgetedTexts, extOnboardingWords } from '@miouk/core/i18n/ext-onboarding';
-import { SUPPORT_MAX, TITLE_MAX } from '@miouk/core/i18n/mobile-onboarding';
+import { extBudgetedTexts, extOnboardingWords } from '@memotic/core/i18n/ext-onboarding';
+import { SUPPORT_MAX, TITLE_MAX } from '@memotic/core/i18n/mobile-onboarding';
 
 describe('extension onboarding text budget', () => {
   for (const locale of ['id', 'en'] as const) {

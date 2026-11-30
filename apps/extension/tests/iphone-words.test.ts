@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { MOBILE_FAQ, mobileFaq, searchFaq } from '@miouk/core/help/mobile';
-import { mobileWords } from '@miouk/core/i18n/mobile';
-import { budgetedTexts, onboardingWords, SUPPORT_MAX, TITLE_MAX } from '@miouk/core/i18n/mobile-onboarding';
-import { mobileOs, setMobileOs } from '@miouk/core/i18n/os';
-import { sipakamaseWords } from '@miouk/core/i18n/sipakamase';
-import { SIPAKAMASE_CONSENT, SIPAKAMASE_CONSENT_IPHONE, type Block, type Section } from '@miouk/core/privacy/content';
-import { IPHONE_PRIVACY_SECTIONS, mobilePrivacy, sipakamaseConsent } from '@miouk/core/privacy/iphone';
-import { MOBILE_PRIVACY_SECTIONS, MOBILE_PRIVACY_TITLE } from '@miouk/core/privacy/mobile';
-import { renderPublicPrivacyHtml } from '@miouk/core/privacy/render';
+import { MOBILE_FAQ, mobileFaq, searchFaq } from '@memotic/core/help/mobile';
+import { mobileWords } from '@memotic/core/i18n/mobile';
+import { budgetedTexts, onboardingWords, SUPPORT_MAX, TITLE_MAX } from '@memotic/core/i18n/mobile-onboarding';
+import { mobileOs, setMobileOs } from '@memotic/core/i18n/os';
+import { sipakamaseWords } from '@memotic/core/i18n/sipakamase';
+import { SIPAKAMASE_CONSENT, SIPAKAMASE_CONSENT_IPHONE, type Block, type Section } from '@memotic/core/privacy/content';
+import { IPHONE_PRIVACY_SECTIONS, mobilePrivacy, sipakamaseConsent } from '@memotic/core/privacy/iphone';
+import { MOBILE_PRIVACY_SECTIONS, MOBILE_PRIVACY_TITLE } from '@memotic/core/privacy/mobile';
+import { renderPublicPrivacyHtml } from '@memotic/core/privacy/render';
 
 // What the iPhone must never say about itself: Android's names and settings (owner's decision B3).
 const ANDROID_WORDS = /Android|Keystore|APK|Play Store|Play Protect|baterai|battery|WebView|sidik jari|fingerprint/i;
@@ -25,7 +25,7 @@ describe('the phone OS switch', () => {
     expect(mobilePrivacy().title).toBe(MOBILE_PRIVACY_TITLE);
     expect(sipakamaseConsent()).toBe(SIPAKAMASE_CONSENT);
     expect(mobileWords('id').watch.title).toBe('Pantau tugas baru');
-    expect(onboardingWords('id').reminders.watchBody).toBe('Miouk mengecek SOMAS berkala di latar belakang.');
+    expect(onboardingWords('id').reminders.watchBody).toBe('Memotic mengecek SOMAS berkala di latar belakang.');
     expect(sipakamaseWords('id').state.live).toBe('Terhubung dan dijaga.');
   });
 });
@@ -43,7 +43,7 @@ describe('iPhone help', () => {
       }
     }
   });
-  it('lists every iPhone entry in a group, the iPhone questions under About Miouk', () => {
+  it('lists every iPhone entry in a group, the iPhone questions under About Memotic', () => {
     setMobileOs('ios');
     const listed = searchFaq('', 'id').flatMap((g) => g.entries.map((e) => e.id));
     expect([...listed].sort()).toEqual(mobileFaq().map((e) => e.id).sort());
@@ -93,7 +93,7 @@ describe('iPhone Sipakamase and onboarding words', () => {
     expect(sipakamaseConsent()).toBe(SIPAKAMASE_CONSENT_IPHONE);
     expect(SIPAKAMASE_CONSENT_IPHONE.kept[0]?.id).toContain('iPhone tidak menjamin waktunya');
     expect(SIPAKAMASE_CONSENT_IPHONE.kept.slice(1)).toEqual(SIPAKAMASE_CONSENT.kept.slice(1));
-    expect(sipakamaseWords('id').state.live).toBe('Terhubung, diperbarui saat Miouk dibuka.');
+    expect(sipakamaseWords('id').state.live).toBe('Terhubung, diperbarui saat Memotic dibuka.');
   });
   it('the onboarding switch keeps the session, within the text budget', () => {
     setMobileOs('ios');

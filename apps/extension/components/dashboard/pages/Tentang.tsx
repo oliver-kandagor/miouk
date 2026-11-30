@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import { TentangContent } from '@miouk/ui/dashboard/TentangContent';
+import { TentangContent } from '@memotic/ui/dashboard/TentangContent';
 import type { PageProps } from '../types';
 
 /** About: the shared content with the extension's version and privacy page. */

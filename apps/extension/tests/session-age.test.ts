@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createMoodleClient } from '@miouk/core/moodle/client';
-import { calls } from '@miouk/core/moodle/calls';
-import { createSessionAgeLogger, EMPTY_SESSION_AGE, onExpired, onNewSession, onSuccess, readSessionAge, SESSION_AGE_MAX, medianSessionHours, sessionAgeStats } from '@miouk/core/net/session-age';
+import { createMoodleClient } from '@memotic/core/moodle/client';
+import { calls } from '@memotic/core/moodle/calls';
+import { createSessionAgeLogger, EMPTY_SESSION_AGE, onExpired, onNewSession, onSuccess, readSessionAge, SESSION_AGE_MAX, medianSessionHours, sessionAgeStats } from '@memotic/core/net/session-age';
 import { fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const T = 1_794_000_000;

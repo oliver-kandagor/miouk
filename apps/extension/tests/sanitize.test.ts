@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { sanitizeJson } from '@miouk/core/sanitize/json';
-import { leakReport } from '@miouk/core/sanitize/leaks';
+import { sanitizeJson } from '@memotic/core/sanitize/json';
+import { leakReport } from '@memotic/core/sanitize/leaks';
 
 const ORIGIN = 'https://somas.ouk.ac.ke';
 const opts = { timeShiftSeconds: -86_400, origin: ORIGIN };

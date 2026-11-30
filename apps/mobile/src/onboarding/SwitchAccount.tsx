@@ -6,8 +6,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { App as CapApp } from '@capacitor/app';
-import type { OnboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import { closeTopSheet } from '@miouk/ui/mobile/sheet-motion';
+import type { OnboardingWords } from '@memotic/core/i18n/mobile-onboarding';
+import { closeTopSheet } from '@memotic/ui/mobile/sheet-motion';
 import { FlyingMascotLayer, MascotSpot, useExpression, useMascot } from './FlyingMascot';
 import { Frame, TextBlock, TextLink, useTitleFocus } from './Frame';
 import { SHORT_SCREEN } from './motion';

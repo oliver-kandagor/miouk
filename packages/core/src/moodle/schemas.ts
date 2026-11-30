@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { AllowedFunction } from './calls';
 import type { CallResult } from './client';
 
-// Fields Miouk uses are required; every other field passes through.
+// Fields Memotic uses are required; every other field passes through.
 // Field presence was verified on an account with active courses; exact value types are
 // confirmed or corrected once recorded fixtures exist.
 
@@ -36,7 +36,7 @@ export const sessionTimeRemainingSchema = z.looseObject({
 });
 
 // Field presence confirmed on an account with active courses (verify-console,
-// UI in English). Only fields Miouk uses are required; inner shapes of
+// UI in English). Only fields Memotic uses are required; inner shapes of
 // `course` and `action` wait for recorded fixtures. Translated UI text
 // (formattedtime, activitystr, normalisedeventtypetext, action.name) is
 // never used for logic; kind comes from codes, time from timestamps.
@@ -107,7 +107,7 @@ export const courseformatStateSchema = z
   .pipe(courseformatStateObject);
 
 /**
- * Notifications: Miouk keeps only id, subject, component, eventtype,
+ * Notifications: Memotic keeps only id, subject, component, eventtype,
  * timecreated, read and a filtered contexturl (docs/PRIVASI.md). Message
  * bodies (text, fullmessage*, smallmessage) may hold grades or lecturer
  * comments and never pass validation.

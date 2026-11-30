@@ -1,17 +1,17 @@
 // The privacy notice as a sheet, opened by the sign-in tap (consent-gate.ts)
-// and not by anything else. What Miouk reads, what it never touches, the policy
+// and not by anything else. What Memotic reads, what it never touches, the policy
 // in full, and an explicit button: Play asks for the disclosure to be prominent
 // and the agreement to be affirmative, so the sheet is short and the buttons
 // are the only way out.
 
 import { useEffect, useState } from 'react';
-import { PRIVACY_URL } from '@miouk/core/links';
-import type { MobileWords } from '@miouk/core/i18n/mobile';
-import type { Platform } from '@miouk/core/platform';
-import { ShieldIcon } from '@miouk/ui/dashboard-icons';
-import { KeyIcon } from '@miouk/ui/icons';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { Sheet } from '@miouk/ui/mobile/sheet';
+import { PRIVACY_URL } from '@memotic/core/links';
+import type { MobileWords } from '@memotic/core/i18n/mobile';
+import type { Platform } from '@memotic/core/platform';
+import { ShieldIcon } from '@memotic/ui/dashboard-icons';
+import { KeyIcon } from '@memotic/ui/icons';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { Sheet } from '@memotic/ui/mobile/sheet';
 import { answerConsent, consentPending, subscribeConsent } from '../consent-gate';
 
 export function ConsentSheet({ platform, w }: { platform: Platform; w: MobileWords }) {

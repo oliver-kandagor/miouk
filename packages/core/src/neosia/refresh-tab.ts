@@ -2,7 +2,7 @@
 // NEOSIA page opens in a new tab; once its data came in (a capture from that
 // very tab), the tab closes by itself after a short wait. Without data in 30
 // seconds (NEOSIA asked to sign in, or the page is slow) the tab stays as it
-// is and Miouk stops watching it. Pure: the tab API is injected; the one
+// is and Memotic stops watching it. Pure: the tab API is injected; the one
 // tracked tab lives in session storage, never in a variable.
 
 import type { KeyValueStore, UnixSeconds } from '../types';

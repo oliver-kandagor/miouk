@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { CalendarPlusIcon, ChevronDownIcon, ClockIcon } from '@miouk/ui/icons';
-import { Chip } from '@miouk/ui/mobile/cards';
-import { CheckCircle } from '@miouk/ui/mobile/controls';
-import { FitLine } from '@miouk/ui/mobile/fit-line';
-import { courseTint } from '@miouk/ui/mobile/tint';
-import { URGENCY_TEXT } from '@miouk/ui/urgency';
-import { FADES_FOR_ACTIONS, ROW_ACTION, ROW_ACTION_SHOWN } from '@miouk/ui/row-actions';
-import { countdownLabel } from '@miouk/core/format/countdown';
-import { formatDueClock, localeOf } from '@miouk/core/format/time';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@miouk/ui/ui/collapsible';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@miouk/ui/ui/tooltip';
-import type { DueFormat } from '@miouk/core/prefs';
-import type { UnixSeconds } from '@miouk/core/types';
-import { dueText, type TaskGroupView, type TaskRow } from '@miouk/core/view/popup-view';
+import { useI18n } from '@memotic/ui/i18n';
+import { CalendarPlusIcon, ChevronDownIcon, ClockIcon } from '@memotic/ui/icons';
+import { Chip } from '@memotic/ui/mobile/cards';
+import { CheckCircle } from '@memotic/ui/mobile/controls';
+import { FitLine } from '@memotic/ui/mobile/fit-line';
+import { courseTint } from '@memotic/ui/mobile/tint';
+import { URGENCY_TEXT } from '@memotic/ui/urgency';
+import { FADES_FOR_ACTIONS, ROW_ACTION, ROW_ACTION_SHOWN } from '@memotic/ui/row-actions';
+import { countdownLabel } from '@memotic/core/format/countdown';
+import { formatDueClock, localeOf } from '@memotic/core/format/time';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@memotic/ui/ui/collapsible';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@memotic/ui/ui/tooltip';
+import type { DueFormat } from '@memotic/core/prefs';
+import type { UnixSeconds } from '@memotic/core/types';
+import { dueText, type TaskGroupView, type TaskRow } from '@memotic/core/view/popup-view';
 import { RowMenu, type SnoozeOption } from './Menus';
 
 

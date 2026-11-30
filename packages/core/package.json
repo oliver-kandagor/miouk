@@ -1,13 +1,13 @@
 {
-  "name": "@miouk/core",
+  "name": "@memotic/core",
   "version": "0.0.1",
   "private": true,
-  "description": "Miouk's shared logic for the extension and the Android app: no chrome.*, no DOM.",
+  "description": "Memotic's shared logic for the extension and the Android app: no chrome.*, no DOM.",
   "license": "MIT",
   "author": "Ikrar Gempur Tirani",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ikrar06/miouk.git",
+    "url": "git+https://github.com/Ikrar06/memotic.git",
     "directory": "packages/core"
   },
   "type": "module",

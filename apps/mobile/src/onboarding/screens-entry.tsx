@@ -3,13 +3,13 @@
 // around it on the scene canvas.
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { OnboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import { ArrowLeftIcon, EyeOffIcon, ShieldIcon } from '@miouk/ui/dashboard-icons';
-import { KeyIcon } from '@miouk/ui/icons';
-import { Card, IconTile } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { Sheet } from '@miouk/ui/mobile/sheet';
-import { initials, ON_SOLID, tintVar } from '@miouk/ui/mobile/tint';
+import type { OnboardingWords } from '@memotic/core/i18n/mobile-onboarding';
+import { ArrowLeftIcon, EyeOffIcon, ShieldIcon } from '@memotic/ui/dashboard-icons';
+import { KeyIcon } from '@memotic/ui/icons';
+import { Card, IconTile } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { Sheet } from '@memotic/ui/mobile/sheet';
+import { initials, ON_SOLID, tintVar } from '@memotic/ui/mobile/tint';
 import { PrivasiScreen } from '../screens/Privasi';
 import { act, burstSparks, ResultChip, schedule, useAfter, useCountUp } from './bits';
 import { MascotSpot, useExpression, useMascot } from './FlyingMascot';

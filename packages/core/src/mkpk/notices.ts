@@ -53,7 +53,7 @@ export interface MkpkNoticeResult {
 
 const dayDiff = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 
-/** The next grade-entry deadline from today on, in Miouk's academic calendar. */
+/** The next grade-entry deadline from today on, in Memotic's academic calendar. */
 export function nextGradeDeadline(kegiatan: readonly Kegiatan[], today: string): string | null {
   const ends = kegiatan
     .filter((k) => k.kategori === 'nilai' && k.id.includes('batas-akhir-penginputan-nilai'))

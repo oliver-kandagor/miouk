@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classSuffix } from '@miouk/core/neosia/class-name';
+import { classSuffix } from '@memotic/core/neosia/class-name';
 
 describe('class label on the schedule', () => {
   it('keeps a class name that adds something', () => {

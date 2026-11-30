@@ -3,19 +3,19 @@
 // sample reminder from the user's nearest task, the reminder stages, and the
 // done screen's line. Everything stays on the phone.
 
-import { isCourseActive } from '@miouk/core/courses/active-score';
-import { assignCourseColors } from '@miouk/core/courses/colors';
-import { courseAlias } from '@miouk/core/courses/display-name';
-import { setActivePin } from '@miouk/core/courses/edit';
-import { buildTaskItems } from '@miouk/core/dashboard/tasks';
-import { taskDueLines } from '@miouk/core/format/time';
-import type { Messages } from '@miouk/core/i18n';
-import type { OnboardingWords } from '@miouk/core/i18n/mobile-onboarding';
-import type { SavedFlow } from '@miouk/core/onboarding/mobile-flow';
-import type { Platform } from '@miouk/core/platform';
-import { readPrefs, writePrefs } from '@miouk/core/prefs';
-import type { StageMin } from '@miouk/core/reminders/settings';
-import { currentUser, readUser, writeUser } from '@miouk/core/storage';
+import { isCourseActive } from '@memotic/core/courses/active-score';
+import { assignCourseColors } from '@memotic/core/courses/colors';
+import { courseAlias } from '@memotic/core/courses/display-name';
+import { setActivePin } from '@memotic/core/courses/edit';
+import { buildTaskItems } from '@memotic/core/dashboard/tasks';
+import { taskDueLines } from '@memotic/core/format/time';
+import type { Messages } from '@memotic/core/i18n';
+import type { OnboardingWords } from '@memotic/core/i18n/mobile-onboarding';
+import type { SavedFlow } from '@memotic/core/onboarding/mobile-flow';
+import type { Platform } from '@memotic/core/platform';
+import { readPrefs, writePrefs } from '@memotic/core/prefs';
+import type { StageMin } from '@memotic/core/reminders/settings';
+import { currentUser, readUser, writeUser } from '@memotic/core/storage';
 import type { CourseChoice, ReminderSample } from './screens-setup';
 
 export const ONBOARDING_KEY = 'mobile:onboarding';

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { KeyValueStore } from '@miouk/core/types';
+import type { KeyValueStore } from '@memotic/core/types';
 
 // Development builds only: the NEOSIA observation listing (M7 part C). The
 // page-world script posts the path and, for allowlisted paths, the key
@@ -11,7 +11,7 @@ export const OBSERVED_KEY = 'neosia:dev:observed';
 export const OBSERVED_MAX = 100;
 
 export const observationSchema = z.strictObject({
-  type: z.literal('miouk:observe:v1'),
+  type: z.literal('memotic:observe:v1'),
   path: z.string().max(300),
   endpoint: z.string().max(60),
   keys: z.array(z.string().max(200)).max(400).nullable(),

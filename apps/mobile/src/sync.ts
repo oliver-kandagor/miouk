@@ -1,23 +1,23 @@
 // Syncs on Android started by the user: opening the app, "Perbarui", or
-// right after signing in. Those count as real activity, so MioukSession sends
+// right after signing in. Those count as real activity, so MemoticSession sends
 // nosessionupdate=false for them; runSync keeps its own rules (2-minute
 // cooldown for "manual", budget, queue, backoff). A SOMAS session ends after
 // some hours without activity (measured up to about 8, docs/RISIKO.md);
 // background checks happen only with "Pantau tugas baru" on (watch-native.ts).
 
-import { createMoodleClient, type MoodleClient } from '@miouk/core/moodle/client';
-import { refreshPresensiForCurrent, type PresensiOutcome } from '@miouk/core/presensi/service';
-import { courseGradesForCurrent, taskGradeForCurrent, type CourseGradeOutcome, type TaskGradeOutcome } from '@miouk/core/tasks/grade-service';
-import { gradeSweep, SWEEP_OPEN, type SweepResult } from '@miouk/core/tasks/grade-sweep';
-import { MANUAL_COOLDOWN_SEC, SIKOLA_ORIGIN } from '@miouk/core/moodle/limits';
-import { writeSession, readSession } from '@miouk/core/moodle/session';
-import { createSessionAgeLogger } from '@miouk/core/net/session-age';
-import type { Platform } from '@miouk/core/platform';
-import { readUser, currentUser } from '@miouk/core/storage';
-import { runSync, type SyncDeps } from '@miouk/core/sync/run-sync';
-import type { SyncOutcome, UnixSeconds } from '@miouk/core/types';
+import { createMoodleClient, type MoodleClient } from '@memotic/core/moodle/client';
+import { refreshPresensiForCurrent, type PresensiOutcome } from '@memotic/core/presensi/service';
+import { courseGradesForCurrent, taskGradeForCurrent, type CourseGradeOutcome, type TaskGradeOutcome } from '@memotic/core/tasks/grade-service';
+import { gradeSweep, SWEEP_OPEN, type SweepResult } from '@memotic/core/tasks/grade-sweep';
+import { MANUAL_COOLDOWN_SEC, SIKOLA_ORIGIN } from '@memotic/core/moodle/limits';
+import { writeSession, readSession } from '@memotic/core/moodle/session';
+import { createSessionAgeLogger } from '@memotic/core/net/session-age';
+import type { Platform } from '@memotic/core/platform';
+import { readUser, currentUser } from '@memotic/core/storage';
+import { runSync, type SyncDeps } from '@memotic/core/sync/run-sync';
+import type { SyncOutcome, UnixSeconds } from '@memotic/core/types';
 import { NATIVE_SESSKEY, createSessionHttp } from './platform/http';
-import { MioukSession } from './session';
+import { MemoticSession } from './session';
 import { recordTimeRemaining } from './dev-log';
 
 /** Opening the app syncs fully when the data is older than this. */
@@ -25,7 +25,7 @@ export const RESUME_STALE_SEC = 15 * 60;
 /** Between this and RESUME_STALE_SEC, opening the app runs one light check instead (1.1.0). */
 export const RESUME_CHECK_SEC = 5 * 60;
 
-/** SOMAS through MioukSession, with the core client's budget, queue and backoff. */
+/** SOMAS through MemoticSession, with the core client's budget, queue and backoff. */
 export function sikolaClient(platform: Platform, options: { userInitiated: boolean; dev?: boolean; dailyBudget?: number }): MoodleClient {
   const { store, clock } = platform;
   const http = createSessionHttp(options.userInitiated, (body) => void recordTimeRemaining(store, clock.now(), body));
@@ -34,7 +34,7 @@ export function sikolaClient(platform: Platform, options: { userInitiated: boole
     store,
     clock,
     baseUrl: SIKOLA_ORIGIN,
-    // The real sesskey never reaches JavaScript; MioukSession inserts it.
+    // The real sesskey never reaches JavaScript; MemoticSession inserts it.
     getSesskey: async () => NATIVE_SESSKEY,
     noSessionUpdate: !options.userInitiated,
     ...(options.dailyBudget !== undefined ? { dailyBudget: options.dailyBudget } : {}),
@@ -42,9 +42,9 @@ export function sikolaClient(platform: Platform, options: { userInitiated: boole
     sessionAge: createSessionAgeLogger(store),
     // One login answer is never enough: a second, separate ask after 2 to 5 seconds must agree.
     confirmLogin: { wait: () => new Promise((resolve) => setTimeout(resolve, confirmDelayMs())) },
-    // Only then does the vault end the session (the one place that decides; native MioukSession.endSession).
-    onSessionEnded: async (why) => void (await MioukSession.endSession({ reason: why })),
-    // A kill switch stays in the sync contract; Miouk has no release feed of its own to enforce.
+    // Only then does the vault end the session (the one place that decides; native MemoticSession.endSession).
+    onSessionEnded: async (why) => void (await MemoticSession.endSession({ reason: why })),
+    // A kill switch stays in the sync contract; Memotic has no release feed of its own to enforce.
     updateRequired: async () => false,
   });
 }
@@ -54,7 +54,7 @@ export const confirmDelayMs = (random: () => number = Math.random): number => 20
 
 export async function syncNow(platform: Platform, options: { userInitiated: boolean; dev?: boolean; onStage?: SyncDeps['onStage'] }): Promise<SyncOutcome> {
   // pnpm mobile:web: the demo account stays as it is (no request ever leaves the browser).
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') return fakeStages(platform, options.onStage);
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return fakeStages(platform, options.onStage);
   // Offline: nothing to try, the latest data stays.
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return { status: 'offline' };
   return runSync({ client: sikolaClient(platform, options), store: platform.store, clock: platform.clock, trigger: 'manual', onStage: options.onStage });
@@ -63,15 +63,15 @@ export async function syncNow(platform: Platform, options: { userInitiated: bool
 /** Presensi's Perbarui or an opened view: always the user's own request. */
 export function refreshPresensi(platform: Platform, target: 'recap' | 'detail', courseId: number | null, force: boolean): Promise<PresensiOutcome> {
   // ?presensi=slow keeps it loading, for the skeleton's screenshot.
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') return new Promise((resolve) => setTimeout(() => resolve({ status: 'fresh' }), new URLSearchParams(location.search).get('presensi') === 'slow' ? 60_000 : 0));
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return new Promise((resolve) => setTimeout(() => resolve({ status: 'fresh' }), new URLSearchParams(location.search).get('presensi') === 'slow' ? 60_000 : 0));
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve({ status: 'failed', reason: 'offline' });
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   return refreshPresensiForCurrent({ client: sikolaClient(platform, { userInitiated: true }), store: platform.store, clock: platform.clock, timeZone }, target, courseId, force);
 }
 
-/** The client for "Lihat nilai": SOMAS through MioukSession, or the made-up pages of pnpm mobile:web. */
+/** The client for "Lihat nilai": SOMAS through MemoticSession, or the made-up pages of pnpm mobile:web. */
 async function gradesClient(platform: Platform): Promise<MoodleClient> {
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') return (await import('./fake/grades')).fakeGradesClient(platform.store);
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return (await import('./fake/grades')).fakeGradesClient(platform.store);
   return sikolaClient(platform, { userInitiated: true });
 }
 
@@ -95,7 +95,7 @@ export async function courseGrades(platform: Platform, courseId: number, again: 
 
 /** After a successful sign-in: forget "expired" and fetch right away. */
 export async function syncAfterLogin(platform: Platform, dev = false, onStage?: SyncDeps['onStage']): Promise<SyncOutcome> {
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') {
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') {
     const { seedDemo } = await import('./fake/demo');
     await seedDemo(platform.store, platform.clock.now());
     return fakeStages(platform, onStage);
@@ -135,7 +135,7 @@ export function resumeNeedsCheck(last: UnixSeconds | null, now: UnixSeconds): bo
 
 /** The light check when the app opens: the user's own activity, like a sync on open. */
 export async function checkNow(platform: Platform): Promise<SyncOutcome> {
-  if (__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web') return { status: 'skipped', reason: 'FRESH' };
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return { status: 'skipped', reason: 'FRESH' };
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return { status: 'offline' };
   return runSync({ client: sikolaClient(platform, { userInitiated: true }), store: platform.store, clock: platform.clock, trigger: 'popup' });
 }

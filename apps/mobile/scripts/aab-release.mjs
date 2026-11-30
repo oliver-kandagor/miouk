@@ -20,14 +20,14 @@ if (!java21() || !sdkRoot()) {
 /** Signing details: the environment first, then the key kept outside the repo. */
 function signing() {
   const fromEnv = {
-    file: process.env.MIOUK_KEYSTORE_FILE,
-    alias: process.env.MIOUK_KEY_ALIAS,
-    password: process.env.MIOUK_KEYSTORE_PASSWORD,
-    keyPassword: process.env.MIOUK_KEY_PASSWORD,
+    file: process.env.MEMOTIC_KEYSTORE_FILE,
+    alias: process.env.MEMOTIC_KEY_ALIAS,
+    password: process.env.MEMOTIC_KEYSTORE_PASSWORD,
+    keyPassword: process.env.MEMOTIC_KEY_PASSWORD,
   };
   if (fromEnv.file && fromEnv.password) return fromEnv;
 
-  const propertyFile = join(homedir(), '.miouk', 'release.properties');
+  const propertyFile = join(homedir(), '.memotic', 'release.properties');
   if (!existsSync(propertyFile)) return null;
   const values = Object.fromEntries(
     readFileSync(propertyFile, 'utf8')
@@ -37,21 +37,21 @@ function signing() {
       .map(([k, v]) => [k.trim(), v.trim()]),
   );
   if (!values.store || !values.password) return null;
-  return { file: values.store, alias: values.alias ?? 'miouk', password: values.password, keyPassword: values.password };
+  return { file: values.store, alias: values.alias ?? 'memotic', password: values.password, keyPassword: values.password };
 }
 
 const key = signing();
 if (!key) {
-  console.error('Kunci rilis tidak ada. Set MIOUK_KEYSTORE_FILE dan MIOUK_KEYSTORE_PASSWORD, atau tulis ~/.miouk/release.properties.');
+  console.error('Kunci rilis tidak ada. Set MEMOTIC_KEYSTORE_FILE dan MEMOTIC_KEYSTORE_PASSWORD, atau tulis ~/.memotic/release.properties.');
   process.exit(1);
 }
 
-const env = { ...androidEnv(), MIOUK_KEYSTORE_FILE: key.file, MIOUK_KEYSTORE_PASSWORD: key.password };
-if (key.alias) env.MIOUK_KEY_ALIAS = key.alias;
-if (key.keyPassword) env.MIOUK_KEY_PASSWORD = key.keyPassword;
+const env = { ...androidEnv(), MEMOTIC_KEYSTORE_FILE: key.file, MEMOTIC_KEYSTORE_PASSWORD: key.password };
+if (key.alias) env.MEMOTIC_KEY_ALIAS = key.alias;
+if (key.keyPassword) env.MEMOTIC_KEY_PASSWORD = key.keyPassword;
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, env, stdio: 'inherit' });
-const aab = join(ROOT, '.output', `miouk-${VERSION}-android.aab`);
+const aab = join(ROOT, '.output', `memotic-${VERSION}-android.aab`);
 
 run('pnpm', ['exec', 'vite', 'build'], MOBILE);
 run('node', ['scripts/check-hosts.mjs', 'dist'], MOBILE);

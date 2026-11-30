@@ -42,7 +42,7 @@ function actionUrl(action: unknown): string | null {
 /**
  * One task per calendar action event. The kind comes from `modulename`
  * (a code such as "assign" or "quiz"), never from translated text. Quiz
- * deadlines are tasks too; Miouk never reads quiz content.
+ * deadlines are tasks too; Memotic never reads quiz content.
  */
 export function taskFromEvent(event: CalendarEvent, now: UnixSeconds, previous?: Task): Task {
   const url = event.url || actionUrl(event.action) || '';
@@ -69,7 +69,7 @@ export const windowStart = (now: UnixSeconds, lookbackDays: number) => now - loo
  * Merges a fresh calendar result into the stored tasks.
  * - Present in the calendar: updated (and active again, whatever it was).
  * - Missing but due inside the requested window: "probably submitted" (missingSince).
- * - Missing because its due date left the window first: "past" (missingSince and pastWindow), since Miouk
+ * - Missing because its due date left the window first: "past" (missingSince and pastWindow), since Memotic
  *   cannot tell whether it was handed in.
  * - Either is kept until keepUntil (the course's end plus a grace, for late grades), never deleted at once.
  */

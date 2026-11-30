@@ -65,7 +65,7 @@ const TOAST_TEXTS = {
 
 /** In the page: the toast with each message, its lines and edges against the sidebar column. */
 const MEASURE_TOAST = (texts) => {
-  const toast = document.querySelector('.db-toasts .miouk-toast');
+  const toast = document.querySelector('.db-toasts .memotic-toast');
   if (!toast) return { missing: true, bad: [] };
   const msg = toast.querySelector(':scope > span');
   const nav = document.querySelector('.db-toasts')?.getBoundingClientRect();
@@ -139,8 +139,8 @@ for (const locale of ['id', 'en']) {
       // A real toast: one task marked done on Tugas (the page still open there).
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.locator('li [role="checkbox"][aria-checked="false"]').first().click();
-      await page.waitForSelector('.db-toasts .miouk-toast', { timeout: 3000 }).catch(() => null);
-      await page.hover('.db-toasts .miouk-toast').catch(() => null); // paused while hovered
+      await page.waitForSelector('.db-toasts .memotic-toast', { timeout: 3000 }).catch(() => null);
+      await page.hover('.db-toasts .memotic-toast').catch(() => null); // paused while hovered
       const t = await page.evaluate(MEASURE_TOAST, TOAST_TEXTS[locale]);
       const lines = t.missing ? ['toast tidak muncul setelah tugas ditandai selesai'] : t.bad;
       failed += lines.length;

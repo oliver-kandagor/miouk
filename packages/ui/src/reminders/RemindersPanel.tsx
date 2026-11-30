@@ -5,10 +5,10 @@ import { Button } from '../ui/button';
 import { Checkbox } from '../ui/checkbox';
 import { SwitchRow } from '../ui/switch-row';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { formatClock } from '@miouk/core/format/time';
-import type { Messages } from '@miouk/core/i18n';
-import { STAGE_OPTIONS, lastStage, type ReminderSettings, type StageMin } from '@miouk/core/reminders/settings';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
+import { formatClock } from '@memotic/core/format/time';
+import type { Messages } from '@memotic/core/i18n';
+import { STAGE_OPTIONS, lastStage, type ReminderSettings, type StageMin } from '@memotic/core/reminders/settings';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
 
 // "Pengingat": reminder settings inside the popup, with a back button. The
 // full settings page comes with the dashboard (M5a). Plain words from the

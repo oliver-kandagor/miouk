@@ -19,7 +19,7 @@ const requests: unknown[] = [];
 const pages: unknown[] = [];
 const plans: string[] = [];
 vi.mock('../src/session', () => ({
-  MioukSession: {
+  MemoticSession: {
     request: async (o: unknown) => (requests.push(o), { httpStatus: 200, body: '[]', sessionStatus: 'connected' }),
     page: async (o: unknown) => (pages.push(o), { httpStatus: 200, html: '', sessionStatus: 'connected' }),
     status: async () => ({ status: 'connected' }),
@@ -31,8 +31,8 @@ vi.mock('../src/session', () => ({
 const { createMobilePlatform } = await import('../src/platform');
 const { syncNow, syncAfterLogin, refreshPresensi } = await import('../src/sync');
 const { applyWatchPlan } = await import('../src/watch-native');
-const { REMOTE_CONFIG_KEY } = await import('@miouk/core/remote/remote-config');
-const { switchUser } = await import('@miouk/core/storage');
+const { REMOTE_CONFIG_KEY } = await import('@memotic/core/remote/remote-config');
+const { switchUser } = await import('@memotic/core/storage');
 const { updateWatch } = await import('../src/watch');
 
 describe('paused by the maintainer', () => {
@@ -66,7 +66,7 @@ describe('paused by the maintainer', () => {
     const plan = JSON.parse(plans.at(-1)!);
     // The chain stays (enabled: the user's switch and a session), so watching can resume without the app; the worker holds while off.
     expect(plan).toMatchObject({ enabled: true, remote: { config: { globalEnabled: false }, okAt: platform.clock.now(), url: 'https://ikrar06.github.io/sulo-data/config.json' } });
-    const { decideRemote } = await import('@miouk/core/watch/remote');
+    const { decideRemote } = await import('@memotic/core/watch/remote');
     expect(decideRemote({ now: platform.clock.now(), lastAppAt: plan.writtenAt, configOkAt: plan.remote.okAt, config: plan.remote.config })).toMatchObject({ action: 'hold', reason: 'global_off' });
   });
 

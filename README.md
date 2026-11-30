@@ -1,15 +1,15 @@
-# Miouk
+# Memotic
 
 **An unofficial academic companion for students of the Open University of Kenya (OUK).**
 
-Miouk reads your own SOMAS account (`somas.ouk.ac.ke`) and OUK's published academic calendar, and puts
+Memotic reads your own SOMAS account (`somas.ouk.ac.ke`) and OUK's published academic calendar, and puts
 what a student actually needs in one place: every task and deadline, attendance, the semester's dates,
 a weekly timetable you keep yourself, and reminders that arrive before the deadline does.
 
 It never asks for a password, never writes anything to SOMAS, and has no server of its own: what it reads
 stays on the device it was read on.
 
-- Website: <https://miouk.vercel.app>
+- Website: <https://memotic.vercel.app>
 - Download (Android): <https://github.com/oliver-kandagor/miouk/releases/latest>
 - Code: <https://github.com/oliver-kandagor/miouk>
 - Support the project: <https://ko-fi.com/its_kanda>
@@ -28,7 +28,7 @@ opening SOMAS several times a day to answer the same four questions:
 3. When does the next session, exam or holiday actually start?
 4. When is my next class?
 
-Miouk answers those without a password prompt every time, and without a dashboard full of things a student
+Memotic answers those without a password prompt every time, and without a dashboard full of things a student
 cannot act on. It is built by a student, for students, and it is not an official OUK product.
 
 ## What it does
@@ -46,7 +46,7 @@ cannot act on. It is built by a student, for students, and it is not an official
 
 - It never asks for, reads or stores your SOMAS password. It uses the session you already have.
 - It never writes to SOMAS: no submission, no attendance, no edit.
-- It sends no data about you anywhere. There is no Miouk server.
+- It sends no data about you anywhere. There is no Memotic server.
 - It shows no ads and runs no trackers.
 
 ## Where the data comes from
@@ -70,8 +70,8 @@ apps/
 packages/
   core/         data model, SOMAS reads, calendar, reminders, i18n, privacy text
   ui/           shared components, design tokens, the week board's pieces
-miouk-web/      the calendar dashboard as a standalone web front end (demo data)
-API.md          the SOMAS (Moodle) functions Miouk may call, and what each needs
+memotic-web/      the calendar dashboard as a standalone web front end (demo data)
+API.md          the SOMAS (Moodle) functions Memotic may call, and what each needs
 ```
 
 `apps/extension/` is kept for its shared code and its test suite; the product is the Android app.
@@ -84,17 +84,17 @@ Requirements: **Node 24**, **pnpm**, and for the Android build **JDK 21** and th
 pnpm install
 
 # the Android app in a browser (sample data, no SOMAS account needed)
-pnpm --filter @miouk/mobile dev
+pnpm --filter @memotic/mobile dev
 
-# a debug APK -> .output/miouk-<version>-android-debug.apk
+# a debug APK -> .output/memotic-<version>-android-debug.apk
 pnpm mobile:apk:debug
 
-# a signed release APK -> .output/miouk-<version>-android-release.apk
+# a signed release APK -> .output/memotic-<version>-android-release.apk
 pnpm mobile:apk:release
 
 # the website -> apps/landing/dist
-pnpm --filter @miouk/landing build
-pnpm --filter @miouk/landing preview
+pnpm --filter @memotic/landing build
+pnpm --filter @memotic/landing preview
 ```
 
 The Android build needs `JAVA_HOME` pointing at a JDK 21 and `ANDROID_HOME` at the SDK. On a Mac:
@@ -109,10 +109,10 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 ```bash
 pnpm typecheck                          # every package
 pnpm lint
-pnpm --filter @miouk/mobile test        # app: week board, reminders, sync, storage
-pnpm --filter @miouk/extension test     # core behaviour: SOMAS parsing, calendar, notifications
-pnpm --filter @miouk/landing test       # the website's own rules (text, security, motion)
-pnpm --filter @miouk/landing check:teks # no separators, text budgets, English only
+pnpm --filter @memotic/mobile test        # app: week board, reminders, sync, storage
+pnpm --filter @memotic/extension test     # core behaviour: SOMAS parsing, calendar, notifications
+pnpm --filter @memotic/landing test       # the website's own rules (text, security, motion)
+pnpm --filter @memotic/landing check:teks # no separators, text budgets, English only
 ```
 
 ## Contributing
@@ -132,7 +132,7 @@ Contributions are welcome, especially from OUK students who know where the app i
 
 ### Rules the project will not bend
 
-- **Read only.** Nothing in Miouk may write to SOMAS, submit a task, or fill in attendance.
+- **Read only.** Nothing in Memotic may write to SOMAS, submit a task, or fill in attendance.
 - **No credentials.** No password field, no token storage, no scraping behind a login the student did not
   open themselves.
 - **No server.** Nothing about a student leaves their device. A feature that needs a backend is out of
@@ -155,7 +155,7 @@ Contributions are welcome, especially from OUK students who know where the app i
 ### Refreshing the academic calendar
 
 ```bash
-pnpm --filter @miouk/mobile run calendar:ouk
+pnpm --filter @memotic/mobile run calendar:ouk
 ```
 
 It reads OUK's public calendar feed, merges the announced sessions and Kenya's public holidays, validates
@@ -163,9 +163,9 @@ the result against the schema and writes `packages/core/src/calendar/data/2026-2
 
 ## How the app talks to SOMAS
 
-Miouk uses Moodle's own web services through the session cookie the student already has, and only the
+Memotic uses Moodle's own web services through the session cookie the student already has, and only the
 functions listed in `packages/core/src/moodle/calls.ts`. `API.md` lists every function the site exposes,
-which of them Miouk uses, and which need an administrator to enable them.
+which of them Memotic uses, and which need an administrator to enable them.
 
 Request ceilings live in `packages/core/src/moodle/limits.ts` (with a remote override), so the app never
 hammers the university's server.
@@ -174,10 +174,10 @@ hammers the university's server.
 
 The app shows its privacy notice when you tap Sign in to SOMAS, before the login page opens, and asks again if the
 notice changes.
-The full policy is at <https://miouk.vercel.app/privacy/>, and inside the app under More, Privacy, and in
+The full policy is at <https://memotic.vercel.app/privacy/>, and inside the app under More, Privacy, and in
 Settings, Privacy consent.
 
-Everything Miouk reads is stored on the device, in the app's own storage. Deleting the app, *Sign out and
+Everything Memotic reads is stored on the device, in the app's own storage. Deleting the app, *Sign out and
 delete data*, or *Withdraw consent and delete data* in Settings removes all of it. Nothing is uploaded, and the
 only outside addresses the app contacts are SOMAS (your account) and the public settings file that carries the
 request ceiling and release information.
@@ -192,5 +192,5 @@ safety answers that match this app, and the commands that build the bundle (`pnp
 Built and maintained by Oliver Kandagor, for OUK students. Icons: [Phosphor Icons](https://phosphoricons.com)
 (MIT). The brand mark is the project's own.
 
-If Miouk saves you a missed deadline, you can [buy a coffee](https://ko-fi.com/its_kanda). It is optional,
+If Memotic saves you a missed deadline, you can [buy a coffee](https://ko-fi.com/its_kanda). It is optional,
 and the app is complete without it.

@@ -1,4 +1,4 @@
-import type { Clock, FetchLike, KeyValueStore } from '@miouk/core/types';
+import type { Clock, FetchLike, KeyValueStore } from '@memotic/core/types';
 
 export function memoryStore(initial: Record<string, unknown> = {}): KeyValueStore & {
   dump(): Record<string, unknown>;

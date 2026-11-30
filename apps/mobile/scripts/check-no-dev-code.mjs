@@ -8,7 +8,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dir = process.argv[2] ?? new URL('../dist', import.meta.url).pathname;
-const MARKS = ['Lab maskot', '__lab', '[uji]', 'Uji notifikasi', 'watchSimulate', 'watchRunNow', 'Simulasikan', '__mioukFitGreeting', '__mioukGreetPhrases', '__mioukCourseNames', '__mioukEventTitles', 'Jalankan cek latar belakang', 'Config uji aktif', 'Kembali ke config resmi', 'mobile:dev:testConfig', 'Muat config uji', 'Tempo adegan', 'Putar ulang onboarding', '__mioukMascot', '__mioukEnterDemo', 'mobile:dev:sceneTempo', 'miouk:replay-onboarding', 'mobile:dev:perfTier', 'Paksa lite', 'Ikuti pilihan', 'miouk-perf', 'miouk:ringkasan', '__mioukDevSync', '__mioukDevCheck', 'miouk:dev:holdResume', 'miouk:dev:testBudget', '__mioukDevTestBudget', 'devTestBudget'];
+const MARKS = ['Lab maskot', '__lab', '[uji]', 'Uji notifikasi', 'watchSimulate', 'watchRunNow', 'Simulasikan', '__memoticFitGreeting', '__memoticGreetPhrases', '__memoticCourseNames', '__memoticEventTitles', 'Jalankan cek latar belakang', 'Config uji aktif', 'Kembali ke config resmi', 'mobile:dev:testConfig', 'Muat config uji', 'Tempo adegan', 'Putar ulang onboarding', '__memoticMascot', '__memoticEnterDemo', 'mobile:dev:sceneTempo', 'memotic:replay-onboarding', 'mobile:dev:perfTier', 'Paksa lite', 'Ikuti pilihan', 'memotic-perf', 'memotic:ringkasan', '__memoticDevSync', '__memoticDevCheck', 'memotic:dev:holdResume', 'memotic:dev:testBudget', '__memoticDevTestBudget', 'devTestBudget'];
 const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : /\.(js|html|css)$/.test(n) ? [join(d, n)] : []));
 const found = [];
 for (const file of walk(dir)) {

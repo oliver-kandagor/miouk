@@ -3,12 +3,12 @@
 // re-reads storage on its own; this only says so. Nothing on first load.
 
 import { useEffect, useRef } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { useToast } from '@miouk/ui/ui/toast';
-import type { Page } from '@miouk/core/dashboard/routes';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
-import { arrivals, arrivalMessage } from '@miouk/core/neosia/sources';
-import type { Snapshots } from '@miouk/core/neosia/store';
+import { useI18n } from '@memotic/ui/i18n';
+import { useToast } from '@memotic/ui/ui/toast';
+import type { Page } from '@memotic/core/dashboard/routes';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
+import { arrivals, arrivalMessage } from '@memotic/core/neosia/sources';
+import type { Snapshots } from '@memotic/core/neosia/store';
 
 export function NeosiaArrivals({ snapshots, page }: { snapshots: Snapshots; page: Page }) {
   const { locale } = useI18n();

@@ -3,15 +3,15 @@
 // A manual choice is stored in neosia:courseMap and wins over the code.
 
 import { useMemo } from 'react';
-import { useI18n } from '@miouk/ui/i18n';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@miouk/ui/ui/select';
-import { courseNameWithClass } from '@miouk/core/courses/display-name';
-import { neosiaWords } from '@miouk/core/i18n/neosia';
-import { setCourseLink } from '@miouk/core/neosia/course-map';
-import { distinctCourses, linkedMeetings } from '@miouk/core/neosia/linked';
-import { classMeetings } from '@miouk/core/neosia/view';
+import { useI18n } from '@memotic/ui/i18n';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@memotic/ui/ui/select';
+import { courseNameWithClass } from '@memotic/core/courses/display-name';
+import { neosiaWords } from '@memotic/core/i18n/neosia';
+import { setCourseLink } from '@memotic/core/neosia/course-map';
+import { distinctCourses, linkedMeetings } from '@memotic/core/neosia/linked';
+import { classMeetings } from '@memotic/core/neosia/view';
 import { local, type DashboardData } from './data';
-import { Card } from '@miouk/ui/card';
+import { Card } from '@memotic/ui/card';
 
 const NONE = 'none';
 

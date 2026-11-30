@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { FAQ, HOW_IT_WORKS } from '@miouk/core/help/content';
-import { CREATOR_LINKS, CREATOR_NAME, FEEDBACK_FORM_URL, isShownLink, KOFI_URL, TRAKTEER_URL } from '@miouk/core/links';
-import { bump, bumpUsage, exportUsage, readUsage, USAGE_COUNTERS, USAGE_KEY } from '@miouk/core/stats/usage';
+import { FAQ, HOW_IT_WORKS } from '@memotic/core/help/content';
+import { CREATOR_LINKS, CREATOR_NAME, FEEDBACK_FORM_URL, isShownLink, KOFI_URL, TRAKTEER_URL } from '@memotic/core/links';
+import { bump, bumpUsage, exportUsage, readUsage, USAGE_COUNTERS, USAGE_KEY } from '@memotic/core/stats/usage';
 import { memoryStore } from './helpers';
 
 describe('help content', () => {
@@ -87,7 +87,7 @@ describe('local usage statistics', () => {
     const store = memoryStore();
     await bumpUsage(store, '2026-11-16', 'remindersShown', 4);
     const file = JSON.parse(exportUsage(await readUsage(store, '2026-11-16'), '0.0.1', '2026-12-04'));
-    expect(Object.keys(file).sort()).toEqual(['counters', 'exportedOn', 'miouk', 'since']);
+    expect(Object.keys(file).sort()).toEqual(['counters', 'exportedOn', 'memotic', 'since']);
     expect(file.counters.remindersShown).toBe(4);
   });
 });

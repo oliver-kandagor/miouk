@@ -1,6 +1,6 @@
-# Glosarium tulisan Miouk
+# Glosarium tulisan Memotic
 
-Pengguna Miouk adalah mahasiswa, bukan programmer. Semua teks di `lib/i18n/id.ts` mengikuti daftar ini.
+Pengguna Memotic adalah mahasiswa, bukan programmer. Semua teks di `lib/i18n/id.ts` mengikuti daftar ini.
 
 ## Gaya
 
@@ -18,18 +18,18 @@ Pengguna Miouk adalah mahasiswa, bukan programmer. Semua teks di `lib/i18n/id.ts
 |---|---|
 | sinkron, sinkronisasi | perbarui, diperbarui |
 | Sinkron 2 mnt lalu | Diperbarui 2 menit lalu |
-| sesi habis, sesi kedaluwarsa | Masuk ke SOMAS lagi supaya Miouk bisa memperbarui tugasmu |
-| parser rusak, respons tidak dikenali | Miouk belum bisa membaca SOMAS dengan benar. Coba lagi nanti |
-| batas harian tercapai, anggaran request, backoff | Tidak pernah ditampilkan (M5a.4). Data lebih dari 12 jam: "Miouk belum bisa memperbarui sejak {waktu}. Coba Perbarui nanti." |
+| sesi habis, sesi kedaluwarsa | Masuk ke SOMAS lagi supaya Memotic bisa memperbarui tugasmu |
+| parser rusak, respons tidak dikenali | Memotic belum bisa membaca SOMAS dengan benar. Coba lagi nanti |
+| batas harian tercapai, anggaran request, backoff | Tidak pernah ditampilkan (M5a.4). Data lebih dari 12 jam: "Memotic belum bisa memperbarui sejak {waktu}. Coba Perbarui nanti." |
 | data basi | Terakhir diperbarui 7 jam lalu |
 | offline, tidak terhubung ke jaringan | Kamu sedang offline. Menampilkan data terakhir |
 | sakelar, toggle, aktifkan, nonaktifkan | pilih, centang, hapus centang |
-| usulan Miouk, pin manual, skor | (jangan disebut ke pengguna) |
+| usulan Memotic, pin manual, skor | (jangan disebut ke pengguna) |
 | course | mata kuliah |
 | sesskey, request, server, sync | (jangan disebut ke pengguna) |
 | Tidak resmi, tidak berafiliasi dengan Unhas | Bukan aplikasi resmi Unhas |
 | Kebijakan privasi (di footer) | Privasi |
-| dinonaktifkan dari jarak jauh | Miouk sedang istirahat sebentar |
+| dinonaktifkan dari jarak jauh | Memotic sedang istirahat sebentar |
 
 ## Baris status di popup
 
@@ -38,7 +38,7 @@ Pengguna Miouk adalah mahasiswa, bukan programmer. Semua teks di `lib/i18n/id.ts
 
 ## Pernyataan tidak resmi
 
-- Kalimat lengkap "Miouk bukan aplikasi resmi dan tidak berafiliasi dengan Universitas Hasanuddin" muncul di langkah 1 pengaturan awal dan di halaman privasi.
+- Kalimat lengkap "Memotic bukan aplikasi resmi dan tidak berafiliasi dengan Universitas Hasanuddin" muncul di langkah 1 pengaturan awal dan di halaman privasi.
 - Di footer popup dan halaman lain cukup "Bukan aplikasi resmi Unhas" dengan tautan "Privasi".
 - Pernyataan ini muncul sekali per layar, tidak diulang.
 
@@ -49,8 +49,8 @@ Pengguna Miouk adalah mahasiswa, bukan programmer. Semua teks di `lib/i18n/id.ts
 | Tugas | Laporan praktikum, 3 jam lagi | Fisika Dasar. Tenggat Kamis 23.59. |
 | Ringkasan | 3 tugas mendekati tenggat | Yang terdekat: Laporan praktikum, 5 jam lagi. |
 | Ringkasan pagi | Tugasmu hari ini | 1 tugas hari ini, 3 minggu ini. Yang terdekat: ... |
-| SOMAS meminta masuk lagi (baris status: "SOMAS memintamu masuk lagi. Data di bawah dari ...") | Tugasmu belum bisa diperbarui | Masuk ke SOMAS lagi supaya Miouk bisa memperbarui tugasmu. |
-| Uji | Notifikasi uji dari Miouk | Kalau kamu melihat ini, pengingat Miouk akan muncul. |
+| SOMAS meminta masuk lagi (baris status: "SOMAS memintamu masuk lagi. Data di bawah dari ...") | Tugasmu belum bisa diperbarui | Masuk ke SOMAS lagi supaya Memotic bisa memperbarui tugasmu. |
+| Uji | Notifikasi uji dari Memotic | Kalau kamu melihat ini, pengingat Memotic akan muncul. |
 
 - Tombol: "Tunda 1 jam", "Tandai selesai". Di popup: "Tunda pengingat", "Besok pagi, 07.00", "Batalkan tunda".
 - Pengaturan memakai kotak centang dan kalimat biasa ("Ingatkan aku sebelum tenggat", "Jangan ganggu pada jam tertentu"). Hindari "sakelar", "toggle", "aktifkan".
@@ -77,8 +77,8 @@ Pengguna Miouk adalah mahasiswa, bukan programmer. Semua teks di `lib/i18n/id.ts
 |---|---|
 | Akun lain masuk ke SOMAS | Judul "Akun SOMAS berganti". Tombol "Pakai akun ini" dan "Nanti, aku akan masuk dengan akun sebelumnya" |
 | Setelah "Nanti" | "Tugas akun sebelumnya disembunyikan" + "Masuk lagi ke SOMAS dengan akun sebelumnya, lalu klik Perbarui." |
-| Hapus semua data | Judul "Hapus semua data Miouk?", tombol "Hapus semua data" dan "Batal" |
-| Atur mata kuliah | Judul "Mata kuliahmu", tombol "Segarkan daftar" dan "Simpan", lalu "Tidak ada perubahan" atau "Tersimpan" dengan "Kembali ke Miouk" |
+| Hapus semua data | Judul "Hapus semua data Memotic?", tombol "Hapus semua data" dan "Batal" |
+| Atur mata kuliah | Judul "Mata kuliahmu", tombol "Segarkan daftar" dan "Simpan", lalu "Tidak ada perubahan" atau "Tersimpan" dengan "Kembali ke Memotic" |
 
 - Sebut apa yang terjadi pada data dengan kata sehari-hari: "disembunyikan", "dihapus", "tidak tersentuh". Jangan menyebut userid, storage, atau akun "aktif".
 - Setiap kalimat tentang penghapusan menyebut bahwa data di SOMAS tidak tersentuh.
@@ -95,7 +95,7 @@ Pengguna Miouk adalah mahasiswa, bukan programmer. Semua teks di `lib/i18n/id.ts
 
 | Hal | Istilah |
 |---|---|
-| mata kuliah yang diikuti Miouk | dipantau / tidak dipantau (bukan "aktif") |
+| mata kuliah yang diikuti Memotic | dipantau / tidak dipantau (bukan "aktif") |
 | mengecek SOMAS sekarang | Perbarui |
 | mengambil ulang daftar mata kuliah | Muat ulang daftar (bukan "Segarkan daftar") |
 | log perubahan | Kabar terbaru |

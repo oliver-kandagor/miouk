@@ -70,7 +70,7 @@ const LOOKS = CI ? [['light', 'full']] : [['light', 'full'], ['dark', 'lite']];
 const SAFE = ENGINE === 'webkit' ? { top: 0, bottom: 0 } : IOS ? { top: 59, bottom: 34 } : { top: 48, bottom: 24 };
 // What must stay clear: the bars themselves. On an iPhone that is the home indicator (5 pt, 8 pt above the
 // edge) with a margin, 21 pt, not its whole 34 pt area: iOS 26's own tab bars float down to 21 pt from the
-// edge, and Miouk's matches them (styles.css --m-bar-*).
+// edge, and Memotic's matches them (styles.css --m-bar-*).
 const KEEP = ENGINE === 'webkit' ? SAFE : IOS ? { top: 59, bottom: 21 } : SAFE;
 const TOUCH = 44;
 const PORT = Number(arg('port', '5195'));
@@ -357,7 +357,7 @@ async function checkState(page, state, look, lang) {
 async function session({ look, lang, query = '', finished = false }, steps) {
   const [theme, tier] = look;
   const context = await browser.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: lang === 'en' ? 'en-US' : 'id-ID', timezoneId: 'Asia/Makassar', colorScheme: theme, reducedMotion: 'reduce' });
-  if (finished) await context.addInitScript(() => localStorage.setItem('CapacitorStorage.miouk:mobile:onboarding', JSON.stringify({ step: 'finished', mode: 'first' })));
+  if (finished) await context.addInitScript(() => localStorage.setItem('CapacitorStorage.memotic:mobile:onboarding', JSON.stringify({ step: 'finished', mode: 'first' })));
   // The WebView zooms every text, whatever a page sets: a part that pins --m-tz (to escape the web emulation) is zoomed too.
   await context.addInitScript(() => {
     const add = () => {
@@ -389,8 +389,8 @@ async function session({ look, lang, query = '', finished = false }, steps) {
     await page.waitForTimeout(350);
   };
   const enter = async () => {
-    await page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-    await page.evaluate(() => window.__mioukEnterDemo());
+    await page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+    await page.evaluate(() => window.__memoticEnterDemo());
     await page.waitForTimeout(900);
     const later = btn(t.mobile.notify.later, true);
     if (await later.isVisible().catch(() => false)) await later.click();
@@ -462,8 +462,8 @@ const STATES = [
   [{ query: '?session=connected', finished: true }, [['memuat pertama', async (c) => (await c.page.waitForTimeout(1500), c.check('memuat-pertama'))]]],
   [{ query: '?presensi=none' }, one('presensi-belum-ada', (c) => c.go('#presensi').then(() => c.check('presensi-belum-ada')))],
   [{ query: '?release=available' }, [['versi baru', async (c) => {
-    await c.page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-    await c.page.evaluate(() => window.__mioukEnterDemo());
+    await c.page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+    await c.page.evaluate(() => window.__memoticEnterDemo());
     await c.page.waitForTimeout(2600);
     if (await c.page.getByText(c.t.onboarding.reminders.allow).isVisible().catch(() => false)) await c.btn(c.t.mobile.notify.later, true).click();
     await c.page.waitForTimeout(3200);
@@ -472,8 +472,8 @@ const STATES = [
     await c.check('tentang-versi-baru');
   }]]],
   [{ query: '?release=required' }, [['perlu diperbarui', async (c) => {
-    await c.page.waitForFunction(() => typeof window.__mioukEnterDemo === 'function');
-    await c.page.evaluate(() => window.__mioukEnterDemo());
+    await c.page.waitForFunction(() => typeof window.__memoticEnterDemo === 'function');
+    await c.page.evaluate(() => window.__memoticEnterDemo());
     await c.page.waitForTimeout(2000);
     await c.page.reload();
     await c.page.waitForTimeout(1500);
@@ -512,7 +512,7 @@ try {
         if (opts.lockOn) {
           // The app lock needs its switch on before the app starts.
           const ctxSteps = steps;
-          await session({ look, lang, query: opts.query }, [['kunci aktif', async (c) => (await c.page.evaluate(() => localStorage.setItem('CapacitorStorage.miouk:mobile:lockEnabled', 'true')), await c.page.reload(), await c.page.waitForTimeout(600))], ...ctxSteps]);
+          await session({ look, lang, query: opts.query }, [['kunci aktif', async (c) => (await c.page.evaluate(() => localStorage.setItem('CapacitorStorage.memotic:mobile:lockEnabled', 'true')), await c.page.reload(), await c.page.waitForTimeout(600))], ...ctxSteps]);
         } else await session({ look, lang, ...opts }, steps);
       }
     }

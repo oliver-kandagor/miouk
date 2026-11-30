@@ -66,7 +66,7 @@ const tanpaIndeks = noindex || PRATINJAU;
       </Fragment>
     )}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Miouk" />
+    <meta property="og:site_name" content="Memotic" />
     <meta property="og:title" content={judul} />
     {deskripsi && <meta property="og:description" content={deskripsi} />}
     <meta property="og:locale" content={bahasa === 'en' ? 'en_US' : 'id_ID'} />
@@ -83,7 +83,7 @@ const tanpaIndeks = noindex || PRATINJAU;
     <script is:inline>
       (function () {
         var d = document.documentElement;
-        // Miouk is an Android app: one button, so the visitor's device no longer picks between downloads.
+        // Memotic is an Android app: one button, so the visitor's device no longer picks between downloads.
         d.setAttribute('data-perangkat', /Android/i.test(navigator.userAgent) ? 'android' : 'lain');
         var mem = navigator.deviceMemory, inti = navigator.hardwareConcurrency;
         var ringan = (mem > 0 && mem * 1024 <= 3072) || (inti > 0 && inti <= 4);
@@ -91,7 +91,7 @@ const tanpaIndeks = noindex || PRATINJAU;
         d.setAttribute('data-gerak', diam ? 'diam' : ringan ? 'ringan' : 'penuh');
         if (/Instagram|FBAN|FBAV|FB_IAB|Line\/|musical_ly|BytedanceWebview/.test(navigator.userAgent)) d.setAttribute('data-dalam-aplikasi', '');
         try {
-          var t = localStorage.getItem('miouk-landing:tema');
+          var t = localStorage.getItem('memotic-landing:tema');
           if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
         } catch (e) {}
       })();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectTier, durationScale, effectiveTier, parseDeviceInfo, type DeviceInfo } from '@miouk/core/perf/tier';
+import { detectTier, durationScale, effectiveTier, parseDeviceInfo, type DeviceInfo } from '@memotic/core/perf/tier';
 
 const phone = (p: Partial<DeviceInfo>): DeviceInfo => ({ lowRamDevice: false, totalRamMb: 7600, cpuCores: 8, webView: '120.0', ...p });
 

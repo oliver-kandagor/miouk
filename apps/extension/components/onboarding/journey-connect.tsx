@@ -1,16 +1,16 @@
 // "Hubungkan dengan SOMAS" (Tahap 2, second layout). The scene is a picture
 // of a browser tab, not a form: no fields, no buttons, no sign-in words,
 // hidden from screen readers and not clickable. The status line under the
-// actions says what Miouk sees; "Tersambung" shows 600 ms before
-// "Menyiapkan Miouk" (journey-preparing.tsx).
+// actions says what Memotic sees; "Tersambung" shows 600 ms before
+// "Menyiapkan Memotic" (journey-preparing.tsx).
 
 import { useEffect, useState } from 'react';
-import { formatClock } from '@miouk/core/format/time';
-import { STAGE_ROWS, stageResults, type OnboardingStages } from '@miouk/core/onboarding/stages';
-import { extOnboardingWords } from '@miouk/core/i18n/ext-onboarding';
-import { useI18n } from '@miouk/ui/i18n';
-import { LockIcon } from '@miouk/ui/icons';
-import { Button } from '@miouk/ui/ui/button';
+import { formatClock } from '@memotic/core/format/time';
+import { STAGE_ROWS, stageResults, type OnboardingStages } from '@memotic/core/onboarding/stages';
+import { extOnboardingWords } from '@memotic/core/i18n/ext-onboarding';
+import { useI18n } from '@memotic/ui/i18n';
+import { LockIcon } from '@memotic/ui/icons';
+import { Button } from '@memotic/ui/ui/button';
 import { In } from './journey-intro';
 import { JActions, JAfter, JLine, JLink, JStatus, JTitle, useMascot } from './journey';
 

@@ -1,6 +1,6 @@
 // Inline SVG icons, drawn by Phosphor Icons (https://phosphoricons.com, MIT
 // License; see NOTICE): one weight, bold, at every size. No icon package
-// ships with Miouk: only the drawings it uses are here, each one path copied
+// ships with Memotic: only the drawings it uses are here, each one path copied
 // from @phosphor-icons/core 2.1.1 (assets/bold/<name>-bold.svg). To add an
 // icon, copy its path the same way and name the drawing in the comment.
 // The icons are filled shapes in currentColor, so they follow text color

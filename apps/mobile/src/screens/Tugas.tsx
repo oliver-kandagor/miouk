@@ -12,26 +12,26 @@
 // fills the circle, strikes the title and offers Urungkan for 5 seconds.
 
 import { useEffect, useMemo, useState } from 'react';
-import { gradeBadge } from '@miouk/core/tasks/grade-view';
-import { groupTaskList, type OverviewGroupKey } from '@miouk/core/dashboard/overview';
-import { buildTaskItems, countByStatus, DEFAULT_TASK_FILTER, filterTasks, isFinishedItem, type TaskItem } from '@miouk/core/dashboard/tasks';
-import { formatShortDate, taskDueLines } from '@miouk/core/format/time';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { localParts } from '@miouk/core/reminders/zoned';
-import { formatDateKey } from '@miouk/core/calendar/countdown';
-import { urgencyOf } from '@miouk/core/tasks/group';
-import { useDoneUndo } from '@miouk/ui/dashboard/done-undo';
-import { EyeIcon, EyeOffIcon, XIcon } from '@miouk/ui/dashboard-icons';
-import { useI18n } from '@miouk/ui/i18n';
-import { SearchIcon } from '@miouk/ui/icons';
-import { PlusIcon } from '@miouk/ui/dashboard-icons';
-import { addOwnTask } from '@miouk/core/tasks/own';
-import { MioukMascot } from '@miouk/ui/mascot/MioukMascot';
-import { Card, Chip, EmptyCard } from '@miouk/ui/mobile/cards';
-import { CheckCircle, IconButton, PillButton } from '@miouk/ui/mobile/controls';
-import { TaskCardView } from '@miouk/ui/mobile/task-card';
-import { courseTint } from '@miouk/ui/mobile/tint';
-import { Input } from '@miouk/ui/ui/input';
+import { gradeBadge } from '@memotic/core/tasks/grade-view';
+import { groupTaskList, type OverviewGroupKey } from '@memotic/core/dashboard/overview';
+import { buildTaskItems, countByStatus, DEFAULT_TASK_FILTER, filterTasks, isFinishedItem, type TaskItem } from '@memotic/core/dashboard/tasks';
+import { formatShortDate, taskDueLines } from '@memotic/core/format/time';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { localParts } from '@memotic/core/reminders/zoned';
+import { formatDateKey } from '@memotic/core/calendar/countdown';
+import { urgencyOf } from '@memotic/core/tasks/group';
+import { useDoneUndo } from '@memotic/ui/dashboard/done-undo';
+import { EyeIcon, EyeOffIcon, XIcon } from '@memotic/ui/dashboard-icons';
+import { useI18n } from '@memotic/ui/i18n';
+import { SearchIcon } from '@memotic/ui/icons';
+import { PlusIcon } from '@memotic/ui/dashboard-icons';
+import { addOwnTask } from '@memotic/core/tasks/own';
+import { MemoticMascot } from '@memotic/ui/mascot/MemoticMascot';
+import { Card, Chip, EmptyCard } from '@memotic/ui/mobile/cards';
+import { CheckCircle, IconButton, PillButton } from '@memotic/ui/mobile/controls';
+import { TaskCardView } from '@memotic/ui/mobile/task-card';
+import { courseTint } from '@memotic/ui/mobile/tint';
+import { Input } from '@memotic/ui/ui/input';
 import { timeZone, useMobileData } from '../shell/data';
 import type { Screen } from '../shell/nav';
 import { HeaderTools } from '../shell/screen-header';
@@ -163,7 +163,7 @@ export function TugasScreen({ go }: { go: (s: Screen) => void }) {
         </div>
       )}
       {taskCount === 0 ? (
-        <EmptyCard mascot={allClear ? <MioukMascot mood="neutral" size={48} /> : undefined} text={allClear ? t.allClear : t.empty} />
+        <EmptyCard mascot={allClear ? <MemoticMascot mood="neutral" size={48} /> : undefined} text={allClear ? t.allClear : t.empty} />
       ) : (
         <LongList
           items={rows}

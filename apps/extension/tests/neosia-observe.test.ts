@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { addObservation, observationsMarkdown, OBSERVED_MAX, recordObservation } from '../lib/dev/neosia-observe';
 import { memoryStore } from './helpers';
 
-const obs = (path: string, endpoint: string, keys: string[] | null, at = 1_794_000_000) => ({ type: 'miouk:observe:v1' as const, path, endpoint, keys, at });
+const obs = (path: string, endpoint: string, keys: string[] | null, at = 1_794_000_000) => ({ type: 'memotic:observe:v1' as const, path, endpoint, keys, at });
 
 describe('dev observation listing', () => {
   it('keeps one row per path, newest first, counting repeats', () => {

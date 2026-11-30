@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { calendarReminders, notifyKindOf, type CalendarEventLite } from '@miouk/core/calendar/notify';
-import { DEFAULT_CALENDAR_NOTIFY } from '@miouk/core/calendar/notify-settings';
-import { bundledCalendar } from '@miouk/core/calendar/remote';
-import { id } from '@miouk/core/i18n/id';
-import { en } from '@miouk/core/i18n/en';
-import { planReminders, type PlanInput } from '@miouk/core/reminders/plan';
-import { DEFAULT_REMINDERS } from '@miouk/core/reminders/settings';
-import { noticeView } from '@miouk/core/reminders/text';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
-import { DEFAULT_SYNC_STATUS, DEFAULTS } from '@miouk/core/storage';
-import { DEFAULT_REMOTE_CONFIG } from '@miouk/core/remote/remote-config';
-import { buildPopupView } from '@miouk/core/view/popup-view';
-import { calendarHighlight } from '@miouk/core/calendar/highlight';
+import { calendarReminders, notifyKindOf, type CalendarEventLite } from '@memotic/core/calendar/notify';
+import { DEFAULT_CALENDAR_NOTIFY } from '@memotic/core/calendar/notify-settings';
+import { bundledCalendar } from '@memotic/core/calendar/remote';
+import { id } from '@memotic/core/i18n/id';
+import { en } from '@memotic/core/i18n/en';
+import { planReminders, type PlanInput } from '@memotic/core/reminders/plan';
+import { DEFAULT_REMINDERS } from '@memotic/core/reminders/settings';
+import { noticeView } from '@memotic/core/reminders/text';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
+import { DEFAULT_SYNC_STATUS, DEFAULTS } from '@memotic/core/storage';
+import { DEFAULT_REMOTE_CONFIG } from '@memotic/core/remote/remote-config';
+import { buildPopupView } from '@memotic/core/view/popup-view';
+import { calendarHighlight } from '@memotic/core/calendar/highlight';
 
 const TZ = 'Africa/Nairobi';
 const cal = bundledCalendar();
@@ -145,11 +145,11 @@ void _lite;
 
 describe('title shortening (word boundary + "…")', () => {
   it('keeps a title that fits, untouched', async () => {
-    const { shorten } = await import('@miouk/core/reminders/text');
+    const { shorten } = await import('@memotic/core/reminders/text');
     expect(shorten('Mid-session examinations', 64)).toBe('Mid-session examinations');
   });
   it('cuts at the last whole word and never goes over the limit', async () => {
-    const { shorten } = await import('@miouk/core/reminders/text');
+    const { shorten } = await import('@memotic/core/reminders/text');
     const long = 'Learning activities, January–April 2026 session, with orientation for new students';
     const out = shorten(long, 40);
     expect(out.endsWith('…')).toBe(true);

@@ -68,7 +68,7 @@ export function taskEvent(task: EventTask, details: (course: string) => string):
   };
 }
 
-export const TASK_ICS_PRODID = '-//Miouk//Tugas (tidak resmi)//ID';
+export const TASK_ICS_PRODID = '-//Memotic//Tugas (tidak resmi)//ID';
 
 /** 20261114T155900Z. */
 function icsTime(at: UnixSeconds): string {

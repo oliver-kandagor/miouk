@@ -1,4 +1,4 @@
-// Public subscription feeds (published to miouk-data by scripts/calendar/publish.ts).
+// Public subscription feeds (published to memotic-data by scripts/calendar/publish.ts).
 import { FEEDS, type FeedId } from './ics.ts';
 
 export const FEED_BASE = 'https://ikrar06.github.io/sulo-data/calendar/';

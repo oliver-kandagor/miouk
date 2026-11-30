@@ -1,6 +1,6 @@
 // "Lama tidak dibuka" (1.1.0, docs/mkpk/RENCANA-RINCI.md M7): after 7 days
-// without Miouk being opened, everything that keeps a connection alive stops
-// with one notification (SOMAS's watch, Sipakamase's keeper); opening Miouk
+// without Memotic being opened, everything that keeps a connection alive stops
+// with one notification (SOMAS's watch, Sipakamase's keeper); opening Memotic
 // again starts the watch again, while Sipakamase asks to connect again.
 // One marker per platform. Pure, plus two small store helpers.
 
@@ -14,7 +14,7 @@ const IDLE_SEC = IDLE_DAYS * 86_400;
 /** Not opened for 7 days or more (exactly 7 counts). Never before a first open is known. */
 export const idleTooLong = (lastOpenedAt: UnixSeconds | null, now: UnixSeconds): boolean => lastOpenedAt !== null && now - lastOpenedAt >= IDLE_SEC;
 
-/** Miouk was opened: the marker moves and a pause ends. Returns the previous open (null: first). */
+/** Memotic was opened: the marker moves and a pause ends. Returns the previous open (null: first). */
 export async function markOpened(store: KeyValueStore, now: UnixSeconds): Promise<UnixSeconds | null> {
   const prev = (await store.get<number>(LAST_OPEN_KEY)) ?? null;
   await store.set(LAST_OPEN_KEY, now);

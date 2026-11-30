@@ -1,15 +1,15 @@
 import { LocalNotifications, type LocalNotificationSchema } from '@capacitor/local-notifications';
 import { Capacitor } from '@capacitor/core';
-import { channelFor, type ChannelPlan } from '@miouk/core/notify/channels';
-import type { AlarmScheduler, Notifier, ScheduledAlarm } from '@miouk/core/platform';
-import type { KeyValueStore } from '@miouk/core/types';
+import { channelFor, type ChannelPlan } from '@memotic/core/notify/channels';
+import type { AlarmScheduler, Notifier, ScheduledAlarm } from '@memotic/core/platform';
+import type { KeyValueStore } from '@memotic/core/types';
 import { applyNotifyChannels } from '../notify-sound';
 
 // Local notifications. Never exact alarms (no SCHEDULE_EXACT_ALARM): a
 // reminder may come a few minutes late, which the plan accepts.
 
 /**
- * Whether Android lets Miouk show notifications right now. It only reads the
+ * Whether Android lets Memotic show notifications right now. It only reads the
  * answer. On Android 13 and later the plugin's schedule() asks the user for
  * the permission itself when it is missing; that question belongs to one
  * place, the "Izinkan pengingat" button of the onboarding's reminders step.
@@ -24,7 +24,7 @@ export async function notificationsAllowed(): Promise<boolean> {
   }
 }
 
-/** Stable numeric ids for Android from Miouk's string ids. */
+/** Stable numeric ids for Android from Memotic's string ids. */
 export function numericId(id: string): number {
   let h = 0;
   for (let i = 0; i < id.length; i++) h = (Math.imul(31, h) + id.charCodeAt(i)) | 0;
@@ -33,7 +33,7 @@ export function numericId(id: string): number {
 
 /**
  * The one door for the app's own notifications: every one is put on the
- * channel of its kind (core notify/channels.ts, from its Miouk id), after
+ * channel of its kind (core notify/channels.ts, from its Memotic id), after
  * the channels are made sure to match the chosen sound. Nothing else in the
  * app calls the plugin's schedule(), so no notification ends up on a
  * channel of its own. The caller has checked the permission; this never asks.
@@ -44,17 +44,17 @@ export async function scheduleOnChannels(store: KeyValueStore, notifications: Lo
   if (Capacitor.getPlatform() === 'ios') {
     // iOS has no channels: each notification carries its kind's sound (a CAF in the bundle, scripts/ios-sounds.mjs),
     // "default" for the phone's own, and none for the silent kinds (the plugin plays nothing without one).
-    await LocalNotifications.schedule({ notifications: notifications.map((n) => ({ ...n, ...iosSound(plan, String(n.extra?.mioukId ?? '')) })) });
+    await LocalNotifications.schedule({ notifications: notifications.map((n) => ({ ...n, ...iosSound(plan, String(n.extra?.memoticId ?? '')) })) });
     return;
   }
-  await LocalNotifications.schedule({ notifications: notifications.map((n) => ({ ...n, channelId: channelFor(plan, String(n.extra?.mioukId ?? '')) })) });
+  await LocalNotifications.schedule({ notifications: notifications.map((n) => ({ ...n, channelId: channelFor(plan, String(n.extra?.memoticId ?? '')) })) });
 }
 
 /** The sound of a notification on iOS, from the same channel plan Android follows. */
-export function iosSound(plan: ChannelPlan, mioukId: string): { sound?: string } {
-  // "Miouk perlu disegarkan besok" (ios-refresh.ts) is always quiet.
-  if (mioukId.startsWith('refresh|')) return {};
-  const spec = plan.channels.find((c) => c.id === channelFor(plan, mioukId));
+export function iosSound(plan: ChannelPlan, memoticId: string): { sound?: string } {
+  // "Memotic perlu disegarkan besok" (ios-refresh.ts) is always quiet.
+  if (memoticId.startsWith('refresh|')) return {};
+  const spec = plan.channels.find((c) => c.id === channelFor(plan, memoticId));
   if (!spec || spec.importance === 'low' || spec.sound === null) return {};
   return { sound: spec.sound === 'default' ? 'default' : `${spec.sound}.caf` };
 }
@@ -63,14 +63,14 @@ export function createNotifier(store: KeyValueStore): Notifier {
   return {
     async show(id, view, options = {}) {
       if (!(await notificationsAllowed())) return;
-      await scheduleOnChannels(store, [{ id: numericId(id), title: view.title, body: view.message, extra: { mioukId: id }, isExactNotification: false, ...(options.silent ? { silent: true } : {}) }]);
+      await scheduleOnChannels(store, [{ id: numericId(id), title: view.title, body: view.message, extra: { memoticId: id }, isExactNotification: false, ...(options.silent ? { silent: true } : {}) }]);
     },
     async clear(id) {
       await LocalNotifications.cancel({ notifications: [{ id: numericId(id) }] });
       return true;
     },
     onClick(listener) {
-      const handle = LocalNotifications.addListener('localNotificationActionPerformed', (e) => listener(String(e.notification.extra?.mioukId ?? e.notification.id)));
+      const handle = LocalNotifications.addListener('localNotificationActionPerformed', (e) => listener(String(e.notification.extra?.memoticId ?? e.notification.id)));
       return () => void handle.then((h) => h.remove());
     },
   };
@@ -86,7 +86,7 @@ export function createAlarmScheduler(store: KeyValueStore): AlarmScheduler {
     async schedule(name, when) {
       const at = when.at !== undefined ? when.at * 1000 : Date.now() + (when.delayMinutes ?? 1) * 60_000;
       if (!(await notificationsAllowed())) return;
-      await scheduleOnChannels(store, [{ id: numericId(name), title: 'Miouk', body: '', extra: { mioukId: name }, schedule: { at: new Date(at), allowWhileIdle: true }, isExactNotification: false }]);
+      await scheduleOnChannels(store, [{ id: numericId(name), title: 'Memotic', body: '', extra: { memoticId: name }, schedule: { at: new Date(at), allowWhileIdle: true }, isExactNotification: false }]);
     },
     async cancel(name) {
       await LocalNotifications.cancel({ notifications: [{ id: numericId(name) }] });
@@ -94,7 +94,7 @@ export function createAlarmScheduler(store: KeyValueStore): AlarmScheduler {
     },
     async list(): Promise<ScheduledAlarm[]> {
       const { notifications } = await LocalNotifications.getPending();
-      return notifications.map((n) => ({ name: String(n.extra?.mioukId ?? n.id), at: Math.floor((n.schedule?.at ? new Date(n.schedule.at).getTime() : 0) / 1000), periodMinutes: null }));
+      return notifications.map((n) => ({ name: String(n.extra?.memoticId ?? n.id), at: Math.floor((n.schedule?.at ? new Date(n.schedule.at).getTime() : 0) / 1000), periodMinutes: null }));
     },
     onAlarm() {
       // Nothing runs at alarm time on mobile.

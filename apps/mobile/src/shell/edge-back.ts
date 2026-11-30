@@ -7,7 +7,7 @@
 // follows the finger, the release alone decides. The same thresholds as dragging a sheet down (sheet-motion).
 
 import { useEffect, type RefObject } from 'react';
-import { dragEnd, openSheetCount, releaseSpeed } from '@miouk/ui/mobile/sheet-motion';
+import { dragEnd, openSheetCount, releaseSpeed } from '@memotic/ui/mobile/sheet-motion';
 
 /** How far in from the left edge a swipe may start (px). */
 export const EDGE_PX = 24;

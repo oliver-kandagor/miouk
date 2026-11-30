@@ -15,7 +15,7 @@ const id = {
     updatesShown: 'Notifikasi kabar terbaru tampil',
   },
   export: 'Ekspor statistik',
-  exportHelp: 'Menyimpan berkas JSON berisi angka di atas, versi Miouk, dan tanggal. Tanpa nama tugas, mata kuliah, atau akun. Kirim berkasnya hanya kalau kamu mau membantu pengembangan.',
+  exportHelp: 'Menyimpan berkas JSON berisi angka di atas, versi Memotic, dan tanggal. Tanpa nama tugas, mata kuliah, atau akun. Kirim berkasnya hanya kalau kamu mau membantu pengembangan.',
 };
 
 const en: typeof id = {
@@ -30,7 +30,7 @@ const en: typeof id = {
     updatesShown: 'Update notifications shown',
   },
   export: 'Export statistics',
-  exportHelp: 'Saves a JSON file with the numbers above, the Miouk version and the dates. No task names, courses or account. Send it only if you want to help development.',
+  exportHelp: 'Saves a JSON file with the numbers above, the Memotic version and the dates. No task names, courses or account. Send it only if you want to help development.',
 };
 
 export function statsWords(locale: 'id' | 'en') {

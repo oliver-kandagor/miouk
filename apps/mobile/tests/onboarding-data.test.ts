@@ -2,11 +2,11 @@
 // pinned), the reminder stages (the ones not offered are kept, one always
 // stays), and the flow mark that makes signing in again start at sign-in.
 import { describe, expect, it } from 'vitest';
-import { resume } from '@miouk/core/onboarding/mobile-flow';
-import type { Platform } from '@miouk/core/platform';
-import { readPrefs, writePrefs, DEFAULT_PREFS } from '@miouk/core/prefs';
-import { readUser, switchUser, writeUser } from '@miouk/core/storage';
-import type { CourseRecord, KeyValueStore } from '@miouk/core/types';
+import { resume } from '@memotic/core/onboarding/mobile-flow';
+import type { Platform } from '@memotic/core/platform';
+import { readPrefs, writePrefs, DEFAULT_PREFS } from '@memotic/core/prefs';
+import { readUser, switchUser, writeUser } from '@memotic/core/storage';
+import type { CourseRecord, KeyValueStore } from '@memotic/core/types';
 import { readCourseChoices, readSavedFlow, saveCourseChoices, saveFlow, saveStages } from '../src/onboarding/data';
 
 function platform(): Platform {

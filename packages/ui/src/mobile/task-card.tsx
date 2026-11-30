@@ -6,7 +6,7 @@
 // nothing left to tick.
 
 import type { ReactNode } from 'react';
-import type { GradeBadge } from '@miouk/core/tasks/grade-view';
+import type { GradeBadge } from '@memotic/core/tasks/grade-view';
 import { Card, Chip } from './cards';
 import { CheckCircle } from './controls';
 import type { TintColor } from './tint';

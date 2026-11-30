@@ -8,7 +8,7 @@ export const MOBILE = new URL('..', import.meta.url).pathname;
 export const ROOT = new URL('../../..', import.meta.url).pathname;
 export const ANDROID = join(MOBILE, 'android');
 export const VERSION = JSON.parse(readFileSync(join(MOBILE, 'package.json'), 'utf8')).version;
-export const DEBUG_APK = join(ROOT, '.output', `miouk-${VERSION}-android-debug.apk`);
+export const DEBUG_APK = join(ROOT, '.output', `memotic-${VERSION}-android-debug.apk`);
 export const NEEDED = { platform: 'platforms;android-36', buildTools: 'build-tools;36.0.0', java: 21 };
 
 /** ANDROID_HOME, else ANDROID_SDK_ROOT, else Homebrew's location, when it exists. */

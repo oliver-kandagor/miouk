@@ -33,7 +33,7 @@ const plans: string[] = [];
 vi.mock('../src/session', async () => {
   const { FAKE_DATA } = await import('../src/fake/fixtures');
   return {
-    MioukSession: {
+    MemoticSession: {
       request: async ({ body }: { body: string }) => {
         const list = JSON.parse(body) as { methodname: string }[];
         const results = list.map((c) => ({ error: false, data: c.methodname === 'core_session_time_remaining' ? { userid: session.userid, timeremaining: 7200 } : (FAKE_DATA[c.methodname] ?? {}) }));
@@ -55,10 +55,10 @@ const { syncNow } = await import('../src/sync');
 const { applyWatchPlan } = await import('../src/watch-native');
 const { scheduleReminders } = await import('../src/reminders');
 const { holdWatching, keepPreviousAccount, switchPending, useOtherAccount } = await import('../src/switch-account');
-const { ACCOUNT_PENDING_KEY } = await import('@miouk/core/account/pending');
-const { currentUser, readUser } = await import('@miouk/core/storage');
-const { readPrefs, writePrefs } = await import('@miouk/core/prefs');
-const { DEFAULT_REMINDER_SETTINGS } = await import('@miouk/core/reminders/settings');
+const { ACCOUNT_PENDING_KEY } = await import('@memotic/core/account/pending');
+const { currentUser, readUser } = await import('@memotic/core/storage');
+const { readPrefs, writePrefs } = await import('@memotic/core/prefs');
+const { DEFAULT_REMINDER_SETTINGS } = await import('@memotic/core/reminders/settings');
 
 /** The previous account (7) with its data, a nickname and reminders on. */
 async function previousAccount() {
@@ -118,7 +118,7 @@ describe('another account on the phone', () => {
     expect((await readPrefs(platform.store)).nickname).toBe('');
     // General settings stay.
     expect((await readPrefs(platform.store)).reminders.enabled).toBe(true);
-    expect(prefs.has(`miouk:${ACCOUNT_PENDING_KEY}`) || [...prefs.keys()].some((k) => k.endsWith(ACCOUNT_PENDING_KEY))).toBe(false);
+    expect(prefs.has(`memotic:${ACCOUNT_PENDING_KEY}`) || [...prefs.keys()].some((k) => k.endsWith(ACCOUNT_PENDING_KEY))).toBe(false);
     expect(calls).toContain('watchReset');
     later();
     // No notification of the previous account is left to show.

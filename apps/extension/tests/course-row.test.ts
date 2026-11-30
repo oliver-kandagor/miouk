@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyCourseEdit, partitionCourses, sikolaName } from '@miouk/core/courses/row';
-import type { CourseRecord } from '@miouk/core/types';
+import { applyCourseEdit, partitionCourses, sikolaName } from '@memotic/core/courses/row';
+import type { CourseRecord } from '@memotic/core/types';
 
 // Made-up course names and codes only (docs/TESTING.md).
 const course = (id: number, name: string, extra: Partial<CourseRecord> = {}): CourseRecord => ({

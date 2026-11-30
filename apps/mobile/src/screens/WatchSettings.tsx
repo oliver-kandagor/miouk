@@ -6,26 +6,26 @@
 // switch is disabled with the config's message.
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { formatAgo } from '@miouk/core/format/time';
-import { mobileDash, mobileWords } from '@miouk/core/i18n/mobile';
-import { SIKOLA_ORIGIN } from '@miouk/core/moodle/limits';
-import type { KeepAliveConfig } from '@miouk/core/remote/keep-alive';
-import { sleepHelpDue } from '@miouk/core/watch/sleep-help';
-import { useI18n } from '@miouk/ui/i18n';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton, Toggle } from '@miouk/ui/mobile/controls';
-import { Sheet, afterSheetClosed } from '@miouk/ui/mobile/sheet';
+import { formatAgo } from '@memotic/core/format/time';
+import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
+import { SIKOLA_ORIGIN } from '@memotic/core/moodle/limits';
+import type { KeepAliveConfig } from '@memotic/core/remote/keep-alive';
+import { sleepHelpDue } from '@memotic/core/watch/sleep-help';
+import { useI18n } from '@memotic/ui/i18n';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton, Toggle } from '@memotic/ui/mobile/controls';
+import { Sheet, afterSheetClosed } from '@memotic/ui/mobile/sheet';
 import { LOCK_KEY } from '../account';
 import { readKeepAlive } from '../public-data';
-import { MioukSession } from '../session';
+import { MemoticSession } from '../session';
 import { useMobileData } from '../shell/data';
 import { DEFAULT_WATCH, readWatch, updateWatch, type WatchState } from '../watch';
 import { applyWatchPlan, readWatchStatus, type WatchTiming } from '../watch-native';
 import { Group, Row } from './settings-rows';
 
-/** SOMAS's preferences page (its "Notification preferences" link is there); opened in the browser, never changed by Miouk. */
+/** SOMAS's preferences page (its "Notification preferences" link is there); opened in the browser, never changed by Memotic. */
 export const SIKOLA_PREFERENCES_URL = `${SIKOLA_ORIGIN}/user/preferences.php`;
-/** Bantuan, opened at the question on how fast Miouk hears about new tasks. */
+/** Bantuan, opened at the question on how fast Memotic hears about new tasks. */
 const FAQ_HASH = '#bantuan/seberapa-cepat-hp';
 
 export function WatchSettings({ lock, lockAvailable, onLockOn, after }: { lock: boolean; lockAvailable: boolean; onLockOn: () => void; /** More rows of the Notifikasi group, under the watching rows (the notification sound). */ after?: ReactNode }) {
@@ -37,7 +37,7 @@ export function WatchSettings({ lock, lockAvailable, onLockOn, after }: { lock: 
   const [remote, setRemote] = useState<KeepAliveConfig | null>(null);
   const [offer, setOffer] = useState(false);
   const [timings, setTimings] = useState<WatchTiming[]>([]);
-  // iOS: Background App Refresh off for Miouk, for the phone, or by Low Power Mode (null elsewhere).
+  // iOS: Background App Refresh off for Memotic, for the phone, or by Low Power Mode (null elsewhere).
   const [refreshOff, setRefreshOff] = useState(false);
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export function WatchSettings({ lock, lockAvailable, onLockOn, after }: { lock: 
     // The phone's own prompt comes once the sheet is gone.
     await new Promise<void>((r) => afterSheetClosed(r));
     // Turning the lock on asks for the phone's lock once, so nobody locks themselves out.
-    if (!(await MioukSession.unlock()).unlocked) return;
+    if (!(await MemoticSession.unlock()).unlocked) return;
     await platform.store.set(LOCK_KEY, true);
     onLockOn();
   };
@@ -92,7 +92,7 @@ export function WatchSettings({ lock, lockAvailable, onLockOn, after }: { lock: 
           <h2 className="text-m15 font-semibold">{k.sleepTitle}</h2>
           <p className="mt-1 text-m13 text-muted-foreground">{k.sleepBody}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <PillButton small kind="primary" onPress={() => void MioukSession.openAppSettings()}>
+            <PillButton small kind="primary" onPress={() => void MemoticSession.openAppSettings()}>
               {k.sleepOpen}
             </PillButton>
             <PillButton small onPress={() => void updateWatch(platform, { sleepHelpDismissed: true }).then(setWatch)}>

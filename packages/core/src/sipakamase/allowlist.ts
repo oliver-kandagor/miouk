@@ -1,8 +1,8 @@
 // Sipakamase (sipakamase.unhas.ac.id), the university's MKPK system: the only
-// addresses Miouk may ask, as constants. The site changes data with plain
+// addresses Memotic may ask, as constants. The site changes data with plain
 // GETs (deleting an activity, allocating credits, logging out, clearing
 // notifications), so nothing here is ever built from a page's own links,
-// and a link Miouk reads in a page is never followed (docs/mkpk/RENCANA.md,
+// and a link Memotic reads in a page is never followed (docs/mkpk/RENCANA.md,
 // 4c). Pure data.
 
 export const SIPAKAMASE_ORIGIN = 'https://sipakamase.unhas.ac.id';

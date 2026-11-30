@@ -265,7 +265,7 @@ export function buildPopupView(input: PopupInput): PopupView {
     groups,
     pendingCount: pending.length,
     inactiveCourseTaskCount: tasks.filter((t) => t.missingSince === null && !followsTask(active, t)).length,
-    // Past tasks (their due date left the window first) are not "probably submitted": Miouk cannot tell.
+    // Past tasks (their due date left the window first) are not "probably submitted": Memotic cannot tell.
     probablySubmittedCount: tasks.filter((t) => t.missingSince !== null && !t.pastWindow).length,
     reviewSuggestedCount: user?.onboarding.reviewSuggested.length ?? 0,
     copyItems: pending.map((task) => {

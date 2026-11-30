@@ -10,10 +10,10 @@ importers:
 
   apps/extension:
     dependencies:
-      '@miouk/core':
+      '@memotic/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@miouk/ui':
+      '@memotic/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       class-variance-authority:
@@ -77,10 +77,10 @@ importers:
 
   apps/landing:
     dependencies:
-      '@miouk/core':
+      '@memotic/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@miouk/ui':
+      '@memotic/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@vercel/analytics':
@@ -144,10 +144,10 @@ importers:
       '@capacitor/preferences':
         specifier: 8.0.1
         version: 8.0.1(@capacitor/core@8.6.2)
-      '@miouk/core':
+      '@memotic/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@miouk/ui':
+      '@memotic/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       class-variance-authority:
@@ -209,7 +209,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@miouk/core':
+      '@memotic/core':
         specifier: workspace:*
         version: link:../core
       class-variance-authority:

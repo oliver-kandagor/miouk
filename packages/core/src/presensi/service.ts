@@ -28,7 +28,7 @@ export interface PresensiDeps {
   clock: Clock;
   timeZone: string;
   userId: UserId;
-  /** Courses Miouk follows (courses/active-score.ts). */
+  /** Courses Memotic follows (courses/active-score.ts). */
   monitored: ReadonlySet<CourseId>;
 }
 

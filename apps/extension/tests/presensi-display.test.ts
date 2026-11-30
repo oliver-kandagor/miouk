@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { remarkText, sessionTimeText } from '@miouk/core/presensi/display';
-import { parseTimeRange, statusOf } from '@miouk/core/presensi/parse';
-import { formatMinuteRange } from '@miouk/core/format/time';
+import { remarkText, sessionTimeText } from '@memotic/core/presensi/display';
+import { parseTimeRange, statusOf } from '@memotic/core/presensi/parse';
+import { formatMinuteRange } from '@memotic/core/format/time';
 
-describe('session times from SOMAS in Miouk format', () => {
+describe('session times from SOMAS in Memotic format', () => {
   it.each([
     ['10:20AM - 12PM', '10.20–12.00', '10:20 AM–12:00 PM'],
     ['7:50AM - 10:20AM', '07.50–10.20', '7:50 AM–10:20 AM'],
@@ -45,8 +45,8 @@ describe('statuses and remarks in the glossary', () => {
 
 describe('Studi card lines from the recap page fixture', async () => {
   const { readFileSync } = await import('node:fs');
-  const { parseRecap } = await import('@miouk/core/presensi/parse');
-  const { averagePercent, lowestBelowAverage } = await import('@miouk/core/presensi/service');
+  const { parseRecap } = await import('@memotic/core/presensi/parse');
+  const { averagePercent, lowestBelowAverage } = await import('@memotic/core/presensi/service');
   const parsed = parseRecap(readFileSync(new URL('../fixtures/synthetic/pages/attendance-all-courses.html', import.meta.url), 'utf8'));
   it('gives an average, and a lowest course only when one is below it', () => {
     if (parsed.kind !== 'ok') throw new Error('shape');
@@ -60,8 +60,8 @@ describe('Studi card lines from the recap page fixture', async () => {
 });
 
 describe('the one line after a fetch (presensiNote)', async () => {
-  const { presensiNote } = await import('@miouk/ui/dashboard/PresensiParts');
-  const { dashFor } = await import('@miouk/core/i18n/dashboard');
+  const { presensiNote } = await import('@memotic/ui/dashboard/PresensiParts');
+  const { dashFor } = await import('@memotic/core/i18n/dashboard');
   const w = dashFor('id').presensi;
   it('fresh or ok: nothing; no answer or a failure: never silent', () => {
     expect(presensiNote({ status: 'ok' }, 'recap', true, true, w)).toBe('');

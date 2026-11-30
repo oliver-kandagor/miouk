@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createSingleFlight, isSyncRunning, LOCK_RENEW_MS, LOCK_TTL_S, SYNC_LOCK_KEY, type SyncLock } from '@miouk/core/sync/lock';
-import type { SyncOutcome } from '@miouk/core/types';
+import { createSingleFlight, isSyncRunning, LOCK_RENEW_MS, LOCK_TTL_S, SYNC_LOCK_KEY, type SyncLock } from '@memotic/core/sync/lock';
+import type { SyncOutcome } from '@memotic/core/types';
 import { memoryStore } from './helpers';
 
 const NOW = 1_795_000_000;

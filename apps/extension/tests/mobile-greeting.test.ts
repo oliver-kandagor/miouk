@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { dayOfYear, greeting, greetingState, greetSlot } from '@miouk/core/dashboard/mobile-greeting';
-import { mobileWords } from '@miouk/core/i18n/mobile';
-import { zonedToUnix } from '@miouk/core/reminders/zoned';
+import { dayOfYear, greeting, greetingState, greetSlot } from '@memotic/core/dashboard/mobile-greeting';
+import { mobileWords } from '@memotic/core/i18n/mobile';
+import { zonedToUnix } from '@memotic/core/reminders/zoned';
 
 const TZ = 'Asia/Makassar';
 const at = (day: string, hh: number, mm = 0) => zonedToUnix(day, hh * 60 + mm, TZ);

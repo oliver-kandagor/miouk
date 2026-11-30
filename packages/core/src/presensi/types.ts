@@ -37,7 +37,7 @@ export interface SessionRow {
 
 export type ParseResult<T> = { kind: 'ok'; value: T } | { kind: 'unknown_shape' };
 
-/** What Miouk keeps per account (u:<id>:presensi): monitored courses only. */
+/** What Memotic keeps per account (u:<id>:presensi): monitored courses only. */
 export interface PresensiData {
   recap: { fetchedAt: UnixSeconds; rows: RecapRow[] } | null;
   /** Keyed by cmid. */

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import { browser } from 'wxt/browser';
-import { Button } from '@miouk/ui/ui/button';
+import { Button } from '@memotic/ui/ui/button';
 import { DEV_WORDS } from '@/lib/i18n/dev';
-import { id as idMain } from '@miouk/core/i18n/id';
+import { id as idMain } from '@memotic/core/i18n/id';
 
 const id = { ...DEV_WORDS.id, unexpectedError: idMain.unexpectedError };
 import type { DevMessage } from '@/lib/dev/messages';

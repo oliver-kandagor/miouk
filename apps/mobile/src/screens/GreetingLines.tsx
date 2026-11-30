@@ -11,7 +11,7 @@
 // same rule. pnpm check:fit measures every phrase through this component.
 
 import { useLayoutEffect, useRef, useState } from 'react';
-import { mobileWords } from '@miouk/core/i18n/mobile';
+import { mobileWords } from '@memotic/core/i18n/mobile';
 
 export type GreetingFit = { line1: Size; line2: Size; twoLines: boolean };
 type Size = 26 | 22 | 18;
@@ -89,13 +89,13 @@ export function GreetingLines({ line1, line2 }: { line1: string; line2: string }
 
   // pnpm check:fit (web build only): try any pair in the live lines, then restore.
   useLayoutEffect(() => {
-    if (!(__MIOUK_WEB_FAKE__ && import.meta.env.MODE === 'web')) return;
+    if (!(__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web')) return;
     const a = r1.current;
     const b = r2.current;
     if (!a || !b) return;
     // Core's own phrase lists (both languages), so new phrases are measured without a copy.
-    (window as unknown as { __mioukGreetPhrases?: unknown }).__mioukGreetPhrases = (['id', 'en'] as const).map((lang) => ({ lang, line1: mobileWords(lang).greet.line1, phrases: mobileWords(lang).greet.phrases }));
-    (window as unknown as { __mioukFitGreeting?: unknown }).__mioukFitGreeting = (t1: string, t2: string) => {
+    (window as unknown as { __memoticGreetPhrases?: unknown }).__memoticGreetPhrases = (['id', 'en'] as const).map((lang) => ({ lang, line1: mobileWords(lang).greet.line1, phrases: mobileWords(lang).greet.phrases }));
+    (window as unknown as { __memoticFitGreeting?: unknown }).__memoticFitGreeting = (t1: string, t2: string) => {
       // A copy of the two lines in the same column (same width, classes and font); the live lines are never touched.
       const h2 = a.parentElement!;
       const column = h2.parentElement!;

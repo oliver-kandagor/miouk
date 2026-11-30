@@ -9,7 +9,7 @@ name: Android rilis
 #
 # Secrets (set by the owner with gh secret set, docs/rilis/keystore.md):
 # ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS
-# (optional, default "miouk"), ANDROID_KEY_PASSWORD (optional, default the
+# (optional, default "memotic"), ANDROID_KEY_PASSWORD (optional, default the
 # keystore password).
 
 on:
@@ -23,7 +23,7 @@ permissions:
 jobs:
   release-apk:
     # Only in the owner's repository (a fork has neither the secrets nor the right).
-    if: github.repository == 'Ikrar06/miouk'
+    if: github.repository == 'Ikrar06/memotic'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -58,46 +58,46 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           test -n "$KEYSTORE_BASE64" || { echo "Secret ANDROID_KEYSTORE_BASE64 belum diisi."; exit 1; }
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/miouk-release.jks"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/memotic-release.jks"
 
       - name: APK rilis bertanda tangan
         working-directory: apps/mobile/android
         env:
-          MIOUK_KEYSTORE_FILE: ${{ runner.temp }}/miouk-release.jks
-          MIOUK_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          MIOUK_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          MIOUK_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          MEMOTIC_KEYSTORE_FILE: ${{ runner.temp }}/memotic-release.jks
+          MEMOTIC_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          MEMOTIC_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          MEMOTIC_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew --no-daemon testReleaseUnitTest assembleRelease
 
       - name: Verifikasi, SHA-256, sidik jari sertifikat
         run: |
           VERSION=$(node -p "require('./apps/mobile/package.json').version")
-          OUT=".output/miouk-$VERSION-android.apk"
+          OUT=".output/memotic-$VERSION-android.apk"
           mkdir -p .output
           cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "$OUT"
           APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
           "$APKSIGNER" verify --verbose --print-certs "$OUT" | tee .output/signature.txt
-          # The certificate must be Miouk's release certificate (public constant), never a debug or stray key.
+          # The certificate must be Memotic's release certificate (public constant), never a debug or stray key.
           EXPECTED=$(node -p "require('./apps/mobile/release-cert.json').sha256.replace(/:/g, '').toLowerCase()")
           ACTUAL=$(grep -m1 'certificate SHA-256 digest' .output/signature.txt | awk '{print $NF}' | tr 'A-F' 'a-f')
-          test -n "$ACTUAL" && test "$ACTUAL" = "$EXPECTED" || { echo "Sertifikat APK bukan sertifikat rilis Miouk (release-cert.json)."; exit 1; }
-          (cd .output && sha256sum "miouk-$VERSION-android.apk" > "miouk-$VERSION-android.apk.sha256")
-          cat ".output/miouk-$VERSION-android.apk.sha256"
+          test -n "$ACTUAL" && test "$ACTUAL" = "$EXPECTED" || { echo "Sertifikat APK bukan sertifikat rilis Memotic (release-cert.json)."; exit 1; }
+          (cd .output && sha256sum "memotic-$VERSION-android.apk" > "memotic-$VERSION-android.apk.sha256")
+          cat ".output/memotic-$VERSION-android.apk.sha256"
           node apps/extension/scripts/check-leaks.mjs --zip "$OUT"
           AAPT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt"
           (cd apps/mobile && node scripts/check-version-code.mjs ${{ github.ref_type == 'tag' && format('--tag={0}', github.ref_name) || '' }} --apk="../../$OUT" --aapt="$AAPT" && node scripts/check-permissions.mjs "../../$OUT" --aapt="$AAPT")
 
       - name: Hapus kunci dari runner
         if: always()
-        run: rm -f "$RUNNER_TEMP/miouk-release.jks"
+        run: rm -f "$RUNNER_TEMP/memotic-release.jks"
 
       - name: Simpan APK rilis
         uses: actions/upload-artifact@v7
         with:
-          name: miouk-android-release
+          name: memotic-android-release
           path: |
-            .output/miouk-*-android.apk
-            .output/miouk-*-android.apk.sha256
+            .output/memotic-*-android.apk
+            .output/memotic-*-android.apk.sha256
             .output/signature.txt
           include-hidden-files: true
           if-no-files-found: error

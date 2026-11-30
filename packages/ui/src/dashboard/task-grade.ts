@@ -2,7 +2,7 @@
 // through the platform). Leaving the task, or "Sembunyikan", hides it again; nothing is shown on its own.
 
 import { useState } from 'react';
-import type { TaskGradeOutcome } from '@miouk/core/tasks/grade-service';
+import type { TaskGradeOutcome } from '@memotic/core/tasks/grade-service';
 
 export type TaskGradeState = { phase: 'hidden' } | { phase: 'loading' } | { phase: 'shown'; outcome: TaskGradeOutcome };
 

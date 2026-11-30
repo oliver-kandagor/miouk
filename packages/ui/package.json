@@ -1,13 +1,13 @@
 {
-  "name": "@miouk/ui",
+  "name": "@memotic/ui",
   "version": "0.0.1",
   "private": true,
-  "description": "Miouk's shared interface pieces for the extension and the Android app: React components with no chrome.*, no WXT and no Capacitor.",
+  "description": "Memotic's shared interface pieces for the extension and the Android app: React components with no chrome.*, no WXT and no Capacitor.",
   "license": "MIT",
   "author": "Ikrar Gempur Tirani",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ikrar06/miouk.git",
+    "url": "git+https://github.com/Ikrar06/memotic.git",
     "directory": "packages/ui"
   },
   "type": "module",
@@ -19,7 +19,7 @@
     "lint": "node scripts/check-platform-imports.mjs"
   },
   "dependencies": {
-    "@miouk/core": "workspace:*",
+    "@memotic/core": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "radix-ui": "^1.8.1",

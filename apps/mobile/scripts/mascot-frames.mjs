@@ -47,12 +47,12 @@ try {
     const pad = box.width * 0.22;
     const clip = { x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad), width: box.width + 2 * pad, height: box.height + 2 * pad };
     for (const [i, name] of NAMES.entries()) {
-      await page.evaluate(() => window.__mioukMascot.express('neutral'));
+      await page.evaluate(() => window.__memoticMascot.express('neutral'));
       // "neutral" itself starts from another expression, so its own change is on the sheet too.
-      if (name === 'neutral') await page.evaluate(() => window.__mioukMascot.express('happy'));
+      if (name === 'neutral') await page.evaluate(() => window.__memoticMascot.express('happy'));
       await page.waitForTimeout(1300);
       const start = Date.now();
-      await page.evaluate((n) => window.__mioukMascot.express(n), name);
+      await page.evaluate((n) => window.__memoticMascot.express(n), name);
       for (const t of TIMES) {
         const wait = start + t - Date.now();
         if (wait > 0) await page.waitForTimeout(wait);

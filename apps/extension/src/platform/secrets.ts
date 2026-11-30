@@ -1,5 +1,5 @@
 import { browser } from 'wxt/browser';
-import type { SecretStore } from '@miouk/core/platform';
+import type { SecretStore } from '@memotic/core/platform';
 
 type StorageArea = typeof browser.storage.session;
 

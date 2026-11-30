@@ -1,4 +1,4 @@
-// Per-domain request scheduler: the only place in Miouk that calls fetch.
+// Per-domain request scheduler: the only place in Memotic that calls fetch.
 // Pure module: fetch, storage, clock and randomness are injected.
 //
 // For every request, in order: the domain exists and allows requests, the URL

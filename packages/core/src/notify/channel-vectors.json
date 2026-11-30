@@ -15,35 +15,35 @@
     "sound": "sound1",
     "channels": [
      {
-      "id": "miouk_tenggat_suara1",
+      "id": "memotic_tenggat_suara1",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_1",
+      "sound": "memotic_notif_1",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara1",
+      "id": "memotic_kabar_suara1",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_1",
+      "sound": "memotic_notif_1",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -51,12 +51,12 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara1",
-     "news": "miouk_kabar_suara1",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara1",
+     "news": "memotic_kabar_suara1",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    }
   },
@@ -67,35 +67,35 @@
     "sound": "sound2",
     "channels": [
      {
-      "id": "miouk_tenggat_suara2",
+      "id": "memotic_tenggat_suara2",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_2",
+      "sound": "memotic_notif_2",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara2",
+      "id": "memotic_kabar_suara2",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_2",
+      "sound": "memotic_notif_2",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -103,12 +103,12 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara2",
-     "news": "miouk_kabar_suara2",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara2",
+     "news": "memotic_kabar_suara2",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    }
   },
@@ -119,35 +119,35 @@
     "sound": "sound3",
     "channels": [
      {
-      "id": "miouk_tenggat_suara3",
+      "id": "memotic_tenggat_suara3",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_3",
+      "sound": "memotic_notif_3",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara3",
+      "id": "memotic_kabar_suara3",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_3",
+      "sound": "memotic_notif_3",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -155,12 +155,12 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara3",
-     "news": "miouk_kabar_suara3",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara3",
+     "news": "memotic_kabar_suara3",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    }
   },
@@ -171,35 +171,35 @@
     "sound": "sound4",
     "channels": [
      {
-      "id": "miouk_tenggat_suara4",
+      "id": "memotic_tenggat_suara4",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_4",
+      "sound": "memotic_notif_4",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara4",
+      "id": "memotic_kabar_suara4",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_4",
+      "sound": "memotic_notif_4",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -207,12 +207,12 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara4",
-     "news": "miouk_kabar_suara4",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara4",
+     "news": "memotic_kabar_suara4",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    }
   },
@@ -223,35 +223,35 @@
     "sound": "device",
     "channels": [
      {
-      "id": "miouk_tenggat_bawaan",
+      "id": "memotic_tenggat_bawaan",
       "kind": "due",
       "name": "Pengingat tenggat",
       "sound": "default",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_bawaan",
+      "id": "memotic_kabar_bawaan",
       "kind": "news",
       "name": "Tugas dan kabar baru",
       "sound": "default",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -259,12 +259,12 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_bawaan",
-     "news": "miouk_kabar_bawaan",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_bawaan",
+     "news": "memotic_kabar_bawaan",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    }
   },
@@ -275,35 +275,35 @@
     "sound": "silent",
     "channels": [
      {
-      "id": "miouk_tenggat_senyap",
+      "id": "memotic_tenggat_senyap",
       "kind": "due",
       "name": "Pengingat tenggat",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_kabar_senyap",
+      "id": "memotic_kabar_senyap",
       "kind": "news",
       "name": "Tugas dan kabar baru",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -311,12 +311,12 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_senyap",
-     "news": "miouk_kabar_senyap",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_senyap",
+     "news": "memotic_kabar_senyap",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    }
   }
@@ -387,35 +387,35 @@
     "sound": "sound1",
     "channels": [
      {
-      "id": "miouk_tenggat_suara1",
+      "id": "memotic_tenggat_suara1",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_1",
+      "sound": "memotic_notif_1",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara1",
+      "id": "memotic_kabar_suara1",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_1",
+      "sound": "memotic_notif_1",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -423,21 +423,21 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara1",
-     "news": "miouk_kabar_suara1",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara1",
+     "news": "memotic_kabar_suara1",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
     "create": [
-     "miouk_tenggat_suara1",
-     "miouk_kabar_suara1",
-     "miouk_pagi",
-     "miouk_sesi",
-     "miouk_jeda"
+     "memotic_tenggat_suara1",
+     "memotic_kabar_suara1",
+     "memotic_pagi",
+     "memotic_sesi",
+     "memotic_jeda"
     ],
     "remove": []
    }
@@ -445,42 +445,42 @@
   {
    "existing": [
     "default",
-    "miouk_kabar"
+    "memotic_kabar"
    ],
    "plan": {
     "version": 1,
     "sound": "sound1",
     "channels": [
      {
-      "id": "miouk_tenggat_suara1",
+      "id": "memotic_tenggat_suara1",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_1",
+      "sound": "memotic_notif_1",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara1",
+      "id": "memotic_kabar_suara1",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_1",
+      "sound": "memotic_notif_1",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -488,71 +488,71 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara1",
-     "news": "miouk_kabar_suara1",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara1",
+     "news": "memotic_kabar_suara1",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
     "create": [
-     "miouk_tenggat_suara1",
-     "miouk_kabar_suara1",
-     "miouk_pagi",
-     "miouk_sesi",
-     "miouk_jeda"
+     "memotic_tenggat_suara1",
+     "memotic_kabar_suara1",
+     "memotic_pagi",
+     "memotic_sesi",
+     "memotic_jeda"
     ],
     "remove": [
      "default",
-     "miouk_kabar"
+     "memotic_kabar"
     ]
    }
   },
   {
    "existing": [
     "default",
-    "miouk_tenggat_suara1",
-    "miouk_kabar_suara1",
-    "miouk_pagi",
-    "miouk_sesi",
-    "miouk_jeda"
+    "memotic_tenggat_suara1",
+    "memotic_kabar_suara1",
+    "memotic_pagi",
+    "memotic_sesi",
+    "memotic_jeda"
    ],
    "plan": {
     "version": 1,
     "sound": "sound1",
     "channels": [
      {
-      "id": "miouk_tenggat_suara1",
+      "id": "memotic_tenggat_suara1",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_1",
+      "sound": "memotic_notif_1",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara1",
+      "id": "memotic_kabar_suara1",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_1",
+      "sound": "memotic_notif_1",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -560,12 +560,12 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara1",
-     "news": "miouk_kabar_suara1",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara1",
+     "news": "memotic_kabar_suara1",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
@@ -577,46 +577,46 @@
   },
   {
    "existing": [
-    "miouk_tenggat_suara1",
-    "miouk_kabar_suara1",
-    "miouk_pagi",
-    "miouk_sesi",
-    "miouk_jeda"
+    "memotic_tenggat_suara1",
+    "memotic_kabar_suara1",
+    "memotic_pagi",
+    "memotic_sesi",
+    "memotic_jeda"
    ],
    "plan": {
     "version": 1,
     "sound": "sound3",
     "channels": [
      {
-      "id": "miouk_tenggat_suara3",
+      "id": "memotic_tenggat_suara3",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_3",
+      "sound": "memotic_notif_3",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara3",
+      "id": "memotic_kabar_suara3",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_3",
+      "sound": "memotic_notif_3",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -624,67 +624,67 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara3",
-     "news": "miouk_kabar_suara3",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara3",
+     "news": "memotic_kabar_suara3",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
     "create": [
-     "miouk_tenggat_suara3",
-     "miouk_kabar_suara3"
+     "memotic_tenggat_suara3",
+     "memotic_kabar_suara3"
     ],
     "remove": [
-     "miouk_kabar_suara1",
-     "miouk_tenggat_suara1"
+     "memotic_kabar_suara1",
+     "memotic_tenggat_suara1"
     ]
    }
   },
   {
    "existing": [
-    "miouk_tenggat_suara3",
-    "miouk_kabar_suara3",
-    "miouk_pagi",
-    "miouk_sesi",
-    "miouk_jeda"
+    "memotic_tenggat_suara3",
+    "memotic_kabar_suara3",
+    "memotic_pagi",
+    "memotic_sesi",
+    "memotic_jeda"
    ],
    "plan": {
     "version": 1,
     "sound": "device",
     "channels": [
      {
-      "id": "miouk_tenggat_bawaan",
+      "id": "memotic_tenggat_bawaan",
       "kind": "due",
       "name": "Pengingat tenggat",
       "sound": "default",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_bawaan",
+      "id": "memotic_kabar_bawaan",
       "kind": "news",
       "name": "Tugas dan kabar baru",
       "sound": "default",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -692,67 +692,67 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_bawaan",
-     "news": "miouk_kabar_bawaan",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_bawaan",
+     "news": "memotic_kabar_bawaan",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
     "create": [
-     "miouk_tenggat_bawaan",
-     "miouk_kabar_bawaan"
+     "memotic_tenggat_bawaan",
+     "memotic_kabar_bawaan"
     ],
     "remove": [
-     "miouk_kabar_suara3",
-     "miouk_tenggat_suara3"
+     "memotic_kabar_suara3",
+     "memotic_tenggat_suara3"
     ]
    }
   },
   {
    "existing": [
-    "miouk_tenggat_bawaan",
-    "miouk_kabar_bawaan",
-    "miouk_pagi",
-    "miouk_sesi",
-    "miouk_jeda"
+    "memotic_tenggat_bawaan",
+    "memotic_kabar_bawaan",
+    "memotic_pagi",
+    "memotic_sesi",
+    "memotic_jeda"
    ],
    "plan": {
     "version": 1,
     "sound": "silent",
     "channels": [
      {
-      "id": "miouk_tenggat_senyap",
+      "id": "memotic_tenggat_senyap",
       "kind": "due",
       "name": "Pengingat tenggat",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_kabar_senyap",
+      "id": "memotic_kabar_senyap",
       "kind": "news",
       "name": "Tugas dan kabar baru",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -760,67 +760,67 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_senyap",
-     "news": "miouk_kabar_senyap",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_senyap",
+     "news": "memotic_kabar_senyap",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
     "create": [
-     "miouk_tenggat_senyap",
-     "miouk_kabar_senyap"
+     "memotic_tenggat_senyap",
+     "memotic_kabar_senyap"
     ],
     "remove": [
-     "miouk_kabar_bawaan",
-     "miouk_tenggat_bawaan"
+     "memotic_kabar_bawaan",
+     "memotic_tenggat_bawaan"
     ]
    }
   },
   {
    "existing": [
-    "miouk_tenggat_senyap",
-    "miouk_kabar_senyap",
-    "miouk_pagi",
-    "miouk_sesi",
-    "miouk_jeda"
+    "memotic_tenggat_senyap",
+    "memotic_kabar_senyap",
+    "memotic_pagi",
+    "memotic_sesi",
+    "memotic_jeda"
    ],
    "plan": {
     "version": 1,
     "sound": "sound2",
     "channels": [
      {
-      "id": "miouk_tenggat_suara2",
+      "id": "memotic_tenggat_suara2",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_2",
+      "sound": "memotic_notif_2",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara2",
+      "id": "memotic_kabar_suara2",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_2",
+      "sound": "memotic_notif_2",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -828,66 +828,66 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara2",
-     "news": "miouk_kabar_suara2",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara2",
+     "news": "memotic_kabar_suara2",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
     "create": [
-     "miouk_tenggat_suara2",
-     "miouk_kabar_suara2"
+     "memotic_tenggat_suara2",
+     "memotic_kabar_suara2"
     ],
     "remove": [
-     "miouk_kabar_senyap",
-     "miouk_tenggat_senyap"
+     "memotic_kabar_senyap",
+     "memotic_tenggat_senyap"
     ]
    }
   },
   {
    "existing": [
-    "miouk_tenggat_suara1",
-    "miouk_kabar_suara2",
-    "miouk_tenggat_suara2",
-    "miouk_pagi"
+    "memotic_tenggat_suara1",
+    "memotic_kabar_suara2",
+    "memotic_tenggat_suara2",
+    "memotic_pagi"
    ],
    "plan": {
     "version": 1,
     "sound": "sound2",
     "channels": [
      {
-      "id": "miouk_tenggat_suara2",
+      "id": "memotic_tenggat_suara2",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_2",
+      "sound": "memotic_notif_2",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara2",
+      "id": "memotic_kabar_suara2",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_2",
+      "sound": "memotic_notif_2",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -895,21 +895,21 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara2",
-     "news": "miouk_kabar_suara2",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara2",
+     "news": "memotic_kabar_suara2",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
     "create": [
-     "miouk_sesi",
-     "miouk_jeda"
+     "memotic_sesi",
+     "memotic_jeda"
     ],
     "remove": [
-     "miouk_tenggat_suara1"
+     "memotic_tenggat_suara1"
     ]
    }
   },
@@ -917,47 +917,47 @@
    "existing": [
     "miscellaneous",
     "sound_chime",
-    "miouk_tenggat_suara4",
-    "miouk_kabar_suara4",
-    "miouk_pagi",
-    "miouk_sesi",
-    "miouk_jeda",
-    "miouk_versi"
+    "memotic_tenggat_suara4",
+    "memotic_kabar_suara4",
+    "memotic_pagi",
+    "memotic_sesi",
+    "memotic_jeda",
+    "memotic_versi"
    ],
    "plan": {
     "version": 1,
     "sound": "sound4",
     "channels": [
      {
-      "id": "miouk_tenggat_suara4",
+      "id": "memotic_tenggat_suara4",
       "kind": "due",
       "name": "Pengingat tenggat",
-      "sound": "miouk_notif_4",
+      "sound": "memotic_notif_4",
       "importance": "default"
      },
      {
-      "id": "miouk_kabar_suara4",
+      "id": "memotic_kabar_suara4",
       "kind": "news",
       "name": "Tugas dan kabar baru",
-      "sound": "miouk_notif_4",
+      "sound": "memotic_notif_4",
       "importance": "default"
      },
      {
-      "id": "miouk_pagi",
+      "id": "memotic_pagi",
       "kind": "morning",
       "name": "Ringkasan pagi",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_sesi",
+      "id": "memotic_sesi",
       "kind": "session",
       "name": "Masuk lagi ke SOMAS",
       "sound": null,
       "importance": "low"
      },
      {
-      "id": "miouk_jeda",
+      "id": "memotic_jeda",
       "kind": "paused",
       "name": "Pemantauan dijeda",
       "sound": null,
@@ -965,18 +965,18 @@
      }
     ],
     "byKind": {
-     "due": "miouk_tenggat_suara4",
-     "news": "miouk_kabar_suara4",
-     "morning": "miouk_pagi",
-     "session": "miouk_sesi",
-     "paused": "miouk_jeda",
-     "release": "miouk_versi"
+     "due": "memotic_tenggat_suara4",
+     "news": "memotic_kabar_suara4",
+     "morning": "memotic_pagi",
+     "session": "memotic_sesi",
+     "paused": "memotic_jeda",
+     "release": "memotic_versi"
     }
    },
    "out": {
     "create": [],
     "remove": [
-     "miouk_versi"
+     "memotic_versi"
     ]
    }
   }

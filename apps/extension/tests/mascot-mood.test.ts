@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mascotMood } from '@miouk/core/dashboard/mascot-mood';
+import { mascotMood } from '@memotic/core/dashboard/mascot-mood';
 
 const now = 1_800_000_000;
 const h = 3600;

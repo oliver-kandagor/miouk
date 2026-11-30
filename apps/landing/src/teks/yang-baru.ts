@@ -1,4 +1,4 @@
-// "Yang baru di Miouk" (/yang-baru/): what each version changed, newest first, in the students' words. Miouk
+// "Yang baru di Memotic" (/yang-baru/): what each version changed, newest first, in the students' words. Memotic
 // 0.0.1 is the first release for Open University of Kenya students: SOMAS, OUK's own calendar, a weekly
 // timetable board, reminders. Every feature names the devices that get it and shows the apps' own screens
 // with sample data. Same voice and rules as the other pages: "kamu", no separators between phrases.
@@ -50,9 +50,9 @@ interface Halaman {
 
 export const yangBaru: Record<Bahasa, Halaman> = {
   id: {
-    judul: 'Yang baru di Miouk.',
-    kenapa: 'Apa saja yang berubah di tiap versi Miouk, dari yang terbaru. Tiap fitur menyebut perangkat yang mendapatkannya, dan gambarnya diambil dari layar Miouk sendiri.',
-    deskripsi: 'Rilis pertama Miouk 0.0.1: pendamping akademik untuk mahasiswa Open University of Kenya, dari SOMAS dan kalender OUK.',
+    judul: 'Yang baru di Memotic.',
+    kenapa: 'Apa saja yang berubah di tiap versi Memotic, dari yang terbaru. Tiap fitur menyebut perangkat yang mendapatkannya, dan gambarnya diambil dari layar Memotic sendiri.',
+    deskripsi: 'Rilis pertama Memotic 0.0.1: pendamping akademik untuk mahasiswa Open University of Kenya, dari SOMAS dan kalender OUK.',
     remah: 'Yang baru',
     isiHalaman: 'Isi halaman',
     perangkat: { android: 'Android' },
@@ -70,7 +70,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
         perangkat: ['android'],
         isi: [
           'Semua tugas SOMAS-mu di satu daftar, urut dari yang paling dekat tenggatnya, lengkap dengan unit dan tautan ke tugasnya.',
-          'Miouk membaca dari sesi SOMAS-mu sendiri, tanpa pernah meminta kata sandi, dan menyimpan semuanya di perangkatmu.',
+          'Memotic membaca dari sesi SOMAS-mu sendiri, tanpa pernah meminta kata sandi, dan menyimpan semuanya di perangkatmu.',
         ],
         poin: [
           'Ringkasan pagi: satu notifikasi tanpa suara berisi tenggat hari ini dan besok.',
@@ -99,7 +99,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
         judul: 'Papan Pekan untuk jadwalmu',
         perangkat: ['android'],
         isi: [
-          'SOMAS tidak menyimpan jadwal kuliah, jadi Miouk membiarkanmu menambahkan unit, hari, dan jamnya sekali. Papan Pekan menggambarnya tiap pekan, bersama tenggat dari SOMAS.',
+          'SOMAS tidak menyimpan jadwal kuliah, jadi Memotic membiarkanmu menambahkan unit, hari, dan jamnya sekali. Papan Pekan menggambarnya tiap pekan, bersama tenggat dari SOMAS.',
           'Jadwal ini hanya tersimpan di perangkatmu, dan bisa kamu ubah atau hapus kapan saja.',
         ],
         poin: [
@@ -113,8 +113,8 @@ export const yangBaru: Record<Bahasa, Halaman> = {
         judul: 'Tambah tugas sendiri',
         perangkat: ['android'],
         isi: [
-          'Tugas dari dosen yang tidak ada di SOMAS, misalnya presentasi kelompok atau proyek, bisa kamu catat di Miouk dengan judul, unit, dan tenggatnya.',
-          'Miouk mengingatkannya seperti tugas dari SOMAS. Tugas ini hanya tersimpan di perangkatmu.',
+          'Tugas dari dosen yang tidak ada di SOMAS, misalnya presentasi kelompok atau proyek, bisa kamu catat di Memotic dengan judul, unit, dan tenggatnya.',
+          'Memotic mengingatkannya seperti tugas dari SOMAS. Tugas ini hanya tersimpan di perangkatmu.',
         ],
         poin: ['Di dashboard, tekan Tambah tugas di kanan atas halaman Tugas.', 'Di HP, ketuk tombol + di atas tab Tugas.', 'Langkah, catatan, dan pengingatnya bekerja seperti tugas lain.'],
         gambar: { jenis: 'hp', nama: 'baru-tugas', ket: 'Tugas sendiri, Presentasi kelompok, di antara tugas dari SOMAS, dengan tombol Tambah tugas di atas.' },
@@ -134,13 +134,13 @@ export const yangBaru: Record<Bahasa, Halaman> = {
     },
     dibaca: {
       id: 'dibaca',
-      judul: 'Yang Miouk baca',
-      isi: 'Supaya jelas sejak awal, ini yang dibaca Miouk 0.0.1. Semuanya hanya dibaca dan tersimpan di perangkatmu.',
+      judul: 'Yang Memotic baca',
+      isi: 'Supaya jelas sejak awal, ini yang dibaca Memotic 0.0.1. Semuanya hanya dibaca dan tersimpan di perangkatmu.',
       daftar: [
         'Tugas, tenggat, materi baru, dan rekap presensi dari mata kuliah yang kamu pantau di SOMAS.',
         'Halaman nilai tiap mata kuliah yang kamu pantau: hanya kolom nilai dan tautan tugas, tanpa komentar dosen.',
         'Kalender akademik OUK dari alamat publik universitas, tanpa data apa pun tentangmu.',
-        'Di iPhone dengan iOS 16, izin Kalender, hanya saat kamu menambah tugas ke Kalender iPhone. Miouk tidak membaca kalendermu.',
+        'Di iPhone dengan iOS 16, izin Kalender, hanya saat kamu menambah tugas ke Kalender iPhone. Memotic tidak membaca kalendermu.',
       ],
       tautan: 'Baca kebijakan privasi lengkap',
     },
@@ -149,7 +149,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       judul: 'Cara memasang 0.0.1',
       isi: 'Datamu tetap ada di semua perangkat.',
       cara: {
-        android: 'Miouk memberi tahu saat ada versi baru. Ketuk Unduh, lalu pasang APK-nya di atas versi lama.',
+        android: 'Memotic memberi tahu saat ada versi baru. Ketuk Unduh, lalu pasang APK-nya di atas versi lama.',
       },
       panduanIphone: 'Buka panduan iPhone',
     },
@@ -157,7 +157,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       id: 'versi-0-0-1',
       judul: 'Rilis pertama',
       tanggal: 'Mulai 29 November 2026',
-      isi: 'Miouk 0.0.1 adalah rilis pertama, dan belum ada versi sebelumnya.',
+      isi: 'Memotic 0.0.1 adalah rilis pertama, dan belum ada versi sebelumnya.',
       daftar: [],
     },
     teknis: 'Rincian teknis tiap versi di GitHub',
@@ -165,9 +165,9 @@ export const yangBaru: Record<Bahasa, Halaman> = {
     kalender: { judul: 'New Event', batal: 'Batal', tambah: 'Tambah', mulai: 'Mulai', selesai: 'Selesai', tugas: 'Tugas Statistika (Pengantar Statistika)', waktuMulai: 'Rab, 25 Nov 10.00', waktuSelesai: '10.30', catatan: 'Tugas Pengantar Statistika di SOMAS.' },
   },
   en: {
-    judul: 'What’s new in Miouk.',
-    kenapa: 'What each version of Miouk changed, newest first. Each feature names the devices that get it, and the pictures are Miouk’s own screens.',
-    deskripsi: 'Miouk 0.0.1, the first release: a study companion for Open University of Kenya students, built on SOMAS and OUK’s own calendar.',
+    judul: 'What’s new in Memotic.',
+    kenapa: 'What each version of Memotic changed, newest first. Each feature names the devices that get it, and the pictures are Memotic’s own screens.',
+    deskripsi: 'Memotic 0.0.1, the first release: a study companion for Open University of Kenya students, built on SOMAS and OUK’s own calendar.',
     remah: 'What’s new',
     isiHalaman: 'On this page',
     perangkat: { android: 'Android' },
@@ -185,7 +185,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
         perangkat: ['android'],
         isi: [
           'Every SOMAS task in one list, closest deadline first, with its unit and a link to the task.',
-          'Miouk reads from your own SOMAS session, never asks for a password, and keeps everything on your device.',
+          'Memotic reads from your own SOMAS session, never asks for a password, and keeps everything on your device.',
         ],
         poin: ['A morning summary: one silent notification with what is due today and tomorrow.', 'Attendance per unit, read only and never filled in.', 'Task grades from SOMAS mark graded tasks as done.'],
         gambar: { jenis: 'hp', nama: 'ringkasan', ket: 'Overview on the dashboard: the task due soonest and this week’s three numbers.' },
@@ -206,7 +206,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
         judul: 'A Week board for your classes',
         perangkat: ['android'],
         isi: [
-          'SOMAS does not keep a timetable, so Miouk lets you add each unit, day and time once. The Week board draws them every week, next to the deadlines SOMAS knows.',
+          'SOMAS does not keep a timetable, so Memotic lets you add each unit, day and time once. The Week board draws them every week, next to the deadlines SOMAS knows.',
           'The timetable stays on your device, and you can change or delete it whenever you like.',
         ],
         poin: ['Seven day columns and hour rows, with a red line at the current hour.', 'Tap a block to read its unit, time and room.', 'Filter the units shown.'],
@@ -216,8 +216,8 @@ export const yangBaru: Record<Bahasa, Halaman> = {
         judul: 'Add your own tasks',
         perangkat: ['android'],
         isi: [
-          'A lecturer’s task that is not in SOMAS, such as a group presentation or a project, can be written into Miouk with a title, a unit and a deadline.',
-          'Miouk reminds you about it like a SOMAS task. It stays on your device.',
+          'A lecturer’s task that is not in SOMAS, such as a group presentation or a project, can be written into Memotic with a title, a unit and a deadline.',
+          'Memotic reminds you about it like a SOMAS task. It stays on your device.',
         ],
         poin: ['On the dashboard, press Add task at the top right of the Tasks page.', 'On a phone, tap the + button above the Tasks tab.', 'Steps, notes and reminders work like any other task.'],
         gambar: { jenis: 'hp', nama: 'baru-tugas', ket: 'Your own task, Group presentation, among the SOMAS tasks, with Add task above.' },
@@ -237,13 +237,13 @@ export const yangBaru: Record<Bahasa, Halaman> = {
     },
     dibaca: {
       id: 'dibaca',
-      judul: 'What Miouk reads',
-      isi: 'To be clear from the start, this is what Miouk 0.0.1 reads. All of it is read only and stays on your device.',
+      judul: 'What Memotic reads',
+      isi: 'To be clear from the start, this is what Memotic 0.0.1 reads. All of it is read only and stays on your device.',
       daftar: [
         'Tasks, deadlines, new material and attendance from the courses you watch on SOMAS.',
         'The grades page of each course you watch: only the grade column and the task link, never a lecturer’s comments.',
         'OUK’s academic calendar from the university’s public address, with no data about you.',
-        'On iOS 16, the Calendar permission, only when you add a task to the iPhone Calendar. Miouk does not read your calendars.',
+        'On iOS 16, the Calendar permission, only when you add a task to the iPhone Calendar. Memotic does not read your calendars.',
       ],
       tautan: 'Read the full privacy policy',
     },
@@ -252,7 +252,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       judul: 'How to install 0.0.1',
       isi: 'Your data stays on every device.',
       cara: {
-        android: 'Miouk tells you when a new version is out. Tap Download, then install the APK over the old one.',
+        android: 'Memotic tells you when a new version is out. Tap Download, then install the APK over the old one.',
       },
       panduanIphone: 'Open the iPhone guide',
     },
@@ -260,7 +260,7 @@ export const yangBaru: Record<Bahasa, Halaman> = {
       id: 'versi-0-0-1',
       judul: 'The first release',
       tanggal: 'From 29 November 2026',
-      isi: 'Miouk 0.0.1 is the first release, and there is nothing before it.',
+      isi: 'Memotic 0.0.1 is the first release, and there is nothing before it.',
       daftar: [],
     },
     teknis: 'Each version’s technical details on GitHub',

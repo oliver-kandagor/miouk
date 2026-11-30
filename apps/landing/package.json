@@ -1,8 +1,8 @@
 {
-  "name": "@miouk/landing",
+  "name": "@memotic/landing",
   "version": "0.0.1",
   "private": true,
-  "description": "Miouk's landing page: static pages, the apps' own UI rendered from their code with sample data.",
+  "description": "Memotic's landing page: static pages, the apps' own UI rendered from their code with sample data.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -26,8 +26,8 @@
     "check:landing-layout:ci": "node scripts/check-tata-letak.mjs --ci --out=../../.output/landing-layout-gagal"
   },
   "dependencies": {
-    "@miouk/core": "workspace:*",
-    "@miouk/ui": "workspace:*",
+    "@memotic/core": "workspace:*",
+    "@memotic/ui": "workspace:*",
     "@vercel/analytics": "^2.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

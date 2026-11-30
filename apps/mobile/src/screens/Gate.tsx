@@ -3,11 +3,11 @@
 // Keluar is offered. The onboarding lives in onboarding/ (M8c.2).
 
 import { useEffect, useState } from 'react';
-import type { MobileWords } from '@miouk/core/i18n/mobile';
-import { KeyIcon } from '@miouk/ui/icons';
-import { IconTile } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
-import { MioukSession } from '../session';
+import type { MobileWords } from '@memotic/core/i18n/mobile';
+import { KeyIcon } from '@memotic/ui/icons';
+import { IconTile } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
+import { MemoticSession } from '../session';
 
 /** A full-height column clear of the gesture bar. */
 const page = 'mx-auto flex min-h-full max-w-md flex-col px-4 pt-8 pb-[calc(24px+env(safe-area-inset-bottom))]'; // lint-ui-allow: 24 over the gesture bar
@@ -15,8 +15,8 @@ const page = 'mx-auto flex min-h-full max-w-md flex-col px-4 pt-8 pb-[calc(24px+
 export function LockScreen({ w, onUnlocked, onSignOut }: { w: MobileWords; onUnlocked: () => void; onSignOut: () => void }) {
   const [state, setState] = useState<'waiting' | 'failed' | 'noDeviceLock'>('waiting');
   const open = async () => {
-    const r = await MioukSession.unlock();
-    // Fail closed: without the phone's own lock, Miouk stays locked.
+    const r = await MemoticSession.unlock();
+    // Fail closed: without the phone's own lock, Memotic stays locked.
     if (r.unlocked) onUnlocked();
     else setState(r.reason === 'no_device_lock' ? 'noDeviceLock' : 'failed');
   };

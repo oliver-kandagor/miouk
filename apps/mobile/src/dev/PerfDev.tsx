@@ -3,10 +3,10 @@
 // scripts/check-no-dev-code.mjs fails a release build that carries this.
 
 import { useState } from 'react';
-import type { Platform } from '@miouk/core/platform';
-import type { TierReason } from '@miouk/core/perf/tier';
-import { Card } from '@miouk/ui/mobile/cards';
-import { PillButton } from '@miouk/ui/mobile/controls';
+import type { Platform } from '@memotic/core/platform';
+import type { TierReason } from '@memotic/core/perf/tier';
+import { Card } from '@memotic/ui/mobile/cards';
+import { PillButton } from '@memotic/ui/mobile/controls';
 import { perfState, setPerfOverride, usePerfTier } from '../perf';
 
 const REASONS: Record<TierReason, string> = {

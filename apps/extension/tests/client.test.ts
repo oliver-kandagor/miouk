@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createMoodleClient, type MoodleClientDeps } from '@miouk/core/moodle/client';
-import { BUDGET_KEY } from '@miouk/core/moodle/budget';
+import { createMoodleClient, type MoodleClientDeps } from '@memotic/core/moodle/client';
+import { BUDGET_KEY } from '@memotic/core/moodle/budget';
 import { fakeFetch, fixedClock, jsonResponse, memoryStore } from './helpers';
 
 const BASE = 'https://somas.ouk.ac.ke';
@@ -29,7 +29,7 @@ describe('moodle client: request shape', () => {
     expect(outcome).toEqual({ kind: 'ok', results: [{ ok: true, data: { userid: 7, timeremaining: 100 } }] });
     expect(fetch.calls).toHaveLength(1);
     const [call] = fetch.calls;
-    // nosessionupdate: Miouk's checks must not keep the SOMAS session alive (Stage 1, item 9).
+    // nosessionupdate: Memotic's checks must not keep the SOMAS session alive (Stage 1, item 9).
     expect(call?.url).toBe(`${BASE}/lib/ajax/service.php?sesskey=${SESSKEY}&nosessionupdate=true`);
     expect(call?.init?.method).toBe('POST');
     expect(call?.init?.credentials).toBe('include');

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { useNewAccount, wipeAllData, WIPE_WAIT_MS, type WipeDeps } from '@miouk/core/account/actions';
-import { ACCOUNT_PENDING_KEY, newPending } from '@miouk/core/account/pending';
-import { CURRENT_USER_KEY, pruneOrphanUserKeys } from '@miouk/core/storage';
+import { useNewAccount, wipeAllData, WIPE_WAIT_MS, type WipeDeps } from '@memotic/core/account/actions';
+import { ACCOUNT_PENDING_KEY, newPending } from '@memotic/core/account/pending';
+import { CURRENT_USER_KEY, pruneOrphanUserKeys } from '@memotic/core/storage';
 import { memoryStore } from './helpers';
 
 const NOW = 1_794_000_000;

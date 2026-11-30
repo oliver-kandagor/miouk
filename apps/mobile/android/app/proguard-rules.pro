@@ -20,10 +20,10 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
-# Miouk (M8e E2). The plugins (MioukSession, MioukNeosia, MioukStore) are kept
+# Memotic (M8e E2). The plugins (MemoticSession, MemoticNeosia, MemoticStore) are kept
 # by Capacitor's own consumer rules (@CapacitorPlugin, @PluginMethod), the
 # background worker by WorkManager's (ListenableWorker constructors), the
-# activities by the manifest. Miouk itself uses no reflection, no
+# activities by the manifest. Memotic itself uses no reflection, no
 # addJavascriptInterface and no JSON mapping by class.
 # Line numbers stay readable in a crash report the owner pastes by hand
 # (there is no crash reporting service).
@@ -33,5 +33,5 @@
 # WorkManager stores a worker's class name in its database: a renamed worker
 # would leave the watching scheduled by an older version unable to run after
 # an update. Names and constructors stay.
--keep class ke.ac.ouk.miouk.watch.WatchWorker { public <init>(android.content.Context, androidx.work.WorkerParameters); }
--keep class ke.ac.ouk.miouk.watch.WatchGuardWorker { public <init>(android.content.Context, androidx.work.WorkerParameters); }
+-keep class ke.ac.ouk.memotic.watch.WatchWorker { public <init>(android.content.Context, androidx.work.WorkerParameters); }
+-keep class ke.ac.ouk.memotic.watch.WatchGuardWorker { public <init>(android.content.Context, androidx.work.WorkerParameters); }
