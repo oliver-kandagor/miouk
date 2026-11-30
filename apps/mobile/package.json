@@ -44,7 +44,8 @@
     "ios:ipa": "node scripts/ios.mjs ipa",
     "ios:test": "node scripts/ios.mjs test",
     "ios:log": "node scripts/ios.mjs log",
-    "ios:doctor": "node scripts/ios.mjs doctor"
+    "ios:doctor": "node scripts/ios.mjs doctor",
+    "apk:release": "node scripts/apk-release.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",
