@@ -1,6 +1,6 @@
 {
   "name": "@memotic/mobile",
-  "version": "0.0.2",
+  "version": "0.0.1",
   "private": true,
   "description": "Memotic for Android (Capacitor). Unofficial, not affiliated with Universitas Hasanuddin.",
   "license": "MIT",
