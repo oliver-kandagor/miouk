@@ -15,7 +15,7 @@ import { activeCourseIds } from '@memotic/core/courses/active-score';
 import { assignCourseColors } from '@memotic/core/courses/colors';
 import { courseAlias } from '@memotic/core/courses/display-name';
 import { formatDateKey } from '@memotic/core/calendar/countdown';
-import { ATTENDANCE_GOAL, buildAttendanceCards, countPercent, type Count, type GaugeBucket } from '@memotic/core/attendance/cards';
+import { ATTENDANCE_GOAL, assessmentItems, buildAttendanceCards, countPercent, goalProjection, sessionBreakdown, type AssessmentItem, type Count, type GaugeBucket } from '@memotic/core/attendance/cards';
 import { formatAgo } from '@memotic/core/format/time';
 import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
 import { remarkText, sessionTimeText } from '@memotic/core/presensi/display';
@@ -132,13 +132,17 @@ export function AttendanceScreen({ courseId, go }: { courseId: number | null; go
   })();
   const line = note || lastNote || when;
 
-  if (course)
+  if (course) {
+    const items = assessmentItems({ courseId: course.id, tasks: user.tasks, taskState: user.taskState, graded: gradedCmIds(user.changes, user.taskGrades) });
     return (
       <div className="space-y-3">
         <CourseHeader course={course} color={colors.get(course.id) ?? null} row={row} d={d} locale={locale} when={line} />
+        <AttendanceAnalysis row={row} sessions={detail?.sessions ?? null} loading={busy && !detail} d={d} locale={locale} note={note} onUpdate={() => void ask(true)} busy={busy} />
+        <AssessmentAnalysis items={items} d={d} />
         <Sessions sessions={detail?.sessions ?? null} loading={busy && !detail} d={d} locale={locale} />
       </div>
     );
+  }
 
   const progress = new Map(cards.courses.map((c) => [c.courseId, c]));
 
@@ -306,6 +310,189 @@ function Masked({ count, points }: { count: string; points: boolean }) {
   );
 }
 
+/** The course detail's attendance analysis: goal projection, status split and the monthly bars. */
+function AttendanceAnalysis({
+  row,
+  sessions,
+  loading,
+  d,
+  locale,
+  note,
+  onUpdate,
+  busy,
+}: {
+  row: RecapRow | undefined;
+  sessions: SessionRow[] | null;
+  loading: boolean;
+  d: ReturnType<typeof mobileDash>;
+  locale: 'id' | 'en';
+  note: string;
+  onUpdate: () => void;
+  busy: boolean;
+}) {
+  const pw = d.presensi;
+  const masked = usePrivacy();
+  const { m } = useI18n();
+  const breakdown = useMemo(() => (sessions ? sessionBreakdown(sessions) : null), [sessions]);
+  const months = useMemo(() => {
+    const out = new Map<string, { total: number; attended: number }>();
+    for (const s of sessions ?? []) {
+      if (s.at === null) continue;
+      const key = localParts(s.at, timeZone).dateKey.slice(0, 7);
+      const value = out.get(key) ?? { total: 0, attended: 0 };
+      value.total += 1;
+      if (s.status === 'present' || s.status === 'late' || s.status === 'excused') value.attended += 1;
+      out.set(key, value);
+    }
+    return [...out.entries()].sort(([a], [b]) => a.localeCompare(b));
+  }, [sessions]);
+
+  if (!row || row.taken === 0) {
+    return (
+      <Card>
+        <p className="text-m15 font-semibold">{pw.analysisTitle}</p>
+        <p className="mt-1 text-m13 text-muted-foreground">{row ? pw.noSessions : pw.missingCourseAttendance}</p>
+        <div className="mt-3">
+          <PillButton small onPress={onUpdate} disabled={busy}>
+            {busy ? pw.loading : pw.refresh}
+          </PillButton>
+        </div>
+      </Card>
+    );
+  }
+
+  const projection = goalProjection(row, ATTENDANCE_GOAL);
+  const percent = projection.percent ?? row.percent;
+  const parts = breakdown
+    ? (
+        [
+          ['present', breakdown.present, 'bg-foreground'],
+          ['late', breakdown.late, 'bg-foreground/55'],
+          ['excused', breakdown.excused, 'bg-foreground/30'],
+          ['absent', breakdown.absent, 'bg-urgency-soon'],
+          ['unknown', breakdown.unknown, 'bg-m-inset'],
+        ] as const
+      ).filter(([, n]) => n > 0)
+    : [];
+
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-m15 font-semibold">{pw.analysisTitle}</p>
+        {percent !== null && (
+          <p className="shrink-0 text-m22 tabular-nums">
+            <Private>{pct(percent, locale)}%</Private>
+          </p>
+        )}
+      </div>
+      <p className="mt-1 text-m13 text-muted-foreground">
+        {masked
+          ? pw.goalUnknown
+          : projection.kind === 'above'
+            ? pw.canMiss(projection.sessions)
+            : projection.kind === 'below'
+              ? pw.needSessions(projection.sessions, ATTENDANCE_GOAL)
+              : pw.goalUnknown}
+      </p>
+
+      {breakdown && breakdown.total > 0 && (
+        <>
+          <p className="mt-4 text-m12 font-semibold text-muted-foreground">{pw.byStatus}</p>
+          <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-m-inset" aria-hidden="true">
+            {parts.map(([key, n, color]) => (
+              <span key={key} className={color} style={{ flex: n }} />
+            ))}
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
+            {(['present', 'late', 'excused', 'absent', 'unknown'] as const).map((key) => {
+              const n = breakdown[key];
+              const color = parts.find(([k]) => k === key)?.[2] ?? 'bg-m-inset';
+              return (
+                <div key={key} className="flex items-center gap-2 text-m12">
+                  <span className={`size-2 shrink-0 rounded-full ${color}`} aria-hidden="true" />
+                  <span className="min-w-0 flex-1 truncate text-muted-foreground">{pw.status[key]}</span>
+                  <span className="tabular-nums">{n}</span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      {months.length > 0 && (
+        <>
+          <p className="mt-4 text-m12 font-semibold text-muted-foreground">{pw.byMonth}</p>
+          <div className="mt-2 space-y-2">
+            {months.map(([month, value]) => {
+              const share = value.total === 0 ? 0 : Math.round((value.attended / value.total) * 100);
+              return (
+                <div key={month} className="flex items-center gap-2 text-m12">
+                  <span className="w-9 shrink-0 text-muted-foreground">{formatDateKey(`${month}-01`, m.intl, { month: 'short' })}</span>
+                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-m-inset" aria-hidden="true">
+                    <span className="block h-full rounded-full bg-foreground" style={{ width: `${share}%` }} />
+                  </span>
+                  <span className="w-9 shrink-0 text-right tabular-nums">
+                    {masked ? '–' : `${share}%`}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      {sessions === null && loading && <p className="mt-3 text-m12 text-muted-foreground">{pw.loading}</p>}
+      {note && <p className="mt-3 text-m12 text-muted-foreground">{note}</p>}
+    </Card>
+  );
+}
+
+/** The course detail's CATs and exams: the same three counts as the overview, then the items themselves. */
+function AssessmentAnalysis({ items, d }: { items: AssessmentItem[]; d: ReturnType<typeof mobileDash> }) {
+  const pw = d.presensi;
+  const { m } = useI18n();
+  const count = (kind: AssessmentItem['kind']): Count => ({
+    done: items.filter((i) => i.kind === kind && i.done).length,
+    total: items.filter((i) => i.kind === kind).length,
+  });
+  const label = { assignment: pw.assignment, cat: pw.cat, exam: pw.exam } as const;
+  const initial = { assignment: 'A', cat: 'C', exam: 'E' } as const;
+  return (
+    <Card>
+      <p className="text-m15 font-semibold">{pw.assessmentsTitle}</p>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        <AssessmentCard label={pw.assignments} count={count('assignment')} d={d} />
+        <AssessmentCard label={pw.cats} count={count('cat')} d={d} />
+        <AssessmentCard label={pw.exams} count={count('exam')} d={d} />
+      </div>
+      {items.length === 0 ? (
+        <p className="mt-3 text-m13 text-muted-foreground">{pw.noAssessments}</p>
+      ) : (
+        <ul className="mt-2">
+          {items.map((item) => (
+            <li key={item.eventId} className="flex items-start gap-3 py-2 [&:not(:last-child)]:border-b [&:not(:last-child)]:border-m-line">
+              <Tile color={item.done ? 'neutral' : 'accent'} size={32}>
+                {initial[item.kind]}
+              </Tile>
+              <div className="min-w-0 flex-1">
+                <p className="text-m13 break-words">{item.name}</p>
+                <p className="text-m11 text-muted-foreground">
+                  {label[item.kind]}
+                  {' · '}
+                  {item.dueAt === null ? pw.noDue : pw.due(formatDateKey(localParts(item.dueAt, timeZone).dateKey, m.intl, { day: 'numeric', month: 'short' }))}
+                </p>
+              </div>
+              <Chip small dot color={item.done ? 'neutral' : 'accent'}>
+                {item.done ? pw.assessmentDone : pw.assessmentOpen}
+              </Chip>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
 /** One followed course: its chip, its four numbers, its attendance percent and the bar at the foot. */
 export function CourseCard({
   course,
@@ -371,12 +558,10 @@ export function CourseCard({
       {row && row.percent !== null && <Bar percent={row.percent} />}
     </>
   );
-  return row ? (
+  return (
     <Card onPress={onOpen} label={pw.open(name)}>
       {body}
     </Card>
-  ) : (
-    <Card>{body}</Card>
   );
 }
 

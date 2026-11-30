@@ -19,7 +19,7 @@
 
 import type { CourseId, Task, UnixSeconds } from '../types';
 import { averagePercent } from '../presensi/service';
-import type { RecapRow } from '../presensi/types';
+import type { RecapRow, SessionRow } from '../presensi/types';
 import { gradedCmIds } from '../tasks/grade-view';
 import { getTaskState, type TaskStateMap } from '../tasks/local-state';
 
@@ -177,4 +177,70 @@ export function bucketShare(buckets: readonly GaugeBucket[], key: GaugeBucket['k
 /** "3 of 5 finished", the line under an assessment card; a kind with nothing is "none yet". */
 export function countPercent(count: Count): number | null {
   return count.total === 0 ? null : Math.round((count.done / count.total) * 100);
+}
+
+/** One course's assignments, CATs and exams for the detail view, the same rules as the cards above. */
+export interface AssessmentItem {
+  eventId: number;
+  name: string;
+  kind: 'assignment' | 'cat' | 'exam';
+  done: boolean;
+  dueAt: UnixSeconds | null;
+}
+
+export function assessmentItems(input: { courseId: CourseId; tasks: readonly Task[]; taskState: TaskStateMap; graded?: ReadonlySet<number> }): AssessmentItem[] {
+  const graded = input.graded ?? new Set<number>();
+  const out: AssessmentItem[] = [];
+  for (const task of input.tasks) {
+    if (task.courseId !== input.courseId) continue;
+    if (task.module !== 'assign' && task.module !== 'quiz') continue;
+    const kind = task.module === 'assign' ? 'assignment' : classifyAssessment(task.name);
+    if (kind === 'quiz') continue;
+    out.push({ eventId: task.eventId, name: task.name, kind, done: isDone(task, input.taskState, graded), dueAt: task.dueAt });
+  }
+  return out.sort((a, b) => (a.dueAt ?? Number.POSITIVE_INFINITY) - (b.dueAt ?? Number.POSITIVE_INFINITY) || a.name.localeCompare(b.name));
+}
+
+/** What the sessions of one course contain, by status; `attended` is present, late or excused. */
+export interface SessionBreakdown {
+  total: number;
+  present: number;
+  late: number;
+  excused: number;
+  absent: number;
+  unknown: number;
+  attended: number;
+}
+
+export function sessionBreakdown(sessions: readonly SessionRow[]): SessionBreakdown {
+  const out: SessionBreakdown = { total: sessions.length, present: 0, late: 0, excused: 0, absent: 0, unknown: 0, attended: 0 };
+  for (const s of sessions) out[s.status] += 1;
+  out.attended = out.present + out.late + out.excused;
+  return out;
+}
+
+/** Where a course stands against the attendance goal, from its points (not a guess from its percent). */
+export interface GoalProjection {
+  kind: 'above' | 'below' | 'unknown';
+  /** Sessions still missable (above) or needed to reach the goal (below). */
+  sessions: number;
+  /** Points of percentage between the course and the goal; 0 above it. */
+  gap: number;
+  /** The attendance percent the projection used; null when there is no number yet. */
+  percent: number | null;
+}
+
+export function goalProjection(row: RecapRow, goal: number): GoalProjection {
+  const percent = row.percent ?? (row.points && row.points.max > 0 ? (row.points.got / row.points.max) * 100 : null);
+  if (percent === null || row.taken <= 0) return { kind: 'unknown', sessions: 0, gap: 0, percent };
+  const g = goal / 100;
+  if (!row.points || row.points.max <= 0) return { kind: percent >= goal ? 'above' : 'below', sessions: 0, gap: percent >= goal ? 0 : Math.round((goal - percent) * 10) / 10, percent };
+  // Each recorded session carries the same share of the points, so the next ones do too.
+  const perSession = row.points.max / row.taken;
+  if (percent >= goal) {
+    const missable = Math.floor((row.points.got / g - row.points.max) / perSession + 1e-9);
+    return { kind: 'above', sessions: Math.max(0, missable), gap: 0, percent };
+  }
+  const needed = Math.ceil((g * row.points.max - row.points.got) / (perSession * (1 - g)) - 1e-9);
+  return { kind: 'below', sessions: Math.max(1, needed), gap: Math.round((goal - percent) * 10) / 10, percent };
 }

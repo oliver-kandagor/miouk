@@ -35,7 +35,7 @@ export function presensiNote(outcome: PresensiOutcome | null, target: 'recap' | 
   // Even with no data: a cooldown is why the screen is still empty, and the reader deserves to know.
   if (outcome.status === 'cooldown') return w.cooldown;
   if (outcome.status === 'unknown_shape') return w.unknownShape;
-  if (outcome.status === 'no_attendance') return target === 'recap' ? w.noAttendanceYet : '';
+  if (outcome.status === 'no_attendance') return target === 'recap' ? w.noAttendanceYet : w.noModule;
   return w.failed;
 }
 

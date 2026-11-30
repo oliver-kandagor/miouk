@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ATTENDANCE_GOAL, bucketShare, buildAttendanceCards, classifyAssessment, countPercent } from '@memotic/core/attendance/cards';
+import { ATTENDANCE_GOAL, assessmentItems, bucketShare, buildAttendanceCards, classifyAssessment, countPercent, goalProjection, sessionBreakdown } from '@memotic/core/attendance/cards';
 import type { RecapRow } from '@memotic/core/presensi/types';
 import type { Task } from '@memotic/core/types';
 
@@ -87,5 +87,59 @@ describe('the attendance cards', () => {
   it('a kind with nothing known has no percent', () => {
     expect(countPercent({ done: 0, total: 0 })).toBeNull();
     expect(countPercent({ done: 1, total: 4 })).toBe(25);
+  });
+});
+
+describe('the course detail helpers', () => {
+  const tasks = [
+    task(1, 10, 'assign', 'Assignment 1', { dueAt: NOW + 3 }),
+    task(2, 10, 'assign', 'Assignment 2', { missingSince: NOW, dueAt: NOW + 1 }),
+    task(3, 10, 'quiz', 'CONTINOUS ASSESSMENT TEST 1', { dueAt: NOW + 2 }),
+    task(4, 10, 'quiz', 'FINAL EXAMINATION'),
+    task(5, 10, 'quiz', 'Knowledge check'),
+    task(6, 20, 'assign', 'Other course assignment'),
+  ];
+
+  it('lists only this course’s assignments, CATs and exams, soonest first', () => {
+    expect(assessmentItems({ courseId: 10, tasks, taskState: {} })).toEqual([
+      { eventId: 2, name: 'Assignment 2', kind: 'assignment', done: true, dueAt: NOW + 1 },
+      { eventId: 3, name: 'CONTINOUS ASSESSMENT TEST 1', kind: 'cat', done: false, dueAt: NOW + 2 },
+      { eventId: 1, name: 'Assignment 1', kind: 'assignment', done: false, dueAt: NOW + 3 },
+      { eventId: 4, name: 'FINAL EXAMINATION', kind: 'exam', done: false, dueAt: null },
+    ]);
+  });
+
+  it('counts a task done when it is marked done or read as graded', () => {
+    const state = { '3': { eventId: 3, doneManually: true, snoozedUntil: null, steps: [], note: '' } };
+    const items = assessmentItems({ courseId: 10, tasks, taskState: state, graded: new Set([10]) });
+    expect(items.find((i) => i.eventId === 1)?.done).toBe(true);
+    expect(items.find((i) => i.eventId === 3)?.done).toBe(true);
+    expect(items.find((i) => i.eventId === 4)?.done).toBe(false);
+  });
+
+  it('splits sessions by status and counts excused as attended', () => {
+    const sessions = [
+      { status: 'present' },
+      { status: 'present' },
+      { status: 'late' },
+      { status: 'excused' },
+      { status: 'absent' },
+      { status: 'unknown' },
+    ] as Parameters<typeof sessionBreakdown>[0];
+    expect(sessionBreakdown(sessions)).toEqual({ total: 6, present: 2, late: 1, excused: 1, absent: 1, unknown: 1, attended: 4 });
+  });
+
+  it('projects how many sessions can still be missed', () => {
+    expect(goalProjection(row(10, 7, 87.5, 14, 16), ATTENDANCE_GOAL)).toMatchObject({ kind: 'above', sessions: 1, gap: 0 });
+    expect(goalProjection(row(11, 4, 75, 12, 16), ATTENDANCE_GOAL)).toMatchObject({ kind: 'above', sessions: 0, gap: 0 });
+  });
+
+  it('projects how many sessions are needed to reach the goal', () => {
+    expect(goalProjection(row(20, 3, 40, 2, 10), ATTENDANCE_GOAL)).toMatchObject({ kind: 'below', sessions: 7, gap: 35 });
+  });
+
+  it('gives a gap but no projection when the points are unknown, and nothing when it has no sessions', () => {
+    expect(goalProjection(row(30, 4, 50), ATTENDANCE_GOAL)).toMatchObject({ kind: 'below', sessions: 0, gap: 25, percent: 50 });
+    expect(goalProjection(row(31, 0, null), ATTENDANCE_GOAL)).toMatchObject({ kind: 'unknown', sessions: 0, percent: null });
   });
 });

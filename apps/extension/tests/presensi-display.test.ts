@@ -80,6 +80,6 @@ describe('the one line after a fetch (presensiNote)', async () => {
   it('a changed page and no attendance activity', () => {
     expect(presensiNote({ status: 'unknown_shape' }, 'detail', false, false, w)).toBe(w.unknownShape);
     expect(presensiNote({ status: 'no_attendance' }, 'recap', false, false, w)).toBe(w.noAttendanceYet);
-    expect(presensiNote({ status: 'no_attendance' }, 'detail', false, false, w)).toBe('');
+    expect(presensiNote({ status: 'no_attendance' }, 'detail', false, false, w)).toBe(w.noModule);
   });
 });
