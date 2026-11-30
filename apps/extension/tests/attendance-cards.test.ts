@@ -125,7 +125,7 @@ describe('the course detail helpers', () => {
       { status: 'excused' },
       { status: 'absent' },
       { status: 'unknown' },
-    ] as Parameters<typeof sessionBreakdown>[0];
+    ] as unknown as Parameters<typeof sessionBreakdown>[0];
     expect(sessionBreakdown(sessions)).toEqual({ total: 6, present: 2, late: 1, excused: 1, absent: 1, unknown: 1, attended: 4 });
   });
 

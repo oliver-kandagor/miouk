@@ -10,10 +10,12 @@ import { refreshPresensiForCurrent, type PresensiOutcome } from '@memotic/core/p
 import { courseGradesForCurrent, taskGradeForCurrent, type CourseGradeOutcome, type TaskGradeOutcome } from '@memotic/core/tasks/grade-service';
 import { gradeSweep, SWEEP_OPEN, type SweepResult } from '@memotic/core/tasks/grade-sweep';
 import { MANUAL_COOLDOWN_SEC, SIKOLA_ORIGIN } from '@memotic/core/moodle/limits';
+import { calls } from '@memotic/core/moodle/calls';
+import { parseCall } from '@memotic/core/moodle/schemas';
 import { writeSession, readSession } from '@memotic/core/moodle/session';
 import { createSessionAgeLogger } from '@memotic/core/net/session-age';
 import type { Platform } from '@memotic/core/platform';
-import { readUser, currentUser } from '@memotic/core/storage';
+import { readUser, currentUser, writeUserIfCurrent } from '@memotic/core/storage';
 import { runSync, type SyncDeps } from '@memotic/core/sync/run-sync';
 import type { SyncOutcome, UnixSeconds } from '@memotic/core/types';
 import { NATIVE_SESSKEY, createSessionHttp } from './platform/http';
@@ -138,6 +140,30 @@ export async function checkNow(platform: Platform): Promise<SyncOutcome> {
   if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return { status: 'skipped', reason: 'FRESH' };
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return { status: 'offline' };
   return runSync({ client: sikolaClient(platform, { userInitiated: true }), store: platform.store, clock: platform.clock, trigger: 'popup' });
+}
+
+/** The Progress screen's Perbarui: the course list alone, so its completion percentages are fresh. */
+export async function refreshProgress(platform: Platform): Promise<{ status: 'ok' } | { status: 'failed'; reason: string }> {
+  if (__MEMOTIC_WEB_FAKE__ && import.meta.env.MODE === 'web') return { status: 'ok' };
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return { status: 'failed', reason: 'offline' };
+  const userId = await currentUser(platform.store);
+  if (userId === null) return { status: 'failed', reason: 'no_user' };
+  const outcome = await sikolaClient(platform, { userInitiated: true }).callBatch([calls.enrolledCourses('all')], { source: 'manual' });
+  if (outcome.kind !== 'ok') return { status: 'failed', reason: outcome.kind };
+  const parsed = parseCall('core_course_get_enrolled_courses_by_timeline_classification', outcome.results[0]!);
+  if (!parsed.ok) return { status: 'failed', reason: parsed.status === 'CALL_ERROR' ? parsed.errorcode : parsed.status };
+  const reported = new Map(parsed.data.courses.map((c) => [c.id, c] as const));
+  const courses = await readUser(platform.store, userId, 'courses');
+  const next = courses.map((course) => {
+    const item = reported.get(course.id);
+    if (!item) return course;
+    const progress = typeof item.progress === 'number' ? Math.round(item.progress) : null;
+    return { ...course, progress, hasProgress: item.hasprogress ?? progress !== null };
+  });
+  await writeUserIfCurrent(platform.store, userId, 'courses', next);
+  const sync = await readUser(platform.store, userId, 'sync');
+  await writeUserIfCurrent(platform.store, userId, 'sync', { ...sync, lastCourseListAt: platform.clock.now() });
+  return { status: 'ok' };
 }
 
 /**

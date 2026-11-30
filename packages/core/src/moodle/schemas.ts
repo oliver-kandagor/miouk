@@ -143,6 +143,9 @@ export const enrolledCoursesSchema = z.looseObject({
       isfavourite: z.boolean(),
       hidden: z.boolean(),
       viewurl: z.string(),
+      // Course completion, when the site tracks it (Moodle course summary exporter).
+      progress: z.number().min(0).max(100).nullish(),
+      hasprogress: z.boolean().optional(),
     }),
   ),
   nextoffset: z.number().int(),

@@ -35,7 +35,7 @@ const id = {
     /** The one updating line on every screen (owner's rules, 20 Nov 2026): the sync's real stages. */
     sync: {
       updating: 'Memperbarui dari SOMAS…',
-      stages: { tasks: 'Mengambil tugas…', courses: 'Mengecek mata kuliah…', attendance: 'Mengambil presensi…' },
+      stages: { tasks: 'Mengambil tugas…', courses: 'Mengecek mata kuliah…', attendance: 'Mengambil progres…' },
       upToDate: 'Sudah terbaru',
       // Read with its button: "Belum bisa memperbarui. [Coba lagi]".
       failed: 'Belum bisa memperbarui.',
@@ -60,7 +60,7 @@ const id = {
     title: 'Sebelum mulai',
     lead: 'Memotic membaca akun SOMAS-mu sendiri, di HP ini. Baca dulu apa yang dibaca dan apa yang tidak.',
     reads: [
-      'Tugas, mata kuliah, presensi, dan pengumuman dari akun SOMAS-mu.',
+      'Tugas, mata kuliah, progres, dan pengumuman dari akun SOMAS-mu.',
       'Kalender akademik Open University of Kenya yang diterbitkan universitas.',
     ],
     doesNot: [
@@ -103,7 +103,7 @@ const id = {
     pull: 'Tarik untuk memperbarui',
     release: 'Lepas untuk memperbarui',
     taskTitle: 'Rincian tugas',
-    presensiCourse: 'Rincian presensi',
+    presensiCourse: 'Rincian progres',
     nearest: 'Tugas terdekat',
     allTasks: 'Semua tugas',
     statOverdue: 'Terlambat',
@@ -115,7 +115,7 @@ const id = {
     daysLeftParts: (n: number): [string, string] => [String(n), ' hari lagi'],
     /** "UAS 12 hari lagi": text before the number, the number, text after. */
     inDays: (label: string, n: number): [string, string, string] => [`${label} `, String(n), ' hari lagi'],
-    attendance: 'Presensi',
+    progress: 'Progres',
     academic: 'Akademik',
     /** Short calendar labels for a running sentence ("Hari ke UAS"). */
     shortKategori: { uas: 'ujian akhir', uts: 'ujian tengah', krs: 'registrasi', libur: 'libur' } as Record<string, string>,
@@ -186,7 +186,7 @@ const id = {
     signOutDelete: 'Keluar dan hapus data',
     nicknameHelp: 'Opsional, maksimal 24 karakter. Hanya untuk menyapamu di Ringkasan, disimpan di HP ini.',
     privacyOn: 'Mode privasi',
-    privacyHelp: 'Menyamarkan nama, nilai, dan persentase presensi di layar.',
+    privacyHelp: 'Menyamarkan nama, nilai, dan persentase progres di layar.',
     animation: 'Animasi',
     animationHelp: 'Ringan mengurangi gerak supaya tetap lancar.',
     animationOptions: { auto: 'Otomatis', full: 'Penuh', lite: 'Ringan' },
@@ -352,7 +352,7 @@ const en: MobileWords = {
     signInAgain: 'Sign in again',
     sync: {
       updating: 'Updating from SOMAS…',
-      stages: { tasks: 'Getting tasks…', courses: 'Checking courses…', attendance: 'Getting attendance…' },
+      stages: { tasks: 'Getting tasks…', courses: 'Checking courses…', attendance: 'Getting progress…' },
       upToDate: 'Up to date',
       failed: "Couldn't update.",
       retry: 'Try again',
@@ -376,7 +376,7 @@ const en: MobileWords = {
     title: 'Before you start',
     lead: 'Memotic reads your own SOMAS account, on this phone. Read what it reads and what it does not.',
     reads: [
-      'Tasks, courses, attendance and announcements from your own SOMAS account.',
+      'Tasks, courses, progress and announcements from your own SOMAS account.',
       'The academic calendar the Open University of Kenya publishes.',
     ],
     doesNot: [
@@ -418,7 +418,7 @@ const en: MobileWords = {
     pull: 'Pull to update',
     release: 'Release to update',
     taskTitle: 'Task details',
-    presensiCourse: 'Attendance details',
+    presensiCourse: 'Progress details',
     nearest: 'Coming up',
     allTasks: 'All tasks',
     statOverdue: 'Overdue',
@@ -428,7 +428,7 @@ const en: MobileWords = {
     weekOf: (n: number, total: number) => `Week ${n} of ${total}`,
     daysLeftParts: (n: number): [string, string] => [String(n), n === 1 ? ' day left' : ' days left'],
     inDays: (label: string, n: number): [string, string, string] => [`${label} in `, String(n), n === 1 ? ' day' : ' days'],
-    attendance: 'Attendance',
+    progress: 'Progress',
     academic: 'Academic',
     shortKategori: { uas: 'finals', uts: 'mid-session exams', krs: 'registration', libur: 'the break' },
     mood: {
@@ -492,7 +492,7 @@ const en: MobileWords = {
     signOutDelete: 'Sign out and delete data',
     nicknameHelp: 'Optional, up to 24 characters. Only used to greet you on Overview, kept on this phone.',
     privacyOn: 'Privacy mode',
-    privacyHelp: 'Masks names, grades and attendance percentages on screen.',
+    privacyHelp: 'Masks names, grades and progress percentages on screen.',
     animation: 'Animation',
     animationHelp: 'Light uses less motion to keep things smooth.',
     animationOptions: { auto: 'Automatic', full: 'Full', lite: 'Light' },

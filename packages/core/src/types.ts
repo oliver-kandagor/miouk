@@ -129,6 +129,14 @@ export interface CourseRecord {
   alias: string | null;
   /** "course-1" .. "course-8" when chosen by the user (M5a); null means automatic. */
   color: string | null;
+  /**
+   * Course completion, 0 to 100, from the course list's `progress` field (Moodle
+   * course summary exporter). Null when SOMAS does not track completion for it.
+   * Kept optional so records written by older builds still read.
+   */
+  progress?: number | null;
+  /** True when SOMAS reports a completion percentage for this course. */
+  hasProgress?: boolean;
 }
 
 // ---------- Tasks (from calendar action events) ----------

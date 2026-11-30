@@ -9,6 +9,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { countdownOf } from '@memotic/core/calendar/countdown';
 import { courseAlias } from '@memotic/core/courses/display-name';
+import { activeCourseIds } from '@memotic/core/courses/active-score';
 import { nextImportant, SHORT_LABEL_KATEGORI } from '@memotic/core/calendar/upcoming';
 import { weekBars } from '@memotic/core/dashboard/week-bars';
 import { mascotMood } from '@memotic/core/dashboard/mascot-mood';
@@ -17,7 +18,6 @@ import { groupOverview } from '@memotic/core/dashboard/overview';
 import { buildTaskItems, type TaskItem } from '@memotic/core/dashboard/tasks';
 import { countdownOrLate, formatLeft, taskDueLines } from '@memotic/core/format/time';
 import { mobileDash, mobileWords } from '@memotic/core/i18n/mobile';
-import { attendanceSpread, attendanceSummary } from '@memotic/core/presensi/service';
 import { localParts } from '@memotic/core/reminders/zoned';
 import { urgencyOf } from '@memotic/core/tasks/group';
 import { useDoneUndo } from '@memotic/ui/dashboard/done-undo';
@@ -75,7 +75,13 @@ export function RingkasanScreen({ go }: { go: (s: Screen) => void }) {
   useLayoutEffect(() => {
     if (carousel.current) carousel.current.scrollLeft = 0;
   }, []);
-  const attendance = useMemo(() => attendanceSummary(user.presensi?.recap?.rows, user.courses), [user.presensi, user.courses]);
+  const progress = useMemo(() => {
+    const active = activeCourseIds(user.courses);
+    const scored = user.courses.filter((c) => active.has(c.id) && typeof c.progress === 'number');
+    const average = scored.length === 0 ? null : Math.round(scored.reduce((sum, c) => sum + (c.progress ?? 0), 0) / scored.length);
+    const lowest = scored.length > 1 ? scored.reduce((a, b) => ((b.progress ?? 0) < (a.progress ?? 0) ? b : a)) : null;
+    return { average, lowest };
+  }, [user.courses]);
   const next = nextImportant(calendar, today);
   const c = next ? countdownOf(next.kegiatan, today) : null;
   const nextLabel = next ? (SHORT_LABEL_KATEGORI.has(next.kegiatan.kategori) ? (w.app.shortKategori[next.kegiatan.kategori] ?? k.kategori[next.kegiatan.kategori]) : next.kegiatan.judul) : '';
@@ -217,32 +223,32 @@ export function RingkasanScreen({ go }: { go: (s: Screen) => void }) {
               </div>
             )}
           </Card>
-          <Card onPress={() => go({ name: 'presensi', detail: null })} label={w.app.attendance} className="h-full min-w-0" inner="m-cq flex h-full flex-col">
-            <p className="text-m12 text-muted-foreground">{w.app.attendance}</p>
-            {attendance ? (
+          <Card onPress={() => go({ name: 'presensi', detail: null })} label={w.app.progress} className="h-full min-w-0" inner="m-cq flex h-full flex-col">
+            <p className="text-m12 text-muted-foreground">{w.app.progress}</p>
+            {progress.average !== null ? (
               <>
                 {/* The number on its own line, its label under it: they never compete for one line. */}
                 <p className="mt-1 text-m22 m-num-fit font-semibold whitespace-nowrap tabular-nums">
-                  <Private>{pct(attendance.average, locale)}%</Private>
+                  <Private>{pct(progress.average, locale)}%</Private>
                 </p>
                 <p className="text-m13 text-muted-foreground">{w.app.average}</p>
                 {/* The lowest course in its own rows: the percent never shares a line with a long name. */}
-                {attendance.lowest && attendanceSpread(user.presensi?.recap?.rows) && (
+                {progress.lowest && (
                   <div className="mt-auto pt-3">
                     <p className="flex flex-wrap items-baseline justify-between gap-x-2">
                       <span className="text-m12 text-muted-foreground">{w.app.lowest}</span>
                       <span className="text-m13 font-medium tabular-nums">
-                        <Private>{pct(attendance.lowest.percent, locale)}%</Private>
+                        <Private>{pct(progress.lowest.progress ?? 0, locale)}%</Private>
                       </span>
                     </p>
                     <p data-fit-attendance className="line-clamp-2 text-m13">
-                      <Private>{attendance.lowest.name}</Private>
+                      <Private>{courseAlias(progress.lowest)}</Private>
                     </p>
                   </div>
                 )}
               </>
             ) : (
-              <p className="mt-1 text-m13 text-muted-foreground">{d.presensi.never}</p>
+              <p className="mt-1 text-m13 text-muted-foreground">{d.presensi.progressNoneAny}</p>
             )}
           </Card>
         </div>

@@ -85,6 +85,9 @@ export async function seedDemo(store: KeyValueStore, now: UnixSeconds): Promise<
   const presensi = data['u:1:presensi'] as { details: Record<string, unknown>; recap: { fetchedAt: number } } | undefined;
   if (presensi) data['u:1:presensi'] = { ...presensi, details: { ...presensi.details, 9405: { fetchedAt: presensi.recap.fetchedAt, sessions: [] } } };
   data['u:1:tasks'] = demoVariant(data['u:1:tasks'] as Task[], now, params.get('demo'));
+  // The demo's course list carries completion, as SOMAS reports it for the Progress screen.
+  const courses = data['u:1:courses'] as Array<Record<string, unknown>> | undefined;
+  if (courses) data['u:1:courses'] = courses.map((c, i) => ({ ...c, progress: [62, 41, 78, 25, 54, 33][i % 6], hasProgress: true }));
   // ?lang=en and ?nick=Ikrar: the language and the nickname for a screenshot.
   const prefs = (data['global:prefs'] ?? {}) as Record<string, unknown>;
   // ?grades=1: "Tampilkan nilai" on (NEOSIA screenshots).

@@ -19,7 +19,7 @@ const at = (percent: number, r: number) => {
   return { x: CX + r * Math.cos(a), y: CY - r * Math.sin(a) };
 };
 
-export function HalfGauge({ value, goal, label, masked = false, size = 156 }: { value: number; goal: number; label: string; masked?: boolean; size?: number }) {
+export function HalfGauge({ value, goal, label, masked = false, size = 156 }: { value: number; /** Optional tick, e.g. a 75% attendance goal; progress has no fixed goal. */ goal?: number; label: string; masked?: boolean; size?: number }) {
   const v = Math.max(0, Math.min(100, value));
   // The sweep grows once as the card opens; the tick fades in behind it.
   const [swept, setSwept] = useState(0);
@@ -27,14 +27,14 @@ export function HalfGauge({ value, goal, label, masked = false, size = 156 }: { 
     const id = requestAnimationFrame(() => setSwept(v));
     return () => cancelAnimationFrame(id);
   }, [v]);
-  const t1 = at(goal, R - 9);
-  const t2 = at(goal, R + 9);
+  const t1 = goal === undefined ? null : at(goal, R - 9);
+  const t2 = goal === undefined ? null : at(goal, R + 9);
   return (
     <div className="relative mx-auto" style={{ width: `min(${size}px, 100%)` }}>
       <svg viewBox="0 0 140 78" className="w-full" role="img" aria-label={label}>
         <path d={ARC} fill="none" strokeWidth="10" strokeLinecap="round" stroke="var(--m-inset)" />
         {!masked && <path className="m-arc-grow" d={ARC} fill="none" strokeWidth="10" strokeLinecap="round" stroke="var(--text)" style={{ strokeDasharray: `${LEN} ${LEN}`, strokeDashoffset: LEN - (swept / 100) * LEN }} />}
-        <line x1={t1.x} y1={t1.y} x2={t2.x} y2={t2.y} strokeWidth="2" strokeLinecap="round" stroke="var(--text)" />
+        {t1 && t2 && <line x1={t1.x} y1={t1.y} x2={t2.x} y2={t2.y} strokeWidth="2" strokeLinecap="round" stroke="var(--text)" />}
       </svg>
     </div>
   );

@@ -65,6 +65,8 @@ describe('buildCourses', () => {
     expect(byId.get(403)).toMatchObject({ activePin: true, alias: 'Kesehatan', color: 'course-3' });
     expect(byId.get(401)?.parsed.matched).toBe(true);
     expect(byId.get(401)?.parsed.code).toMatch(/^[0-9A-Z]{11}$/);
+    expect(byId.get(401)?.progress).toBe(40);
+    expect(byId.get(401)?.hasProgress).toBe(true);
     expect([...activeCourseIds(result)].sort()).toEqual([401, 402, 403]);
   });
 

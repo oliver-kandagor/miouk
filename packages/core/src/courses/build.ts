@@ -44,6 +44,10 @@ export function buildCourses(input: BuildCoursesInput): CourseRecord[] {
       activePin: prev?.activePin ?? null,
       alias: prev?.alias ?? null,
       color: prev?.color ?? null,
+      // The course list carries the course's completion (Moodle's summary exporter). Keep the last number
+      // when an older site omits the field, but never invent one.
+      progress: typeof c.progress === 'number' ? Math.round(c.progress) : (prev?.progress ?? null),
+      hasProgress: c.hasprogress ?? (typeof c.progress === 'number' ? true : (prev?.hasProgress ?? false)),
     };
   });
 }

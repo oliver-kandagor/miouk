@@ -35,6 +35,15 @@ export const AttendanceIcon = (p: IconProps) => (
   </IconBase>
 );
 
+/** Progress: a meter, with a needle and its hub. Drawn for the phone's progress tab. */
+export const ProgressIcon = (p: IconProps) => (
+  <IconBase {...p}>
+    <path d="M32 176a96 96 0 0 1 192 0" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="16" />
+    <path d="M128 176l44-58" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="16" />
+    <circle cx="128" cy="176" r="12" />
+  </IconBase>
+);
+
 /** Kalender. Phosphor: calendar-blank. */
 export const CalendarIcon = (p: IconProps) => (
   <IconBase {...p}>
@@ -208,6 +217,15 @@ export const BookSolidIcon = (p: IconProps) => (
 export const AttendanceSolidIcon = (p: IconProps) => (
   <IconBase {...p}>
     <path d="M216,104v48a88,88,0,0,1-176,0V64a16,16,0,0,1,32,0v56a8,8,0,0,0,16,0V32a16,16,0,0,1,32,0v80a8,8,0,0,0,16,0V48a16,16,0,0,1,32,0v80.67A48.08,48.08,0,0,0,128,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V104a16,16,0,0,1,32,0Z" />
+  </IconBase>
+);
+
+/** Progress, selected (fill): a half dial and its needle. */
+export const ProgressSolidIcon = (p: IconProps) => (
+  <IconBase {...p}>
+    <path d="M16 184a112 112 0 0 1 224 0h-32a80 80 0 0 0-160 0Z" />
+    <path d="M128 184l48-68 14 10-48 68Z" />
+    <circle cx="128" cy="184" r="14" />
   </IconBase>
 );
 

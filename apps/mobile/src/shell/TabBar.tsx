@@ -8,7 +8,7 @@
 // corner, never on the drawing.
 
 import { useRef, useState, type ComponentType, type SVGProps } from 'react';
-import { AttendanceIcon, AttendanceSolidIcon, CalendarIcon, CalendarSolidIcon, HomeIcon, HomeSolidIcon, MoreIcon, TasksIcon, TasksSolidIcon } from '@memotic/ui/dashboard-icons';
+import { CalendarIcon, CalendarSolidIcon, HomeIcon, HomeSolidIcon, MoreIcon, ProgressIcon, ProgressSolidIcon, TasksIcon, TasksSolidIcon } from '@memotic/ui/dashboard-icons';
 import { TABS, type Tab } from './nav';
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
@@ -17,7 +17,7 @@ const ICONS: Record<Tab, { line: IconType; selected: IconType }> = {
   ringkasan: { line: HomeIcon, selected: HomeSolidIcon },
   tugas: { line: TasksIcon, selected: TasksSolidIcon },
   kalender: { line: CalendarIcon, selected: CalendarSolidIcon },
-  presensi: { line: AttendanceIcon, selected: AttendanceSolidIcon },
+  presensi: { line: ProgressIcon, selected: ProgressSolidIcon },
   // Three dots have nothing to fill: selected, they take the ink color like the others, and the dot below.
   lainnya: { line: MoreIcon, selected: MoreIcon },
 };
