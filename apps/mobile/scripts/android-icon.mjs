@@ -11,9 +11,10 @@
 //   mipmap-*/ic_launcher.png, ic_launcher_round.png     legacy fallback, light
 //   mipmap-night-*/...                                  legacy fallback, dark
 //
-// The adaptive canvas is 108 dp. The badge is drawn 66 dp wide: Android's
-// monochrome/themed-icon safe zone is a 66 dp circle, so the mark can never be
-// cropped by a launcher mask. The notification icon is left untouched.
+// The adaptive canvas is 108 dp and the launcher mask shows the inner 72 dp.
+// The badge is drawn 60 dp wide: its widest point sits 35 dp from the centre,
+// inside the 36 dp mask radius, so no launcher shape crops it. The notification
+// icon is left untouched.
 //
 //   node scripts/android-icon.mjs [path/to/badge.png]
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -74,7 +75,7 @@ def hexrgb(h):
 
 LIGHT_TOP, LIGHT_BOTTOM = hexrgb('#FFBB6B'), hexrgb('#F19B39')
 DARK_TOP, DARK_BOTTOM = hexrgb('#323234'), hexrgb('#17171A')
-SAFE_SHARE = 66 / 108  # Android's adaptive-icon safe circle, in dp.
+MARK_SHARE = 60 / 108  # 60 dp wide; widest point stays inside the 72 dp mask.
 
 def scaled_mark(canvas, share):
     side = max(1, round(canvas * share))
@@ -102,7 +103,7 @@ def save(im, path):
     im.save(path, optimize=True)
 
 for density, canvas in adaptive.items():
-    mark = scaled_mark(canvas, SAFE_SHARE)
+    mark = scaled_mark(canvas, MARK_SHARE)
     fg = centered(mark, canvas)
     save(fg, f'{res}/drawable-{density}/ic_launcher_foreground.png')
     os.makedirs(f'{res}/drawable-night-{density}', exist_ok=True)
@@ -112,7 +113,9 @@ for density, canvas in adaptive.items():
     # one flat silhouette: white pixels, the badge's own alpha, no second colour.
     white = Image.new('RGBA', mark.size, (255, 255, 255, 0))
     white.putalpha(mark.split()[3])
-    save(centered(white, canvas), f'{res}/drawable-{density}/ic_launcher_monochrome.png')
+    mono = centered(white, canvas)
+    mono = Image.merge('RGBA', (Image.new('L', mono.size, 255),) * 3 + (mono.split()[3],))
+    save(mono, f'{res}/drawable-{density}/ic_launcher_monochrome.png')
 
 def gradient(canvas, top, bottom):
     im = Image.new('RGBA', (canvas, canvas))
